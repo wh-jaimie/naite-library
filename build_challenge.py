@@ -9,11 +9,10 @@ OUT = os.path.join(HERE, "output", "challenge.json")
 UA = "ChoiEnglishLibrary/1.0 (curation; contact jabbaek@gmail.com)"
 DELAY = 0.25
 TIER_LABELS = {1: "조작북", 2: "라임·운율", 3: "반복·패턴", 4: "유머·반전", 5: "스토리"}
-# 공개 카탈로그에 표지가 없는 책은 여기에 직접 지정(레포 docs/covers 에 올린 이미지의 Pages URL)
+# 공개 카탈로그에 표지가 없는 책은 여기에 직접 지정(서점 표지 이미지 주소 — 직접 찍은 사진은 쓰지 않음, 2026-11-30)
 COVER_OVERRIDE = {
-  "fire engine": "https://wh-jaimie.github.io/naite-library/covers/fire-engine.jpg",
-  "nee naw the little fire engine": "https://wh-jaimie.github.io/naite-library/covers/nee-naw.jpg",
-  "nee naw and the cowtastrophe": "https://wh-jaimie.github.io/naite-library/covers/nee-naw-cowtastrophe.jpg",
+  "fire engine": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/8809445504638.jpg",
+  "nee naw and the cowtastrophe": "https://images-na.ssl-images-amazon.com/images/P/1775435172.01.L.jpg",
 }
 
 # (emoji, en, ko, [(type, title, author, reason)×5])
