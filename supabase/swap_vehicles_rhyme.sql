@@ -5,7 +5,7 @@
 update public.books set
   title      = 'Nee Naw and the Cowtastrophe',
   author     = 'Deano Yipadee',
-  cover      = 'https://wh-jaimie.github.io/naite-library/covers/nee-naw-cowtastrophe.jpg',
+  cover      = 'https://images-na.ssl-images-amazon.com/images/P/1775435172.01.L.jpg',
   reason     = '할머니네 소가 나무 위에 올라가 버린 소동 — 따라 부르는 노래 그림책(쉬운 후렴)',
   pop_rank   = 0,
   lib_loans  = 0,
