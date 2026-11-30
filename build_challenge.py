@@ -11,7 +11,7 @@ DELAY = 0.25
 TIER_LABELS = {1: "조작북", 2: "라임·운율", 3: "반복·패턴", 4: "유머·반전", 5: "스토리"}
 # 공개 카탈로그에 표지가 없는 책은 여기에 직접 지정(서점 표지 이미지 주소 — 직접 찍은 사진은 쓰지 않음, 2026-11-30)
 COVER_OVERRIDE = {
-  "fire engine": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/8809445504638.jpg",
+  "fire engine": "https://images-na.ssl-images-amazon.com/images/P/0789434644.01.L.jpg",
   "nee naw and the cowtastrophe": "https://images-na.ssl-images-amazon.com/images/P/1775435172.01.L.jpg",
   # 2026-11-30 운영자: 카탈로그 표지가 도서관 스캔·중국어판·없는 판이라 서점 영어판 표지로
   "dear zoo": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780230747722.jpg",
