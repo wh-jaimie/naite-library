@@ -25,7 +25,8 @@ language sql stable security definer set search_path = public as $$
     union all
     select book_key, left(btrim(title), 120), reader from public.book_shelf where coalesce(btrim(title),'') <> ''
   ), n as (
-    select k, title, count(*) c from t where length(k) >= 2 group by k, title
+    -- 한글책은 공용 목록에서 뺌(2026-11-30 운영자): 책 키에 영문이 하나도 없으면 제외. 회원 본인 기록에는 그대로 남음
+    select k, title, count(*) c from t where length(k) >= 2 and k ~ '[a-z]' group by k, title
   ), best as (
     select distinct on (k) k, title from n order by k, c desc, title
   )
