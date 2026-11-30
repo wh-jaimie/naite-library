@@ -1,0 +1,415 @@
+{
+ "note": "노부영 세트 구성(JY Books 카테고리 77~80, 2026-11-30). 책은 나이테 책 목록(books.json)에 노부영 표시 없이 들어감. 인기 책장 노부영/픽토리 세트 화면에 쓸 예정",
+ "sets": [
+  {
+   "name": "노부영 베이비 베스트 15",
+   "n": 15,
+   "books": [
+    {
+     "t": "10 Button Book",
+     "k": "10buttonbook",
+     "a": "William Accorsi",
+     "c": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780761114987.jpg",
+     "new": 1
+    },
+    {
+     "t": "A Parade of Elephants",
+     "k": "aparadeofelephants",
+     "a": "Kevin Henkes",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0062668293.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Baby's Busy World",
+     "k": "babysbusyworld",
+     "a": "DK",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0756610184.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Color Zoo",
+     "k": "colorzoo"
+    },
+    {
+     "t": "Does a Kangaroo Have a Mother, Too?",
+     "k": "doesakangaroohaveamothertoo",
+     "a": "Eric Carle",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/006443642X.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Goodnight Moon",
+     "k": "goodnightmoon"
+    },
+    {
+     "t": "Helen Oxenbury's Big Baby Book",
+     "k": "helenoxenburysbigbabybook",
+     "a": "Helen Oxenbury",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0763620165.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Hush Little Baby",
+     "k": "hushlittlebaby",
+     "a": "Sylvia Long",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0811814165.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Lemons Are Not Red",
+     "k": "lemonsarenotred"
+    },
+    {
+     "t": "Nighty Night, Little Green Monster",
+     "k": "nightynightlittlegreenmonster"
+    },
+    {
+     "t": "Noisy Peekaboo! Choo! Choo!",
+     "k": "noisypeekaboochoochoo"
+    },
+    {
+     "t": "Nursery Rhymes",
+     "k": "nurseryrhymes",
+     "a": "Roger Priddy",
+     "c": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780312498085.jpg",
+     "new": 1
+    },
+    {
+     "t": "Splish, Splash, Ducky!",
+     "k": "splishsplashducky",
+     "a": "Lucy Cousins",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/076369844X.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Welcome Baby! Baby Rhymes for Baby Times",
+     "k": "welcomebabybabyrhymesforbabytimes",
+     "a": "Stephanie Calmenson",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0060004924.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Whose Baby Am I?",
+     "k": "whosebabyami",
+     "a": "John Butler",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/067003696X.01.L.jpg",
+     "new": 1
+    }
+   ]
+  },
+  {
+   "name": "노부영 베스트 15",
+   "n": 15,
+   "books": [
+    {
+     "t": "Hooray for Fish!",
+     "k": "hoorayforfish"
+    },
+    {
+     "t": "I'm The Best",
+     "k": "imthebest"
+    },
+    {
+     "t": "Go Away Mr Wolf!",
+     "k": "goawaymrwolf"
+    },
+    {
+     "t": "The Great Big Enormous Turnip",
+     "k": "greatbigenormousturnip"
+    },
+    {
+     "t": "Dry Bones",
+     "k": "drybones"
+    },
+    {
+     "t": "How Do You Feel?",
+     "k": "howdoyoufeel"
+    },
+    {
+     "t": "One Gorilla",
+     "k": "onegorilla",
+     "a": "Atsuko Morozumi",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0374456461.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "The Wheels on the Bus Go Round and Round",
+     "k": "wheelsonthebusgoroundandround",
+     "a": "Annie Kubler",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846432707.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "I Am the Music Man",
+     "k": "iamthemusicman",
+     "a": "Debra Potter",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1786281295.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Monster, Monster",
+     "k": "monstermonster"
+    },
+    {
+     "t": "Me! Me! ABC",
+     "k": "memeabc"
+    },
+    {
+     "t": "Go Away, Big Green Monster!",
+     "k": "goawaybiggreenmonster"
+    },
+    {
+     "t": "The Animal Boogie",
+     "k": "animalboogie",
+     "a": "Debbie Harter",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1905236603.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Walking Through the Jungle",
+     "k": "walkingthroughthejungle"
+    },
+    {
+     "t": "We All Go Traveling By",
+     "k": "weallgotravelingby",
+     "a": "Sheena Roberts",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1646864417.01.L.jpg",
+     "new": 1
+    }
+   ]
+  },
+  {
+   "name": "노부영 스테디 베스트 15",
+   "n": 15,
+   "books": [
+    {
+     "t": "Piggies",
+     "k": "piggies"
+    },
+    {
+     "t": "The Little Bear Book",
+     "k": "littlebearbook"
+    },
+    {
+     "t": "The Chick and the Duckling",
+     "k": "chickandtheduckling"
+    },
+    {
+     "t": "Cleo's Alphabet Book",
+     "k": "cleosalphabetbook",
+     "a": "Stella Blackstone",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1841480088.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Bugs! Bugs! Bugs!",
+     "k": "bugsbugsbugs",
+     "a": "Bob Barner",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0811822389.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Five Little Monkeys Jumping on the Bed",
+     "k": "fivelittlemonkeysjumpingonthebed"
+    },
+    {
+     "t": "What Am I?",
+     "k": "whatami"
+    },
+    {
+     "t": "Skip Through the Seasons",
+     "k": "skipthroughtheseasons"
+    },
+    {
+     "t": "What's the Time, Mr Wolf?",
+     "k": "whatsthetimemrwolf"
+    },
+    {
+     "t": "Dear Zoo",
+     "k": "dearzoo"
+    },
+    {
+     "t": "Dinosaur Roar!",
+     "k": "dinosaurroar"
+    },
+    {
+     "t": "Who Stole the Cookies from the Cookie Jar?",
+     "k": "whostolethecookiesfromthecookiejar"
+    },
+    {
+     "t": "See You Later, Alligator!",
+     "k": "seeyoulateralligator"
+    },
+    {
+     "t": "A Hole in the Bottom of the Sea",
+     "k": "aholeinthebottomofthesea"
+    },
+    {
+     "t": "Up, Up, Up!",
+     "k": "upupup"
+    }
+   ]
+  },
+  {
+   "name": "노부영 마더구스 23",
+   "n": 23,
+   "books": [
+    {
+     "t": "The Ants Go Marching",
+     "k": "antsgomarching",
+     "a": "Dan Crisp",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846431050.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Cows in the Kitchen",
+     "k": "cowsinthekitchen",
+     "a": "Airlie Anderson",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846436214.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Down by the Station",
+     "k": "downbythestation",
+     "a": "Annie Kubler",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859539423.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Down in the Jungle",
+     "k": "downinthejungle",
+     "a": "Elisa Squillace",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846436192.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "The Farmer in the Dell",
+     "k": "farmerinthedell",
+     "a": "Pam Adams",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859538869.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Five Enormous Dinosaurs",
+     "k": "fiveenormousdinosaurs",
+     "a": "Will Bonner",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1786282135.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Five Little Ducks",
+     "k": "fivelittleducks",
+     "a": "Penny Ives",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859534472.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Five Little Men",
+     "k": "fivelittlemen",
+     "a": "Dan Crisp",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1904550584.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Here We Go Round the Mulberry Bush",
+     "k": "herewegoroundthemulberrybush",
+     "a": "Annie Kubler",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859538850.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Hey Diddle Diddle",
+     "k": "heydiddlediddle",
+     "a": "Emma Schmid",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1786281783.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Hickory Dickory Dock",
+     "k": "hickorydickorydock",
+     "a": "Kelly Caswell",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846435102.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Itsy Bitsy Spider",
+     "k": "itsybitsyspider",
+     "a": "Nora Hilb",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846435099.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Little Miss Muffet",
+     "k": "littlemissmuffet",
+     "a": "Barbara Nascimbeni",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846435005.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Mary Had a Little Lamb",
+     "k": "maryhadalittlelamb",
+     "a": "Marina Aizen",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1846435129.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Old MacDonald Had a Farm",
+     "k": "oldmacdonaldhadafarm",
+     "a": "Pam Adams",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859536378.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "One Elephant Went Out to Play",
+     "k": "oneelephantwentouttoplay",
+     "a": "Sanja Rescek",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/184643209X.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Over in the Meadow",
+     "k": "overinthemeadow",
+     "a": "Annie Kubler",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859531260.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "She'll Be Coming Round the Mountain",
+     "k": "shellbecomingroundthemountain",
+     "a": "Anne Passchier",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1786282119.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Ten Fat Sausages",
+     "k": "tenfatsausages"
+    },
+    {
+     "t": "Ten Little Monkeys Jumping on the Bed",
+     "k": "tenlittlemonkeysjumpingonthebed",
+     "a": "Child's Play",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859531376.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "There Was an Old Lady Who Swallowed a Fly",
+     "k": "therewasanoldladywhoswallowedafly"
+    },
+    {
+     "t": "This Old Man",
+     "k": "thisoldman",
+     "a": "Claire Keay",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/1786282127.01.L.jpg",
+     "new": 1
+    },
+    {
+     "t": "Twinkle, Twinkle, Little Star",
+     "k": "twinkletwinklelittlestar",
+     "a": "Child's Play",
+     "c": "https://images-na.ssl-images-amazon.com/images/P/0859531333.01.L.jpg",
+     "new": 1
+    }
+   ]
+  }
+ ]
+}
