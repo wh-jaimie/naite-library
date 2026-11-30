@@ -119,6 +119,10 @@
 
   /* ── 서버 ── */
   function rpc(name,args){return S.client.rpc(name,args).then(function(r){if(r.error)throw r.error;return r.data;});}
+  // 서버(PostgREST)는 한 번에 1000줄까지만 줌 → 1000줄씩 이어 받기(2026-11-30: 북모리 기록 1209번 옮기니 7월 뒤가 안 보이던 것)
+  function rpcAll(name,args){var all=[],N=1000;
+    function page(from){return S.client.rpc(name,args).range(from,from+N-1).then(function(r){if(r.error)throw r.error;var d=r.data||[];all=all.concat(d);return d.length<N?all:page(from+N);});}
+    return page(0);}
   function flush(){
     if(!S.reader||S.inflight||!S.outbox.length||!S.member)return;
     var st=S,op=S.outbox[0];st.inflight=op;
@@ -163,7 +167,7 @@
   function pullOther(){
     if(!S.reader||!S.member)return;
     var since=Date.now();
-    rpc('my_other_reads',{p_reader:S.reader}).then(function(list){
+    rpcAll('my_other_reads',{p_reader:S.reader}).then(function(list){
       if(!S)return;
       var rows=(list||[]).map(function(r){return {c:r.client_id,b:0,o:r.other_title||'',d:r.read_on,t:Date.parse(r.created_at)||0,k:'_other'};});
       function has(c){return rows.some(function(r){return r.c===c;});}
@@ -1975,7 +1979,7 @@
     ]).then(function(){return m;});
     return BP.links;}
   function bpShelf(force){if(BP.shelf&&!force)return Promise.resolve(BP.shelf);if(BP.shelfP)return BP.shelfP;
-    BP.shelfP=rpc('my_shelf',{p_reader:S.reader}).then(function(d){var s={have:{},want:{},at:{}};(d||[]).forEach(function(r){if(s[r.status]){s[r.status][r.book_key]=r.title||1;s.at[r.status+'|'+r.book_key]=r.created_at||'';}});BP.shelf=s;BP.shelfOk=true;BP.shelfP=null;return s;},
+    BP.shelfP=rpcAll('my_shelf',{p_reader:S.reader}).then(function(d){var s={have:{},want:{},at:{}};(d||[]).forEach(function(r){if(s[r.status]){s[r.status][r.book_key]=r.title||1;s.at[r.status+'|'+r.book_key]=r.created_at||'';}});BP.shelf=s;BP.shelfOk=true;BP.shelfP=null;return s;},
       function(){BP.shelfOk=!!BP.shelf;BP.shelfP=null;return BP.shelf;});
     return BP.shelfP;}
   // 집에 있어요/읽고 싶어요 켜기·끄기(책 화면·내 책장 책 추가 같이 씀). 서버 실패면 되돌리고 cb(false)
