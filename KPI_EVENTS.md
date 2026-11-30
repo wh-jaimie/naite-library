@@ -52,7 +52,7 @@
 | read_aloud_click | 읽어주기 영상 | title |
 | workbook_click | 워크지 | title |
 | extra_click | 부가자료 열기 | title |
-| buy_click | 쿠팡 클릭 | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터) |
+| buy_click | 쿠팡 클릭 | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터). 2026-11-30부터 이번 달 표지는 책 화면을 열어서 `at:'cover'`는 안 남고, 책 화면의 쿠팡 버튼은 `from:'book_page'`, via=책 화면을 연 곳 |
 | title_copy | 책 제목 복사(다른 데서 사려는 행동). from: study(이번 달 책) · next(다음 달 미리보기 한 권씩, 2026-11-22부터 — 그 전 next_all = 5권 한 번에) | title, from |
 | book_info_go / guide_click / blog_click / insta_click | 책 정보·가이드·블로그·인스타 | from 등 |
 | guide_click (상세) | 사이트 guide.html 글 클릭 = `{title}`(11/19 전엔 insert에 .then이 없어 한 번도 안 남음 → KPI ‘가이드 글 클릭’·많이 누른 글은 guide.html의 글 링크 **ui_click**(href = guide/NN-… 또는 블로그 주소)으로 셈) / 스터디 앱 버튼 = `{from}`: app_top(맨 위 📚 가이드)·month_shelf(이번 달 책 5권 활용법, guide:12)·welcome(처음 안내) → KPI 나이테 탭 ‘앱에서 가이드로 가는 버튼’ 표(2026-11-19 분리) | title 또는 from |
@@ -65,6 +65,10 @@
 | review_open / review_save / review_delete | 💬 이번 달 책 후기 창 열기 / 올리기 / 지우기 (2026-11-17) | book_id, title, write(창을 연 버튼이 '후기 남기기'면 1) · n(반응 수), body(한 줄 있음 1), edit(고침 1) · quick(기록할 때 반응 칩으로 바로 올림 1), from(card=자료 탭 '읽었어요' 뒤 / sheet=기록창) |
 | review_prompt | 💬 기록할 때 후기 유도 칩이 보임 (2026-11-17, 이번 달 책·후기 없을 때) | book_id, from(card / sheet) |
 | book_like | 😆 재밌어요 투표 켜기/끄기 (2026-11-17, 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책, likes.js) | title, key(책 칸), on(켜기 1·끄기 0), page(나이테 120 / 국내 인기 책장 / 나이테 Pick), src(record = 앱 안에서 연 페이지) |
+| book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 이번 달 5권 표지·읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정·인기 책장·나이테 Pick 표지에서 | key(책 키), title, from(study / shelf / c120 / shop / pick), study(스터디 책이면 1) |
+| book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
+| book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf) | key, title, status(have/want), on, from |
+| book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
 | news_open / welcome_open | 공지 / 처음 오셨나요 열기 | |
 | push_on / push_off / push_denied | 알림 켜기 / 끄기 / 거절 | |
 | record_sheet_open | 읽은 책 기록 창 열기 | |
