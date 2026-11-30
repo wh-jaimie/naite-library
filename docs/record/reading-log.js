@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261130h',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261130i',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2028,7 +2028,7 @@
       var cv=B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'';
       var cnt={},n=0,bodies=[];(D.rv||[]).forEach(function(r){n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
-      var buyFirst=from==='shop'||from==='pick'; // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
+      var buyFirst=from==='shop'||from==='pick'||from==='study'; // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
         (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+'</div></div>')+
         '';
@@ -2043,7 +2043,7 @@
           (D.rv&&!n&&!(D.cnt&&D.cnt.readers)?'<p class="bp-none">아직 남긴 기록이 없습니다. 읽고 나서 첫 후기를 남겨 주세요.</p>':'')+
           (D.like&&!o.noLike?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'">😆 재밌어요 <b>'+D.like.n+'</b></button>':'')+
         '</section>';
-      var mat=(B.id&&pub?'<section class="bp-sec"><h4>이 책 자료</h4><button type="button" class="bp-go" data-bpmat>읽어주는 법·영상·영어표현 보기 <span aria-hidden="true">›</span></button></section>':'');
+      var mat=(B.id&&pub&&!o.noMat?'<section class="bp-sec"><h4>이 책 자료</h4><button type="button" class="bp-go" data-bpmat>읽어주는 법·영상·영어표현 보기 <span aria-hidden="true">›</span></button></section>':'');
       var buy=(D.link&&!o.noBuy?'<a class="bp-buy'+(buyFirst?' main':'')+'" href="'+esc(D.link)+'" target="_blank" rel="noopener sponsored nofollow" data-bpbuy>구매하기</a><p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
       h+=buyFirst?moms+buy+'<section class="bp-sec bp-home"><h4>우리 집</h4>'+mine+'</section>'+mat:mine+moms+mat+buy;
       box.innerHTML=h;
