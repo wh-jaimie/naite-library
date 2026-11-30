@@ -1242,11 +1242,17 @@
   var CAT=null,CATK={};
   function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}
   function loadCat(){if(CAT)return Promise.resolve(CAT);if(S&&S.catP)return S.catP;
-    var pr=fetch('../books.json?v='+EV).then(function(r){return r.json();}).then(function(d){CAT=(d&&d.books)||[];CATK={};CAT.forEach(function(b){CATK[b.k]=b;});if(S)S.catP=null;return CAT;});
+    // + 회원이 등록한 책(2026-11-30 운영자: 엄마들이 적은 책·내 책장에 넣은 책도 다같이 쓰는 책 목록) = 서버 added_books(), 표지는 book_covers
+    var added=(S&&S.client)?rpcAll('added_books',{}).then(null,function(){return [];}):Promise.resolve([]);
+    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CAT.forEach(function(b){CATK[b.k]=b;});
+      (a[1]||[]).forEach(function(x){var k=bkey(x.book_key),b=CATK[k];if(!k||k.length<2)return;
+        if(b){if(!b.c&&x.cover)b.c=x.cover;return;}
+        b=CATK[k]={k:k,t:String(x.title||'').trim()||k,c:x.cover||'',a:'',s:['added'],r:+x.readers||0};CAT.push(b);});
+      if(S)S.catP=null;return CAT;});
     if(S)S.catP=pr;return pr;}
   function catOf(t){return CATK[bkey(t)]||null;}
   function catCover(t){var b=catOf(t);return b&&b.c||'';}
-  var SRC_NM={'120':'120권',best:'대박책',shop:'인기 책장'};
+  var SRC_NM={'120':'120권',best:'대박책',shop:'인기 책장',added:'엄마들이 등록한 책'};
   function catSub(b){var x=[];if(b.g)x.push(b.g);b.s.forEach(function(k){if((k!=='120'||!b.g)&&SRC_NM[k])x.push(SRC_NM[k]);});if(b.ser)x.push('시리즈');return x.join(' · ');}
   // 메모·후기 창(2026-11-17): 기록 창 위에 화면 위쪽에 따로 띄움 — 키보드가 올라와도 입력칸이 안 가려지게
   var MEMO_POP=false; // 2026-11-17: false = 메모·후기를 기록 창 안에(시안), true = 따로 뜨는 창
