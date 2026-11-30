@@ -1,9 +1,9 @@
 -- 2026-11-30 표지 정리: 안 뜨는 표지·외국어판(스페인어·독일어·중국어)·엉뚱한 책·도서관 스캔 표지를 서점 영어판 표지로.
 -- fix_store_covers.sql 내용도 포함(이 파일만 실행해도 됨). Supabase SQL Editor 에서 Run. 여러 번 실행해도 안전.
 
-update public.books set cover = 'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/8809445504638.jpg' where cover ~ '^https://wh\-jaimie\.github\.io/naite\-library/covers/fire\-engine\.jpg$';  -- fire-engine
+update public.books set cover = 'https://images-na.ssl-images-amazon.com/images/P/0789434644.01.L.jpg' where cover ~ '^https://wh\-jaimie\.github\.io/naite\-library/covers/fire\-engine\.jpg$';  -- fire-engine
 update public.books set cover = 'https://images-na.ssl-images-amazon.com/images/P/1775435172.01.L.jpg' where cover ~ '^https://wh\-jaimie\.github\.io/naite\-library/covers/nee\-naw\-cowtastrophe\.jpg$';  -- nee-naw-cowtastrophe
-update public.books set cover = 'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781788005746.jpg' where cover ~ '^https://wh\-jaimie\.github\.io/naite\-library/covers/peekaboo\-sun\.jpg$';  -- peekaboo-sun
+update public.books set cover = 'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781788005746.jpg' where cover ~ '^https://wh\-azjaimie\.github\.io/naite\-library/covers/peekaboo\-sun\.jpg$';  -- peekaboo-sun
 update public.books set cover = 'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780063216723.jpg' where cover ~ '^https://wh\-jaimie\.github\.io/naite\-library/covers/fireworks\.jpg$';  -- fireworks
 update public.books set cover = 'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780761163800.jpg' where cover ~ '^https://wh\-jaimie\.github\.io/naite\-library/covers/safari\-photicular\.jpg$';  -- safari-photicular
 update public.books set cover = 'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780230747722.jpg' where cover ~ 'openlibrary\.org/b/id/10577107-';  -- Dear Zoo
