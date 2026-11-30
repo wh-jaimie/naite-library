@@ -13,6 +13,22 @@ TIER_LABELS = {1: "조작북", 2: "라임·운율", 3: "반복·패턴", 4: "유
 COVER_OVERRIDE = {
   "fire engine": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/8809445504638.jpg",
   "nee naw and the cowtastrophe": "https://images-na.ssl-images-amazon.com/images/P/1775435172.01.L.jpg",
+  # 2026-11-30 운영자: 카탈로그 표지가 도서관 스캔·중국어판·없는 판이라 서점 영어판 표지로
+  "dear zoo": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780230747722.jpg",
+  "the wheels on the bus": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780859537971.jpg",
+  "the leaf thief": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781407191447.jpg",
+  # 카탈로그 표지가 스페인어·독일어판이거나 엉뚱한 책(같은 제목 소설)이던 책
+  "are you my mother": "https://images-na.ssl-images-amazon.com/images/P/0394800184.01.L.jpg",
+  "the going to bed book": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780671449025.jpg",
+  "the bad seed": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780062467768.jpg",
+  "knuffle bunny": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780786818709.jpg",
+  "the very busy spider": "https://images-na.ssl-images-amazon.com/images/P/0399229191.01.L.jpg",
+  "go dog go": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780394800202.jpg",
+  "click clack moo": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780689832130.jpg",
+  "swimmy": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780394826202.jpg",
+  "the gruffalo": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781509804757.jpg",
+  "do you want to be my friend": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780399215988.jpg",
+  "no david": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780590930024.jpg",
 }
 
 # (emoji, en, ko, [(type, title, author, reason)×5])
