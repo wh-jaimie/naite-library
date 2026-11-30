@@ -484,15 +484,19 @@ document.getElementById('course-body').addEventListener('click',e=>{
   const cp=e.target.closest('[data-copy]');if(cp){e.preventDefault();copyIcon(cp);return;}
   const x=e.target.closest('[data-bdx]');if(x){const d=x.closest('.bdet');closeBd(d);return;}
   // 자세히 칸 아무 데나 누르면 구매 링크로(2026-11-20 운영자). 복사·닫기·재밌어요·링크 자체는 제외
-  const bi=e.target.closest('.bd-in');if(bi&&!e.target.closest('a,button')){const ba=bi.querySelector('.bd-buy');if(ba)ba.click();return;}
+  const bi=e.target.closest('.bd-in');if(bi&&!e.target.closest('a,button,.bd-bp')){const ba=bi.querySelector('.bd-buy');if(ba)ba.click();return;}
   const t=e.target.closest('[data-bd]');if(!t)return;
   const th=t.closest('.theme'),d=th&&th.querySelector('.bdet'),b=BYID[t.dataset.bd];if(!d||!b)return;
   if(!d.hidden&&d.dataset.id===String(b.id)){closeBd(d);return;}
   th.querySelectorAll('.step.on').forEach(s=>{s.classList.remove('on');const q=s.querySelector('.cover');if(q)q.setAttribute('aria-expanded','false');});
   const st=t.closest('.step');if(st){st.classList.add('on');const q=st.querySelector('.cover');if(q)q.setAttribute('aria-expanded','true');}
-  d.innerHTML=detailHTML(b);d.dataset.id=b.id;d.hidden=false;bdEv(b);
+  d.innerHTML=detailHTML(b);d.dataset.id=b.id;d.hidden=false;bdEv(b);bdBook(d,b);
   const r=d.getBoundingClientRect();if(r.bottom>innerHeight)d.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
+// 앱 안(?embed=record)에서는 표지 밑 자세히 칸에 책 화면 내용(우리 집 기록·집에 있어요/읽고 싶어요·오늘 읽었어요·엄마들 기록·후기·재밌어요)도 같이 — 새 창 X(2026-11-30 운영자)
+function bdBook(d,b){var NB=null;try{NB=parent!==window&&parent.NaiteBook&&parent.NaiteBook.fill?parent.NaiteBook:null;}catch(e){}if(!NB)return;
+  var a=d.querySelector('.bd-act'),el=document.createElement('div');el.className='bd-bp';a.parentNode.insertBefore(el,a);
+  if(!NB.fill(el,b.title,'c120',{noTop:1,noLike:1,noBuy:!!b.buy_url}))el.remove();}
 function closeBd(d){if(!d)return;d.hidden=true;d.innerHTML='';d.dataset.id='';const th=d.closest('.theme');if(th)th.querySelectorAll('.step.on').forEach(s=>{s.classList.remove('on');const q=s.querySelector('.cover');if(q)q.setAttribute('aria-expanded','false');});}
 async function copyIcon(btn){const t=btn.dataset.copy||'';
   try{await navigator.clipboard.writeText(t);}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');ta.remove();}catch(_){}}
