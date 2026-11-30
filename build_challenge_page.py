@@ -611,6 +611,7 @@ renderBody();updateProgress();
 <script src="track.js" data-page="나이테 120"></script>
 <script src="likes.js?v=20261120b" data-page="나이테 120"></script>
 <script src="reviews.js?v=20261120b" data-page="나이테 120"></script>
+<script src="book-link.js?v=20261130a" data-sel="button.cover" data-from="c120"></script>
 <script src="study-room.js" defer></script>
 <script src="c120-study.js" defer></script>
 """

@@ -338,6 +338,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
 </script>
 <script src="track.js" data-page="국내 인기 책장"></script>
 <script src="likes.js?v=20261118a" data-page="국내 인기 책장"></script>
+<script src="book-link.js?v=20261130a" data-sel="a.cvl" data-from="shop"></script>
 </body></html>"""
 
 open(os.path.join(DOCS, "domestic.html"), "w", encoding="utf-8").write(PAGE.replace("__DATA__", json.dumps({"checked": PRICE_DAY, "items": items}, ensure_ascii=False)))
