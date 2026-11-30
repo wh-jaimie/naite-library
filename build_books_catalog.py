@@ -73,6 +73,12 @@ mine = json.load(open(os.path.join(HERE, "my_books.json"), encoding="utf-8"))
 for b in mine["books"]:
     add(b["t"], b.get("c"), "mine", b.get("a", ""))
 
+# 5) 노부영 세트 구성 책(2026-11-30 운영자: 세트 안 책만 먼저, 노부영 표시는 붙이지 않음 — 앱에 이름 없는 출처 'jy')
+nby = json.load(open(os.path.join(HERE, "nby_sets.json"), encoding="utf-8"))
+for st in nby["sets"]:
+    for b in st["books"]:
+        add(b["t"], b.get("c"), "jy", b.get("a", ""))
+
 out = [books[k] for k in order]
 json.dump({"v": 1, "n": len(out), "books": out}, open(os.path.join(DOCS, "books.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("books.json:", len(out), "권 (120:", sum("120" in b["s"] for b in out), "· 대박책:", sum("best" in b["s"] for b in out), "· 인기 책장:", sum("shop" in b["s"] for b in out), "· 기록 책:", sum("mine" in b["s"] for b in out), ")")
