@@ -65,11 +65,10 @@ a{color:var(--tealD)}
 .count{font-size:.85rem;color:var(--soft);margin:8px 2px}
 .count button{border:0;background:none;color:var(--coral);font:inherit;font-weight:800;cursor:pointer;padding:0 0 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px 12px;padding-bottom:40px}
-/* 2026-11-30 운영자: 책 카드 가로형(나이테 Pick 걸어온 길 카드처럼 표지 왼쪽·글 오른쪽·› 표시) */
+/* 2026-11-30 운영자: 책 카드 가로형(나이테 Pick 걸어온 길 카드처럼 표지 왼쪽·글 오른쪽). 오른쪽 › 표시는 운영자 요청으로 뺌 */
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(35,41,31,.06);display:flex;gap:11px;align-items:flex-start;padding:9px 11px;min-width:0}
-.card:has(a.cvl){cursor:pointer;-webkit-tap-highlight-color:transparent;padding-right:34px;box-shadow:0 1px 2px rgba(35,41,31,.08),0 5px 14px rgba(35,41,31,.12);transition:transform .1s,box-shadow .1s}
+.card:has(a.cvl){cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(35,41,31,.08),0 5px 14px rgba(35,41,31,.12);transition:transform .1s,box-shadow .1s}
 .card:has(a.cvl):active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,41,31,.14)}
-.card:has(a.cvl)::after{content:"›";position:absolute;right:10px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;background:var(--tealD);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;line-height:1;padding-bottom:2px}
 .cv{position:relative;flex:0 0 64px;width:64px;aspect-ratio:3/4;background:#EBEDE3;display:block;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:0 1px 3px rgba(35,41,31,.24),0 4px 10px rgba(35,41,31,.18)}
 .cv img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
 .cv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;color:#fff;font-family:'Gowun Batang',serif;font-weight:700;font-size:.66rem;line-height:1.25;background:linear-gradient(150deg,var(--teal),var(--tealD))}
@@ -115,6 +114,7 @@ a{color:var(--tealD)}
 @media (min-width:700px){.st-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .sbx{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.sbx .nb-info{font-size:10.5px;padding:3px 7px}
 .acts .nb-info{margin-left:10px}
+.card{flex-wrap:wrap}
 .sb{display:flex;width:100%;flex-direction:column;gap:4px;text-decoration:none;color:inherit;min-width:0;cursor:pointer}
 .sb .sc{position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#EBEDE3;box-shadow:0 1px 3px rgba(35,41,31,.22),0 3px 8px rgba(35,41,31,.14)}
 .sb .sc img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
@@ -283,5 +283,5 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
 <script src="track.js" data-page="국내 인기 책장"></script>
 <script src="likes.js?v=20261120b" data-page="국내 인기 책장"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
-<script src="book-link.js?v=20261130b" data-sel="a.cvl" data-box=".card,.sbx" data-in=".acts" data-from="shop"></script>
+<script src="book-link.js?v=20261130c" data-sel="a.cvl" data-box=".card,.sbx" data-in=".acts" data-expand=".card" data-fill='{"noTop":1,"noLike":1,"noBuy":1}' data-from="shop"></script>
 </body></html>
