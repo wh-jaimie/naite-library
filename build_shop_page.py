@@ -107,6 +107,16 @@ for it in items:
         it["note"] = "·".join(t for t in re.split(r"\s*·\s*", it["note"]) if t.strip() and t.strip() not in it["authors"])
 json.dump({"checked": PRICE_DAY, "items": items}, open(os.path.join(DOCS, "shop_data.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
+# 노부영 세트(2026-11-30 운영자: 인기 책장 안에 세트 구성만) — nby_sets.json + 책 목록(books.json) 표지
+_cat = {b["k"]: b for b in json.load(open(os.path.join(DOCS, "books.json"), encoding="utf-8"))["books"]}
+SETS = []
+for st in json.load(open(os.path.join(HERE, "nby_sets.json"), encoding="utf-8"))["sets"]:
+    bl = []
+    for b in st["books"]:
+        c = _cat.get(b["k"], {})
+        bl.append({"t": c.get("t") or b["t"], "a": c.get("a") or b.get("a", ""), "c": c.get("c") or b.get("c", "")})
+    SETS.append({"name": st["name"], "books": bl})
+
 PAGE = r"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>인기 그림책 100권 — 책 살 때 참고하세요 · 나이테</title>
@@ -201,21 +211,52 @@ a{color:var(--tealD)}
 .copy{display:inline-grid;place-items:center;vertical-align:-3px;width:22px;height:22px;margin-left:4px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--tealD);cursor:pointer}
 .cptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#23291F;color:#fff;font-size:.82rem;padding:9px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .copy.ok{color:var(--coral)}
+/* 화면 바꾸기(인기 100권 | 노부영 세트) · 세트 카드(2026-11-30) */
+.emb-h{display:none;font-size:20px;margin:12px 0 0}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
+.vt button{border:1px solid var(--line);background:var(--surface);color:var(--soft);font:inherit;font-weight:800;font-size:.95rem;padding:9px 0;border-radius:11px;cursor:pointer}
+.vt button.on{background:var(--tealD);border-color:var(--tealD);color:#fff}
+#setsv{padding-top:6px;padding-bottom:40px}
+#setsv[hidden],#barv[hidden],#topv[hidden]{display:none}
+.sets-h{font-size:.82rem;color:var(--soft);margin:4px 2px 10px}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(35,41,31,.06);margin-bottom:10px;overflow:hidden}
+.st-hd{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;text-align:left;padding:12px 12px 12px 14px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.st-tx{flex:1;min-width:0;display:block}
+.st-nm{display:block;font-weight:800;font-size:.95rem;line-height:1.3}
+.st-n{display:block;font-size:.76rem;color:var(--soft);margin-top:2px}
+.st-strip{display:flex;margin-top:8px}
+.st-strip i{flex:none;width:38px;aspect-ratio:3/4;border-radius:2px 4px 4px 2px;background:#EBEDE3 center/cover no-repeat;box-shadow:0 1px 3px rgba(35,41,31,.25);margin-right:-8px;border:1.5px solid var(--surface)}
+.st-hd::after{content:"";flex:none;width:9px;height:9px;border-right:2.4px solid var(--tealD);border-bottom:2.4px solid var(--tealD);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .15s}
+.st.open .st-hd::after{transform:rotate(-135deg);margin-top:4px}
+.st-bd{display:none;padding:0 12px 14px;border-top:1px dashed var(--line)}
+.st.open .st-bd{display:block}
+.st-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;padding-top:12px}
+@media (min-width:700px){.st-g{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sbx{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.sbx .nb-info{font-size:10.5px;padding:3px 7px}
+.acts .nb-info{margin-left:10px}
+.sb{display:flex;width:100%;flex-direction:column;gap:4px;text-decoration:none;color:inherit;min-width:0;cursor:pointer}
+.sb .sc{position:relative;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#EBEDE3;box-shadow:0 1px 3px rgba(35,41,31,.22),0 3px 8px rgba(35,41,31,.14)}
+.sb .sc img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.sb .sc .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;font-size:.6rem;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--teal),var(--tealD))}
+.sb .stt{font-size:.68rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st-cp{display:block;margin-top:14px;text-align:center;text-decoration:none;font-weight:800;font-size:.82rem;border-radius:10px;padding:9px;border:1px solid var(--line);background:#fff;color:var(--soft)}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
 .foot{font-size:.76rem;color:var(--soft);padding:0 0 40px}
 @media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.cv{flex-basis:58px;width:58px}.bt{font-size:.86rem}}
 </style></head><body>
 <div class="wrap">
-  <div class="top"><span class="brand"><span class="mark">100</span><span class="t">인기 그림책 100권</span></span><a class="back" href="./">← 나이테</a><button class="sharebtn" id="shareBtn" title="이 페이지 공유하기">📤 공유</button></div><script>if(/[?&]embed=/.test(location.search))document.write('<style>.top .back{display:none}.top .sharebtn{margin-left:auto}.top{padding-top:8px}.hero h1{font-size:20px}.search input{font-size:14px;padding:7px 10px}.search select{padding:6px}.fbtn{padding:6px 10px}html .fp .sh b{font-size:15px}html .fp .done{font-size:14.5px;padding-top:10px;padding-bottom:10px}</style>')</script>
+  <div class="top"><span class="brand"><span class="mark">100</span><span class="t">인기 그림책 100권</span></span><a class="back" href="./">← 나이테</a><button class="sharebtn" id="shareBtn" title="이 페이지 공유하기">📤 공유</button></div><script>if(/[?&]embed=/.test(location.search))document.write('<style>.top,.hero{display:none}.emb-h{display:block}.vt{margin-top:8px}.vt button{font-size:13.5px;padding:7px 0}.hero h1{font-size:20px}.search input{font-size:14px;padding:7px 10px}.search select{padding:6px}.fbtn{padding:6px 10px}html .fp .sh b{font-size:15px}html .fp .done{font-size:14.5px;padding-top:10px;padding-bottom:10px}</style>')</script>
   <div class="hero"><div class="eyebrow">책 살 때 참고하세요</div><h1>인기 그림책 100권</h1>
     <p>국내 서점에서 많이 팔린 영어 그림책 100권. 나이·가격·종류로 골라 보세요.</p>
     <details class="more"><summary>ⓘ 자세히</summary><div class="mbody">교보·예스24·알라딘 등 국내 서점에서 많이 팔린 영어 그림책 100권이에요. 다들 많이 사는 "기본템"을 나이·가격·종류로 골라 볼 수 있어요. 웬디북·동방북스 같은 다른 서점에서 살 땐 <b>📋 제목 복사</b>로 바로 검색하세요. (🎯 표시는 나이테 스터디에서 매달 같이 읽는 책이에요.)</div></details></div>
 </div>
-<div class="bar"><div class="wrap">
+<div class="wrap"><h1 class="emb-h">인기 책장</h1><div class="vt" id="vt"><button type="button" data-v="top" class="on">단행본</button><button type="button" data-v="sets">세트</button></div></div>
+<div class="wrap" id="setsv" hidden></div>
+<div class="bar" id="barv"><div class="wrap">
   <div class="search"><input id="q" type="search" placeholder="책 제목·작가로 찾기 (영어·한글)" autocomplete="off"><select id="sort" aria-label="정렬"><option value="rank">인기순</option><option value="price">가격 낮은순</option><option value="age">어린 나이순</option></select><button type="button" class="fbtn" id="fopen">필터<b id="fcnt" hidden></b></button></div>
   <div class="chips quick" data-g="age"></div>
 </div></div>
-<div class="wrap"><div class="layout">
+<div class="wrap" id="topv"><div class="layout">
 <aside class="fp" id="fp" aria-label="필터">
   <div class="sh"><b>필터</b><button type="button" id="fclose" aria-label="닫기">✕</button></div>
   <div class="grp g-age"><h3>나이</h3><div class="chips" data-g="age"></div></div>
@@ -230,6 +271,7 @@ a{color:var(--tealD)}
 <p class="foot" id="foot"></p></main></div></div>
 <script>
 var DATA=__DATA__;
+var SETS=__SETS__;
 var URL_="https://vvfqrewseibjdwcuscaz.supabase.co",ANON="sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi";
 var CPI='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -306,8 +348,26 @@ function paint(){
 document.getElementById('q').addEventListener('input',function(){S.q=this.value.trim();paint();});
 document.getElementById('sort').addEventListener('change',function(){S.sort=this.value;paint();});
 
+// 노부영 세트 화면(2026-11-30) — 세트를 누르면 구성 책이 펼쳐짐. 표지는 쿠팡 검색, 앱 안에서는 책 정보 버튼(book-link.js)
+function cpq(q){return 'https://www.coupang.com/np/search?q='+encodeURIComponent(q);}
+function setsHtml(){return '<p class="sets-h">세트를 누르면 들어 있는 책이 보입니다.</p>'+SETS.map(function(st,i){
+  var strip=st.books.slice(0,7).map(function(b){return '<i'+(b.c?' style="background-image:url(&quot;'+esc(b.c)+'&quot;)"':'')+'></i>';}).join('');
+  var g=st.books.map(function(b){return '<div class="sbx"><a class="sb cvl" href="'+cpq(b.t)+'" target="_blank" rel="noopener" data-book="'+esc(b.t)+'" data-t="'+esc(b.t)+'" data-k="find" aria-label="'+esc(b.t)+'"><span class="sc"><span class="ph">'+esc(b.t)+'</span>'+(b.c?'<img loading="lazy" src="'+esc(b.c)+'" alt="" onerror="this.remove()">':'')+'</span><span class="stt">'+esc(b.t)+'</span></a></div>';}).join('');
+  return '<section class="st"><button type="button" class="st-hd" data-sopen="'+i+'"><span class="st-tx"><span class="st-nm">'+esc(st.name)+'</span><span class="st-n">'+st.books.length+'권</span><span class="st-strip">'+strip+'</span></span></button>'+
+    '<div class="st-bd"><div class="st-g">'+g+'</div><a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a></div></section>';}).join('');}
+var VIEW_KEY='naite_shop_view';
+function setView(v,tap){var sets=v==='sets';
+  document.querySelectorAll('#vt button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+  var sv=document.getElementById('setsv');if(sets&&!sv.innerHTML)sv.innerHTML=setsHtml();
+  sv.hidden=!sets;document.getElementById('barv').hidden=sets;document.getElementById('topv').hidden=sets;
+  try{localStorage.setItem(VIEW_KEY,v);}catch(e){}
+  if(tap)ev('shop_view_switch',{v:v,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});}
+document.getElementById('vt').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)setView(b.dataset.v,1);});
+document.getElementById('setsv').addEventListener('click',function(e){var h=e.target.closest('[data-sopen]');if(!h)return;var st=h.closest('.st'),op=!st.classList.contains('open');st.classList.toggle('open',op);
+  if(op)ev('shop_set_open',{set:SETS[+h.dataset.sopen].name,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 document.getElementById('foot').innerHTML='🛒 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있어요.';
 paint();
+(function(){var v='top';try{v=localStorage.getItem(VIEW_KEY)||'top';}catch(e){}if(/[?&]view=sets/.test(location.search))v='sets';if(v==='sets')setView('sets');})();
 // 📤 페이지 공유 — 모바일은 공유시트, 아니면 링크 복사
 document.getElementById('shareBtn').addEventListener('click',function(){var btn=this,url=location.origin+location.pathname;
   ev('share_click',{page:'국내 인기 책장',how:'link'});
@@ -342,9 +402,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
 <script src="track.js" data-page="국내 인기 책장"></script>
 <script src="likes.js?v=20261120b" data-page="국내 인기 책장"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
-<script src="book-link.js?v=20261130a" data-sel="a.cvl" data-from="shop"></script>
+<script src="book-link.js?v=20261130b" data-sel="a.cvl" data-box=".card,.sbx" data-in=".acts" data-from="shop"></script>
 </body></html>"""
 
-open(os.path.join(DOCS, "domestic.html"), "w", encoding="utf-8").write(PAGE.replace("__DATA__", json.dumps({"checked": PRICE_DAY, "items": items}, ensure_ascii=False)))
+open(os.path.join(DOCS, "domestic.html"), "w", encoding="utf-8").write(PAGE.replace("__DATA__", json.dumps({"checked": PRICE_DAY, "items": items}, ensure_ascii=False)).replace("__SETS__", json.dumps(SETS, ensure_ascii=False)))
 print("생성: docs/domestic.html, docs/shop_data.json ·", len(items), "권 · 가격", sum(1 for i in items if i["price"]), "· 표지", sum(1 for i in items if i["cover"]),
       "· 시리즈", sum(1 for i in items if i["series"]), "· 120포함", sum(1 for i in items if i["in120"]))
