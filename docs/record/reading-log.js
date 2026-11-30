@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261130b',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261130c',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1948,7 +1948,7 @@
   }
 
   /* ── 책 한 권 화면(2026-11-30) ── 어디서 표지를 눌러도 같은 화면: 우리 집 기록·집에 있어요/읽고 싶어요·오늘 읽었어요·
-   * 나이테 엄마들 기록 수·반응·한 줄 후기·재밌어요·이 책 자료·쿠팡. 같은 책 = 책 키(bkey). 탭 안 페이지(120·인기 책장·Pick)는 ../book-link.js가 이걸 부름.
+   * 나이테 엄마들 기록 수·반응·한 줄 후기·재밌어요·이 책 자료·쿠팡. 같은 책 = 책 키(bkey). 탭 안 페이지(인기 책장·Pick)는 ../book-link.js가 이걸 부름. 나이테 120은 표지 밑 칸에 NaiteBook.fill로 같은 내용을 그림.
    * 서버: migrate_book_page.sql(book_shelf·set_shelf·my_shelf·book_counts). SQL 전이면 그 칸만 조용히 숨김 */
   var BP={links:null,shelf:null,shelfOk:true};
   function bpLinks(){if(BP.links)return BP.links;var m={};
@@ -1971,19 +1971,31 @@
     loadCat().then(function(){bpRender(title,from);},function(){bpRender(title,from);});
   }
   function bpRender(title,from){
-    var B=bpBook(title),k=B.k;if(!k)return;
+    if(!bkey(title))return;
     var sh=openSheet('<div class="bp"><div class="rp-hd"><button type="button" class="bk" data-bpx aria-label="닫기">‹</button><h3>책 정보</h3></div><div class="bp-bd" data-bpbody></div></div>');
     if(sheetEl)sheetEl.classList.add('rs-page');
-    var box=sh.querySelector('[data-bpbody]'),D={rv:null,like:null,cnt:null,link:undefined,shelf:BP.shelf};
+    bpFill(sh.querySelector('[data-bpbody]'),title,from,{});
+    sh.querySelector('[data-bpx]').onclick=closeSheet;
+  }
+  /* 다른 문서(탭 안 페이지)에 그릴 때: .bp 글씨·버튼 규칙과 색 변수를 그 문서에 한 번 복사 */
+  function bpCss(doc){if(doc===document||doc.getElementById('naite-bp-css'))return;var out=[],cs=getComputedStyle(document.documentElement),v=[];
+    ['--ink','--ink-soft','--muted','--line','--serif','--shadow','--clay','--clay-2','--surface'].forEach(function(n){var x=cs.getPropertyValue(n);if(x)v.push(n+':'+x.trim());});
+    out.push('.bp-in{'+v.join(';')+'}');
+    [].forEach.call(document.styleSheets,function(ss){var rs;try{rs=ss.cssRules;}catch(e){return;}[].forEach.call(rs||[],function(r){if(r.selectorText&&/\.bp[-\s.,:[]|\.bp$|\.rk-btn/.test(r.selectorText))out.push(r.cssText);});});
+    var st=doc.createElement('style');st.id='naite-bp-css';st.textContent=out.join('\n');doc.head.appendChild(st);}
+  function bpFill(box,title,from,o){
+    o=o||{};var B=bpBook(title),k=B.k;if(!k)return;
+    box.classList.add('bp-in');
+    var D={rv:null,like:null,cnt:null,link:undefined,shelf:BP.shelf};
     var pub=B.theme&&(B.theme===S.home.key||(S.pubs||[]).some(function(t){return t.key===B.theme;}));
     function draw(){
-      if(!document.body.contains(box))return;
+      if(!box.isConnected)return;
       var me=bpMine(k),sh2=D.shelf,have=!!(sh2&&sh2.have[k]),want=!!(sh2&&sh2.want[k]);
       var cv=B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'';
       var cnt={},n=0,bodies=[];(D.rv||[]).forEach(function(r){n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
-      var h='<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
-        (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+'</div></div>'+
+      var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
+        (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+'</div></div>')+
         '<p class="bp-mine">'+(me.n?'우리 집에서 <b>'+me.n+'번</b> 읽었습니다 · 마지막 '+esc(md(me.last)):'아직 우리 집 기록이 없습니다')+'</p>'+
         (BP.shelfOk?'<div class="bp-sh"><button type="button" data-bpsh="have" aria-pressed="'+have+'">'+(have?'✓ ':'')+'집에 있어요</button><button type="button" data-bpsh="want" aria-pressed="'+want+'">'+(want?'✓ ':'')+'읽고 싶어요</button></div>':'')+
         '<button type="button" class="rk-btn fill bp-read" data-bpread>오늘 읽었어요</button>'+
@@ -1993,10 +2005,10 @@
           (bodies.length?'<ul class="bp-rv">'+bodies.slice(0,D.more?50:3).map(function(r){return '<li>“'+esc(r.body)+'”<small>'+(AGE[r.age]?AGE[r.age]+' · ':'')+esc(md(String(r.created_at||'').slice(0,10)))+'</small></li>';}).join('')+'</ul>'+
             (bodies.length>3&&!D.more?'<button type="button" class="bp-more" data-bpmore>후기 '+bodies.length+'개 모두 보기</button>':''):'')+
           (D.rv&&!n&&!(D.cnt&&D.cnt.readers)?'<p class="bp-none">아직 남긴 기록이 없습니다. 읽고 나서 첫 후기를 남겨 주세요.</p>':'')+
-          (D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'">😆 재밌어요 <b>'+D.like.n+'</b></button>':'')+
+          (D.like&&!o.noLike?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'">😆 재밌어요 <b>'+D.like.n+'</b></button>':'')+
         '</section>'+
         (B.id&&pub?'<section class="bp-sec"><h4>이 책 자료</h4><button type="button" class="bp-go" data-bpmat>읽어주는 법·영상·영어표현 보기 <span aria-hidden="true">›</span></button></section>':'')+
-        (D.link?'<a class="bp-buy" href="'+esc(D.link)+'" target="_blank" rel="noopener sponsored nofollow" data-bpbuy>구매하기</a><p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
+        (D.link&&!o.noBuy?'<a class="bp-buy" href="'+esc(D.link)+'" target="_blank" rel="noopener sponsored nofollow" data-bpbuy>구매하기</a><p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
       box.innerHTML=h;
     }
     draw();
@@ -2022,10 +2034,11 @@
       if((t=e.target.closest('[data-bpmat]'))){if(S.onEvent)S.onEvent('book_page_material',{key:k,title:B.t});location.href='app.html?tab=month&m='+encodeURIComponent(B.theme);return;}
       if((t=e.target.closest('[data-bpbuy]'))){if(S.onEvent)S.onEvent('buy_click',{title:B.t,from:'book_page',via:from||''});return;}
     };
-    sh.querySelector('[data-bpx]').onclick=closeSheet;
     if(S.onEvent)S.onEvent('book_page_open',{key:k,title:B.t,from:from||'',study:B.id?1:0});
   }
-  window.NaiteBook={open:function(title,from){openBook(title,from);}};
+  window.NaiteBook={open:function(title,from){openBook(title,from);},
+    fill:function(el,title,from,o){if(!S||!el||!bkey(title))return false;try{bpCss(el.ownerDocument);}catch(e){}
+      loadCat().then(function(){bpFill(el,title,from,o);},function(){bpFill(el,title,from,o);});return true;}};
 
   window.NaiteReading={
     getCode:getCode,setCode:setCode,openBackup:function(m){if(S)openBackup(m);},
