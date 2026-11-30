@@ -49,11 +49,11 @@
 | app_installed | 설치 완료(안드로이드만 잡힘) | |
 | dwell | 머문 시간 | seconds |
 | book_click | 책 표지 눌러 보기 | book_id, title, pick(💛 먼저 읽기 표시된 표지면 1) |
-| study_book_info | 이번 달 5권 표지 누름. 2026-11-30 저녁(PR #149)엔 그 줄 밑 책 정보 펼치기, **같은 날 밤부터는 아래 '5권 소개'의 그 책 칸으로 이동**(to:'intro'). book_click과 함께 남음 | title, to |
+| study_book_info | (옛) 이번 달 5권 표지 누름 — 2026-11-30 저녁~밤 몇 시간만(#149 펼치기, #150 소개 칸 이동). **12/1부터 다시 표지 = 쿠팡이라 더 이상 안 남음** | title, to |
 | read_aloud_click | 읽어주기 영상 | title |
 | workbook_click | 워크지 | title |
 | extra_click | 부가자료 열기 | title |
-| buy_click | 쿠팡 클릭 | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터). 2026-11-30부터 책 화면의 구매하기 버튼은 `from:'book_page'`, via=책 화면을 연 곳. **2026-11-30 저녁부터 이번 달 5권 표지는 쿠팡으로 안 감**(at:'cover'·'btn' 더 이상 안 남음) → 표지를 누르면 아래 '5권 소개' 칸으로 내려가고, 소개 칸의 큰 구매하기 = `at:'info'`(같은 날 밤부터. #149의 펼친 칸 구매하기 `from:'book_page', via:'study'`는 잠깐만 남음) |
+| buy_click | 쿠팡 클릭 | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터). 2026-11-30부터 책 화면의 구매하기 버튼은 `from:'book_page'`, via=책 화면을 연 곳. 이번 달 5권 표지는 2026-11-30 저녁~밤 몇 시간만 쿠팡이 아니었고(#149·#150, 그동안 at:'info' = 소개 칸 큰 구매하기), 운영자 결정으로 다시 표지 = 쿠팡(at:'cover')·🛒 구매(at:'btn') |
 | title_copy | 책 제목 복사(다른 데서 사려는 행동). from: study(이번 달 책) · next(다음 달 미리보기 한 권씩, 2026-11-22부터 — 그 전 next_all = 5권 한 번에) | title, from |
 | book_info_go / guide_click / blog_click / insta_click | 책 정보·가이드·블로그·인스타 | from 등 |
 | guide_click (상세) | 사이트 guide.html 글 클릭 = `{title}`(11/19 전엔 insert에 .then이 없어 한 번도 안 남음 → KPI ‘가이드 글 클릭’·많이 누른 글은 guide.html의 글 링크 **ui_click**(href = guide/NN-… 또는 블로그 주소)으로 셈) / 스터디 앱 버튼 = `{from}`: app_top(맨 위 📚 가이드)·month_shelf(이번 달 책 5권 활용법, guide:12)·welcome(처음 안내) → KPI 나이테 탭 ‘앱에서 가이드로 가는 버튼’ 표(2026-11-19 분리) | title 또는 from |
