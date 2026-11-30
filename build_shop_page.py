@@ -173,24 +173,27 @@ a{color:var(--tealD)}
 .chips .lb{flex:none;font-size:.75rem;color:var(--soft);font-weight:800;align-self:center;padding:0 2px 0 4px}
 .count{font-size:.85rem;color:var(--soft);margin:8px 2px}
 .count button{border:0;background:none;color:var(--coral);font:inherit;font-weight:800;cursor:pointer;padding:0 0 0 6px}
-.grid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding-bottom:40px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;min-width:0}
-.card:has(a.cvl){cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 3px rgba(35,41,31,.24),0 6px 14px rgba(35,41,31,.28);transition:transform .1s,box-shadow .1s}
-.card:has(a.cvl):active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,41,31,.26)}
-.cv{position:relative;aspect-ratio:3/4;background:#EBEDE3;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px 12px;padding-bottom:40px}
+/* 2026-11-30 운영자: 책 카드 가로형(나이테 Pick 걸어온 길 카드처럼 표지 왼쪽·글 오른쪽·› 표시) */
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(35,41,31,.06);display:flex;gap:11px;align-items:flex-start;padding:9px 11px;min-width:0}
+.card:has(a.cvl){cursor:pointer;-webkit-tap-highlight-color:transparent;padding-right:34px;box-shadow:0 1px 2px rgba(35,41,31,.08),0 5px 14px rgba(35,41,31,.12);transition:transform .1s,box-shadow .1s}
+.card:has(a.cvl):active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,41,31,.14)}
+.card:has(a.cvl)::after{content:"›";position:absolute;right:10px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;background:var(--tealD);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;line-height:1;padding-bottom:2px}
+.cv{position:relative;flex:0 0 64px;width:64px;aspect-ratio:3/4;background:#EBEDE3;display:block;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:0 1px 3px rgba(35,41,31,.24),0 4px 10px rgba(35,41,31,.18)}
 .cv img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
-.cv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;color:#fff;font-family:'Gowun Batang',serif;font-weight:700;background:linear-gradient(150deg,var(--teal),var(--tealD))}
-.cv .rk{z-index:2;position:absolute;top:6px;left:6px;background:rgba(35,41,31,.82);color:#fff;font-size:.72rem;font-weight:800;border-radius:7px;padding:2px 7px}
-.cv .ser{z-index:2;position:absolute;top:6px;right:6px;background:var(--coral);color:#fff;font-size:.68rem;font-weight:800;border-radius:7px;padding:2px 6px}
-.bb{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1;overflow-wrap:anywhere}
-.bt{font-weight:800;font-size:.9rem;line-height:1.3}
-.age{font-size:.78rem;color:var(--tealD);font-weight:800}
-.note{font-size:.76rem;color:var(--soft)}
+.cv .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;color:#fff;font-family:'Gowun Batang',serif;font-weight:700;font-size:.66rem;line-height:1.25;background:linear-gradient(150deg,var(--teal),var(--tealD))}
+.rk{flex:none;display:inline-block;margin-right:5px;min-width:22px;text-align:center;background:rgba(35,41,31,.82);color:#fff;font-size:.66rem;font-weight:800;border-radius:6px;padding:1px 5px;vertical-align:2px}
+.bb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.bt{font-weight:800;font-size:.9rem;line-height:1.35}
+.sub{font-size:.76rem;color:#23291F}.sub .age{margin-left:6px}
+.age{font-size:.76rem;color:var(--tealD);font-weight:800}
+.note{font-size:.74rem;color:var(--soft);line-height:1.4}
 .bd{display:flex;flex-wrap:wrap;gap:4px}
 .bd span{font-size:.68rem;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--chip);color:var(--tealD)}
 .bd .aw{background:#FBF1DC;color:#8A5A12}.bd .n120{background:#E1EEE7;color:#245648}.bd .w{background:#ECEBF5;color:#4B4380}
-.price{margin-top:auto;font-size:.82rem}
-.price b{font-size:.98rem;color:#23291F}
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0;min-height:22px}.acts .price{margin-left:auto;padding-left:10px}
+.price{font-size:.8rem}
+.price b{font-size:.9rem;color:#23291F}
 .price small{display:block;color:var(--soft);font-size:.7rem}
 .buy{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:.82rem;border-radius:9px;padding:8px 6px;margin-top:6px}
 .buy.cp{background:var(--coral);color:#fff}
@@ -200,7 +203,7 @@ a{color:var(--tealD)}
 .copy.ok{color:var(--coral)}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
 .foot{font-size:.76rem;color:var(--soft);padding:0 0 40px}
-@media (max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.card{border-radius:11px}.bb{padding:7px 7px 9px;gap:4px}.bt{font-size:.78rem}.age{font-size:.7rem}.note{font-size:.68rem}.bd{gap:3px}.bd span{font-size:.6rem;padding:1px 4px}.price{font-size:.72rem}.price b{font-size:.84rem}.price small{font-size:.62rem}.buy{font-size:.72rem;padding:6px 3px;border-radius:8px}.copy{font-size:.7rem;padding:3px}.cv .rk{font-size:.62rem;padding:1px 5px;top:4px;left:4px}.cv .ser{font-size:.6rem;padding:1px 4px;top:4px;right:4px}}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.cv{flex-basis:58px;width:58px}.bt{font-size:.86rem}}
 </style></head><body>
 <div class="wrap">
   <div class="top"><span class="brand"><span class="mark">100</span><span class="t">인기 그림책 100권</span></span><a class="back" href="./">← 나이테</a><button class="sharebtn" id="shareBtn" title="이 페이지 공유하기">📤 공유</button></div><script>if(/[?&]embed=/.test(location.search))document.write('<style>.top .back{display:none}.top .sharebtn{margin-left:auto}.top{padding-top:8px}.hero h1{font-size:20px}.search input{font-size:14px;padding:7px 10px}.search select{padding:6px}.fbtn{padding:6px 10px}html .fp .sh b{font-size:15px}html .fp .done{font-size:14.5px;padding-top:10px;padding-bottom:10px}</style>')</script>
@@ -273,15 +276,15 @@ function won(n){return n.toLocaleString('ko-KR')+'원';}
 function md(d){var p=(d||'').split('-');return p.length===3?(+p[1])+'/'+(+p[2]):'';}
 function card(it){
   var L=link(it),pr=it.price,cq=encodeURIComponent(it.en);
-  var bd='';if(it.in120)bd+='<span class="n120">🎯 나이테 120 · '+esc(it.in120.month+'개월차 '+it.in120.theme)+'</span>';
+  var bd=it.series?'<span>시리즈</span>':'';if(it.in120)bd+='<span class="n120">🎯 나이테 120 · '+esc(it.in120.month+'개월차 '+it.in120.theme)+'</span>';
   if(it.award)bd+='<span class="aw">'+esc(it.award)+'</span>';if(it.world)bd+='<span class="w">🌍 세계 인기</span>';
   var cp=cpPrice(it),price=cp?'<div class="price"><b>'+won(cp)+'</b></div>':'';
   var href=L||('https://www.coupang.com/np/search?q='+cq);
   // 표지를 누르면 쿠팡(링크 있으면 상품, 없으면 검색) — 나이테 120·스터디 앱과 같은 동작
   return '<article class="card"><a class="cv cvl" href="'+esc(href)+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+esc(it.en)+'" data-k="'+(L?'cp':'find')+'" aria-label="'+esc(it.ko)+'">'+(it.cover?'<img loading="lazy" src="'+esc(it.cover)+'" alt="'+esc(it.ko)+'" onerror="this.remove()">':'')+'<div class="ph">'+esc(it.ko)+'</div>'+
-    '<span class="rk">#'+it.rank+'</span>'+(it.series?'<span class="ser">시리즈</span>':'')+'</a>'+
-    '<div class="bb"><div class="bt">'+esc(it.ko)+'<button type="button" class="copy" data-copy="'+esc(it.en)+'" aria-label="제목 복사" title="제목 복사">'+CPI+'</button></div>'+(it.authors.length?'<div class="note" style="color:#23291F">'+esc(it.authors.join(' · '))+'</div>':'')+(it.age?'<div class="age">권장 '+it.age[0]+'~'+it.age[1]+'세</div>':'')+(it.note?'<div class="note">'+esc(it.note)+'</div>':'')+
-    (bd?'<div class="bd">'+bd+'</div>':'')+'<button type="button" data-like="'+esc(it.in120?it.in120.title:it.en)+'" hidden></button>'+price+
+    '</a>'+
+    '<div class="bb"><div class="bt"><span class="rk">'+it.rank+'</span>'+esc(it.ko)+'<button type="button" class="copy" data-copy="'+esc(it.en)+'" aria-label="제목 복사" title="제목 복사">'+CPI+'</button></div>'+((it.authors.length||it.age)?'<div class="sub">'+esc(it.authors.join(' · '))+(it.age?'<span class="age"'+(it.authors.length?'':' style="margin-left:0"')+'>권장 '+it.age[0]+'~'+it.age[1]+'세</span>':'')+'</div>':'')+(it.note?'<div class="note">'+esc(it.note)+'</div>':'')+
+    (bd?'<div class="bd">'+bd+'</div>':'')+'<div class="acts"><button type="button" data-like="'+esc(it.in120?it.in120.title:it.en)+'" hidden></button>'+price+'</div>'+
     '</div></article>';}
 function paint(){
   ['age','kind','price','author'].forEach(function(g){document.querySelectorAll('[data-g="'+g+'"] .chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===S[g]);});});
@@ -337,7 +340,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
   ev('title_copy',{title:t,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 </script>
 <script src="track.js" data-page="국내 인기 책장"></script>
-<script src="likes.js?v=20261118a" data-page="국내 인기 책장"></script>
+<script src="likes.js?v=20261120b" data-page="국내 인기 책장"></script>
+<script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
 <script src="book-link.js?v=20261130a" data-sel="a.cvl" data-from="shop"></script>
 </body></html>"""
 
