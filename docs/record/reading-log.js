@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261130i',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261130k',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2028,7 +2028,7 @@
       var cv=B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'';
       var cnt={},n=0,bodies=[];(D.rv||[]).forEach(function(r){n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
-      var buyFirst=from==='shop'||from==='pick'||from==='study'; // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
+      var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
         (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+'</div></div>')+
         '';
@@ -2082,7 +2082,7 @@
       x.n++;if(r.d>x.last)x.last=r.d;if(!x.first||r.d<x.first)x.first=r.d;x.lt=Math.max(x.lt,r.t||0);});
     Object.keys(m).forEach(function(k){if(!m[k].c)m[k].c=catCover(m[k].t);});return m;}
   function mdKo(d){var p=String(d||'').split('-');return p.length<3?'':(+p[1])+'월 '+(+p[2])+'일';}
-  function msCell(x,badge){return '<button type="button" class="ms-cv" data-bpopen="'+esc(x.t)+'" data-bpfrom="myshelf" aria-label="'+esc(x.t)+'"><span class="fb">'+esc(shortTitle(x.t))+'</span>'+
+  function msCell(x,badge,mode){return '<button type="button" class="ms-cv" data-bpopen="'+esc(x.t)+'" data-bpfrom="'+(mode==='want'?'want':'myshelf')+'" aria-label="'+esc(x.t)+'"><span class="fb">'+esc(shortTitle(x.t))+'</span>'+
     (x.c?'<img src="'+esc(x.c)+'" alt="" loading="lazy" onload="if(this.naturalWidth<10)this.remove()" onerror="this.remove()">':'')+(badge||'')+'</button>';}
   function msGrid(cells){var h='',i;for(i=0;i<cells.length;i++){h+=cells[i];if(i%4===3)h+='<i class="ms-bar"></i>';}if(cells.length%4)h+='<i class="ms-bar"></i>';return '<div class="ms-grid">'+h+'</div>';}
   function myShelfHtml(){
@@ -2103,12 +2103,12 @@
     if(f==='read'){
       if(!rk.length)return h+'<p class="ms-empty">기록을 남기면 읽은 책이 여기에 꽂힙니다.</p>';
       var L=rk.map(function(k){return R[k];}).sort(many?function(a,b){return b.n-a.n||(a.last<b.last?1:a.last>b.last?-1:b.lt-a.lt);}:function(a,b){return a.last<b.last?1:a.last>b.last?-1:b.lt-a.lt;});
-      return h+'<div class="ms-tool"><span>표지를 누르면 책 화면</span>'+srt+'</div>'+msGrid(L.map(function(x){return msCell(x,'<span class="ms-n">'+x.n+'번</span>');}));}
+      return h+'<div class="ms-tool"><span>표지를 누르면 책 화면</span>'+srt+'</div>'+msGrid(L.map(function(x){return msCell(x,'<span class="ms-n">'+x.n+'번</span>','read');}));}
     if(!sh)return h+'<p class="ms-empty">불러오는 중입니다…</p>';
     var M=Object.keys(sh[f]).map(function(k){var r=R[k],t=typeof sh[f][k]==='string'?sh[f][k]:(r&&r.t)||k;return {k:k,t:t,c:(r&&r.c)||catCover(t),n:r?r.n:0,at:sh.at[f+'|'+k]||''};})
       .sort(many?function(a,b){return b.n-a.n||(a.at<b.at?1:-1);}:function(a,b){return a.at<b.at?1:a.at>b.at?-1:0;});
     var cells=['<button type="button" class="ms-cv ms-add" data-msadd="'+f+'"><i aria-hidden="true">+</i>책 추가</button>'].concat(M.map(function(x){
-      return msCell(x,x.n?'<span class="ms-n">'+x.n+'번</span>':(f==='have'?'<span class="ms-w">아직 안 읽음</span>':''));}));
+      return msCell(x,x.n?'<span class="ms-n">'+x.n+'번</span>':(f==='have'?'<span class="ms-w">아직 안 읽음</span>':''),f==='want'?'want':'read');}));
     return h+'<div class="ms-tool"><span>표지를 누르면 책 화면</span>'+(M.length>1?srt:'')+'</div>'+msGrid(cells)+
       (M.length?'':'<p class="ms-empty">책 화면에서 \''+(f==='have'?'집에 있어요':'읽고 싶어요')+'\'를 누르거나 \'+ 책 추가\'로 넣으면 여기에 모입니다.</p>');
   }
