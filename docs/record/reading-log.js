@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261130d',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261130e',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1871,14 +1871,18 @@
   /* ── 폰 뒤로가기(2026-11-07): 위에 열린 창이나 다른 탭에서는 앱을 나가지 않고 한 단계 전으로 ──
      열린 것(카메라·아래 창·오늘 기록 메뉴·공지/처음 오셨나요?·자료 아닌 탭)이 생기면 기록을 한 칸 쌓고,
      뒤로가기가 오면 맨 위 것 하나만 닫음. 버튼으로 닫으면 쌓아 둔 칸을 조용히 되돌림. */
-  var BG={on:false,skip:0};
-  function layerOpen(){
+  // 2026-11-30 고침: 탭 한 칸 + 위에 뜬 창 한 칸을 따로 쌓음(n = 쌓아 둔 칸 수, 기록 state.d에도 적음).
+  // 예전엔 한 칸만 쓰고 뒤로가기로 창을 닫은 뒤 탭 칸을 '누르지 않은 채' 다시 쌓았는데, 크롬은 이렇게 쌓인 칸 앞 기록을
+  // 건너뛸 수 있다고 표시해서(탭 안 페이지 iframe 클릭은 앱 화면 클릭으로 안 쳐 줌) 인기 책장·Pick에서 책 화면을 닫고 뒤로가면 앱이 나가 버렸음
+  var BG={n:0,skip:0};
+  function overOpen(){
     if(document.querySelector('.rl-cam'))return true;
     if(sheetEl&&!sheetEl.hidden)return true;
     var f=$('tdFab');if(f&&!f.hidden&&f.classList.contains('open'))return true;
     var pn=document.getElementById('pn');if(pn&&!pn.hidden)return true;
-    return !!(S&&S.tab&&S.tab!=='study');
+    return false;
   }
+  function backWant(){return (S&&S.tab&&S.tab!=='study'?1:0)+(overOpen()?1:0);}
   function closeTop(){
     var cams=document.querySelectorAll('.rl-cam');
     if(cams.length){var c=cams[cams.length-1],x=c.querySelector('[data-camx],[data-ax]');if(x)x.click();else{c.remove();document.documentElement.classList.remove('rl-lock');}return;}
@@ -1888,18 +1892,24 @@
     if(S&&S.tab!=='study')showTab('study');
   }
   function syncBack(){
-    var open=layerOpen();
-    if(open&&!BG.on){BG.on=true;try{history.pushState({naiteBack:1},'',location.href);}catch(e){BG.on=false;}}
-    else if(!open&&BG.on){BG.on=false;if(history.state&&history.state.naiteBack){BG.skip++;history.back();}}
+    if(BG.skip)return; // 되돌리는 중
+    var want=backWant();
+    while(BG.n<want){BG.n++;try{history.pushState({naiteBack:1,d:BG.n},'',location.href);}catch(e){BG.n--;break;}}
+    if(BG.n>want){var k=BG.n-want;BG.n=want;if(history.state&&history.state.naiteBack){BG.skip++;history.go(-k);}}
   }
   var backWired=false;
   function wireBack(){
     if(backWired)return;backWired=true;
-    window.addEventListener('popstate',function(){
-      if(BG.skip){BG.skip--;return;}
-      if(!BG.on)return;
-      BG.on=false;closeTop();
-      setTimeout(syncBack,0); // 아직 열린 게 남아 있으면 다시 한 칸
+    window.addEventListener('popstate',function(e){
+      var d=(e.state&&e.state.naiteBack&&e.state.d)||0;
+      if(BG.skip){BG.skip--;BG.n=d;
+        // 되돌아간 칸 주소에 예전 탭(#shelf 등)이 남아 있으면 지금 탭으로(다시 열 때 엉뚱한 탭 방지)
+        try{var h=S&&S.tab&&S.tab!=='study'?'#'+S.tab:'';if(location.hash!==h)history.replaceState(history.state,'',location.pathname+location.search+h);}catch(x){}
+        setTimeout(syncBack,0);return;}
+      if(d>=BG.n){BG.n=d;return;} // 앞으로 가기 등: 칸 수만 맞춤
+      var steps=Math.min(BG.n-d,2);BG.n=d;
+      while(steps--)closeTop(); // 뒤로 간 칸만큼 맨 위부터 닫음
+      setTimeout(syncBack,0);
     });
     var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;syncBack();},0);})
       .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
