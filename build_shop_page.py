@@ -253,7 +253,7 @@ a{color:var(--tealD)}
 <div class="wrap"><h1 class="emb-h">인기 책장</h1><div class="vt" id="vt"><button type="button" data-v="top" class="on">단행본</button><button type="button" data-v="sets">세트</button></div></div>
 <div class="wrap" id="setsv" hidden></div>
 <div class="bar" id="barv"><div class="wrap">
-  <div class="search"><input id="q" type="search" placeholder="책 제목·작가로 찾기 (영어·한글)" autocomplete="off"><select id="sort" aria-label="정렬"><option value="rank">인기순</option><option value="price">가격 낮은순</option><option value="age">어린 나이순</option></select><button type="button" class="fbtn" id="fopen">필터<b id="fcnt" hidden></b></button></div>
+  <div class="search"><input id="q" type="search" placeholder="책 제목·작가로 찾기 (영어·한글)" autocomplete="off"><select id="sort" aria-label="정렬"><option value="rank">인기순</option><option value="rec">추천순</option><option value="age">어린 나이순</option></select><button type="button" class="fbtn" id="fopen">필터<b id="fcnt" hidden></b></button></div>
   <div class="chips quick" data-g="age"></div>
 </div></div>
 <div class="wrap" id="topv"><div class="layout">
@@ -336,7 +336,7 @@ function paint(){
   var n=(S.kind!=='all')+(S.price!=='all')+(S.author!=='all')+Object.keys(S.more).filter(function(k){return S.more[k];}).length;
   var fc=document.getElementById('fcnt');fc.hidden=!n;fc.textContent=n;
   var list=DATA.items.filter(ok);
-  if(S.sort==='price')list.sort(function(a,b){var x=cpPrice(a)||1e9,y=cpPrice(b)||1e9;return x-y||a.rank-b.rank;});
+  if(S.sort==='rec'){var NL=window.NaiteLikes;function rn(it){return NL&&NL.n?NL.n(it.in120?it.in120.title:it.en):0;}list.sort(function(a,b){return rn(b)-rn(a)||a.rank-b.rank;});} // 2026-12-01 운영자: 👍 추천 많은 순
   else if(S.sort==='age')list.sort(function(a,b){return ((a.age||[99])[0]-(b.age||[99])[0])||a.rank-b.rank;});
   else list.sort(function(a,b){return a.rank-b.rank;});
   var filtered=S.q||S.age!=='all'||S.kind!=='all'||S.price!=='all'||S.author!=='all'||Object.keys(S.more).some(function(k){return S.more[k];});
@@ -347,6 +347,7 @@ function paint(){
   document.getElementById('grid').innerHTML=list.length?cards.join(''):'<div class="empty">조건에 맞는 책이 없어요. 필터를 줄여 보세요.</div>';}
 document.getElementById('q').addEventListener('input',function(){S.q=this.value.trim();paint();});
 document.getElementById('sort').addEventListener('change',function(){S.sort=this.value;paint();});
+document.addEventListener('naite-likes',function(){if(S.sort==='rec')paint();});
 
 // 노부영 세트 화면(2026-11-30) — 세트를 누르면 구성 책이 펼쳐짐. 표지는 쿠팡 검색, 앱 안에서는 책 정보 버튼(book-link.js)
 function cpq(q){return 'https://www.coupang.com/np/search?q='+encodeURIComponent(q);}
@@ -400,7 +401,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
   ev('title_copy',{title:t,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 </script>
 <script src="track.js" data-page="국내 인기 책장"></script>
-<script src="likes.js?v=20261201a" data-page="국내 인기 책장"></script>
+<script src="likes.js?v=20261201b" data-page="국내 인기 책장"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
 <script src="book-link.js?v=20261201a" data-sel="a.cvl" data-box=".card,.sbx" data-in=".bb" data-from="shop"></script>
 </body></html>"""

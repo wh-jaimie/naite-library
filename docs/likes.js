@@ -45,7 +45,7 @@
     for(var i=0;i<want.length;i+=500)(function(part){
       rpc('list_likes',{p_keys:part,p_reader:reader(false)||null}).then(function(rows){
         (rows||[]).forEach(function(r){C[r.book_key]=r.n;if(r.mine)MINE[r.book_key]=1;});
-        part.forEach(paintKey);
+        part.forEach(paintKey);try{document.dispatchEvent(new Event('naite-likes'));}catch(e){} // 추천순 정렬(인기 책장)이 숫자를 받은 뒤 다시 그리게
       },function(){OK=false;document.querySelectorAll('[data-like]').forEach(function(el){el.hidden=true;});}); // 아직 SQL 전이면 조용히 숨김
     })(want.slice(i,i+500));
   }
@@ -75,5 +75,5 @@
       logEv({title:el.getAttribute('data-like')||'',key:k,on:on?1:0,page:PAGE,src:src});
     },function(){busy[k]=0;if(on)delete MINE[k];else MINE[k]=1;C[k]=Math.max(0,(C[k]||0)+(on?-1:1));paintKey(k);});
   },true);
-  window.NaiteLikes={key:key,scan:scan};
+  window.NaiteLikes={key:key,scan:scan,n:function(t){return C[key(t)]||0;}};
 })();
