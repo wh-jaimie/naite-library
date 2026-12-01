@@ -79,6 +79,14 @@ for st in nby["sets"]:
     for b in st["books"]:
         add(b["t"], b.get("c"), "jy", b.get("a", ""))
 
+# 5.5) 시리즈 채우기(2026-12-01 운영자: 피죤처럼 시리즈가 있는 책은 시리즈 책도 목록에) — 로컬 조사 파일, 앱에 이름 없는 출처 'sr'
+SB = os.path.join(os.path.expanduser("~"), ".naite", "series_books.json")
+if os.path.exists(SB):
+    for b in json.load(open(SB, encoding="utf-8")).get("books", []):
+        add(b["t"], b.get("c"), "sr", b.get("a", ""))
+else:
+    print("⚠️ 시리즈 책 파일 없음:", SB, "— 시리즈로 더한 책이 빠짐")
+
 # 6) 한 줄 소개(책 정보 화면, 2026-12-01): 120권은 c120_data reason, 나머지는 마케팅 세션이 조사해 쓴 로컬 파일
 #    C:\Users\user1\.naite\book_desc.json (운영자: 조사 데이터는 저장소에 올리지 않음 — 결과인 books.json의 "d"만 커밋)
 for th in c120["themes"]:
@@ -95,6 +103,40 @@ if os.path.exists(DESC):
 else:
     print("⚠️ 한 줄 소개 파일 없음:", DESC, "— 이 컴퓨터가 아니면 소개가 빠짐(120 reason만 들어감)")
 
+# 7) 같은 시리즈·같은 작가(책 화면 아래 한 줄, 2026-12-01): 시리즈 묶음은 로컬 조사 파일 C:/Users/user1/.naite/book_series.json
+#    (조사 데이터는 저장소에 올리지 않음 — 결과 books.json의 "grp"와 책별 "sr"(시리즈)·"ag"(작가)만 커밋).
+#    시리즈가 있으면 시리즈, 없으면 같은 작가 다른 책(2권 이상일 때만). 출판사·모름은 작가로 안 묶음.
+grp = {}
+SER = os.path.join(os.path.expanduser("~"), ".naite", "book_series.json")
+if os.path.exists(SER):
+    for i, g in enumerate(json.load(open(SER, encoding="utf-8")).get("groups", [])):
+        ks = [k for k in g.get("k", []) if k in books]
+        if len(ks) < 2:
+            continue
+        gid = "s%d" % i
+        grp[gid] = {"n": g["n"], "k": ks}
+        for k in ks + [a for a in g.get("alias", []) if a in books]:
+            books[k]["sr"] = gid
+else:
+    print("⚠️ 시리즈 파일 없음:", SER, "— 같은 시리즈 칸이 빠짐(같은 작가만)")
+AU_SAME = {"모 윌렘스": "Mo Willems", "루시 커즌스": "Lucy Cousins", "앤서니 브라운": "Anthony Browne", "케빈 헹크스": "Kevin Henkes",
+           "에드 엠벌리": "Ed Emberley", "닉 샤랫": "Nick Sharratt", "닥터 수스": "Dr. Seuss", "테드 아널드": "Tedd Arnold", "annie-kubler": "Annie Kubler"}
+AU_SKIP = {"", "?", "child's play", "dk", "ladybird books", "unknown author", "unknown", "전래동요 (traditional)"}
+by_au = {}
+for k in order:
+    a = (books[k].get("a") or "").split(",")[0].strip()
+    a = AU_SAME.get(a, a)
+    if a.lower() in AU_SKIP or books[k].get("ser"):
+        continue
+    by_au.setdefault(a, []).append(k)
+for a, ks in by_au.items():
+    if len(ks) < 2:
+        continue
+    gid = "a" + key(a)
+    grp[gid] = {"n": a, "k": ks, "au": 1}
+    for k in ks:
+        books[k]["ag"] = gid
+
 out = [books[k] for k in order]
-json.dump({"v": 1, "n": len(out), "books": out}, open(os.path.join(DOCS, "books.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"v": 1, "n": len(out), "books": out, "grp": grp}, open(os.path.join(DOCS, "books.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("books.json:", len(out), "권 (120:", sum("120" in b["s"] for b in out), "· 대박책:", sum("best" in b["s"] for b in out), "· 인기 책장:", sum("shop" in b["s"] for b in out), "· 기록 책:", sum("mine" in b["s"] for b in out), ")")
