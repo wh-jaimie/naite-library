@@ -635,6 +635,29 @@ body:has(.rl-instbar) .td-fab{bottom:calc(136px + env(safe-area-inset-bottom,0px
 .td-menu button.pri{background:#B87343;border-color:#B87343;color:#fff}
 @keyframes tdUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .sd-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* 맨 위 바(2026-12-01 운영자): 닉네임·이번 달 몇 권·🔍 모든 책 검색·📢 공지 — 모든 메뉴 */
+.apptop{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;align-items:center;gap:8px;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;background:#EFF1EA;border-bottom:1px solid rgba(43,42,38,.06)}
+.has-top body{padding-top:calc(54px + env(safe-area-inset-top,0px))}
+.has-top .v-embed{top:calc(54px + env(safe-area-inset-top,0px))}
+.has-top .sd-bar{display:none}
+.at-me{flex:1;min-width:0}
+.at-nm{border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:800;color:#23291F;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.at-nm small{font-size:12px;font-weight:600;color:#565E4E;margin-left:2px}
+.at-nick{border:1.5px dashed #9DB5A6;background:#fff;color:#245648;font:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;cursor:pointer}
+.at-cnt{margin:1px 0 0;font-size:12px;color:#565E4E}.at-cnt b{color:#B87343}
+.at-ib{position:relative;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #DDE1D4;background:#FCFCF8;color:#245648;display:grid;place-items:center;cursor:pointer;padding:0}
+.at-ib i{display:none;position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#D2453A;border:1.5px solid #FCFCF8}
+.at-ib.has i{display:block}.at-em{font-size:17px;line-height:1}
+.pn-links{display:flex;gap:8px;margin:0 0 12px}.pn-links a,.pn-links button{flex:1;text-align:center;border:1px solid var(--line);background:var(--surface);color:var(--tealD);font:inherit;font-weight:800;font-size:13.5px;padding:9px 6px;border-radius:12px;text-decoration:none;cursor:pointer}
+/* 🔍 책 찾기 창: 한 줄 4권 */
+.as-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;padding:4px 0 20px}
+.as-c{display:flex;flex-direction:column;gap:3px;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit;min-width:0}
+.as-cv{position:relative;display:block;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#EBEDE3;box-shadow:0 1px 3px rgba(35,41,31,.22),0 3px 8px rgba(35,41,31,.14)}
+.as-cv img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.as-cv i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;font-style:normal;font-size:10px;font-weight:800;text-align:center;color:#fff;background:linear-gradient(150deg,#2F6E58,#245648)}
+.as-t{font-size:10.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.as-a{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .sd-bar .brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:17px;color:var(--pine)}
 .sd-bar .brand svg{width:26px;height:26px}
 .sd .ghost{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
@@ -1490,6 +1513,18 @@ html .sd-classic .sh h2{font-size:16.5px}
 .bp-none{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
 .bp-like{margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
 .bp-like[aria-pressed="true"]{background:#FCEBDD;border-color:#E2A877}
+/* 2026-12-01 책 정보: 👍 추천(제목 아래)·한 줄 소개·우리 아이 후기 남기기 */
+.bp-ti .bp-like{margin-top:8px;border:1.5px solid #245648;color:#245648;font-weight:800;padding:4px 12px}.bp-like[aria-pressed="true"]{background:#245648;border-color:#245648;color:#fff}
+.bp-d{margin:10px 0 0;font-size:13px;line-height:1.55;color:#3B4235;background:#F3F5EE;border-radius:10px;padding:8px 11px}
+.bp-wr{margin-top:12px;background:#FFF8F0;border:1px solid #F0DCC6;border-radius:12px;padding:10px 11px 11px}
+.bp-wr-h{margin:0 0 7px;font-size:13.5px;font-weight:800;color:#8A4A1F}
+.bp-wr-x{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bp-wr-x button{border:1px solid #E2D2BF;background:#fff;border-radius:10px;font:inherit;font-size:12.5px;font-weight:700;padding:7px 2px;cursor:pointer;color:#3B4235}
+.bp-wr-x button[aria-pressed="true"]{background:#245648;border-color:#245648;color:#fff}
+.bp-wr-in{display:flex;gap:6px;margin-top:8px}
+.bp-wr-in input{flex:1;min-width:0;border:1px solid #E2D2BF;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;background:#fff;color:#23291F}
+.bp-wr-in button{flex:none;border:0;background:#B87343;color:#fff;font:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:0 12px;cursor:pointer}
+.bp-wr-ok{margin:7px 0 0;font-size:12px;font-weight:700;color:#245648}
 .bp-buy{display:block;margin-top:18px;text-align:center;border:1px solid #B87343;color:#8A4A1F;background:#fff;border-radius:12px;padding:10px;font-size:14px;font-weight:700;text-decoration:none}
 .bp-first{margin-top:4px;padding-top:0;border-top:0}
 .bp-buy.main{margin-top:14px;background:#B87142;border-color:#B87142;color:#fff;font-size:15px;font-weight:800;padding:12px}
@@ -1538,7 +1573,7 @@ html .sd-classic .sh h2{font-size:16.5px}
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261201a"></script><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261201b"></script><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261119a"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -2175,7 +2210,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function seenId(){return +lsGet(NEWS_SEEN_KEY)||0;}
   function paintNewsBar(){
     var box=document.getElementById('newsLatest');if(!box)return;
-    var s=seenId(),fresh=NEWS.filter(function(n){return n.id>s;});
+    var s=seenId(),fresh=NEWS.filter(function(n){return n.id>s;});var an=document.getElementById('atNews');if(an)an.classList.toggle('has',fresh.length>0);
     // 2026-11-23 운영자: 첫 화면 공지 줄 = 안 읽은 새 공지, 또는 관리자가 📌 맨 위 고정한 공지만(예전엔 읽어도 최근 공지가 계속 떠 있었음)
     var top=fresh[0]||NEWS.filter(function(n){return n.pinned;})[0]||NEWS[0]; // 2026-11-24 운영자: 읽은 뒤에도 최근 공지는 늘 보이게(고정 공지가 있으면 그게 먼저)
     box.innerHTML=top?'<button type="button" class="sd-notice" data-pn="news"><span class="new'+(fresh.length?'':' old')+'">'+(fresh.length?'새 공지':'공지')+'</span><span class="tx">'+esc(top.title||(top.body||'').split('\n')[0].slice(0,60))+' · '+esc(fmtDay(top.created_at))+'</span>'+ic('right',16)+'</button>':'';
@@ -2229,9 +2264,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     paintPush();});
 
   function newsHTML(){
-    var s=seenId();
-    if(!NEWS.length)return pushBoxHTML()+'<p style="color:var(--soft);text-align:center;padding:40px 0">아직 올라온 공지가 없어요.</p>';
-    return pushBoxHTML()+NEWS.map(function(n){return '<div class="nitem'+(n.id>s?' new':'')+'"><div class="nh2"><h3>'+(n.pinned?'📌 ':'')+(n.id>s?'🆕 ':'')+esc(n.title||'공지')+'</h3><span class="nd">'+esc(fmtDay(n.created_at))+'</span></div><div class="nb">'+linkify(n.body||'')+'</div></div>';}).join('');
+    var s=seenId(),lk='<div class="pn-links"><a href="../guide.html" target="_blank" rel="noopener" data-guidego>📚 가이드</a><button type="button" data-pn="welcome">🌱 처음 오셨나요?</button></div>';
+    if(!NEWS.length)return lk+pushBoxHTML()+'<p style="color:var(--soft);text-align:center;padding:40px 0">아직 올라온 공지가 없어요.</p>';
+    return lk+pushBoxHTML()+NEWS.map(function(n){return '<div class="nitem'+(n.id>s?' new':'')+'"><div class="nh2"><h3>'+(n.pinned?'📌 ':'')+(n.id>s?'🆕 ':'')+esc(n.title||'공지')+'</h3><span class="nd">'+esc(fmtDay(n.created_at))+'</span></div><div class="nb">'+linkify(n.body||'')+'</div></div>';}).join('');
   }
   // 🌱 집에 있는 영어책별 활용법(2026-11-14): 나이테 120의 '이렇게 활용해요'와 같은 문구·같은 기억(naite_use120)
   var USE120=[['🌱 아직 없어요','알아보지 말고, 지금 스터디 중인 달부터 그대로','매달 스터디 책 5권만 구해서 따라오다 보면 웬만한 유명 원서를 골고루 만나요.','🌱 알아보지 말고, 이 5권만 구해서 따라오세요'],

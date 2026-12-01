@@ -613,7 +613,7 @@ renderBody();updateProgress();
   new MutationObserver(function(){if(q.value.trim())run();}).observe(document.getElementById('course-body'),{childList:true});
 })();</script>
 <script src="track.js" data-page="나이테 120"></script>
-<script src="likes.js?v=20261120b" data-page="나이테 120"></script>
+<script src="likes.js?v=20261201a" data-page="나이테 120"></script>
 <script src="reviews.js?v=20261120b" data-page="나이테 120"></script>
 <script src="study-room.js" defer></script>
 <script src="c120-study.js" defer></script>

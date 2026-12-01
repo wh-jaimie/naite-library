@@ -1,4 +1,4 @@
-/* 😆 재밌어요 투표(2026-11-17) — 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책 공통.
+/* 👍 추천(2026-12-01 운영자: 하트 '재밌어요'는 뜻이 안 읽혀 엄지 '추천'으로 — 표·서버는 그대로, 2026-11-17 재밌어요 투표에서 시작) — 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책 공통.
  * 페이지에 <button type="button" data-like="책 제목"></button> 만 두면 이 스크립트가 버튼을 채우고(다시 그려져도 자동),
  * 누르면 켜기/끄기. 로그인 없이 기기 ID(naite_voice — 이어보기로 기록을 같이 써도 사람마다 따로)로 한 책에 1표.
  * 같은 책은 페이지가 달라도 같은 칸(key) — 규칙은 migrate_likes.sql 의 set_like 검사와 맞춤.
@@ -18,18 +18,18 @@
   // 2026-11-17: 빈 동그라미는 누르는 건지 몰라서 → 인스타 '좋아요'처럼 하트(운영자 선택 B). 🤍 → ❤️, 누르면 '+1'이 떠오름
   // 2026-11-20 운영자: 모든 페이지 하트 통일 — 인스타 좋아요처럼 테두리 없는 선 하트 + 숫자, 누르면 빨간 하트와 '+1'
   css.textContent='.nl-like{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:0!important;background:none!important;box-shadow:none!important;color:#23291F!important;font:inherit;font-size:.82rem!important;font-weight:700!important;line-height:1;padding:3px 0!important;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;min-width:0}'+
-    '.nl-like::before{content:"";display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z%27/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}'+
-    '.nl-like.on::before{content:"";display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z%27/%3E%3C/svg%3E") center/contain no-repeat;color:#ED4956}'+
+    '.nl-like::before{content:"";display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z%27/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}'+
+    '.nl-like.on::before{content:"";display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27 stroke=%27black%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z%27/%3E%3C/svg%3E") center/contain no-repeat;color:#245648}'+
     '.nl-like:active::before{transform:scale(.85)}'+
     '.nl-like b{font-weight:700;color:#23291F!important}'+
-    '.nl-like .p1{position:absolute;left:12px;top:-6px;font-size:.66rem;font-weight:900;color:#ED4956;pointer-events:none;opacity:0}'+
+    '.nl-like .p1{position:absolute;left:12px;top:-6px;font-size:.66rem;font-weight:900;color:#245648;pointer-events:none;opacity:0}'+
     '.nl-like.pop::before{animation:nlPop .35s ease}.nl-like.pop .p1{animation:nlUp .8s ease}'+
     '@keyframes nlPop{40%{transform:scale(1.25)}}@keyframes nlUp{0%{opacity:0;transform:translateY(4px)}25%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}'+
     '.nl-like[hidden]{display:none}@media (prefers-reduced-motion:reduce){.nl-like.pop::before,.nl-like.pop .p1{animation:none}}';
   document.head.appendChild(css);
   function paint(el){var k=el._nk,n=C[k]||0,on=!!MINE[k];
     el.classList.add('nl-like');el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on));
-    el.setAttribute('aria-label','재밌어요'+(on?' 취소':'')+(n>=MIN?', '+n+'명':''));
+    el.setAttribute('aria-label','추천'+(on?' 취소':'')+(n>=MIN?', '+n+'명':''));
     el.innerHTML=(n>=MIN?'<b>'+n+'</b>':'')+'<span class="p1" aria-hidden="true">+1</span>';
     el.hidden=!OK;el._np=n+'|'+on;}
   function paintKey(k){document.querySelectorAll('[data-like]').forEach(function(el){if(el._nk===k)paint(el);});}
@@ -37,7 +37,7 @@
   function scan(){
     var want=[];
     document.querySelectorAll('[data-like]').forEach(function(el){
-      if(!el._nk){el._nk=key(el.getAttribute('data-like'));if(!el.getAttribute('data-ev'))el.setAttribute('data-ev','재밌어요');}
+      if(!el._nk){el._nk=key(el.getAttribute('data-like'));if(!el.getAttribute('data-ev'))el.setAttribute('data-ev','추천');}
       if(!el._nk){el.hidden=true;return;}
       if(!ASKED[el._nk]){ASKED[el._nk]=1;want.push(el._nk);}
       if(el._np!==((C[el._nk]||0)+'|'+!!MINE[el._nk]))paint(el);

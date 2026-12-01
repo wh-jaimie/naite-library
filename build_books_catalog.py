@@ -79,6 +79,22 @@ for st in nby["sets"]:
     for b in st["books"]:
         add(b["t"], b.get("c"), "jy", b.get("a", ""))
 
+# 6) 한 줄 소개(책 정보 화면, 2026-12-01): 120권은 c120_data reason, 나머지는 마케팅 세션이 조사해 쓴 로컬 파일
+#    C:\Users\user1\.naite\book_desc.json (운영자: 조사 데이터는 저장소에 올리지 않음 — 결과인 books.json의 "d"만 커밋)
+for th in c120["themes"]:
+    for b in th["books"]:
+        k = key(b["title"])
+        if k in books and b.get("reason") and not books[k].get("d"):
+            books[k]["d"] = b["reason"].strip()
+DESC = os.path.join(os.path.expanduser("~"), ".naite", "book_desc.json")
+if os.path.exists(DESC):
+    for x in json.load(open(DESC, encoding="utf-8")).get("books", []):
+        k = x.get("k")
+        if k in books and (x.get("d") or "").strip() and not books[k].get("d"):
+            books[k]["d"] = x["d"].strip()
+else:
+    print("⚠️ 한 줄 소개 파일 없음:", DESC, "— 이 컴퓨터가 아니면 소개가 빠짐(120 reason만 들어감)")
+
 out = [books[k] for k in order]
 json.dump({"v": 1, "n": len(out), "books": out}, open(os.path.join(DOCS, "books.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("books.json:", len(out), "권 (120:", sum("120" in b["s"] for b in out), "· 대박책:", sum("best" in b["s"] for b in out), "· 인기 책장:", sum("shop" in b["s"] for b in out), "· 기록 책:", sum("mine" in b["s"] for b in out), ")")
