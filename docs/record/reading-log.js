@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261201c',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261201d',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1860,7 +1860,7 @@
       if(!CAT){box.innerHTML='<p class="ms-empty">책 목록을 불러오는 중입니다…</p>';loadCat().then(draw,function(){});return;}
       if(!q){var R=msRead(),L=Object.keys(R).map(function(k){return R[k];}).sort(function(a,b){return a.last<b.last?1:-1;}).slice(0,8);
         box.innerHTML='<p class="ms-lb">나이테 책 목록과 엄마들이 등록한 책 '+CAT.length+'권에서 찾습니다.</p>'+(L.length?'<p class="ms-lb">최근 읽은 책</p><div class="as-g">'+L.map(function(x){var c=CATK[x.k]||{};return cell({t:x.t,c:x.c||c.c,a:c.a});}).join('')+'</div>':'');return;}
-      var hit=CAT.filter(function(b){return (qk&&b.k.indexOf(qk)>=0)||String(b.t).toLowerCase().indexOf(ql)>=0||String(b.a||'').toLowerCase().indexOf(ql)>=0;})
+      var hit=CAT.filter(function(b){return (qk&&b.k.indexOf(qk)>=0)||String(b.t).toLowerCase().indexOf(ql)>=0||String(b.a||'').toLowerCase().indexOf(ql)>=0||String(b.d||'').toLowerCase().indexOf(ql)>=0;})
         .sort(function(a,b){var ad=a.s&&a.s[0]==='added'?1:0,bd=b.s&&b.s[0]==='added'?1:0,x=a.k.indexOf(qk)===0?0:1,y=b.k.indexOf(qk)===0?0:1;return ad-bd||x-y||a.t.length-b.t.length;}).slice(0,60);
       box.innerHTML=hit.length?'<p class="ms-lb">'+hit.length+(hit.length>=60?'권 넘게':'권')+' 찾았습니다</p><div class="as-g">'+hit.map(cell).join('')+'</div>':'<p class="ms-empty">찾는 책이 없습니다. 영어 제목으로도 찾아 보세요.</p>';
       clearTimeout(qT);if(q.length>=2&&!logged[q])qT=setTimeout(function(){logged[q]=1;if(S.onEvent)S.onEvent('book_search',{q:q.slice(0,30),hits:hit.length});},1200);}
@@ -2028,6 +2028,7 @@
     return BP.shelfP;}
   // 집에 있어요/읽고 싶어요 켜기·끄기(책 화면·내 책장 책 추가 같이 씀). 서버 실패면 되돌리고 cb(false)
   function shelfSet(k,t,st,on,from,cb){var s=BP.shelf;if(!s||!k)return;
+    if(on){var ot=st==='have'?'want':'have';if(s[ot][k])shelfSet(k,t,ot,false,from,cb);}
     if(on){s[st][k]=t;s.at[st+'|'+k]=new Date().toISOString();}else{delete s[st][k];delete s.at[st+'|'+k];}
     rpc('set_shelf',{p_reader:S.reader,p_key:k,p_title:t,p_status:st,p_on:on}).then(function(r){if(!r||!r.ok)throw r;},function(){
       if(on){delete s[st][k];delete s.at[st+'|'+k];}else{s[st][k]=t;s.at[st+'|'+k]=new Date().toISOString();}
@@ -2095,11 +2096,12 @@
           (bodies.length?'<ul class="bp-rv">'+bodies.slice(0,D.more?50:3).map(function(r){return '<li>“'+esc(r.body)+'”<small>'+(AGE[r.age]?AGE[r.age]+' · ':'')+esc(md(String(r.created_at||'').slice(0,10)))+'</small></li>';}).join('')+'</ul>'+
             (bodies.length>3&&!D.more?'<button type="button" class="bp-more" data-bpmore>후기 '+bodies.length+'개 모두 보기</button>':''):'')+
           (D.rv&&!n&&!(D.cnt&&D.cnt.readers)?'<p class="bp-none">아직 남긴 기록이 없습니다. 읽고 나서 첫 후기를 남겨 주세요.</p>':'')+
-          (o.noTop&&!o.noLike?likeBtn():'')+rvWrite()+
+          (o.noTop&&!o.noLike?likeBtn():'')+(buyFirst?'':rvWrite())+
         '</section>';
       var mat=(B.id&&pub&&!o.noMat?'<section class="bp-sec"><h4>이 책 자료</h4><button type="button" class="bp-go" data-bpmat>읽어주는 법·영상·영어표현 보기 <span aria-hidden="true">›</span></button></section>':'');
       var buy=(D.link&&!o.noBuy?'<a class="bp-buy'+(buyFirst?' main':'')+'" href="'+esc(D.link)+'" target="_blank" rel="noopener sponsored nofollow" data-bpbuy>구매하기</a><p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
-      h+=buyFirst?moms+buy+'<section class="bp-sec bp-home"><h4>우리 집</h4>'+mine+'</section>'+mat:mine+moms+mat+buy;
+      var wr=buyFirst?rvWrite():''; // 2026-12-01 운영자: 사러 들어온 곳은 구매하기 → 후기 남기기
+      h+=buyFirst?moms+buy+(wr?'<section class="bp-sec">'+wr+'</section>':'')+'<section class="bp-sec bp-home"><h4>우리 집</h4>'+mine+'</section>'+mat:mine+moms+mat+buy;
       var inp=box.querySelector('[data-bprvin]'),typed=inp?inp.value:null,foc=inp&&box.ownerDocument.activeElement===inp;
       box.innerHTML=h;
       if(typed!=null){var i2=box.querySelector('[data-bprvin]');if(i2){i2.value=typed;if(foc){i2.focus();try{i2.setSelectionRange(typed.length,typed.length);}catch(x){}}}}
