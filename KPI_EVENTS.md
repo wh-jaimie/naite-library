@@ -65,7 +65,7 @@
 | use120_pick | '집에 영어책이 얼마나 있나요?' 답 | |
 | review_open / review_save / review_delete | 💬 이번 달 책 후기 창 열기 / 올리기 / 지우기 (2026-11-17) | book_id, title, write(창을 연 버튼이 '후기 남기기'면 1) · n(반응 수), body(한 줄 있음 1), edit(고침 1) · quick(기록할 때 반응 칩으로 바로 올림 1), from(card=자료 탭 '읽었어요' 뒤 / sheet=기록창) |
 | review_prompt | 💬 기록할 때 후기 유도 칩이 보임 (2026-11-17, 이번 달 책·후기 없을 때) | book_id, from(card / sheet) |
-| book_like | 😆 재밌어요 투표 켜기/끄기 (2026-11-17, 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책, likes.js) | title, key(책 칸), on(켜기 1·끄기 0), page(나이테 120 / 국내 인기 책장 / 나이테 Pick), src(record = 앱 안에서 연 페이지) |
+| book_like | 👍 추천 켜기/끄기 — 2026-12-01부터 하트 '재밌어요'를 엄지 '추천'으로 이름만 바꿈(같은 표·같은 이벤트) (2026-11-17, 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책, likes.js) | title, key(책 칸), on(켜기 1·끄기 0), page(나이테 120 / 국내 인기 책장 / 나이테 Pick), src(record = 앱 안에서 연 페이지) |
 | book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정 표지에서, 인기 책장 단행본·Pick 대박책은 카드 아래 꺽쇠 '책 정보 ⌄'(그 줄 밑에 펼침), 세트·Pick 시기별 추천템은 '책 정보' 버튼(앱 안에서만)(2026-11-30 밤부터 — 그 전엔 표지를 누르면 열렸음, 이제 표지·카드는 쿠팡) | key(책 키), title, from(shelf / c120 / shop / pick / myshelf = 내 책장), study(스터디 책이면 1) |
 | book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
 | book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로) |
@@ -91,6 +91,9 @@
 | chal_card_locked | 완주 전에 '완주하면 완주샷' 버튼 누름(2026-11-19 이름표 보충) | id, read, wb |
 | tip_open | (옛) '이 책 읽어주기 팁' 펼치기 — 팁이 항상 보이게 바뀌어 지금은 안 남음 | title |
 | review_save (from:'memo') | 기록 창 '💬 이 메모를 후기로도 올리기'로 올린 후기(11/17부터) — 그 밖의 review_* 는 후기 기능 세션 기준 | book_id, title, body, edit, from |
+| review_save (from:'book_page') | 책 정보 창 '✍️ 우리 아이 후기 남기기'(아이 반응·한 줄 후기, 2026-12-01부터 모든 책) | book_id, title, n(반응 수), body, edit, kind(book/title), via(책 정보를 연 곳) |
+| book_search_open / book_search / book_search_pick | 맨 위 바 🔍 책 찾기 열기 / 검색(입력 멈추고 1.2초, 2글자 이상, 같은 검색어 1번) / 결과 눌러 책 정보 열기(2026-12-01) | tab / q, hits / title, q |
+| top_nick_click | 맨 위 바 닉네임(또는 '닉네임 정하기') 누름 → 기록 백업 창(2026-12-01) | has(닉네임 있었으면 1) |
 | pick_form_open / pick_post_save / pick_post_delete / pick_vote | 나이테 Pick 엄마들 추천(11/17~): 쓰기 창 열기 / 올림 / 내 추천 지움 / 👍 추천(kind act = 엄마들 활동, road = 나이테 걸어온 길 항목, 키 roadit<제목>). 대박책 투표는 재밌어요(likes.js)와 같은 표 | kind(book·act), age_m |
 | past_month_go / past_month_list | 이번 달 책 맨 위 '‹ 지난 달 자료'로 지난 달 가기 / 지난 달이 여럿일 때 목록 펼치기(11/18~) | to, from / n |
 | memo_pop_open | 기록 창에서 '📝 메모·후기 남기기' 눌러 따로 뜨는 창 열기(11/17부터) | book(스터디 책 1), has(이미 메모 있음 1) |

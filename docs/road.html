@@ -167,11 +167,11 @@ h1{font-size:20px}.hero p{font-size:.85rem}.hero p.ask{font-size:.85rem}
   <nav class="rtab2" id="rtab2"><button type="button" class="on" data-t="list">시기별 추천템</button><button type="button" data-t="bestSec">단권 대박책</button><button type="button" data-t="gbSec">공구 추천</button></nav>
   <main id="list"></main>
   <section id="gbSec" hidden><p class="bsub">나이테가 같이 소개하는 공구예요.</p><div id="gbList"></div></section>
-  <section id="bestSec" hidden><p class="bsub">드니가 가장 좋아한 책과 엄마들 추천 책입니다. 😆 재밌어요 많은 순.</p><div class="bsrch"><div class="in"><span aria-hidden="true">🔍</span><input id="bq" type="text" placeholder="책 제목으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="책 제목으로 찾기"><button type="button" class="x" id="bqx" aria-label="지우기" hidden>✕</button></div><p class="res" id="bqr" aria-live="polite"></p></div><div class="bgrid" id="best"></div></section>
+  <section id="bestSec" hidden><p class="bsub">드니가 가장 좋아한 책과 엄마들 추천 책입니다. 👍 추천 많은 순.</p><div class="bsrch"><div class="in"><span aria-hidden="true">🔍</span><input id="bq" type="text" placeholder="책 제목으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="책 제목으로 찾기"><button type="button" class="x" id="bqx" aria-label="지우기" hidden>✕</button></div><p class="res" id="bqr" aria-live="polite"></p></div><div class="bgrid" id="best"></div></section>
   <p class="disc" id="disc" hidden>※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <p class="foot">© 2026 나이테 영어책육아 메이트</p>
 </div>
-<script>if(/[?&]embed=/.test(location.search)){document.write('<style>.top{display:none}.hero{padding-top:12px}html{font-size:15px}.hero h1{font-size:19px}.rtab2{margin-top:8px;padding:6px 16px}.rtab2 button{font-size:13.5px;padding:7px 0}.pp-add{font-size:13.5px;padding:8px 12px}html details.ag>summary .an{font-size:17px}</style>');}</script>
+<script>if(/[?&]embed=/.test(location.search)){document.write('<style>.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important}.bgrid .bk,.bgrid .bk:has(a.cv){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:4px 6px!important;border-radius:0}.bgrid .bk .cv{height:auto!important;aspect-ratio:3/4;display:block!important;border-radius:2px 5px 5px 2px;overflow:hidden;box-shadow:0 1px 3px rgba(35,41,31,.22),0 3px 8px rgba(35,41,31,.14)}.bgrid .bk .cv img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;box-shadow:none!important;border-radius:0!important}.bgrid .bk .nl-rv{display:none!important}.bgrid .bk .nl-like{font-size:11px!important}.bgrid .bk .nl-like::before{width:15px;height:15px}.bgrid .bk .nb-info{flex:0 0 auto;margin:0!important;font-size:10.5px;padding:3px 8px}.top{display:none}.hero{padding-top:12px}html{font-size:15px}.hero h1{font-size:19px}.rtab2{margin-top:8px;padding:6px 16px}.rtab2 button{font-size:13.5px;padding:7px 0}.pp-add{font-size:13.5px;padding:8px 12px}html details.ag>summary .an{font-size:17px}</style>');}</script>
 <script>/* 나이테 120 소개에서 왔으면(?back=c120) 맨 위에 '← 나이테 120' — 앱 안(embed)에서도 돌아갈 수 있게(2026-11-20) */
 (function(){var q;try{q=new URLSearchParams(location.search);}catch(e){return;}if(q.get('back')!=='c120')return;var e=q.get('embed'),t=document.querySelector('.top');if(!t)return;
   t.innerHTML='<a href="challenge.html?tab=about'+(e?'&embed='+encodeURIComponent(e):'')+'">← 나이테 120</a>';t.style.justifyContent='flex-start';if(e){t.style.setProperty('display','flex','important');}})();</script>
@@ -242,9 +242,9 @@ document.getElementById("rtab2").addEventListener("click",function(e){var b=e.ta
 })();
 </script>
 <script src="track.js" defer></script>
-<script src="likes.js?v=20261120b" data-page="나이테 Pick"></script>
+<script src="likes.js?v=20261201a" data-page="나이테 Pick"></script>
 <script src="reviews.js?v=20261120b" data-page="나이테 Pick"></script>
-<script src="book-link.js?v=20261130c" data-sel="#best .bk .cv, .picks li > a.cv, .picks li > img, .picks li > .ph" data-box=".bk,.picks li" data-in=":scope > div" data-expand="#best .bk" data-fill='{"noLike":1}' data-from="pick"></script>
+<script src="book-link.js?v=20261201a" data-sel="#best .bk .cv, .picks li > a.cv, .picks li > img, .picks li > .ph" data-box=".bk,.picks li" data-in=":scope > div" data-from="pick"></script>
 <script src="pick-posts.js?v=20261120e"></script>
 </body>
 </html>

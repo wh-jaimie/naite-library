@@ -245,7 +245,7 @@ a{color:var(--tealD)}
 @media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.cv{flex-basis:58px;width:58px}.bt{font-size:.86rem}}
 </style></head><body>
 <div class="wrap">
-  <div class="top"><span class="brand"><span class="mark">100</span><span class="t">인기 그림책 100권</span></span><a class="back" href="./">← 나이테</a><button class="sharebtn" id="shareBtn" title="이 페이지 공유하기">📤 공유</button></div><script>if(/[?&]embed=/.test(location.search))document.write('<style>.top,.hero{display:none}.emb-h{display:block}.vt{margin-top:8px}.vt button{font-size:13.5px;padding:7px 0}.hero h1{font-size:20px}.search input{font-size:14px;padding:7px 10px}.search select{padding:6px}.fbtn{padding:6px 10px}html .fp .sh b{font-size:15px}html .fp .done{font-size:14.5px;padding-top:10px;padding-bottom:10px}</style>')</script>
+  <div class="top"><span class="brand"><span class="mark">100</span><span class="t">인기 그림책 100권</span></span><a class="back" href="./">← 나이테</a><button class="sharebtn" id="shareBtn" title="이 페이지 공유하기">📤 공유</button></div><script>if(/[?&]embed=/.test(location.search))document.write('<style>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important}.card{flex-direction:column;align-items:stretch;gap:5px;padding:0!important;background:none;border:0;box-shadow:none!important;border-radius:0}.card:has(a.cvl):active{transform:none}.card .cv{width:100%!important;flex:none;border-radius:2px 5px 5px 2px}.card .bb{width:100%;gap:3px;align-items:flex-start}.card .bt{font-size:10.5px!important;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card .bt .rk,.card .bt .copy,.card .sub,.card .note,.card .bd,.card .price{display:none!important}.card .acts{min-height:0}.card .acts .nl-like{font-size:11px!important}.card .acts .nl-like::before{width:15px;height:15px}.card .nb-info{font-size:10.5px;padding:3px 8px}.card .nl-rv{display:none!important}.top,.hero{display:none}.emb-h{display:block}.vt{margin-top:8px}.vt button{font-size:13.5px;padding:7px 0}.hero h1{font-size:20px}.search input{font-size:14px;padding:7px 10px}.search select{padding:6px}.fbtn{padding:6px 10px}html .fp .sh b{font-size:15px}html .fp .done{font-size:14.5px;padding-top:10px;padding-bottom:10px}</style>')</script>
   <div class="hero"><div class="eyebrow">책 살 때 참고하세요</div><h1>인기 그림책 100권</h1>
     <p>국내 서점에서 많이 팔린 영어 그림책 100권. 나이·가격·종류로 골라 보세요.</p>
     <details class="more"><summary>ⓘ 자세히</summary><div class="mbody">교보·예스24·알라딘 등 국내 서점에서 많이 팔린 영어 그림책 100권이에요. 다들 많이 사는 "기본템"을 나이·가격·종류로 골라 볼 수 있어요. 웬디북·동방북스 같은 다른 서점에서 살 땐 <b>📋 제목 복사</b>로 바로 검색하세요. (🎯 표시는 나이테 스터디에서 매달 같이 읽는 책이에요.)</div></details></div>
@@ -400,9 +400,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
   ev('title_copy',{title:t,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 </script>
 <script src="track.js" data-page="국내 인기 책장"></script>
-<script src="likes.js?v=20261120b" data-page="국내 인기 책장"></script>
+<script src="likes.js?v=20261201a" data-page="국내 인기 책장"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
-<script src="book-link.js?v=20261130c" data-sel="a.cvl" data-box=".card,.sbx" data-in=".acts" data-expand=".card" data-fill='{"noTop":1,"noLike":1}' data-from="shop"></script>
+<script src="book-link.js?v=20261201a" data-sel="a.cvl" data-box=".card,.sbx" data-in=".bb" data-from="shop"></script>
 </body></html>"""
 
 open(os.path.join(DOCS, "domestic.html"), "w", encoding="utf-8").write(PAGE.replace("__DATA__", json.dumps({"checked": PRICE_DAY, "items": items}, ensure_ascii=False)).replace("__SETS__", json.dumps(SETS, ensure_ascii=False)))
