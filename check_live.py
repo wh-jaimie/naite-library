@@ -14,9 +14,9 @@ PAGES = [
     ("/", "나이테"), ("/challenge.html", "나이테 120"), ("/domestic.html", "인기 그림책 100권"),
     ("/guide.html", "가이드"), ("/types.html", "유형"), ("/join.html", "스터디 참여"), ("/install.html", "설치 방법"),
     # 공개 자료·미션은 스터디 앱(record/app.html)으로 이동(2026-11-03 비밀번호 없이 공개)
-    ("/study/", "나이테"), ("/study/missions.html", "나이테"),
+    ("/study/", "읽었습니다"), ("/study/missions.html", "읽었습니다"),  # 2026-12-01: 맨 위 바가 생기며 나이테 로고 줄을 숨김 → 맨 위 바 글자(… N권 읽었습니다)로 확인
     ("/study/admin.html", "로그인"), ("/study/kpi.html", "로그인"),
-    ("/record/", "나이테"), ("/record/app.html", "나이테"),
+    ("/record/", "읽었습니다"), ("/record/app.html", "읽었습니다"),
 ]
 IGNORE = ("ServiceWorker",)  # localhost 전용 경고
 
