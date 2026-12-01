@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261201d',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261201f',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1239,12 +1239,12 @@
   // 나이테 120권 목록(기록 페이지 검색용): 스터디 책(DB id가 있는 책)은 책 기록, 나머지는 '다른 책'에 제목으로 — 독서 로드맵 ✓도 그대로 맞춰짐
   // 나이테 책 목록(2026-11-20 운영자 요청: 스터디 달과 끊고 '책 DB'처럼) = docs/books.json(120권·대박책·인기 책장·우리 집 기록 책, build_books_catalog.py)
   // 같은 책 = 같은 책 키(likes.js key()와 같은 규칙: 대소문자·띄어쓰기·기호 무시, 부제가 다르면 다른 책). 기록·메모·후기·재밌어요는 책 키로 모임
-  var CAT=null,CATK={};
+  var CAT=null,CATK={},CATG={};
   function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}
   function loadCat(){if(CAT)return Promise.resolve(CAT);if(S&&S.catP)return S.catP;
     // + 회원이 등록한 책(2026-11-30 운영자: 엄마들이 적은 책·내 책장에 넣은 책도 다같이 쓰는 책 목록) = 서버 added_books(), 표지는 book_covers
     var added=(S&&S.client)?rpcAll('added_books',{}).then(null,function(){return [];}):Promise.resolve([]);
-    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CAT.forEach(function(b){CATK[b.k]=b;});
+    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CATG=(d&&d.grp)||{};CAT.forEach(function(b){CATK[b.k]=b;});
       (a[1]||[]).forEach(function(x){var k=bkey(x.book_key),b=CATK[k];if(!k||k.length<2)return;
         if(b){if(!b.c&&x.cover)b.c=x.cover;return;}
         b=CATK[k]={k:k,t:String(x.title||'').trim()||k,c:x.cover||'',a:'',s:['added'],r:+x.readers||0};CAT.push(b);});
@@ -2056,9 +2056,15 @@
     out.push('.bp-in{'+v.join(';')+'}');
     [].forEach.call(document.styleSheets,function(ss){var rs;try{rs=ss.cssRules;}catch(e){return;}[].forEach.call(rs||[],function(r){if(r.selectorText&&/\.bp[-\s.,:[]|\.bp$|\.rk-btn/.test(r.selectorText))out.push(r.cssText);});});
     var st=doc.createElement('style');st.id='naite-bp-css';st.textContent=out.join('\n');doc.head.appendChild(st);}
+  function bpRel(B,all){var c=CATK[B.k],gid=c&&(c.sr||c.ag),g=gid&&CATG[gid];if(!g)return '';
+    var L=g.k.filter(function(x){return x!==B.k&&CATK[x];}).map(function(x){return CATK[x];});if(!L.length)return '';
+    var sr=!g.au,shown=all?L:L.slice(0,4);
+    return '<section class="bp-sec bp-rel"><h4>'+(sr?'같은 시리즈 · '+esc(g.n):esc(g.n)+'의 다른 책')+'</h4><div class="bp-relg">'+shown.map(function(b){
+      return '<button type="button" class="bp-relc" data-bprel="'+esc(b.t)+'" data-bprelk="'+(sr?'series':'author')+'"><span class="bp-relcv">'+(b.c?'<img src="'+esc(b.c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<i>'+esc(shortTitle(b.t))+'</i></span><span class="bp-relt">'+esc(b.t)+'</span></button>';}).join('')+'</div>'+
+      (L.length>4&&!all?'<button type="button" class="bp-more" data-bprelall>'+L.length+'권 모두 보기</button>':'')+'</section>';}
   function bpFill(box,title,from,o){
     o=o||{};var B=bpBook(title),k=B.k;if(!k)return;
-    box.classList.add('bp-in');
+    box.classList.add('bp-in');var tok=box._bpTok=(box._bpTok||0)+1;
     var D={rv:null,like:null,cnt:null,link:undefined,shelf:BP.shelf,my:undefined,busy:0,msg:''};
     var pub=B.theme&&(B.theme===S.home.key||(S.pubs||[]).some(function(t){return t.key===B.theme;}));
     function likeBtn(){return D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'" aria-label="추천'+(D.like.mine?' 취소':'')+'">👍 추천 <b>'+D.like.n+'</b></button>':'';}
@@ -2078,7 +2084,7 @@
         rpc('list_reviews_by_keys',{p_keys:[k]}).then(function(d2){D.rv=(d2||[]).filter(function(r){return r&&(r.body||(r.reactions||[]).length);});draw();},function(){draw();});
       }).then(null,function(d){D.busy=0;toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'후기를 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');draw();});}
     function draw(){
-      if(!box.isConnected)return;
+      if(!box.isConnected||box._bpTok!==tok)return;
       var me=bpMine(k),sh2=BP.shelf,have=!!(sh2&&sh2.have[k]),want=!!(sh2&&sh2.want[k]);
       var cv=B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'';
       var cnt={},n=0,bodies=[];(D.rv||[]).forEach(function(r){n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
@@ -2101,7 +2107,9 @@
       var mat=(B.id&&pub&&!o.noMat?'<section class="bp-sec"><h4>이 책 자료</h4><button type="button" class="bp-go" data-bpmat>읽어주는 법·영상·영어표현 보기 <span aria-hidden="true">›</span></button></section>':'');
       var buy=(D.link&&!o.noBuy?'<a class="bp-buy'+(buyFirst?' main':'')+'" href="'+esc(D.link)+'" target="_blank" rel="noopener sponsored nofollow" data-bpbuy>구매하기</a><p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
       var wr=buyFirst?rvWrite():''; // 2026-12-01 운영자: 사러 들어온 곳은 구매하기 → 후기 남기기
-      h+=buyFirst?moms+buy+(wr?'<section class="bp-sec">'+wr+'</section>':'')+'<section class="bp-sec bp-home"><h4>우리 집</h4>'+mine+'</section>'+mat:mine+moms+mat+buy;
+      // 2026-12-01: 같은 시리즈(없으면 같은 작가) 다른 책 한 줄 — 표지 누르면 그 책 화면. 기록 화면은 엄마들 아래, 사러 온 곳은 맨 아래(반응 → 구매하기 흐름 그대로)
+      var rel=bpRel(B,D.relAll);
+      h+=buyFirst?moms+buy+(wr?'<section class="bp-sec">'+wr+'</section>':'')+'<section class="bp-sec bp-home"><h4>우리 집</h4>'+mine+'</section>'+mat+rel:mine+moms+rel+mat+buy;
       var inp=box.querySelector('[data-bprvin]'),typed=inp?inp.value:null,foc=inp&&box.ownerDocument.activeElement===inp;
       box.innerHTML=h;
       if(typed!=null){var i2=box.querySelector('[data-bprvin]');if(i2){i2.value=typed;if(foc){i2.focus();try{i2.setSelectionRange(typed.length,typed.length);}catch(x){}}}}
@@ -2130,6 +2138,10 @@
         if(!v3&&!(m3&&m3.body)){if(inp3)inp3.focus();return;}
         rvSave((m3&&m3.reactions)||[],v3,'body');return;}
       if((t=e.target.closest('[data-bpmore]'))){D.more=1;draw();return;}
+      if((t=e.target.closest('[data-bprelall]'))){D.relAll=1;draw();return;}
+      if((t=e.target.closest('[data-bprel]'))){var nt=t.getAttribute('data-bprel');if(S.onEvent)S.onEvent('book_related_open',{key:k,title:B.t,to:nt,kind:t.getAttribute('data-bprelk')||'',from:from||''});
+        if(o.noTop){openBook(nt,from);return;} // 나이테 120 표지 밑 칸(제목 없이 그림)은 그 칸을 바꾸지 않고 책 화면 창으로
+        bpFill(box,nt,from,o);var sc=box.closest('.rl-sheet')||box.closest('.bp-bd');if(sc&&sc.scrollTo)sc.scrollTo(0,0);if(box.scrollIntoView&&!box.closest('.rl-sheet'))box.scrollIntoView({block:'start'});return;}
       if((t=e.target.closest('[data-bpmat]'))){if(S.onEvent)S.onEvent('book_page_material',{key:k,title:B.t});location.href='app.html?tab=month&m='+encodeURIComponent(B.theme);return;}
       if((t=e.target.closest('[data-bpbuy]'))){if(S.onEvent)S.onEvent('buy_click',{title:B.t,from:'book_page',via:from||''});return;}
     };

@@ -67,6 +67,7 @@
 | review_prompt | 💬 기록할 때 후기 유도 칩이 보임 (2026-11-17, 이번 달 책·후기 없을 때) | book_id, from(card / sheet) |
 | book_like | 👍 추천 켜기/끄기 — 2026-12-01부터 하트 '재밌어요'를 엄지 '추천'으로 이름만 바꿈(같은 표·같은 이벤트) (2026-11-17, 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책, likes.js) | title, key(책 칸), on(켜기 1·끄기 0), page(나이테 120 / 국내 인기 책장 / 나이테 Pick), src(record = 앱 안에서 연 페이지) |
 | book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정 표지에서, 인기 책장 단행본·Pick 대박책은 카드 아래 꺽쇠 '책 정보 ⌄'(그 줄 밑에 펼침), 세트·Pick 시기별 추천템은 '책 정보' 버튼(앱 안에서만)(2026-11-30 밤부터 — 그 전엔 표지를 누르면 열렸음, 이제 표지·카드는 쿠팡) | key(책 키), title, from(shelf / c120 / shop / pick / myshelf = 내 책장), study(스터디 책이면 1) |
+| book_related_open | 책 화면 아래 '같은 시리즈 · ○○' / '○○의 다른 책' 표지 누름(2026-12-01) → 같은 칸에 그 책 화면. 구매는 그 다음 buy_click(from=book_page, via=처음 연 곳) | key, title, to, kind(series/author), from |
 | book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
 | book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로 / next_preview = 다음 달 미리 보기 표지 아래, 2026-12-01부터) |
 | my_shelf_open | 📚 읽기 인증 '내 책장' 열기·칸 바꾸기(2026-11-30) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1) |
