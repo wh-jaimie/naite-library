@@ -2207,6 +2207,9 @@
     if(S.onEvent)S.onEvent('shelf_add_open',{status:st});
   }
   window.NaiteBook={open:function(title,from){openBook(title,from);},
+    // 2026-12-01: 다음 달 미리 보기 '집에 있어요'(app.html paintHave) — 책장 읽기·켜기만 빌려 씀
+    key:bkey,shelf:function(){return S?bpShelf():Promise.resolve(null);},
+    setShelf:function(title,st,on,from,cb){var k=bkey(title);if(!S||!k||!BP.shelf)return false;shelfSet(k,title,st,on,from,cb);return true;},
     fill:function(el,title,from,o){if(!S||!el||!bkey(title))return false;try{bpCss(el.ownerDocument);}catch(e){}
       loadCat().then(function(){bpFill(el,title,from,o);},function(){bpFill(el,title,from,o);});return true;}};
 
