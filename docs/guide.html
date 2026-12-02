@@ -102,29 +102,11 @@ a.brand{text-decoration:none;color:inherit}
     <a class="g internal" href="guide/12-naite-120.html"><div class="tx"><div class="tt">영어책 뭐부터 사야 할까요? 집에 있는 책별 나이테 120 활용법</div><div class="sub">나이테 가이드 #12</div></div><span class="arr">→</span></a>
     <a class="g internal" href="guide/13-how-120.html"><div class="tx"><div class="tt">영어 그림책 추천 리스트, 나이테 120은 이렇게 만들었어요</div><div class="sub">나이테 가이드 #13</div></div><span class="arr">→</span></a>
   </div>
-  <div id="list" class="list"><p class="empty">불러오는 중…</p></div>
 </main>
 
 <div class="foot"><div class="wrap">나이테 영어책육아 메이트 · 한 권씩, 아이의 영어에 나이테를 만들어요.</div></div>
 
-<script src="study/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function(){
-  var list=document.getElementById('list');
-  function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  if(!window.SUPA_ANON||window.SUPA_ANON.indexOf('PASTE')===0){list.innerHTML='<p class="empty">⚙️ 아직 연결 전이에요.</p>';return;}
-  var client=supabase.createClient(window.SUPA_URL, window.SUPA_ANON);
-  function sid(){var s;try{s=localStorage.getItem('joy_sid');if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('joy_sid',s);}}catch(e){s='anon';}return s;}
-  function log(type,extra){try{if(localStorage.getItem('naite_notrack')==='1')return;client.from('events').insert({type:type,session_id:sid(),path:location.pathname,meta:extra||null}).then(function(){},function(){});}catch(e){}} // .then 없으면 요청이 안 나감(2026-11-19 고침)
-  client.from('guides').select('id,title,url').order('sort').order('id').then(function(r){
-    var rows=(r&&r.data)||[];
-    if(!rows.length){list.innerHTML='<p class="empty">가이드가 곧 추가될 예정이에요.</p>';return;}
-    list.innerHTML=rows.map(function(g){return '<a class="g" href="'+esc(g.url)+'" target="_blank" rel="noopener" data-gt="'+esc(g.title)+'"><div class="tx"><div class="tt">'+esc(g.title)+'</div><div class="sub">블로그에서 읽기</div></div><span class="arr">→</span></a>';}).join('');
-    list.querySelectorAll('.g').forEach(function(el){el.addEventListener('click',function(){log('guide_click',{title:el.dataset.gt});});});
-  }).catch(function(){list.innerHTML='<p class="empty">불러오지 못했어요.</p>';});
-})();
-</script>
+<!-- 2026-12-02 운영자: DB 가이드 목록(비어 있으면 "곧 추가될 예정") 칸 삭제 -->
 <script src="track.js" data-page="가이드"></script>
 <script src="share.js" defer></script>
 </body>
