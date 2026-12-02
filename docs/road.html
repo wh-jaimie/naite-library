@@ -175,7 +175,7 @@ h1{font-size:20px}.hero p{font-size:.85rem}.hero p.ask{font-size:.85rem}
 <script>/* 나이테 120 소개에서 왔으면(?back=c120) 맨 위에 '← 나이테 120' — 앱 안(embed)에서도 돌아갈 수 있게(2026-11-20) */
 (function(){var q;try{q=new URLSearchParams(location.search);}catch(e){return;}if(q.get('back')!=='c120')return;var e=q.get('embed'),t=document.querySelector('.top');if(!t)return;
   t.innerHTML='<a href="challenge.html?tab=about'+(e?'&embed='+encodeURIComponent(e):'')+'">← 나이테 120</a>';t.style.justifyContent='flex-start';if(e){t.style.setProperty('display','flex','important');}})();</script>
-<script src="road-data.js?v=20261130a"></script>
+<script src="road-data.js?v=20261202a"></script>
 <script>
 /* 드니 나이: 2021년 1월생 기준. 카드 = 개월, 연도 제목 = 연 나이 */
 function age(w){var m=/(\d{4})년 (\d{1,2})월/.exec(w);return m?((+m[1]-2021)*12+(+m[2])-1)+'개월':'';}
@@ -190,13 +190,15 @@ function paintRoad(){function e(s){return String(s).replace(/[&<>"]/g,function(c
 /* 개월 수로 다시 묶기: 1~12개월=1살, 13~24개월=2살 … (연도 대신 아이 나이 기준) */
 var AG=[];ROAD.forEach(function(y){y[1].forEach(function(i){var m=parseInt(age(i.w),10)||0,g=Math.max(1,Math.ceil(m/12));(AG[g]=AG[g]||[]).push(i);});});
 AG=AG.map(function(l,g){return l?[g,l]:null;}).filter(Boolean);
-document.getElementById('list').innerHTML=AG.map(function(y,yi){var g=y[0];
+var GH=(typeof GEAR!=='undefined'&&GEAR.length)?'<details class="ag gear"><summary><span class="an">🧰 도구함</span><span class="ar">우리 집에서 매일 쓰는 것들 · '+GEAR.length+'개</span></summary>'+GEAR.map(function(i){
+ return '<article class="it"><div class="row">'+wrap(i.buy,cov(i),i.n)+'<div class="tx"><div class="h"><b>'+e(i.n)+'</b><span class="k">도구</span></div><p>'+e(i.d)+'</p></div></div></article>';}).join('')+'</details>':''; // 2026-12-01 운영자 도구함: 나이 묶음 위, 접힌 채로
+document.getElementById('list').innerHTML=GH+AG.map(function(y,yi){var g=y[0];
  return '<details class="ag"'+(yi===0?' open':'')+'><summary><span class="an">'+g+'살</span><span class="ar">'+((g-1)*12+1)+'~'+(g*12)+'개월 · '+y[1].length+'개</span></summary>'+y[1].map(function(i){
  return '<article class="it">'+'<div class="row">'+wrap(lk(i.n,i),cov(i),i.n)+'<div class="tx"><div class="h"><b>'+e(i.n)+'</b><span class="k">'+e(i.k)+'</span>'+pr(lk(i.n,i))+'</div><p><span class="when">'+e(age(i.w))+'</span><br>'+e(i.d)+'</p>'+
   (i.picks?'<details class="picks"><summary>대박책 '+i.picks.length+'권 보기</summary><ul>'+i.picks.map(function(x){return '<li>'+wrap(lk(x[0]),(x[1]?img(x[1]):'<span class="ph">📚</span>'),x[0])+'<div><b>'+e(x[0])+'</b>'+pr(lk(x[0]))+'<span>'+e(x[2])+'</span><button type="button" data-like="'+e(x[0])+'" hidden></button></div></li>';}).join('')+'</ul></details>':'')+
   (i.story?'<a href="'+e(i.story)+'" target="_blank" rel="noopener">우리 집 이야기 ›</a>':'')+'</div></div></article>';}).join('')+'</details>';}).join('');
 document.getElementById('best').innerHTML=BEST.map(function(b){return '<div class="bk">'+(function(u,h){return u?wrap(u,h,b[0]):'<span class="cv">'+h+'</span>';})(lk(b[0]),(b[1]?img(b[1]):'<span class="ph">📚</span>'))+'<span class="bt">'+e(b[0])+'</span>'+pr(lk(b[0]))+'<button type="button" data-like="'+e(b[0])+'" hidden></button></div>';}).join('');
-document.getElementById('disc').hidden=!Object.keys(LINKS).length&&!ROAD.some(function(y){return y[1].some(function(i){return i.buy;});});}
+document.getElementById('disc').hidden=!Object.keys(LINKS).length&&!GH&&!ROAD.some(function(y){return y[1].some(function(i){return i.buy;});});}
 paintRoad();
 document.getElementById("rtab2").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;["list","bestSec","gbSec"].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t;});if(window.naitePickEv)window.naitePickEv('pick_tab',{t:b.textContent});[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});window.scrollTo(0,0);});
 (function(){var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
