@@ -376,7 +376,7 @@ paint();
   // 나이테 Pick 세트 줄에서 왔으면(?set=번호) 그 세트를 펼침(2026-12-02)
   var m=/[?&]set=(\d+)/.exec(location.search),h=m&&document.querySelector('#setsv [data-sopen="'+m[1]+'"]');if(h&&v==='sets'){h.closest('.st').classList.add('open');if(+m[1]>0)setTimeout(function(){h.scrollIntoView({block:'start'});},50);}})();
 // 나이테 Pick에서 '더 보기'로 왔으면(?back=pick) 맨 위에 '← 나이테 Pick'(2026-12-02)
-(function(){if(!/[?&]back=pick/.test(location.search))return;var m=/[?&]embed=([^&]*)/.exec(location.search),a=document.createElement('a');a.className='pkback';a.href='pick.html?embed='+(m?m[1]:'record');a.textContent='← 나이테 Pick';var w=document.getElementById('vt');if(w)w.parentNode.insertBefore(a,w);})();
+(function(){if(!/[?&]back=pick/.test(location.search))return;var m=/[?&]embed=([^&]*)/.exec(location.search),a=document.createElement('a');a.className='pkback';a.href='pick.html?embed='+(m?m[1]:'record');a.textContent='← 나이테 Pick';var w=document.getElementById('vt');if(w)w.parentNode.insertBefore(a,w);var eh=document.querySelector('.emb-h');if(eh)eh.style.setProperty('display','none','important');})();
 // 📤 페이지 공유 — 모바일은 공유시트, 아니면 링크 복사
 document.getElementById('shareBtn').addEventListener('click',function(){var btn=this,url=location.origin+location.pathname;
   ev('share_click',{page:'국내 인기 책장',how:'link'});
