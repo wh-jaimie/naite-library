@@ -193,7 +193,7 @@ AG=AG.map(function(l,g){return l?[g,l]:null;}).filter(Boolean);
 var GH=(typeof GEAR!=='undefined'&&GEAR.length)?'<details class="ag gear"><summary><span class="an">🧰 도구함</span><span class="ar">우리 집에서 매일 쓰는 것들 · '+GEAR.length+'개</span></summary>'+GEAR.map(function(i){
  return '<article class="it"><div class="row">'+wrap(i.buy,cov(i),i.n)+'<div class="tx"><div class="h"><b>'+e(i.n)+'</b><span class="k">도구</span></div><p>'+e(i.d)+'</p></div></div></article>';}).join('')+'</details>':''; // 2026-12-01 운영자 도구함: 나이 묶음 위, 접힌 채로
 document.getElementById('list').innerHTML=GH+AG.map(function(y,yi){var g=y[0];
- return '<details class="ag"'+(yi===0?' open':'')+'><summary><span class="an">'+g+'살</span><span class="ar">'+((g-1)*12+1)+'~'+(g*12)+'개월 · '+y[1].length+'개</span></summary>'+y[1].map(function(i){
+ return '<details class="ag"><summary><span class="an">'+g+'살</span><span class="ar">'+((g-1)*12+1)+'~'+(g*12)+'개월 · '+y[1].length+'개</span></summary>'+y[1].map(function(i){
  return '<article class="it">'+'<div class="row">'+wrap(lk(i.n,i),cov(i),i.n)+'<div class="tx"><div class="h"><b>'+e(i.n)+'</b><span class="k">'+e(i.k)+'</span>'+pr(lk(i.n,i))+'</div><p><span class="when">'+e(age(i.w))+'</span><br>'+e(i.d)+'</p>'+
   (i.picks?'<details class="picks"><summary>대박책 '+i.picks.length+'권 보기</summary><ul>'+i.picks.map(function(x){return '<li>'+wrap(lk(x[0]),(x[1]?img(x[1]):'<span class="ph">📚</span>'),x[0])+'<div><b>'+e(x[0])+'</b>'+pr(lk(x[0]))+'<span>'+e(x[2])+'</span><button type="button" data-like="'+e(x[0])+'" hidden></button></div></li>';}).join('')+'</ul></details>':'')+
   (i.story?'<a href="'+e(i.story)+'" target="_blank" rel="noopener">우리 집 이야기 ›</a>':'')+'</div></div></article>';}).join('')+'</details>';}).join('');
