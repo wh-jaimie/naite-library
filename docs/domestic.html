@@ -93,6 +93,7 @@ a{color:var(--tealD)}
 .copy.ok{color:var(--coral)}
 /* 화면 바꾸기(인기 100권 | 노부영 세트) · 세트 카드(2026-11-30) */
 .emb-h{display:none;font-size:20px;margin:12px 0 0}
+.pkback{display:inline-block;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--pine);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
 .vt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
 .vt button{border:1px solid var(--line);background:var(--surface);color:var(--soft);font:inherit;font-weight:800;font-size:.95rem;padding:9px 0;border-radius:11px;cursor:pointer}
 .vt button.on{background:var(--tealD);border-color:var(--tealD);color:#fff}
@@ -251,7 +252,11 @@ document.getElementById('setsv').addEventListener('click',function(e){var h=e.ta
   if(op)ev('shop_set_open',{set:SETS[+h.dataset.sopen].name,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 document.getElementById('foot').innerHTML='🛒 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있어요.';
 paint();
-(function(){var v='top';try{v=localStorage.getItem(VIEW_KEY)||'top';}catch(e){}if(/[?&]view=sets/.test(location.search))v='sets';if(v==='sets')setView('sets');})();
+(function(){var v='top';try{v=localStorage.getItem(VIEW_KEY)||'top';}catch(e){}if(/[?&]view=sets/.test(location.search))v='sets';if(/[?&]view=top/.test(location.search))v='top';if(v==='sets')setView('sets');else setView('top');
+  // 나이테 Pick 세트 줄에서 왔으면(?set=번호) 그 세트를 펼침(2026-12-02)
+  var m=/[?&]set=(\d+)/.exec(location.search),h=m&&document.querySelector('#setsv [data-sopen="'+m[1]+'"]');if(h&&v==='sets'){h.closest('.st').classList.add('open');if(+m[1]>0)setTimeout(function(){h.scrollIntoView({block:'start'});},50);}})();
+// 나이테 Pick에서 '더 보기'로 왔으면(?back=pick) 맨 위에 '← 나이테 Pick'(2026-12-02)
+(function(){if(!/[?&]back=pick/.test(location.search))return;var m=/[?&]embed=([^&]*)/.exec(location.search),a=document.createElement('a');a.className='pkback';a.href='pick.html?embed='+(m?m[1]:'record');a.textContent='← 나이테 Pick';var w=document.getElementById('vt');if(w)w.parentNode.insertBefore(a,w);})();
 // 📤 페이지 공유 — 모바일은 공유시트, 아니면 링크 복사
 document.getElementById('shareBtn').addEventListener('click',function(){var btn=this,url=location.origin+location.pathname;
   ev('share_click',{page:'국내 인기 책장',how:'link'});

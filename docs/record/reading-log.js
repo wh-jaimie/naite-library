@@ -15,10 +15,10 @@
   var CUTOFF_H=0;          // 2026-12-01 운영자: 달력·인증·기록 모두 실제 오늘 날짜 기준(예전 새벽 4시 전 = 전날 규칙 없앰)
   var DOUBLE_TAP_MS=1500;  // 같은 책 1.5초 안 연속 탭은 1회
   var READER_KEY='naite_reader', MEMBER_KEY='naite_member', BACKUP_KEY='naite_backup_name';
-  var TAB_IDS=['study','shelf','c120','shop','pick'],TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
+  var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261202e',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../road.html?embed=record&v='+EV};
+  var EV='20261202f',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1456,12 +1456,13 @@
     stats:'<path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/>',
     c120:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
     shop:'<path d="M12 4l2.3 4.7 5.2.8-3.7 3.6.9 5.1L12 15.8 7.3 18.3l.9-5.1L4.5 9.5l5.2-.8z"/>',
-    pick:'<path d="M12 20.5s-7.2-4.5-9.1-9A5 5 0 0 1 12 6.8a5 5 0 0 1 9.1 4.7c-1.9 4.5-9.1 9-9.1 9z"/>'
+    pick:'<path d="M12 20.5s-7.2-4.5-9.1-9A5 5 0 0 1 12 6.8a5 5 0 0 1 9.1 4.7c-1.9 4.5-9.1 9-9.1 9z"/>',
+    books:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2 15.5-3.5 1z"/>'
   };
   var RING='<svg class="rk-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#245648" stroke-width="2.4"/><circle cx="24" cy="24" r="13.5" stroke="#245648" stroke-width="2.4" opacity=".75"/><circle cx="24" cy="24" r="7" stroke="#245648" stroke-width="2.4" opacity=".5"/><circle cx="24" cy="5" r="2.6" fill="#B87343"/></svg>';
   function paintTabs(anim){
     var el=$('rtabs');if(!el)return;
-    var T={study:[svg(22,IC.study,1.9),'이번 달 책'],shelf:[svg(22,IC.stats,1.9),'읽기 인증'],c120:[svg(22,IC.c120,1.9),'스터디 과정'],shop:[svg(22,IC.shop,1.9),'인기 책장'],pick:[svg(22,IC.pick,1.9),'나이테 Pick']};
+    var T={study:[svg(22,IC.study,1.9),'이번 달 책'],shelf:[svg(22,IC.stats,1.9),'읽기 인증'],c120:[svg(22,IC.c120,1.9),'스터디 과정'],books:[svg(22,IC.books,1.9),'내 책장'],pick:[svg(22,IC.pick,1.9),'나이테 Pick']};
     el.innerHTML='<div class="in" role="tablist">'+TAB_IDS.map(function(id){
       return '<button type="button" role="tab" class="rtab'+(EMBED[id]?' go':'')+'" data-rtab="'+id+'" aria-selected="'+(S.tab===id)+'"><span class="ic" aria-hidden="true">'+T[id][0]+'</span>'+T[id][1]+'</button>';}).join('')+'</div>';
     if(anim){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');}
@@ -1718,7 +1719,7 @@
     go.onclick=apply;inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();inp.blur();apply();}});
   }
   function paintShelf(){
-    var el=$('v-shelf');if(!el||!S.member||S.tab!=='shelf')return;
+    var el=$('v-shelf');if(!el||!S.member||(S.tab!=='shelf'&&S.tab!=='books'))return;
     if(msView()==='books'){if(S.recSheet)S.recSheet.render();el.innerHTML='<div class="rv rk">'+msSeg()+myShelfHtml()+'</div>';return;}
     var recent=S.rows.slice().sort(function(a,b){return a.d===b.d?b.t-a.t:(a.d<b.d?1:-1);}).slice(0,30);
     var mi=viewMonth(),mrows=mi?monthRows(mi):[],mdays={},off=S.viewOff||0;mrows.forEach(function(r){mdays[r.d]=1;});
@@ -1900,11 +1901,13 @@
   }
   var studyY=0,T_NAME={c120:'스터디 과정(나이테 120)',shop:'인기 그림책 100권',pick:'나이테 Pick'};
   function showTab(id,init){
-    if(id==='stats')id='shelf';
+    if(id==='stats')id='shelf';if(id==='shop')id='pick';
     if(TAB_IDS.indexOf(id)<0)id='study';
     if(S.tab==='study'&&id!=='study')studyY=window.scrollY;
     S.tab=id;
     TAB_IDS.forEach(function(t){var v=$('v-'+t);if(v)v.hidden=t!==id;});
+    var vs=$('v-shelf');if(vs)vs.hidden=id!=='shelf'&&id!=='books'; // 읽기 인증·내 책장이 같은 칸을 씀
+    if(id==='books'&&!init)bpShelf(true).then(function(){paintShelf();});
     if(EMBED[id]){var v=$('v-'+id),tb=$('rtabs');
       if(v){v.style.bottom=(tb?tb.offsetHeight:64)+'px';
         if(!v.firstChild){var f=document.createElement('iframe');f.src=EMBED[id];f.title=T_NAME[id];f.allow='web-share; clipboard-write';f.loading='eager';if(id==='c120')f.addEventListener('load',function(){studyLinks(f);});v.appendChild(f);}
@@ -1914,6 +1917,7 @@
     paint();hideToast();
     if(!EMBED[id])window.scrollTo(0,id==='study'?studyY:0);
     if(S.onEvent)S.onEvent('tab_view',init?{tab:id,init:1}:{tab:id});
+    if(id==='books'&&!init&&S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf||'read'});
   }
 
   /* ── 폰 뒤로가기(2026-11-07): 위에 열린 창이나 다른 탭에서는 앱을 나가지 않고 한 단계 전으로 ──
@@ -2034,7 +2038,7 @@
       if(on){delete s[st][k];delete s.at[st+'|'+k];}else{s[st][k]=t;s.at[st+'|'+k]=new Date().toISOString();}
       if(cb)cb(false);toast('저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');});
     if(S.onEvent)S.onEvent('book_shelf_set',{key:k,title:t,status:st,on:on?1:0,from:from||''});
-    if(S.tab==='shelf'&&msView()==='books')paintShelf();}
+    if(S.tab==='books')paintShelf();}
   function bpIdOf(k){var hit=null;Object.keys(S.byId).forEach(function(id){if(!hit&&bkey(S.byId[id].title)===k)hit=+id;});return hit;}
   function bpMine(k){var n=0,last='';S.rows.forEach(function(r){var t=r.k==='_other'?r.o:(S.byId[r.b]||{}).title;if(bkey(t)===k){n++;if(r.d>last)last=r.d;}});return {n:n,last:last};}
   function bpBook(title){var k=bkey(title),c=CATK[k],id=bpIdOf(k),b=id?S.byId[id]:null;
@@ -2150,8 +2154,8 @@
   /* ── 내 책장(2026-11-30) ── 읽기 인증 맨 위 '읽기 기록 | 내 책장'. 읽은 책(우리 집 기록 전부, 같은 책은 책 키로 한 권)·
    * 집에 있어요·읽고 싶어요(서버 book_shelf). 한 줄 4권 + 책장 선반, 표지 누르면 책 화면. 순위·평균 없이 권수와 우리 집 횟수만 */
   var MSV_KEY='naite_shelf_view';
-  function msView(){if(S&&S.msView)return S.msView;var v='log';try{v=localStorage.getItem(MSV_KEY)==='books'?'books':'log';}catch(e){}if(S)S.msView=v;return v;}
-  function msSeg(){var b=msView()==='books';
+  function msView(){return S&&S.tab==='books'?'books':'log';} // 2026-12-02: 내 책장은 아래 탭(books)
+  function msSeg(){return '';var b=msView()==='books';
     return '<div class="ms-seg" role="tablist"><button type="button" role="tab" data-msview="log" aria-selected="'+!b+'"'+(b?'':' class="on"')+'>읽기 기록</button><button type="button" role="tab" data-msview="books" aria-selected="'+b+'"'+(b?' class="on"':'')+'>내 책장</button></div>';}
   function msRead(){var m={};S.rows.forEach(function(r){var b=r.k==='_other'?null:S.byId[r.b],t=r.k==='_other'?String(r.o||'').trim():(b&&b.title);if(!t)return;var k=bkey(t);if(!k)return;
       var x=m[k];if(!x)x=m[k]={k:k,t:t,c:(b&&b.cover)||'',n:0,last:'',first:'',lt:0};
@@ -2162,8 +2166,8 @@
     (x.c?'<img src="'+esc(x.c)+'" alt="" loading="lazy" onload="if(this.naturalWidth<10)this.remove()" onerror="this.remove()">':'')+(badge||'')+'</button>';}
   function msGrid(cells){var h='',i;for(i=0;i<cells.length;i++){h+=cells[i];if(i%4===3)h+='<i class="ms-bar"></i>';}if(cells.length%4)h+='<i class="ms-bar"></i>';return '<div class="ms-grid">'+h+'</div>';}
   function myShelfHtml(){
-    if(!CAT){loadCat().then(function(){if(S.tab==='shelf'&&msView()==='books')paintShelf();},function(){});}
-    if(!BP.shelf&&!BP.shelfP)bpShelf().then(function(){if(S.tab==='shelf'&&msView()==='books')paintShelf();});
+    if(!CAT){loadCat().then(function(){if(S.tab==='books')paintShelf();},function(){});}
+    if(!BP.shelf&&!BP.shelfP)bpShelf().then(function(){if(S.tab==='books')paintShelf();});
     var R=msRead(),rk=Object.keys(R),f=S.msf||'read',sh=BP.shelf,many=S.msort==='many',tot=0,first='';
     rk.forEach(function(k){tot+=R[k].n;if(R[k].first&&(!first||R[k].first<first))first=R[k].first;});
     if(f!=='read'&&!sh&&!BP.shelfP&&!BP.shelfOk)f='read';
@@ -2244,9 +2248,9 @@
         if(pk&&Date.now()-pk<180000){setTimeout(function(){toast('사진을 고르는 사이 앱이 다시 시작됐어요. 인증 카드에서 📷 바로 찍기로 해 주세요.');},900);if(S.onEvent)S.onEvent('photo_reload',{});}}catch(e){}
       // 주소의 #탭 → 없으면 마지막에 보던 탭(앱을 다시 열 때)
       // ?tab=month|log|stats|c120|shop(메인 버튼) 또는 #study|shelf|stats|c120|shop
-      var qt=(new URLSearchParams(location.search)).get('tab')||'',QT={month:'study',log:'shelf',stats:'shelf'};
+      var qt=(new URLSearchParams(location.search)).get('tab')||'',QT={month:'study',log:'shelf',stats:'shelf',books:'books',shop:'pick'};
       var h=QT[qt]||qt||(location.hash||'').slice(1),last='';try{last=localStorage.getItem(TAB_KEY)||'';}catch(e){}
-      if(h==='stats')h='shelf';if(last==='stats')last='shelf';
+      if(h==='stats')h='shelf';if(last==='stats')last='shelf';if(h==='shop')h='pick';
       // 주소로 바로 온 탭(메인의 나이테 120·인기 책장 버튼 등)은 그대로, 마지막 탭이 앱 안 페이지면 자료 탭으로
       if(TAB_IDS.indexOf(h)<0)h='study'; // 2026-11-17 운영자 결정: 앱을 열면 항상 이번 달 책(마지막 탭 기억 안 함). 주소에 탭이 있을 때만 그 탭
       if(TAB_IDS.indexOf(h)>0)showTab(h,1);else{S.tab='study';paint();if(S.onEvent)S.onEvent('tab_view',{tab:'study',init:1});} // 2026-11-16: 앱을 열 때 처음 보이는 탭도 집계(init:1)

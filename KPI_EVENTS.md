@@ -24,8 +24,9 @@
 | study | 📘 이번 달 책 | |
 | shelf | 📖 읽기 인증 | 옛 `stats`(읽기 통계)도 여기로 합침(11/7). 11/19 메뉴 이름 읽기 기록 → 읽기 인증 |
 | c120 | 🌳 스터디 과정 | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
-| shop | 🛒 인기 책장 | 안은 `domestic.html` iframe |
-| pick | 💛 나이테 Pick | 안은 `road.html` iframe |
+| books | 📚 내 책장 | 12/2부터 아래 탭(그 전엔 읽기 인증 안 '읽기 기록 \| 내 책장' 위 탭) |
+| shop | 🛒 인기 책장 | 안은 `domestic.html` iframe. **12/2부터 아래 탭에서 빠짐**(나이테 Pick 안 '서점 인기 100'·'노부영 세트' 줄 → 더 보기로 domestic.html) |
+| pick | 💛 나이테 Pick | 안은 12/2부터 `pick.html`(발견형 줄), 그 전 `road.html`. 더 보기 → road.html·domestic.html(back=pick) |
 
 ### 이번 달 책 안 메뉴: `study_tab` `{tab, label, via?}`
 11/16부터 tab에 ID를 넣어요. 그전 기록은 tab에 화면 글자가 들어 있어요. `via:'swipe'`는 옆으로 밀어서 넘긴 경우예요.
@@ -70,7 +71,8 @@
 | book_related_open | 책 화면 아래 '같은 시리즈 · ○○' / '○○의 다른 책' 표지 누름(2026-12-01) → 같은 칸에 그 책 화면. 구매는 그 다음 buy_click(from=book_page, via=처음 연 곳) | key, title, to, kind(series/author), from |
 | book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
 | book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로 / next_preview = 다음 달 미리 보기 표지 아래, 2026-12-01부터) |
-| my_shelf_open | 📚 읽기 인증 '내 책장' 열기·칸 바꾸기(2026-11-30) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1) |
+| pick_more / pick_age / pick_type | 나이테 Pick 발견형 화면(pick.html, 앱 안 2026-12-02~): 줄 '더 보기 ›' / 맨 위 나이 버튼(naite_age) / 유형 색 버튼. 같은 화면의 표지 클릭은 buy_click(쿠팡 링크)·shop_search_click(검색), 세트 칸은 shop_set_open — 모두 meta.row(best·recent·age·type·shop·sets·gear)로 어느 줄에서 눌렀는지 | row, age, tier, title, set, page, src |
+| my_shelf_open | 📚 내 책장 열기·칸 바꾸기(2026-11-30, 12/2부터 아래 탭 '내 책장'(tab_view tab=books)을 열 때도 남음. 그 전엔 읽기 인증 안 위 탭) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1) |
 | shop_view_switch | 인기 책장 맨 위 '단행본·세트' 탭 바꾸기(2026-11-30) | v(top/sets), page, src |
 | shop_set_open | 인기 책장 노부영 세트 카드 펼치기(2026-11-30). 세트 안 표지는 쿠팡 검색(shop_search_click), 앱 안의 '책 정보' 버튼은 book_page_open(from=shop) | set, page, src |
 | shelf_add_open | 내 책장 '+ 책 추가' 창 열기 | status(have/want) |

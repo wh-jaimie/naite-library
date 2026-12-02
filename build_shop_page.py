@@ -105,7 +105,6 @@ for rank, ko, en, age, note in DOMESTIC_ALL:
 for it in items:
     if it["authors"] and it["note"]:
         it["note"] = "·".join(t for t in re.split(r"\s*·\s*", it["note"]) if t.strip() and t.strip() not in it["authors"])
-json.dump({"checked": PRICE_DAY, "items": items}, open(os.path.join(DOCS, "shop_data.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 # 노부영 세트(2026-11-30 운영자: 인기 책장 안에 세트 구성만) — nby_sets.json + 책 목록(books.json) 표지
 _cat = {b["k"]: b for b in json.load(open(os.path.join(DOCS, "books.json"), encoding="utf-8"))["books"]}
@@ -116,6 +115,8 @@ for st in json.load(open(os.path.join(HERE, "nby_sets.json"), encoding="utf-8"))
         c = _cat.get(b["k"], {})
         bl.append({"t": c.get("t") or b["t"], "a": c.get("a") or b.get("a", ""), "c": c.get("c") or b.get("c", "")})
     SETS.append({"name": st["name"], "books": bl})
+# shop_data.json: 관리자 화면·나이테 Pick(발견형 줄)에서 씀. sets = 노부영 세트 구성(2026-12-02)
+json.dump({"checked": PRICE_DAY, "items": items, "sets": SETS}, open(os.path.join(DOCS, "shop_data.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 PAGE = r"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -212,6 +213,7 @@ a{color:var(--tealD)}
 .copy.ok{color:var(--coral)}
 /* 화면 바꾸기(인기 100권 | 노부영 세트) · 세트 카드(2026-11-30) */
 .emb-h{display:none;font-size:20px;margin:12px 0 0}
+.pkback{display:inline-block;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--pine);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
 .vt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
 .vt button{border:1px solid var(--line);background:var(--surface);color:var(--soft);font:inherit;font-weight:800;font-size:.95rem;padding:9px 0;border-radius:11px;cursor:pointer}
 .vt button.on{background:var(--tealD);border-color:var(--tealD);color:#fff}
@@ -350,12 +352,14 @@ document.getElementById('sort').addEventListener('change',function(){S.sort=this
 document.addEventListener('naite-likes',function(){if(S.sort==='rec')paint();});
 
 // 노부영 세트 화면(2026-11-30) — 세트를 누르면 구성 책이 펼쳐짐. 표지는 쿠팡 검색, 앱 안에서는 책 정보 버튼(book-link.js)
+// 세트 상품 쿠팡 파트너스 링크(2026-12-01)
+var SET_CP={"노부영 베이비 베스트 15":"https://link.coupang.com/a/i7siCPNLxc","노부영 베스트 15":"https://link.coupang.com/a/i7siCJ1x8u","노부영 스테디 베스트 15":"https://link.coupang.com/a/i7siCVE6s8","노부영 마더구스 23":"https://link.coupang.com/a/i7siDO20XI"};
 function cpq(q){return 'https://www.coupang.com/np/search?q='+encodeURIComponent(q);}
 function setsHtml(){return '<p class="sets-h">세트를 누르면 들어 있는 책이 보입니다.</p>'+SETS.map(function(st,i){
   var strip=st.books.slice(0,7).map(function(b){return '<i'+(b.c?' style="background-image:url(&quot;'+esc(b.c)+'&quot;)"':'')+'></i>';}).join('');
-  var g=st.books.map(function(b){return '<div class="sbx"><a class="sb cvl" href="'+cpq(b.t)+'" target="_blank" rel="noopener" data-book="'+esc(b.t)+'" data-t="'+esc(b.t)+'" data-k="find" aria-label="'+esc(b.t)+'"><span class="sc"><span class="ph">'+esc(b.t)+'</span>'+(b.c?'<img loading="lazy" src="'+esc(b.c)+'" alt="" onerror="this.remove()">':'')+'</span><span class="stt">'+esc(b.t)+'</span></a></div>';}).join('');
+  var g=st.books.map(function(b){var L=LINKS[norm(b.t)];return '<div class="sbx"><a class="sb cvl" href="'+esc(L||cpq(b.t))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-book="'+esc(b.t)+'" data-t="'+esc(b.t)+'" data-k="'+(L?'cp':'find')+'" aria-label="'+esc(b.t)+'"><span class="sc"><span class="ph">'+esc(b.t)+'</span>'+(b.c?'<img loading="lazy" src="'+esc(b.c)+'" alt="" onerror="this.remove()">':'')+'</span><span class="stt">'+esc(b.t)+'</span></a></div>';}).join('');
   return '<section class="st"><button type="button" class="st-hd" data-sopen="'+i+'"><span class="st-tx"><span class="st-nm">'+esc(st.name)+'</span><span class="st-n">'+st.books.length+'권</span><span class="st-strip">'+strip+'</span></span></button>'+
-    '<div class="st-bd"><div class="st-g">'+g+'</div><a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a></div></section>';}).join('');}
+    '<div class="st-bd"><div class="st-g">'+g+'</div>'+(SET_CP[st.name]?'<a class="buy cp st-cp" href="'+esc(SET_CP[st.name])+'" target="_blank" rel="noopener sponsored nofollow" data-t="'+esc(st.name)+'">쿠팡에서 세트 사기</a>':'<a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a>')+'</div></section>';}).join('');}
 var VIEW_KEY='naite_shop_view';
 function setView(v,tap){var sets=v==='sets';
   document.querySelectorAll('#vt button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
@@ -368,7 +372,11 @@ document.getElementById('setsv').addEventListener('click',function(e){var h=e.ta
   if(op)ev('shop_set_open',{set:SETS[+h.dataset.sopen].name,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 document.getElementById('foot').innerHTML='🛒 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있어요.';
 paint();
-(function(){var v='top';try{v=localStorage.getItem(VIEW_KEY)||'top';}catch(e){}if(/[?&]view=sets/.test(location.search))v='sets';if(v==='sets')setView('sets');})();
+(function(){var v='top';try{v=localStorage.getItem(VIEW_KEY)||'top';}catch(e){}if(/[?&]view=sets/.test(location.search))v='sets';if(/[?&]view=top/.test(location.search))v='top';if(v==='sets')setView('sets');else setView('top');
+  // 나이테 Pick 세트 줄에서 왔으면(?set=번호) 그 세트를 펼침(2026-12-02)
+  var m=/[?&]set=(\d+)/.exec(location.search),h=m&&document.querySelector('#setsv [data-sopen="'+m[1]+'"]');if(h&&v==='sets'){h.closest('.st').classList.add('open');if(+m[1]>0)setTimeout(function(){h.scrollIntoView({block:'start'});},50);}})();
+// 나이테 Pick에서 '더 보기'로 왔으면(?back=pick) 맨 위에 '← 나이테 Pick'(2026-12-02)
+(function(){if(!/[?&]back=pick/.test(location.search))return;var m=/[?&]embed=([^&]*)/.exec(location.search),a=document.createElement('a');a.className='pkback';a.href='pick.html?embed='+(m?m[1]:'record');a.textContent='← 나이테 Pick';var w=document.getElementById('vt');if(w)w.parentNode.insertBefore(a,w);})();
 // 📤 페이지 공유 — 모바일은 공유시트, 아니면 링크 복사
 document.getElementById('shareBtn').addEventListener('click',function(){var btn=this,url=location.origin+location.pathname;
   ev('share_click',{page:'국내 인기 책장',how:'link'});
@@ -379,8 +387,12 @@ document.getElementById('shareBtn').addEventListener('click',function(){var btn=
 (async function(){var h={apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'};
   try{var a=await fetch(URL_+'/rest/v1/rpc/list_buy_urls',{method:'POST',headers:h,body:'{}'});if(a.ok)(await a.json()).forEach(function(r){if(r.buy_url)LINKS[norm(r.title)]=r.buy_url;});}catch(e){}
   try{var b=await fetch(URL_+'/rest/v1/shop_links?select=en,buy_url',{headers:h});if(b.ok)(await b.json()).forEach(function(r){if(r.buy_url)LINKS[norm(r.en)]=r.buy_url;});}catch(e){}
+  // 나이테 Pick·로드맵 책 링크(road_links)도 세트 책 표지에 씀(없는 것만 채움)
+  try{var d=await fetch(URL_+'/rest/v1/road_links?select=title,buy_url',{headers:h});if(d.ok)(await d.json()).forEach(function(r){var n=norm(r.title);if(r.buy_url&&n&&!LINKS[n])LINKS[n]=r.buy_url;});}catch(e){}
   try{var c=await fetch(URL_+'/rest/v1/link_prices?select=url,price',{headers:h});if(c.ok)(await c.json()).forEach(function(r){if(r.price>0)LP[r.url]=r.price;});}catch(e){}
-  paint();})();
+  paint();
+  // 세트 화면이 링크보다 먼저 열렸으면 표지 링크만 바꿔 줌
+  document.querySelectorAll('#setsv a.sb[data-book]').forEach(function(x){var L=LINKS[norm(x.dataset.book)];if(L){x.href=L;x.rel='noopener sponsored nofollow';x.dataset.k='cp';}});})();
 // 쿠팡 클릭 집계(관리자·notrack 기기 제외)
 // 카드 어디를 눌러도 쿠팡(표지 링크). 제목 복사 버튼은 그대로
 document.addEventListener('click',function(e){if(!e.target.closest('a,button')){var c=e.target.closest('.card');if(c){var v=c.querySelector('a.cvl');if(v){v.click();return;}}}});
