@@ -55,6 +55,15 @@ var ROAD=[
   {n:'The Rainbow Fish',photo:'road/rainbowfish-2026-06.jpg',k:'시리즈',w:'2026년 6월',d:'한글판을 좋아해서 원서로도 사 주었더니 역시나 좋아하네요.'}
  ]]
 ];
+/* 드니네 엄마표영어 도구함(2026-12-01 운영자): 시기별 추천템 맨 위 묶음. 설명은 운영자 글 그대로, 링크는 운영자가 준 쿠팡 파트너스 짧은 링크, 사진은 그 상품 사진 */
+var GEAR=[
+ {n:'세이펜',photo:'https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/672404519677925-14bb86c6-9a3e-496a-93be-e6ecbf6ea88f.jpg',buy:'https://link.coupang.com/a/i7vL6YsH3B',d:'원서 발음 들을 때 써요. 저는 아이한테 읽어주기 전에 제가 먼저 연습할 때 더 많이 썼어요.'},
+ {n:'일우 DVD 플레이어 벽걸이형',photo:'https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/581837936888028-b0dd0bc8-cfee-419d-849c-d8760a60aaaf.jpg',buy:'https://link.coupang.com/a/i7wKFvMVmC',d:'책에 딸린 CD 틀 때 주로 써요. 저는 알람 기능으로 시간 맞춰 켜지게 해서 강제 흘려듣기 하고 있어요.'},
+ {n:'CD 보관함',photo:'https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/image_audit/prod/5f7ec2df-52e2-43de-b628-a4334cf73f8a_fixing_v2.png',buy:'https://link.coupang.com/a/i7wJbkrLtA',d:'CD 케이스가 책처럼 생겨서 분류하기 좋고 예뻐요.'},
+ {n:'마이포켓',photo:'https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/d8f2/14b249696c3cff20cdda0ea28ced87640af3257ebcceac51c7aaa0af5428.jpg',buy:'https://link.coupang.com/a/i7wHfUInMO',d:'ORT나 작은 원서들 표지 보이게 꽂아 둘 때 써요. 전면책장이 부담스러우면 이걸로 대신해도 돼요.'},
+ {n:'전면책장',photo:'https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/353365894258776-62c3876a-b499-4ea0-9cfc-ff98ba8bd5f0.jpg',buy:'https://link.coupang.com/a/i7v3gqlVDw',d:'원서는 얇은 페이퍼북이 많아서 책장에 꽂아 두면 아이가 고르기 힘들어요. 전면책장에 표지 보이게 두면 아이 관심 끌기 좋아요.'},
+ {n:'구글 타이머',photo:'https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/364979060117513-68fb98df-5b66-4d65-bf26-20f788af17ba.jpg',buy:'https://link.coupang.com/a/i84Fg8RFYd',d:'영상 노출 시간 제한할 때 필수품이에요.'}
+];
 // 쿠팡 링크 저장 키: 제목에서 영어·숫자·한글만(대소문자·기호 무시). 대박책과 세트 안 대박책이 같은 책이면 링크 하나로 공유
 function roadKey(t){return String(t||'').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');}
 // 쿠팡 링크를 넣는 대상(영상·노래·구매처 카드는 제외)
