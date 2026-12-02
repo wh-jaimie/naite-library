@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>나이테 Pick</title>
-<meta name="description" content="드니 5개월부터 지금까지, 우리 집에서 써 본 영어책과 영상.">
+<meta name="description" content="나이테가 5개월부터 읽혀 본 영어책과 영상.">
 <link rel="icon" href="favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -162,20 +162,21 @@ h1{font-size:20px}.hero p{font-size:.85rem}.hero p.ask{font-size:.85rem}
   <div class="top"><a href="./">← 나이테</a></div>
   <header class="hero">
     <h1>나이테 Pick</h1>
-    <p>드니 5개월부터 우리 집에서 써 본 영어책·영상입니다.</p>
+    <p>나이테가 5개월부터 읽혀 본 영어책·영상입니다.</p>
   </header>
   <!-- 나이테 Pick 탭(2026-12-02 운영자): 이름은 버튼 글씨만 바꾸면 됨. data-t(칸 id)는 KPI용이라 그대로 -->
   <nav class="rtab2" id="rtab2"><button type="button" class="on" data-t="list">시기별 책·영상</button><button type="button" data-t="bestSec">대박책</button><button type="button" data-t="gearSec">엄마표 준비물</button></nav>
   <main id="list"></main>
   <section id="gearSec" hidden><p class="bsub">엄마표영어 할 때 필요한 준비물입니다.</p><div id="gear"></div></section>
-  <section id="bestSec" hidden><p class="bsub">드니가 가장 좋아한 책과 엄마들 추천 책입니다. 👍 추천 많은 순.</p><div class="bsrch"><div class="in"><span aria-hidden="true">🔍</span><input id="bq" type="text" placeholder="책 제목으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="책 제목으로 찾기"><button type="button" class="x" id="bqx" aria-label="지우기" hidden>✕</button></div><p class="res" id="bqr" aria-live="polite"></p></div><div class="bgrid" id="best"></div></section>
+  <section id="bestSec" hidden><p class="bsub">나이테가 읽혀서 반응이 좋았던 책과 엄마들 추천 책입니다. 👍 추천 많은 순.</p><div class="bsrch"><div class="in"><span aria-hidden="true">🔍</span><input id="bq" type="text" placeholder="책 제목으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="책 제목으로 찾기"><button type="button" class="x" id="bqx" aria-label="지우기" hidden>✕</button></div><p class="res" id="bqr" aria-live="polite"></p></div><div class="bgrid" id="best"></div></section>
   <p class="disc" id="disc" hidden>※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <p class="foot">© 2026 나이테 영어책육아 메이트</p>
 </div>
 <script>if(/[?&]embed=/.test(location.search)){document.write('<style>.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important}.bgrid .bk,.bgrid .bk:has(a.cv){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:4px 6px!important;border-radius:0}.bgrid .bk .cv{height:auto!important;aspect-ratio:3/4;display:block!important;border-radius:2px 5px 5px 2px;overflow:hidden;box-shadow:0 1px 3px rgba(35,41,31,.22),0 3px 8px rgba(35,41,31,.14)}.bgrid .bk .cv img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;box-shadow:none!important;border-radius:0!important}.bgrid .bk .nl-rv{display:none!important}.bgrid .bk .nl-like{font-size:11px!important}.bgrid .bk .nl-like::before{width:15px;height:15px}.bgrid .bk .nb-info{flex:0 0 auto;margin:0!important;font-size:10.5px;padding:3px 8px}.top{display:none}.hero{padding-top:12px}html{font-size:15px}.hero h1{font-size:19px}.rtab2{margin-top:8px;padding:6px 16px}.rtab2 button{font-size:13.5px;padding:7px 0}.pp-add{font-size:13.5px;padding:8px 12px}html details.ag>summary .an{font-size:17px}</style>');}</script>
 <script>/* 나이테 120 소개에서 왔으면(?back=c120) 맨 위에 '← 나이테 120' — 앱 안(embed)에서도 돌아갈 수 있게(2026-11-20) */
-(function(){var q;try{q=new URLSearchParams(location.search);}catch(e){return;}if(q.get('back')!=='c120')return;var e=q.get('embed'),t=document.querySelector('.top');if(!t)return;
-  t.innerHTML='<a href="challenge.html?tab=about'+(e?'&embed='+encodeURIComponent(e):'')+'">← 나이테 120</a>';t.style.justifyContent='flex-start';if(e){t.style.setProperty('display','flex','important');}})();</script>
+(function(){var q;try{q=new URLSearchParams(location.search);}catch(e){return;}var bk=q.get('back');if(bk!=='c120'&&bk!=='pick')return;var e=q.get('embed'),t=document.querySelector('.top');if(!t)return;
+  if(bk==='pick'){var hr=document.querySelector('.hero');if(hr)hr.style.display='none';} /* 2026-12-02 운영자: Pick에서 들어온 화면엔 '나이테 Pick' 제목 다시 안 띄움 */
+  t.innerHTML=bk==='pick'?'<a href="pick.html?embed='+encodeURIComponent(e||'record')+'">← 나이테 Pick</a>':'<a href="challenge.html?tab=about'+(e?'&embed='+encodeURIComponent(e):'')+'">← 나이테 120</a>'; /* 2026-12-02: 나이테 Pick '더 보기'에서 왔으면 ← 나이테 Pick */t.style.justifyContent='flex-start';if(e){t.style.setProperty('display','flex','important');}})();</script>
 <script src="road-data.js?v=20261202a"></script>
 <script>
 /* 드니 나이: 2021년 1월생 기준. 카드 = 개월, 연도 제목 = 연 나이 */
@@ -202,6 +203,7 @@ document.getElementById('list').innerHTML=AG.map(function(y,yi){var g=y[0];
 document.getElementById('best').innerHTML=BEST.map(function(b){return '<div class="bk">'+(function(u,h){return u?wrap(u,h,b[0]):'<span class="cv">'+h+'</span>';})(lk(b[0]),(b[1]?img(b[1]):'<span class="ph">📚</span>'))+'<span class="bt">'+e(b[0])+'</span>'+pr(lk(b[0]))+'<button type="button" data-like="'+e(b[0])+'" hidden></button></div>';}).join('');
 document.getElementById('disc').hidden=!Object.keys(LINKS).length&&!GH&&!ROAD.some(function(y){return y[1].some(function(i){return i.buy;});});}
 paintRoad();
+(function(){var m=/[?&]tab=(list|bestSec|gearSec)\b/.exec(location.search);if(!m)return;["list","bestSec","gearSec"].forEach(function(id){document.getElementById(id).hidden=id!==m[1];});[].forEach.call(document.getElementById("rtab2").children,function(x){x.classList.toggle("on",x.dataset.t===m[1]);});})(); // 나이테 Pick '더 보기'(2026-12-02)
 document.getElementById("rtab2").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;["list","bestSec","gearSec"].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t;});if(window.naitePickEv)window.naitePickEv('pick_tab',{t:b.textContent});[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});window.scrollTo(0,0);});
 (function(){var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
   fetch(U+'/rest/v1/road_links?select=key,buy_url',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(rows){var n=0;(rows||[]).forEach(function(r){if(r.buy_url){LINKS[r.key]=r.buy_url;n++;}});if(n)paintRoad();}).catch(function(){});
