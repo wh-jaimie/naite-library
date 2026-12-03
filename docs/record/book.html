@@ -63,7 +63,7 @@ details.sec[open] summary{margin-bottom:8px}
 /* PDF(?print=1, 2026-12-03 UX 시안: 책 한 권 = A4 앞뒤 2쪽, 한 단, 큰 글씨). 앞면 = 읽어 줄 때, 뒷면 = 단어·놀이 */
 .qrs{display:flex;gap:3mm}
 .pnote,.foot{display:none}
-.pr body{background:#fff;font-size:11pt;line-height:1.6}
+.pr body{background:#fff;font-size:11pt;line-height:1.6;font-family:"Malgun Gothic","맑은 고딕",sans-serif} /* PDF: 정적 TTF(맑은 고딕) — 웹폰트(Noto Sans KR 가변)는 PDF에 Type3로 박혀 PC 프로그램에서 깨짐(2026-12-03) */
 .pr .wrap{max-width:none;padding:0}
 .pg{page-break-after:always;min-height:270mm;position:relative}.pg:last-child{page-break-after:auto}
 .pg header{display:flex;gap:5mm;align-items:flex-start;border-bottom:2.5pt solid var(--pine);padding-bottom:4mm}
@@ -133,6 +133,7 @@ function paint(th,c,b){
       (ws.length?'<div class="box" style="break-inside:auto"><h2>🔤 엄마가 알아 두면 좋은 단어</h2><div class="wcols">'+wt(ws.slice(0,half))+wt(ws.slice(half))+'</div></div>':'')+
       (ac.length?'<div class="box"><h2>🧸 책 읽고 놀아 보기</h2><ol class="play">'+ac.map(function(a){return '<li>'+e(a.text)+(a.items.length?'<span class="need">준비물: '+a.items.map(function(it){return e(it.name);}).join(', ')+'</span>':'')+'</li>';}).join('')+'</ol></div>':'')+
       '<p class="pfoot">🌳 나이테 영어책육아 메이트 · @naite_library · 무단 전재·배포 금지, 공유할 때는 출처(나이테)를 밝혀 주세요.</p></section>';
+    P=P.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]\s?/gu,''); // PDF엔 이모지 빼기(컬러 이모지는 Type3로 박혀 깨짐)
     document.getElementById('app').innerHTML=P;try{window.__bookReady=true;}catch(x){}return;}
   var J=[],h='<a class="top" href="app.html">'+RING+'나이테 스터디</a>';
   h+='<div class="head"><section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><div class="mon">'+(PR?'나이테 스터디 · ':'')+e(mon)+' · '+e(th.ko||'')+'</div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
