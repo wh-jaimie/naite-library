@@ -7,51 +7,76 @@
 <title>책 스터디 자료 · 나이테</title>
 <link rel="icon" href="../favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<!-- 책 한 권 스터디 자료(2026-12-03 운영자): 이번 달 자료 6가지(책 소개·단어·줄거리·읽어주기 방법·영상·놀이·영어표현)를 책 한 권 기준으로 한 페이지에.
-     주소: book.html?k=<책 키>(&from=qr). 책에 QR로 붙여 쓰고, 같은 화면을 인쇄하면 PDF. 데이터는 앱과 같은 list_published + get_study_member.
-     영어표현·놀이 활동은 줄 안의 [책 별명]으로 그 책 것만 고름(ALIAS). -->
+<!-- 책 한 권 스터디 자료(2026-12-03 운영자 + UX 시안): 책에 붙인 QR → app.html?study=<책키>&from=qr → 앱 위에 덮이는 화면에서 이 페이지(embed=record)를 엶.
+     순서: 책 머리 → 읽어주기 영상(바로 재생 화면) → 바로가기 → 이렇게 읽어 주세요(tip) → 단어 → 영어표현 → 놀이 → 줄거리. 맨 아래 고정 [오늘 이 책 읽었어요]·[이번 달 다른 책].
+     영어표현·놀이 활동은 줄 안 [책 별명]으로 그 책 것만(ALIAS). 인쇄(PDF, ?print=1)는 A4 한 장 2단 + QR(book_qr.py가 넣음). -->
 <style>
-:root{--paper:#EFF1EA;--surface:#FCFCF8;--surface-2:#F4F6EF;--ink:#23291F;--ink-soft:#545C4B;--muted:#8A917E;--line:#DDE1D4;--pine:#245648;--pine-soft:#E4EEE7;--clay:#B87343;--clay-soft:#F3E7DA;--clay-ink:#7A4520;--serif:"Gowun Batang",Georgia,serif;--shadow:0 1px 2px rgba(35,41,31,.05),0 8px 22px rgba(35,41,31,.08)}
+:root{--paper:#EFF1EA;--surface:#FCFCF8;--ink:#23291F;--ink-soft:#545C4B;--muted:#8A917E;--line:#DDE1D4;--pine:#245648;--pine-soft:#E4EEE7;--clay:#B87343;--clay-soft:#F3E7DA;--clay-ink:#7A4520;--serif:"Gowun Batang",Georgia,serif;--shadow:0 1px 2px rgba(35,41,31,.05),0 8px 22px rgba(35,41,31,.08)}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:8px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-.wrap{max-width:640px;margin:0 auto;padding:16px 16px 32px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:6px;color:var(--pine);font-weight:800;font-size:14px;text-decoration:none}
-.brand svg{width:22px;height:22px}
-.mon{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
-.hero{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
-.hero .cv{flex:none;width:96px;aspect-ratio:3/4;border-radius:3px 8px 8px 3px;overflow:hidden;background:var(--pine-soft);box-shadow:0 1px 2px rgba(35,41,31,.1),0 4px 10px rgba(35,41,31,.16)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 96px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:12px;color:var(--pine);font-weight:800;font-size:14px;text-decoration:none}
+.top svg{width:22px;height:22px}
+.emb .top{display:none}
+.hero{display:flex;gap:16px;align-items:flex-start}
+.hero .cv{flex:none;width:104px;aspect-ratio:3/4;border-radius:3px 8px 8px 3px;overflow:hidden;background:var(--pine-soft);box-shadow:0 1px 2px rgba(35,41,31,.1),0 4px 10px rgba(35,41,31,.16)}
 .hero .cv img{width:100%;height:100%;object-fit:cover;display:block}
-.hero h1{font-family:var(--serif);font-size:20px;line-height:1.35;margin:0}
-.hero .au{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
-.ty{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px}
+.mon{font-size:12.5px;color:var(--ink-soft)}
+.hero h1{font-family:var(--serif);font-size:20px;line-height:1.3;margin:2px 0 0}
+.au{font-size:12.5px;color:var(--ink-soft)}
+.tags{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--ink-soft)}
+.ty{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px}
 .t1{background:#C4532C}.t2{background:#7D4FA3}.t3{background:#2F6FA8}.t4{background:#B27D06}.t5{background:#2E7D4F}
-.hero p{margin:8px 0 0;font-size:14px;color:var(--ink)}
-.sec{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);break-inside:avoid}
-.sec h2{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:17px;font-weight:800;color:var(--pine)}
-.sec .note{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
-.plot{margin:0 0 12px;font-size:14px}
-.words{list-style:none;margin:0;padding:0}
-.words li{display:flex;flex-direction:column;border-bottom:1px dashed var(--line);padding:4px 0}
-.words .en{font-weight:700;font-size:14px}.words .ko{font-size:12.5px;color:var(--ink-soft)}
-ul.dot{margin:0;padding-left:18px}ul.dot li{margin:4px 0}
-.tip{margin:10px 0 0;background:var(--clay-soft);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--clay-ink)}
-.tip b{display:block;font-size:12.5px;margin-bottom:2px}
-.vid{display:block;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000}
-.vid img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
-.vid span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:40px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.vurl{display:none;font-size:11px;color:var(--muted);word-break:break-all;margin-top:4px}
-.ex{border-bottom:1px dashed var(--line);padding:8px 0}.ex:last-child{border-bottom:0}
-.ex .en{font-weight:700;font-size:15.5px;font-family:var(--serif)}.ex .ko{font-size:14px;color:var(--ink-soft)}.ex .use{font-size:12.5px;color:var(--clay-ink);margin-top:2px}
-.act{border-bottom:1px dashed var(--line);padding:8px 0}.act:last-child{border-bottom:0}
-.act .items{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.act .items a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--clay-ink);background:var(--clay-soft);border-radius:999px;padding:4px 10px 4px 4px;text-decoration:none;min-height:32px}
-.act .items img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff}
-.go{display:block;margin-top:16px;text-align:center;background:var(--pine);color:#fff;font-weight:800;font-size:15.5px;border-radius:999px;padding:12px;text-decoration:none}
+.why{margin:6px 0 0;font-size:14px}
+.vid{margin-top:16px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:var(--shadow)}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.yt{display:block;margin-top:6px;text-align:right;font-size:12.5px;font-weight:700;color:var(--pine);text-decoration:none}
+.pr .yt{display:none}
+.jump{display:flex;gap:6px;margin:12px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 14px;min-height:34px;display:inline-flex;align-items:center;text-decoration:none}
+.sec{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.sec h2{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15.5px;font-weight:800;color:var(--ink)}
+.sec p{margin:0 0 6px}.sec p:last-child{margin-bottom:0}
+.w{border-bottom:1px dashed var(--line);padding:6px 0}.w:last-child{border-bottom:0}
+.w b{font-family:var(--serif);font-size:15.5px;margin-right:8px}.w .ex{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
+.x{border-bottom:1px dashed var(--line);padding:10px 0}.x:first-of-type{padding-top:0}.x:last-child{border-bottom:0;padding-bottom:0}
+.x .en{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.4}.x .ko{font-size:14px;color:var(--ink-soft);margin-top:2px}
+.x .use{margin-top:6px;background:var(--clay-soft);color:var(--clay-ink);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.act{border-bottom:1px dashed var(--line);padding:10px 0}.act:first-of-type{padding-top:0}.act:last-child{border-bottom:0;padding-bottom:0}
+.prod{display:flex;align-items:center;gap:10px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-decoration:none;color:var(--ink);min-height:44px}
+.prod img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#fff;flex:none}
+.prod span{flex:1;font-size:14px;font-weight:700;line-height:1.35}.prod small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.prod i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--clay-ink)}
+details.sec summary{cursor:pointer;list-style:none}details.sec summary::-webkit-details-marker{display:none}
+details.sec summary h2{margin:0}details.sec summary h2::before{content:"▸";font-size:12.5px;color:var(--muted)}details.sec[open] summary h2::before{content:"▾"}
+details.sec[open] summary{margin-bottom:8px}
 .disc{margin:12px 0 0;font-size:11px;color:var(--muted);text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(239,241,234,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.bar button,.bar a{font:inherit;font-weight:800;border-radius:999px;min-height:44px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.bar .rd{flex:1.4;border:0;background:var(--clay);color:#fff;font-size:15.5px}
+.bar .ot{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--pine);font-size:14px}
+.bar .rd.done{background:var(--pine)}
 .msg{padding:40px 0;text-align:center;color:var(--ink-soft)}
-/* 인쇄(PDF): 그림자·버튼 빼고, 영상은 주소로 */
-@media print{body{background:#fff}.sec,.hero{box-shadow:none}.sec{break-inside:auto}.sec h2{break-after:avoid}.words li,.ex,.act,.tip{break-inside:avoid}.words{columns:2;column-gap:20px}.go,.act .items img{display:none}.vid{display:none}.vurl{display:block}.wrap{padding:0}@page{size:A4;margin:14mm}}
+/* PDF(?print=1): A4 한 장, 2단, 영상·버튼 대신 QR */
+.qrs,.pnote,.foot{display:none}
+.pr body{background:#fff}
+.pr .wrap{max-width:none;padding:0}
+.pr .top,.pr .vid,.pr .jump,.pr .bar,.pr .prod,.pr .disc{display:none}
+.pr .head{display:flex;gap:16px;align-items:flex-start;border-bottom:2px solid var(--pine);padding-bottom:10px}
+.pr .hero{flex:1}
+.pr .qrs{display:flex;gap:10px}.pr .qrs figure{margin:0;text-align:center;font-size:10px;font-weight:700;color:var(--pine)}.pr .qrs img{width:74px;height:74px;display:block}
+.pr .cols{columns:2;column-gap:12px;margin-top:4px}
+.pr .sec{break-inside:avoid;box-shadow:none;padding:10px 12px;margin:10px 0 0;font-size:12px;line-height:1.55}
+.pr .sec h2{font-size:13.5px;margin-bottom:4px}
+.pr .w b,.pr .x .en{font-size:13px}.pr .x .ko{font-size:12px}.pr .x .use{font-size:11px;padding:5px 8px}
+.pr details.sec summary h2::before{content:none}
+.pr #words{break-inside:auto}.pr .w{padding:2px 0;break-inside:avoid;font-size:11.5px}.pr .w b{font-size:12px;margin-right:5px}.pr .w .ex{display:inline;margin-left:5px;font-size:10.5px}
+.pr .pnote{display:block;font-size:11px;color:var(--muted)}
+.pr .foot{display:block;margin-top:10px;font-size:10px;color:var(--muted);text-align:center}
+@media print{@page{size:A4;margin:10mm}}
 </style>
 </head>
 <body>
@@ -59,49 +84,66 @@ ul.dot{margin:0;padding-left:18px}ul.dot li{margin:4px 0}
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
-var q=new URLSearchParams(location.search),KEY=(q.get('k')||'').toLowerCase(),FROM=q.get('from')||'';
-// 영어표현·놀이 활동 줄의 [책 별명] → 책 제목(앞부분). 새 달 책을 넣을 때 여기에 별명 추가
-var ALIAS={'산타':'Dear Santa','트리':'Pick a Pine Tree','수지':'Suzy Goose','올리비아':'Olivia Helps','핍과 포지':'Pip and Posy','블루':"Little Blue Truck",
-  '검피':"Mr Gumpy",'공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon"};
-var COMMON_HOW=['하루 1~2권, 같은 책을 여러 번 반복해도 좋아요. 반복이 아이에겐 최고의 학습이에요.',
-  '뜻을 일일이 한국어로 통역하지 마세요. 그림을 가리키며 영어 단어만 반복해도 충분해요.',
-  "아이가 지루해하면 바로 덮어도 괜찮아요. '즐거운 기억'이 다음 책으로 이어집니다."];
+var q=new URLSearchParams(location.search),KEY=(q.get('k')||'').toLowerCase(),FROM=q.get('from')||'',EMB=!!q.get('embed'),PR=q.get('print')==='1';
+if(EMB)document.documentElement.classList.add('emb');if(PR)document.documentElement.classList.add('pr');
+// 영어표현·놀이 활동 줄의 [책 별명] → 책 제목 앞부분. 새 달 책을 넣을 때 여기에 별명 추가
+var ALIAS={'산타':'Dear Santa','트리':'Pick a Pine Tree','수지':'Suzy Goose','올리비아':'Olivia Helps','핍과 포지':'Pip and Posy','블루':'Little Blue Truck',
+  '검피':'Mr Gumpy','공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon"};
+var LV={1:'🌱 글밥 적음',2:'🌿 글밥 보통',3:'🌳 글밥 많음'};
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}
 function lines(t){return String(t||'').split(/\n/).map(function(l){return l.trim();}).filter(Boolean);}
 function ytid(u){var m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:'';}
+function level(b){var w=b.word_count!=null&&b.word_count!==''?Number(b.word_count):null;if(w!=null)return w<250?1:(w<450?2:3);if(b.ar==null||b.ar==='')return 0;var a=Number(b.ar);return a<2?1:(a<3?2:3);}
 function rpc(fn,b){return fetch(U+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.ok?r.json():Promise.reject(r.status);});}
-function ev(type,meta){try{if(localStorage.getItem('naite_notrack')==='1')return;var sid=localStorage.getItem('joy_sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('joy_sid',sid);}
+function ev(type,meta){if(PR)return;try{if(localStorage.getItem('naite_notrack')==='1')return;var sid=localStorage.getItem('joy_sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('joy_sid',sid);}
+  meta=meta||{};meta.page='study_page';meta.key=KEY;meta.from=FROM||(EMB?'app':'web');
   fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:sid,path:location.pathname,meta:meta})}).catch(function(){});}catch(x){}}
-// 줄 안의 [별명]이 이 책이면 true. 별명이 없는 줄은 false(그 책 것인지 모름)
 function mine(l,title){var m=l.match(/\[([^\]]+)\]/);if(!m)return false;var t=ALIAS[m[1].trim()];return !!t&&String(title).toLowerCase().indexOf(t.toLowerCase())===0;}
-function words(t){return lines(t).map(function(l){var m=l.replace(/^[•·\-*]\s+/,'').split(/\s*[|–]\s*|\s+-\s+/);return {en:(m[0]||'').trim(),ko:m.slice(1).join(' - ').trim()};}).filter(function(w){return w.en;});}
+function words(t){return lines(t).map(function(l){var m=l.replace(/^[•·\-*]\s+/,'').split(/\s*[|–]\s*|\s+-\s+/);var ko=m.slice(1).join(' - ').trim(),ex='';var i=ko.indexOf(' · ');if(i>0){ex=ko.slice(i+3);ko=ko.slice(0,i);}return {en:(m[0]||'').trim(),ko:ko,ex:ex.replace(/^책에서는\s*/,'')};}).filter(function(w){return w.en;});}
 function expr(l){var p=l.split(' · '),a=p[0],use=p.slice(1).join(' · ').replace(/\[[^\]]+\]\s*/,'');var m=a.split(/\s+-\s+/);return {en:m[0]||'',ko:m.slice(1).join(' - '),use:use};}
-function act(l){var p=l.split(/\s*\|\s*/),t=p[0].replace(/^\[[^\]]+\]\s*/,''),items=[],i=1,isU=function(x){return /^https?:\/\//.test(x||'');};
-  while(i+1<p.length){if(!isU(p[i+1])){i++;continue;}var it={name:p[i]||'관련 상품',url:p[i+1],img:''};i+=2;if(isU(p[i])){it.img=p[i];i++;}items.push(it);}return {text:t,items:items};}
+function act(l){var p=l.split(/\s*\|\s*/),t=p[0].replace(/^\s*\[[^\]]+\]\s*/,''),items=[],i=1,isU=function(x){return /^https?:\/\//.test(x||'');};
+  while(i+1<p.length){if(!isU(p[i+1])){i++;continue;}var it={name:p[i]||'준비물',url:p[i+1],img:''};i+=2;if(isU(p[i])){it.img=p[i];i++;}items.push(it);}return {text:t,items:items};}
+function paras(t){return String(t||'').split(/(?<=[.!?)])\s+(?=[가-힣『"(])/).map(function(s){return s.trim();}).filter(Boolean);}
 var RING='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#245648" stroke-width="3"/><circle cx="24" cy="24" r="13" stroke="#245648" stroke-width="3" opacity=".7"/><circle cx="24" cy="24" r="6" stroke="#245648" stroke-width="3" opacity=".5"/></svg>';
+var B=null,TH=null;
 function paint(th,c,b){
-  var mon=(c.month_label||'').split('·')[0].trim();
+  B=b;TH=th;
+  var mon=((c.month_label||'').match(/(\d{1,2})월/)||[])[0]||'',lv=level(b),id=ytid(b.read_aloud);
   var ws=words(b.words),ex=lines(c.expressions).filter(function(l){return mine(l,b.title);}).map(expr),ac=lines(c.activities).filter(function(l){return mine(l,b.title);}).map(act);
-  var how=COMMON_HOW.concat(lines(c.read_method).map(function(t){return t.replace(/^[•·\-*]\s*/,'');}).filter(function(t){return COMMON_HOW.indexOf(t)<0;}));
-  var id=ytid(b.read_aloud),h='';
   document.title=b.title+' 스터디 자료 · 나이테';
-  h+='<div class="top"><a class="brand" href="app.html">'+RING+'나이테 스터디</a><span class="mon">'+e(mon)+' '+e(th.emoji||'')+' '+e(th.ko||'')+'</span></div>';
-  h+='<section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
-    (b.tier_label?'<span class="ty t'+(b.tier||1)+'">'+e(b.tier_label)+'</span>':'')+(b.reason?'<p>'+e(b.reason)+'</p>':'')+'</div></section>';
-  if(b.plot||ws.length)h+='<section class="sec"><h2>📖 단어·줄거리</h2>'+(b.plot?'<p class="plot">'+e(b.plot)+'</p>':'')+
-    (ws.length?'<p class="note">읽어 주기 전에 엄마가 한 번 훑어보세요.</p><ul class="words">'+ws.map(function(w){return '<li><span class="en">'+e(w.en)+'</span>'+(w.ko?'<span class="ko">'+e(w.ko)+'</span>':'')+'</li>';}).join('')+'</ul>':'')+'</section>';
-  h+='<section class="sec"><h2>🗣️ 읽어주기 방법</h2><ul class="dot">'+how.map(function(t){return '<li>'+e(t)+'</li>';}).join('')+'</ul>'+(b.tip?'<div class="tip"><b>이 책은 이렇게</b>'+e(b.tip)+'</div>':'')+'</section>';
-  if(id)h+='<section class="sec"><h2>🎬 읽어주기 영상</h2><a class="vid" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video"><img src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg" alt=""><span>▶</span></a><div class="vurl">'+e(b.read_aloud)+'</div></section>';
-  if(ac.length)h+='<section class="sec"><h2>🧩 놀이 활동</h2>'+ac.map(function(a){return '<div class="act">'+e(a.text)+(a.items.length?'<div class="items">'+a.items.map(function(it){return '<a href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+e(it.name)+'</a>';}).join('')+'</div>':'')+'</div>';}).join('')+'</section>';
-  if(ex.length)h+='<section class="sec"><h2>💬 영어표현</h2>'+ex.map(function(x){return '<div class="ex"><div class="en">'+e(x.en)+'</div>'+(x.ko?'<div class="ko">'+e(x.ko)+'</div>':'')+(x.use?'<div class="use">'+e(x.use)+'</div>':'')+'</div>';}).join('')+'</section>';
-  h+='<a class="go" href="app.html" data-ev="app">나이테 앱에서 읽기 기록하기</a>';
-  if(ac.some(function(a){return a.items.length;}))h+='<p class="disc">※ 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
+  var J=[],h='<a class="top" href="app.html">'+RING+'나이테 스터디</a>';
+  h+='<div class="head"><section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><div class="mon">'+(PR?'나이테 스터디 · ':'')+e(mon)+' · '+e(th.ko||'')+'</div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
+    '<div class="tags">'+(b.tier_label?'<span class="ty t'+(b.tier||1)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+'</div></section>'+
+    '<div class="qrs" id="qrs"></div></div>';
+  if(id&&!PR)h+='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" title="'+e(b.title)+' 읽어주기 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="yt" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video_yt">영상이 안 나오면 유튜브에서 보기 ›</a>';
+  var S='';
+  if(b.tip){J.push(['tip','팁']);S+='<section class="sec" id="tip"><h2>📖 이렇게 읽어 주세요</h2>'+paras(b.tip).map(function(p){return '<p>'+e(p)+'</p>';}).join('')+'</section>';}
+  if(ws.length){J.push(['words','단어']);S+='<section class="sec" id="words"><h2>🔤 엄마가 알아 두면 좋은 단어</h2>'+ws.map(function(w){return '<div class="w"><b>'+e(w.en)+'</b>'+e(w.ko)+(w.ex?'<span class="ex">'+e(w.ex)+'</span>':'')+'</div>';}).join('')+'</section>';}
+  if(ex.length){J.push(['expr','영어표현']);S+='<section class="sec" id="expr"><h2>💬 책 속 문장, 이렇게 써 보세요</h2>'+ex.map(function(x){return '<div class="x"><div class="en">'+e(x.en)+'</div>'+(x.ko?'<div class="ko">'+e(x.ko)+'</div>':'')+(x.use?'<div class="use">💡 '+e(x.use)+'</div>':'')+'</div>';}).join('')+'</section>';}
+  if(ac.length){J.push(['play','놀이']);S+='<section class="sec" id="play"><h2>🧸 책 읽고 놀아 보기</h2>'+ac.map(function(a){return '<div class="act">'+e(a.text)+
+    a.items.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span>'+e(it.name)+'<small>쿠팡 준비물</small></span><i>보기 ›</i></a>';}).join('')+
+    (a.items.length?'<span class="pnote">준비물: '+a.items.map(function(it){return e(it.name);}).join(', ')+' (앱에서 링크)</span>':'')+'</div>';}).join('')+'</section>';}
+  if(b.plot){J.push(['plot','줄거리']);S+='<details class="sec" id="plot"'+(PR?' open':'')+'><summary><h2>📚 줄거리</h2></summary><p>'+e(b.plot)+'</p></details>';}
+  if(J.length)h+='<nav class="jump">'+J.map(function(j){return '<a href="#'+j[0]+'" data-ev="jump_'+j[0]+'">'+j[1]+'</a>';}).join('')+'</nav>';
+  h+='<div class="cols">'+S+'</div>';
+  if(ac.some(function(a){return a.items.length;}))h+='<p class="disc">※ 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
+  h+='<p class="foot">🌳 나이테 영어책육아 메이트 · @naite_library · 무단 전재·배포 금지, 공유할 때는 출처(나이테)를 밝혀 주세요.</p>';
+  h+='<div class="bar"><div class="in"><button type="button" class="rd" id="rd" data-ev="read">✏️ 오늘 이 책 읽었어요</button><a class="ot" href="app.html" id="ot" data-ev="other">이번 달 다른 책 ›</a></div></div>';
   document.getElementById('app').innerHTML=h;
-  ev('book_study_open',{k:KEY,title:b.title,theme:th.key,from:FROM});
+  ev('study_page_open',{title:b.title,theme:th.key});
+  try{window.__bookReady=true;}catch(x){}
 }
-document.addEventListener('click',function(x){var a=x.target.closest('[data-ev]');if(a)ev('book_study_click',{k:KEY,what:a.dataset.ev,from:FROM});});
-function fail(m){document.getElementById('app').innerHTML='<p class="msg">'+e(m)+'</p><a class="go" href="app.html">나이테 앱 열기</a>';}
+// 기록: 앱 안(덮인 화면)이면 앱의 기록 함수로 바로, 아니면 앱으로 이 책 주소를 넘김
+function app(){try{return EMB&&parent!==window&&parent.NaiteReading?parent:null;}catch(x){return null;}}
+document.addEventListener('click',function(x){var a=x.target.closest('[data-ev]');if(!a)return;var w=a.dataset.ev;
+  if(w==='read'){var p=app();
+    if(p&&B&&p.NaiteReading.readBook){var r=p.NaiteReading.readBook({id:B.id,title:B.title,cover:B.cover,tier_label:B.tier_label,tier:B.tier,theme:TH&&TH.key});
+      if(r){a.classList.add('done');a.textContent='✓ 오늘 기록했어요';}}
+    else location.href='app.html?study='+encodeURIComponent(KEY)+'&from='+encodeURIComponent(FROM||'web');}
+  if(w==='other'){var p2=app();if(p2&&p2.NaiteReading.closeStudy){x.preventDefault();p2.NaiteReading.closeStudy();}}
+  ev('study_page_click',{what:w});});
+function fail(m){document.getElementById('app').innerHTML='<p class="msg">'+e(m)+'</p>';}
 if(!KEY)return fail('책을 찾지 못했습니다.');
 rpc('list_published').then(function(ths){ths=(ths||[]).slice().reverse();var i=0;
   (function next(){if(i>=ths.length)return fail('이 책의 스터디 자료가 아직 없습니다.');var th=ths[i++];
