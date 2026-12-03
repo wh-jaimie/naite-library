@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EFF1EA">
-<title>나이테 스터디 자료 PDF</title>
-<meta name="description" content="나이테 한 달 스터디 책 자료 PDF">
+<title>그림책 읽어주기 자료 PDF · 나이테</title>
+<meta name="description" content="영어 그림책 읽어주기 자료와 영어표현 PDF">
 <link rel="icon" href="favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
-<!-- 한 달 스터디 자료 PDF 받기(2026-12-03 운영자: 인스타 DM 링크는 PDF 다운로드만). 주소: study-pdf.html?m=<theme_key>&from=insta
+<!-- 그림책 읽어주기 자료 PDF 받기(2026-12-03 운영자: 인스타 DM 링크는 PDF 다운로드만. 팔로워용 배포 자료라 '스터디' 말 안 씀). 주소: study-pdf.html?m=<theme_key>&from=insta
      m이 없으면 맨 위(최신) 달. 새 달은 PDFS 맨 위에 한 줄 추가 + docs/pdf/에 파일(로컬 C:\Users\user1\.naite\book_qr.py로 만듦). -->
 <style>
 :root{--paper:#EFF1EA;--surface:#FCFCF8;--ink:#23291F;--ink-soft:#545C4B;--muted:#8A917E;--line:#DDE1D4;--pine:#245648;--clay:#B87343}
@@ -26,9 +26,9 @@ p{margin:0;color:var(--ink-soft)}
 <body>
 <main class="card" id="c">
   <svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#245648" stroke-width="3"/><circle cx="24" cy="24" r="13" stroke="#245648" stroke-width="3" opacity=".7"/><circle cx="24" cy="24" r="6" stroke="#245648" stroke-width="3" opacity=".5"/><circle cx="24" cy="4.5" r="2.6" fill="#B87343"/></svg>
-  <h1 id="t">나이테 스터디 자료</h1>
+  <h1 id="t">그림책 읽어주기 자료</h1>
   <p id="s"></p>
-  <a class="go" id="go" href="#" download>스터디 자료 PDF 받기</a>
+  <a class="go" id="go" href="#" download>PDF 받기</a>
   <p class="hint">인스타에서 안 받아지면 오른쪽 위 ⋯ → 외부 브라우저로 열기를 눌러 주세요.</p>
   <p class="foot">🌳 나이테 영어책육아 메이트 · 무단 전재·배포 금지</p>
 </main>
@@ -39,10 +39,10 @@ var PDFS=[
 ];
 var q=new URLSearchParams(location.search),M=q.get('m')||'',FROM=q.get('from')||'';
 var P=PDFS.filter(function(x){return x.m===M;})[0]||PDFS[0];
-document.getElementById('t').textContent=P.t+' 스터디 자료';
+document.getElementById('t').innerHTML=P.t+' 그림책<br>읽어주기 자료 · 영어표현';
 document.getElementById('s').textContent='책 '+P.n+'권 읽어주기 팁·단어·영어표현·놀이를 한 파일에 담았습니다.';
-var go=document.getElementById('go');go.href=P.f;go.setAttribute('download',P.f.split('/').pop());go.textContent=P.t.split(' ')[0]+' 스터디 자료 PDF 받기';
-document.title=P.t+' 스터디 자료 PDF · 나이테';
+var go=document.getElementById('go');go.href=P.f;go.setAttribute('download',P.f.split('/').pop());go.textContent='📄 PDF 받기';
+document.title=P.t+' 그림책 읽어주기 자료 · 나이테';
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
 function ev(type){try{if(localStorage.getItem('naite_notrack')==='1')return;var sid=localStorage.getItem('joy_sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('joy_sid',sid);}
   fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:sid,path:location.pathname,meta:{m:P.m,from:FROM,page:'study_pdf'}})}).catch(function(){});}catch(x){}}
