@@ -2230,6 +2230,10 @@
       loadCat().then(function(){bpFill(el,title,from,o);},function(){bpFill(el,title,from,o);});return true;}};
 
   window.NaiteReading={
+    // 책 한 권 스터디 자료(book.html, QR) '오늘 이 책 읽었어요' — 이번 달 자료 '읽었어요'와 같은 기록(2026-12-03)
+    readBook:function(b){if(!S||!S.member||!b||!+b.id)return null;var id=+b.id;
+      if(!S.byId[id]){S.byId[id]={id:id,title:b.title,cover:b.cover,type:b.tier_label||'',tier:b.tier,k:b.theme||S.home.key};try{localStorage.setItem(META_KEY,JSON.stringify(S.byId));}catch(e){}}
+      var n=S.rows.length;record(id,'card');return S.rows.length>n?S.rows[S.rows.length-1]:null;},
     getCode:getCode,setCode:setCode,openBackup:function(m){if(S)openBackup(m);},
     repaint:function(){if(S)paint();},openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
     mount:function(o){
