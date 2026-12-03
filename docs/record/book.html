@@ -100,6 +100,8 @@ function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'
 function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}
 function lines(t){return String(t||'').split(/\n/).map(function(l){return l.trim();}).filter(Boolean);}
 function ytid(u){var m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:'';}
+// 유형 색: tier 1~5가 아니면(6번째 책 등) 이름으로(app.html tyCls와 같음)
+function tyc(b){var t=+b.tier;if(t>=1&&t<=5)return t;var l=String(b.tier_label||'');return /조작/.test(l)?1:/라임|운율/.test(l)?2:/반복|패턴/.test(l)?3:/유머|반전/.test(l)?4:5;}
 function level(b){var w=b.word_count!=null&&b.word_count!==''?Number(b.word_count):null;if(w!=null)return w<250?1:(w<450?2:3);if(b.ar==null||b.ar==='')return 0;var a=Number(b.ar);return a<2?1:(a<3?2:3);}
 function rpc(fn,b){return fetch(U+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.ok?r.json():Promise.reject(r.status);});}
 function ev(type,meta){if(PR)return;try{if(localStorage.getItem('naite_notrack')==='1')return;var sid=localStorage.getItem('joy_sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('joy_sid',sid);}
@@ -121,7 +123,7 @@ function paint(th,c,b){
   if(PR){var LVP={1:'🌱 글밥 적음',2:'🌿 글밥 보통',3:'🌳 글밥 많음'},half=Math.ceil(ws.length/2);
     function wt(list){return '<table>'+list.map(function(w){return '<tr><td class="we">'+e(w.en)+'</td><td>'+e(w.ko)+(w.ex?'<span class="ws">'+e(w.ex)+'</span>':'')+'</td></tr>';}).join('')+'</table>';}
     var P='<section class="pg"><header>'+(b.cover?'<img class="pc" src="'+e(b.cover)+'" alt="">':'')+'<div class="hm"><p class="pmon">나이테 스터디 · '+e(mon)+' '+e(th.ko||'')+'</p><h1>'+e(b.title)+'</h1><p class="pau">'+e(b.author||'')+'</p>'+
-      '<p class="ptags">'+(b.tier_label?'<span class="ty t'+(b.tier||1)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LVP[lv]+'</span>':'')+'</p></div><div class="qrs" id="qrs"></div></header>'+
+      '<p class="ptags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LVP[lv]+'</span>':'')+'</p></div><div class="qrs" id="qrs"></div></header>'+
       (b.reason?'<p class="pwhy">'+e(b.reason)+'</p>':'')+
       (b.tip?'<div class="box"><h2>📖 이렇게 읽어 주세요</h2><p>'+e(b.tip)+'</p></div>':'')+
       (ex.length?'<div class="box"><h2>💬 책 속 문장, 이렇게 써 보세요</h2>'+ex.map(function(x){return '<div class="x"><div class="en">'+e(x.en)+'</div>'+(x.ko?'<div class="ko">'+e(x.ko)+'</div>':'')+(x.use?'<div class="use">💡 '+e(x.use)+'</div>':'')+'</div>';}).join('')+'</div>':'')+
@@ -134,7 +136,7 @@ function paint(th,c,b){
     document.getElementById('app').innerHTML=P;try{window.__bookReady=true;}catch(x){}return;}
   var J=[],h='<a class="top" href="app.html">'+RING+'나이테 스터디</a>';
   h+='<div class="head"><section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><div class="mon">'+(PR?'나이테 스터디 · ':'')+e(mon)+' · '+e(th.ko||'')+'</div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
-    '<div class="tags">'+(b.tier_label?'<span class="ty t'+(b.tier||1)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+'</div></section>'+
+    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
   if(id&&!PR)h+='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" title="'+e(b.title)+' 읽어주기 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="yt" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video_yt">영상이 안 나오면 유튜브에서 보기 ›</a>';
   var S='';
