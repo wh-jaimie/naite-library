@@ -71,7 +71,7 @@
 | book_related_open | 책 화면 아래 '같은 시리즈 · ○○' / '○○의 다른 책' 표지 누름(2026-12-01) → 같은 칸에 그 책 화면. 구매는 그 다음 buy_click(from=book_page, via=처음 연 곳) | key, title, to, kind(series/author), from |
 | book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
 | book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로 / next_preview = 다음 달 미리 보기 표지 아래, 2026-12-01부터) |
-| study_pdf_open / study_pdf_download | 📄 한 달 스터디 자료 PDF 받기 페이지(study-pdf.html?m=theme&from=insta, 2026-12-03~, 인스타 DM 링크) 열기 / [PDF 받기] 누름 | m, from, page='study_pdf' |
+| study_pdf_open / study_pdf_download | 📄 한 달 스터디 자료 PDF 받기 페이지(study-pdf.html?m=theme&from=insta, 2026-12-03~, 인스타 DM 링크) 열기 / 책별 [PDF 받기] 누름(key=책 키) | m, from, key, page='study_pdf' |
 | study_page_open / study_page_click | 📘 책 한 권 스터디 자료(2026-12-03~). 책에 붙인 QR → app.html?study=책키&from=qr → 앱 위 덮인 화면(record/book.html). meta.page='study_page', key, from(qr·app·web). 클릭 what: read(오늘 이 책 읽었어요 — 기록은 이번 달 자료 '읽었어요'와 같은 길) · other(이번 달 다른 책) · buy(놀이 준비물 쿠팡) · video_yt(유튜브에서 보기) · jump_tip/words/expr/play/plot(바로가기) | key, title, theme, from, what, page |
 | pick_more / pick_age / pick_type | 나이테 Pick 발견형 화면(pick.html, 앱 안 2026-12-02~): 줄 '더 보기 ›' / 맨 위 나이 버튼(naite_age) / 유형 색 버튼. 같은 화면의 표지 클릭은 buy_click(쿠팡 링크)·shop_search_click(검색), 세트 칸은 shop_set_open — 모두 meta.row(best·recent·age·type·shop·sets·gear)로 어느 줄에서 눌렀는지 | row, age, tier, title, set, page, src |
 | my_shelf_open | 📚 내 책장 열기·칸 바꾸기(2026-11-30, 12/2부터 아래 탭 '내 책장'(tab_view tab=books)을 열 때도 남음. 그 전엔 읽기 인증 안 위 탭) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1) |
