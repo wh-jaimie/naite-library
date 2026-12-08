@@ -62,6 +62,7 @@
 | groupbuy_apply_click | 공구 구매하기(상품 페이지로 이동, 11/24부터 · 그 전엔 공동구매 신청 구글 폼, 12월 자료부터): 이번 달 자료(month) · 다음 달 미리보기(next_preview) · 스터디 신청 창(join) · 첫 화면 맨 위 띠(next_top, 11/23~) · 인스타 shop 페이지(shop, 11/26~, meta.page=인스타 상품) · 이번 달 자료의 공구 책 표지·'공구 구매하기' 버튼(book, 12/2~, app.html GB_BOOKS에 있는 책만, 마감일(until) 다음 날부터는 다시 쿠팡 buy_click · 공구 중엔 buy_click으로 세지 않음), 11/21~ | from, theme (book이면 book_id, title, at=btn·cover)_key |
 | age_pick | 아이 나이 고르기 | age, from(popup·change·welcome) |
 | age_popup_open / age_popup_skip / age_change_open | 처음 한 번 뜨는 나이 창 / '나중에' / 표지 아래 '나이 바꾸기' (11/17부터) | |
+| survey_pop_open / _go / _today / _close | 노부영 공구 수요조사 팝업 뜸 / 참여 누름 / 오늘 안 보기 / 닫기 (12/8~12/10). 제출 수는 구글폼 응답으로 | id |
 | age_book_go | (옛) 나이별 '먼저 읽을 2권' 카드 누름 — 11/17 카드 없앰, **더 이상 안 남음**(KPI는 예전 기간용으로 같이 셈). 지금은 💛 먼저 읽기 표지 누름 = `book_click`·`buy_click`의 `pick:1` | age, title |
 | use120_pick | '집에 영어책이 얼마나 있나요?' 답 | |
 | review_open / review_save / review_delete | 💬 이번 달 책 후기 창 열기 / 올리기 / 지우기 (2026-11-17) | book_id, title, write(창을 연 버튼이 '후기 남기기'면 1) · n(반응 수), body(한 줄 있음 1), edit(고침 1) · quick(기록할 때 반응 칩으로 바로 올림 1), from(card=자료 탭 '읽었어요' 뒤 / sheet=기록창) |

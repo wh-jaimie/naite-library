@@ -218,6 +218,13 @@ html.rl-lock,html.rl-lock body{overflow:hidden}
 .rl-sheet .pri{width:100%;margin-top:14px;border:0;background:var(--tealD);color:#fff;font:inherit;font-weight:800;font-size:1rem;padding:13px;border-radius:12px;cursor:pointer}
 .rl-sheet .pri:disabled{opacity:.6}
 .rl-sheet .subtle{width:100%;margin-top:8px;border:0;background:none;color:var(--soft);font:inherit;font-weight:700;font-size:.86rem;padding:8px;cursor:pointer}
+.sv-pop .rl-sheet{padding-top:20px;padding-left:16px;padding-right:16px;border-radius:12px 12px 0 0}
+html .sv-pop .rl-sheet h3{font-size:17px;margin:0 0 8px}
+.sv-pop .sv-t{margin:0 0 4px;font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.sv-pop .sv-d{margin:0 0 16px;font-size:14px;font-weight:800;color:var(--pine)}
+.sv-pop .sv-go{display:block;text-align:center;text-decoration:none;background:var(--pine);color:#fff;border-radius:999px;padding:13px;font-size:15.5px;font-weight:800}
+.sv-pop .sv-sub{display:flex;justify-content:space-between;margin-top:8px}
+.sv-pop .sv-sub button{border:0;background:none;padding:0;min-height:36px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
 .rl-sheet a.pri{display:block;text-align:center;text-decoration:none}
 .rl-sheet .steps{margin:4px 0 6px;padding-left:22px;font-size:.92rem;line-height:1.8}
 .rl-sheet .steps b{color:var(--tealD)}
@@ -1597,7 +1604,7 @@ html .sd-classic .sh h2{font-size:16.5px}
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261208d"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261208f"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261119a"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1781,7 +1788,7 @@ html .sd-classic .sh h2{font-size:16.5px}
     if(!g)setTimeout(function(){askAgeOnce(books);},1200);
   }
   function askAgeOnce(books){
-    if(PREVIEW||getAge())return;
+    if(PREVIEW||getAge()||surveyDue())return; // 수요조사 팝업이 뜨는 접속에선 나이 창을 미룸
     try{if(localStorage.getItem('naite_age_ask'))return;}catch(e){return;}
     var v=document.getElementById('v-study');if(v&&v.hidden)return; // 이번 달 책 화면일 때만
     if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden]),.age-ask'))return; // 다른 창이 떠 있으면 다음에
@@ -2413,6 +2420,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     PNS=[];PNK='';window.NaitePanelDepth=0;pn.hidden=true;document.body.style.overflow='';
     var qs=location.search;if(STUDY.k){qs=qs.replace(/([?&])(study|from)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/\?&+/,'?').replace(/&&+/g,'&');STUDY.k='';}
     try{history.replaceState(history.state,'',location.pathname+qs);}catch(e){}}
+  /* 📚 노부영 공구 수요조사 팝업(2026-12-08 운영자, B안: 아래에서 올라오는 창). 12/10 밤 12시(한국)에 자동으로 안 뜸 → 지난 뒤 지워도 됨.
+     '참여하기'를 누른 폰엔 다시 안 띄움 · '오늘 하루 보지 않기'는 그날만 · '닫기'는 다음 접속에 다시. 위에 다른 화면이 있으면 닫힌 뒤에 */
+  var SV={id:'nobu1210',end:Date.parse('2026-12-11T00:00:00+09:00'),url:'https://docs.google.com/forms/d/e/1FAIpQLSf5Puha5fjTFVwGePX1ofriD-sTq3W2FUIq68Yv33eRMfOeNg/viewform'};
+  function svDay(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function surveyDue(){
+    if(PREVIEW||STUDY.k||curParam()||Date.now()>=SV.end||/[?&]chal=/.test(location.search))return false;
+    var v=lsGet('naite_sv_'+SV.id);return v!=='done'&&v!==svDay();
+  }
+  var svStarted=false;
+  function surveyPop(){
+    if(svStarted||!surveyDue())return;svStarted=true;
+    (function wait(){
+      if(Date.now()>=SV.end)return;
+      if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])')){setTimeout(wait,700);return;}
+      var ov=document.createElement('div');ov.className='rl-scrim sv-pop';
+      ov.innerHTML='<div class="rl-sheet" role="dialog" aria-modal="true" aria-label="노부영 공구 수요조사">'+
+        '<h3>📚 노부영 공구 수요조사</h3><p class="sv-t">이번엔 노부영 공구입니다.<br>노부영 주최라 인스타 공구와<br>같은 가격으로 나옵니다.</p>'+
+        '<p class="sv-d">12월 10일(목)까지 받습니다.</p>'+
+        '<a class="sv-go" href="'+SV.url+'" target="_blank" rel="noopener" data-svgo>수요조사 참여하기</a>'+
+        '<div class="sv-sub"><button type="button" data-svtoday>오늘 하루 보지 않기</button><button type="button" data-svx>닫기</button></div></div>';
+      document.body.appendChild(ov);document.documentElement.classList.add('rl-lock');
+      function close(){ov.remove();if(!document.querySelector('.rl-scrim:not([hidden])'))document.documentElement.classList.remove('rl-lock');}
+      ov.addEventListener('click',function(e){if(e.target===ov){close();logEvent('survey_pop_close',{id:SV.id});}});
+      ov.querySelector('[data-svx]').onclick=function(){close();logEvent('survey_pop_close',{id:SV.id});};
+      ov.querySelector('[data-svtoday]').onclick=function(){lsSet('naite_sv_'+SV.id,svDay());close();logEvent('survey_pop_today',{id:SV.id});};
+      ov.querySelector('[data-svgo]').onclick=function(){lsSet('naite_sv_'+SV.id,'done');logEvent('survey_pop_go',{id:SV.id});setTimeout(close,300);};
+      logEvent('survey_pop_open',{id:SV.id});
+    })();
+  }
   var panelsWired=false;
   function initPanels(){
     if(!panelsWired){panelsWired=true;
@@ -2426,6 +2462,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var fresh=!lsGet(WELCOME_KEY)&&!lsGet('naite_reads_v2');
     if(STUDY.k){openPanel('study');lsSet(WELCOME_KEY,'1');try{window.NaiteReading.closeStudy=closePanel;}catch(e){}}
     else if(h==='welcome'||(fresh&&h!=='news'&&!/[?&]chal=/.test(location.search)))openPanel('welcome'); // 챌린지 신청 링크(?chal=1)로 온 첫 방문은 신청 창이 먼저
+    surveyPop();
   }
 
   // 👀 다음 달 미리보기: 커리큘럼 다음 주제의 5권(공개 데이터 c120_data.json) + 그 달 블로그 글(themes.blog_url) + 미리 준비용 쿠팡 링크
