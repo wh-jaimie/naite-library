@@ -394,8 +394,13 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
           '<label style="display:inline-flex;gap:4px;align-items:center;margin-left:6px"><input type="checkbox" data-f="active"'+(c.active===false?'':' checked')+'> 앱에 보이기</label>'+
           '<button class="btn cor" data-chsave style="margin-left:auto">'+(isNew?'추가':'저장')+'</button></div>'+
         '<div class="status" data-chst style="font-size:.8rem;margin-top:4px"></div>'+(isNew?'':'<div data-chx style="margin-top:8px;border-top:1px dashed var(--line,#e3e3e3);padding-top:8px;font-size:.85rem">신청·파일 불러오는 중…</div>')+'</div>';}
+    // 끝난 회차는 한 줄로 접어 두고 눌러서 펼침(2026-12-08)
+    var now=new Date(),today=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+    function md(d){return +d.slice(5,7)+'/'+ +d.slice(8);}
+    function item(c){if(!(c.end_date<today))return row(c,false);
+      return '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:.85rem;color:var(--soft);padding:8px 0">지난 챌린지 · <b>'+esc(c.id)+'</b> '+esc(c.title||'')+' · '+md(c.start_date)+'~'+md(c.end_date)+'</summary>'+row(c,false)+'</details>';}
     box.className='';
-    box.innerHTML=(list.length?list.map(function(c){return row(c,false);}).join(''):'<p class="hint" style="margin:0">아직 챌린지가 없어요.</p>')+
+    box.innerHTML=(list.length?list.map(item).join(''):'<p class="hint" style="margin:0">아직 챌린지가 없어요.</p>')+
       '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;font-size:.88rem">＋ 새 챌린지 만들기</summary>'+row({},true)+
       '<div class="hint">id는 한 번 정하면 바꾸지 마세요(회원 폰에 저장된 워크북 사진이 id로 묶여요). 기간은 7일을 권장해요(최대 14일).</div></details>';
     box.querySelectorAll('[data-chsave]').forEach(function(b){b.onclick=async function(){
