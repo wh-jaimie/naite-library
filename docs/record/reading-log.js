@@ -1502,9 +1502,9 @@
   function loadChals(){
     if(!S||!S.client||!S.client.from)return;
     try{S.client.from('challenges').select('*').eq('active',true).then(function(r){if(!S||r.error||!r.data)return;
-      CHALS=r.data.map(function(c){return {id:c.id,title:c.title||'미니 챌린지',start:c.start_date,end:c.end_date,read:c.read_days||3,wb:c.wb_count||1,apply:/^https?:\/\//i.test(c.apply_url||'')?c.apply_url.trim():'',showFrom:shiftDay(c.start_date,-3),showTo:shiftDay(c.end_date,7)};})
+      CHALS=r.data.map(function(c){return {id:c.id,title:c.title||'미니 챌린지',start:c.start_date,end:c.end_date,read:c.read_days||3,wb:c.wb_count||1,showFrom:shiftDay(c.start_date,-3),showTo:shiftDay(c.end_date,7)};})
         .sort(function(a,b){return a.start<b.start?-1:1;});
-      if(curChal())paint();},function(){});}catch(e){}
+      var c0=curChal();if(c0){paint();loadChalSt(c0);}},function(){});}catch(e){}
   }
   function curChal(){var t=logicalToday();return CHALS.filter(function(c){return t>=c.showFrom&&t<=c.showTo;})[0]||null;}
   function chalDays(ch){var a=[],d=dateOf(ch.start),n=Math.max(1,Math.min(14,Math.round((dateOf(ch.end)-d)/864e5)+1));for(var i=0;i<n;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);a.push(x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()));}return a;}
@@ -1516,16 +1516,62 @@
     var rd=dd.filter(function(x){return x.read;}).length,wb=chalWb(ch).length;
     return {days:dd,read:rd,wb:wb,done:rd>=ch.read&&wb>=ch.wb};
   }
-  // 신청 버튼(관리자가 넣은 회차별 구글폼 링크가 있을 때만). 상태는 이 기기에만: ''(처음) · 'clicked'(눌렀음 → 신청했어요?) · 'done'(신청했어요)
-  function chalApplyState(ch){try{return localStorage.getItem('naite_chal_apply_'+ch.id)||'';}catch(e){return '';}}
-  function setChalApply(ch,v){try{localStorage.setItem('naite_chal_apply_'+ch.id,v);}catch(e){}}
-  function chalApplyHtml(ch,started){
-    if(!ch.apply)return '';var st=chalApplyState(ch),u=esc(ch.apply);
-    if(st==='done')return '<p class="ch-ap-min">✓ 신청했어요 · <a href="'+u+'" target="_blank" rel="noopener" data-chapply data-again="1">신청 링크 다시 보기</a></p>';
-    if(st==='clicked')return '<div class="ch-ap-ask"><span>신청하셨나요?</span><button type="button" data-chapdone>신청했어요 ✓</button><a href="'+u+'" target="_blank" rel="noopener" data-chapply data-again="1">신청 링크 다시 보기</a></div>';
-    return '<div class="ch-ap"><a class="ch-ap-btn" href="'+u+'" target="_blank" rel="noopener" data-chapply>📝 신청하고 워크지 받기</a>'+
-      '<p>신청하면 아이 워크지·엄마 영어 한 마디를 메일로 보내드려요. 완주샷을 보내 주시면 만들기 키트도 드려요 🎁'+(started?' 늦게 시작해도 괜찮아요.':'')+'</p>'+
-      '<button type="button" class="ch-ap-done" data-chapdone>이미 신청했어요 ✓</button></div>';
+  // 신청(2026-12-08): 구글폼 대신 앱 안에서 '준비한 스터디 책 수'를 받고, 신청하면 활동지 파일·완주하면 만들기 키트 파일을 받음
+  // 상태는 서버(challenge_state): 신청한 기록 ID에만 파일 주소를 알려 줌. 함수가 없으면(SQL 실행 전) 신청 칸을 숨김
+  var CHST={},CHFIN={};
+  function loadChalSt(ch){
+    if(!S||!S.client||!S.reader)return;
+    try{S.client.rpc('challenge_state',{p_id:ch.id,p_reader:S.reader}).then(function(r){if(!S)return;
+      CHST[ch.id]=(r.error||!r.data)?'na':r.data;paintShelf();chalAutoOpen(ch);},function(){});}catch(e){}
+  }
+  function chalAutoOpen(ch){ // 인스타·블로그 링크 app.html?tab=log&chal=1 → 신청 창 바로
+    if(S.chalAuto)return;var q='';try{q=new URLSearchParams(location.search).get('chal')||'';}catch(e){}
+    if(!q)return;S.chalAuto=1;var st=CHST[ch.id];if(!st||st==='na'||st.joined)return;setTimeout(function(){openJoinSheet('link');},500);
+  }
+  function chalFileLinks(L,kind){return '<div class="ch-files'+(kind==='kit'?' kit':'')+'">'+L.map(function(f,i){return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener" data-chfile="'+kind+'" data-i="'+i+'">'+(kind==='kit'?'🎁 ':'📄 ')+esc(f.label)+'</a>';}).join('')+'</div>';}
+  function chalApplyHtml(ch,started,I){
+    var st=CHST[ch.id];if(!st||st==='na')return '';
+    if(!st.joined)return '<div class="ch-ap"><button type="button" class="ch-ap-btn" data-chjoin>📝 신청하고 활동지 받기</button>'+
+      '<p>신청하면 아이 활동지와 엄마 영어 한 마디를 바로 받으실 수 있습니다. 완주하면 만들기 키트도 드립니다 🎁'+(started?' 늦게 시작하셔도 괜찮습니다.':'')+'</p></div>';
+    if(I.done&&!st.done&&!CHFIN[ch.id]){CHFIN[ch.id]=1;finishChal(ch);}
+    var F=st.files||[],K=st.kit||[];
+    return '<div class="ch-ap on"><p class="ch-ap-min">✓ 신청했습니다 · 책 '+(st.books?st.books+'권':'아직 없음')+(st.year?' · '+st.year+'년생':'')+'<button type="button" data-chjoin data-again="1">고치기</button></p>'+
+      (F.length?chalFileLinks(F,'wb'):'<p class="ch-ap-wait">활동지는 곧 올라옵니다.</p>')+
+      (K.length?'<p class="ch-kit-t">🎉 완주 선물 만들기 키트</p>'+chalFileLinks(K,'kit'):(st.done||I.done?'':'<p class="ch-ap-wait">완주하면 여기서 만들기 키트를 받으실 수 있습니다.</p>'))+'</div>';
+  }
+  function finishChal(ch){
+    try{S.client.rpc('challenge_finish',{p_id:ch.id,p_reader:S.reader}).then(function(r){if(!S||r.error||!r.data)return;
+      CHST[ch.id]=r.data;paintShelf();if(S.onEvent)S.onEvent('chal_done',{id:ch.id,kit:(r.data.kit||[]).length});
+      if((r.data.kit||[]).length)toast('완주했습니다 🎉 챌린지 카드에서 만들기 키트를 받으세요.');},function(){});}catch(e){}
+  }
+  function openJoinSheet(from){
+    var ch=curChal();if(!ch)return;var st=CHST[ch.id]||{},sel=st.joined?st.books:-1,yr=st.joined&&st.year?st.year:0;
+    // '처음 오셨나요?'·공지 같은 위 창이 열려 있으면 먼저 닫음(겹치지 않게)
+    try{var pn=document.getElementById('pn');for(var g=0;pn&&!pn.hidden&&g<6;g++)window.NaiteClosePanel();}catch(e){}
+    var Y0=new Date().getFullYear();var YRS=[];for(var y=Y0;y>=Y0-9;y--)YRS.push(y);
+    var sh=openSheet('<h3>🏁 '+esc(ch.title)+' 신청</h3><p class="sub">이번 달 스터디 책은 몇 권 준비하셨나요?</p>'+
+      '<div class="ch-bk" role="radiogroup" aria-label="준비한 스터디 책 수">'+[1,2,3,4,5,0].map(function(n){return '<button type="button" role="radio" data-bk="'+n+'" aria-checked="'+(n===sel)+'">'+(n?n+'권':'아직 없어요')+'</button>';}).join('')+'</div>'+
+      '<p class="ch-bk-note">책이 없어도 신청하실 수 있습니다.</p>'+
+      '<p class="ch-q">아이는 몇 년생인가요?</p><select class="ch-yr" data-yr aria-label="아이 태어난 해"><option value="">태어난 해 고르기</option>'+YRS.map(function(y){return '<option value="'+y+'"'+(y===yr?' selected':'')+'>'+y+'년생</option>';}).join('')+'<option value="'+(Y0-10)+'"'+(yr&&yr<=Y0-10?' selected':'')+'>'+(Y0-10)+'년생 이전</option></select>'+
+      '<p class="ch-bk-note">아이가 여럿이면 함께하는 아이 한 명 기준으로 고르세요.</p>'+
+      '<div class="rk-dayacts"><button type="button" class="rk-btn fill" data-bkgo'+(sel<0||!yr?' disabled':'')+'>'+(st.joined?'고치기':'신청하고 활동지 받기')+'</button></div>'+
+      '<button type="button" class="subtle" data-sclose>닫기</button>');
+    sh.querySelector('[data-sclose]').onclick=closeSheet;
+    var go=sh.querySelector('[data-bkgo]'),ysel=sh.querySelector('[data-yr]');
+    function ready(){go.disabled=!(sel>=0&&yr);}
+    ysel.onchange=function(){yr=+ysel.value||0;ready();};
+    sh.querySelectorAll('[data-bk]').forEach(function(b){b.onclick=function(){sel=+b.getAttribute('data-bk');
+      sh.querySelectorAll('[data-bk]').forEach(function(x){x.setAttribute('aria-checked',String(x===b));});ready();};});
+    go.onclick=function(){if(sel<0||!yr||go.dataset.busy)return;go.dataset.busy='1';go.textContent='보내는 중…';
+      S.client.rpc('challenge_join',{p_id:ch.id,p_reader:S.reader,p_books:sel,p_year:yr}).then(function(r){
+        if(r.error||!r.data||!r.data.ok){go.dataset.busy='';go.textContent='다시 보내기';toast(r.data&&r.data.error==='closed'?'신청을 마감했습니다.':'신청을 보내지 못했습니다. 잠시 뒤 다시 해 주세요.');return;}
+        var again=!!st.joined;CHST[ch.id]=r.data;closeSheet();
+        try{localStorage.removeItem(CHFOLD_KEY);}catch(e){}paintShelf();
+        toast(again?'신청 내용을 고쳤습니다.':'신청했습니다 🏁 카드에서 활동지를 받으세요.');
+        if(S.onEvent)S.onEvent('chal_apply_save',{id:ch.id,books:sel,year:yr,again:again?1:0});
+        if(!again)setTimeout(function(){var el=document.querySelector('.ch-files');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'});},350);
+      },function(){go.dataset.busy='';go.textContent='다시 보내기';toast('신청을 보내지 못했습니다. 잠시 뒤 다시 해 주세요.');});};
+    if(S.onEvent)S.onEvent('chal_apply_open',{id:ch.id,again:st.joined?1:0,from:from||'card'});
   }
   var CHFOLD_KEY='naite_chal_fold';
   function chalFolded(ch){try{return (localStorage.getItem(CHFOLD_KEY)||'')===String(ch.id);}catch(e){return false;}}
@@ -1536,13 +1582,13 @@
     // 2026-11-19 운영자: 챌린지 안 하는 사람도 있으니 접을 수 있게(챌린지마다 기억)
     var top='<div class="top"><div class="tt"><h3>🏁 '+esc(ch.title)+'</h3><span class="dt">'+(+ch.start.slice(5,7))+'/'+(+ch.start.slice(8))+' ~ '+(+ch.end.slice(5,7))+'/'+(+ch.end.slice(8))+'</span></div>'+
       '<button type="button" class="ch-fold" data-chfold aria-expanded="'+(!fold)+'" aria-label="'+(fold?'챌린지 펼치기':'챌린지 접기')+'">'+(fold?'▾':'▴')+'</button></div>';
-    if(fold)return '<div class="ch-card folded">'+top+'<p class="ch-mini">📖 읽어주기 '+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+' · ✏️ 워크북 '+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</p></div>';
+    if(fold)return '<div class="ch-card folded">'+top+'<p class="ch-mini">📖 읽어주기 '+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+' · ✏️ 워크북 '+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</p>'+(CHST[ch.id]&&CHST[ch.id]!=='na'&&!CHST[ch.id].joined?chalApplyHtml(ch,started,I):'')+'</div>';
     return '<div class="ch-card">'+top+
       (started?'':'<p class="pre">'+(+ch.start.slice(5,7))+'월 '+(+ch.start.slice(8))+'일('+WD[dateOf(ch.start).getDay()]+')에 시작해요. '+I.days.length+'일 동안 읽어주기 인증 '+ch.read+'일 + 워크북 활용 '+ch.wb+'번이면 완주!</p>')+
       '<div class="days"'+(I.days.length!==7?' style="grid-template-columns:repeat('+Math.min(7,I.days.length)+',1fr)"':'')+'>'+I.days.map(function(x,i){return '<div class="d'+(x.read?' ok':'')+(x.today?' today':'')+'"'+(x.future?'':' data-rcal="'+x.d+'" role="button" tabindex="0" aria-label="'+(+x.d.slice(5,7))+'월 '+(+x.d.slice(8))+'일 '+(x.read?'기록 보기':'기록하기')+'"')+'>'+WDS[dateOf(x.d).getDay()]+'<i>'+(x.read?'📖':'')+(x.wb?'<em>✏️</em>':'')+'</i></div>';}).join('')+'</div>'+
       '<div class="ms"><div class="m'+(I.read>=ch.read?' done':'')+'">📖 읽어주기 인증'+bar(I.read,ch.read)+'<span class="n">'+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+'</span></div>'+
         '<div class="m'+(I.wb>=ch.wb?' done':'')+'">✏️ 워크북 활용'+bar(I.wb,ch.wb)+'<span class="n">'+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</span></div></div>'+
-      '<p class="hint">읽어주기 인증은 달력에 책을 기록하거나 인증샷을 남긴 날이에요.</p>'+chalApplyHtml(ch,started)+
+      '<p class="hint">읽어주기 인증은 달력에 책을 기록하거나 인증샷을 남긴 날이에요.</p>'+chalApplyHtml(ch,started,I)+
       '<div class="acts"><button type="button" data-chwb>✏️ 워크북 인증</button>'+(I.done?'<button type="button" class="fill" data-chshare>📸 완주샷 만들기</button>':'<button type="button" class="lock" data-chshare>🔒 완주하면 완주샷</button>')+'</div></div>';
   }
   // 워크북 인증: 찍거나 앨범에서 골라 날짜 스탬프를 넣어 저장(달력 인증샷과 따로)
@@ -2002,8 +2048,8 @@
       if((t=e.target.closest('[data-chfold]'))){var ch0=curChal();if(ch0){var f0=!chalFolded(ch0);try{if(f0)localStorage.setItem(CHFOLD_KEY,String(ch0.id));else localStorage.removeItem(CHFOLD_KEY);}catch(x){}paintShelf();if(S.onEvent)S.onEvent('chal_fold',{id:ch0.id,fold:f0?1:0});}return;}
       if((t=e.target.closest('[data-chwb]'))){openWbSheet();return;}
       if((t=e.target.closest('[data-chshare]'))){shareChal();return;}
-      if((t=e.target.closest('[data-chapply]'))){var c0=curChal();if(c0){if(S.onEvent)S.onEvent('challenge_apply_click',{id:c0.id,again:!!t.getAttribute('data-again')});if(!chalApplyState(c0)){setChalApply(c0,'clicked');setTimeout(paintShelf,400);}}return;} // 링크는 그대로 새 창으로 열림
-      if((t=e.target.closest('[data-chapdone]'))){var c1=curChal();if(c1){setChalApply(c1,'done');paintShelf();if(S.onEvent)S.onEvent('challenge_apply_done',{id:c1.id});}return;}
+      if((t=e.target.closest('[data-chjoin]'))){openJoinSheet(t.getAttribute('data-again')?'edit':'card');return;}
+      if((t=e.target.closest('[data-chfile]'))){var c1=curChal();if(c1&&S.onEvent)S.onEvent('chal_file_click',{id:c1.id,kind:t.getAttribute('data-chfile'),label:(t.textContent||'').replace(/^\S+\s/,'').slice(0,40)});return;} // 링크는 그대로 새 창으로 열림
       if((t=e.target.closest('[data-calmode]'))){var cm=t.getAttribute('data-calmode');if(cm!==calMode()){try{localStorage.setItem(CALMODE_KEY,cm);}catch(x){}paintShelf();if(S.onEvent)S.onEvent('cal_mode',{mode:cm==='w'?'5w':'month'});}return;}
       if((t=e.target.closest('[data-rcal]'))){openDay(t.getAttribute('data-rcal'));return;}
       if((t=e.target.closest('[data-rother]'))){recordOther(t.getAttribute('data-rother'));return;}
