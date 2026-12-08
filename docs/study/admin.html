@@ -300,7 +300,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
     // ③-0 스터디 참여 신청(2026-11-18) — 스터디 앱 '이번 달 책' 맨 위 [참여하기]
     h+='<div class="card" id="joinCard"><h2>🌱 이번 달 스터디 참여</h2><p class="sub">스터디 앱 <b>이번 달 책</b> 맨 위에서 [참여하기]를 누른 엄마들이에요. 달마다 따로 받아요. 주말엔 이번 주 2번 안 된 엄마를 독려하고, 8번 기록하면 수료(앱에서 수료증을 받아요). 12월 자료부터 신청자만 자료가 열려요.</p><div id="joinBox" class="hint">불러오는 중…</div></div>';
     // ③-1 미니 챌린지(2026-11-12) — 스터디 앱 읽기 기록 맨 위 카드·완주 보고 이미지
-    h+='<div class="card" id="chalCard"><h2>🏁 미니 챌린지</h2><p class="sub">정한 기간 동안 스터디 앱 <b>읽기 인증</b> 맨 위에 챌린지 카드가 떠요(시작 3일 전부터 끝나고 7일까지). 읽어주기 인증 = 그 기간에 책을 기록했거나 인증샷을 남긴 날, 워크북 = 카드의 워크북 인증 사진.</p><div id="chalBox" class="hint">불러오는 중…</div></div>';
+    h+='<div class="card" id="chalCard"><h2>🏁 미니 챌린지</h2><p class="sub">정한 기간 동안 스터디 앱 <b>읽기 인증</b> 맨 위에 챌린지 카드가 떠요(시작 3일 전부터 끝나고 7일까지). 신청은 카드에서 받아요(준비한 스터디 책 수·아이 연생). 신청하면 활동지, 완주하면 키트 파일을 카드에서 받아요. 인스타·블로그 링크: <code>https://wh-jaimie.github.io/naite-library/record/app.html?tab=log&amp;chal=1</code> (누르면 신청 창이 바로 떠요). 읽어주기 인증 = 그 기간에 책을 기록했거나 인증샷을 남긴 날, 워크북 = 카드의 워크북 인증 사진.</p><div id="chalBox" class="hint">불러오는 중…</div></div>';
     // ③-2 푸시 알림 보내기(2026-11-08) — 스터디 앱에서 '알림 받기'를 켠 폰에만 감
     h+='<div class="card" id="pushCard"><h2>🔔 앱 푸시 알림 보내기</h2><p class="sub">스터디 앱에서 <b>알림 받기</b>를 켠 폰에 알림이 가요. 새 달 자료가 열릴 때·중요한 공지 때만 보내요(자주 보내면 알림을 꺼요).</p>'+
       '<div id="pushStat" class="hint" style="margin:0 0 8px">받는 폰 확인 중…</div>'+
@@ -390,11 +390,10 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
           '<input class="t" data-f="title" value="'+esc(c.title||'1주 미니 챌린지')+'" style="flex:1;min-width:150px"></div>'+
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.85rem">'+
           '<input class="t" type="date" data-f="start_date" value="'+esc(c.start_date||'')+'" style="width:150px"> ~ <input class="t" type="date" data-f="end_date" value="'+esc(c.end_date||'')+'" style="width:150px"></div>'+
-        '<input class="t" data-f="apply_url" placeholder="📝 신청 링크(구글폼 주소) — 넣으면 앱 카드에 \'신청하고 워크지 받기\' 버튼이 생겨요" value="'+esc(c.apply_url||'')+'" style="margin-top:6px;font-size:.82rem">'+
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.85rem">완주: 📖 읽어주기 <input class="t" type="number" min="1" max="14" data-f="read_days" value="'+(c.read_days||3)+'" style="width:60px">일 + ✏️ 워크북 <input class="t" type="number" min="0" max="7" data-f="wb_count" value="'+(c.wb_count==null?1:c.wb_count)+'" style="width:60px">번'+
           '<label style="display:inline-flex;gap:4px;align-items:center;margin-left:6px"><input type="checkbox" data-f="active"'+(c.active===false?'':' checked')+'> 앱에 보이기</label>'+
           '<button class="btn cor" data-chsave style="margin-left:auto">'+(isNew?'추가':'저장')+'</button></div>'+
-        '<div class="status" data-chst style="font-size:.8rem;margin-top:4px"></div></div>';}
+        '<div class="status" data-chst style="font-size:.8rem;margin-top:4px"></div>'+(isNew?'':'<div data-chx style="margin-top:8px;border-top:1px dashed var(--line,#e3e3e3);padding-top:8px;font-size:.85rem">신청·파일 불러오는 중…</div>')+'</div>';}
     box.className='';
     box.innerHTML=(list.length?list.map(function(c){return row(c,false);}).join(''):'<p class="hint" style="margin:0">아직 챌린지가 없어요.</p>')+
       '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;font-size:.88rem">＋ 새 챌린지 만들기</summary>'+row({},true)+
@@ -406,15 +405,50 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
       if(!/^[a-z0-9_-]{2,30}$/i.test(id||'')){st.textContent='id는 영문·숫자 2~30자로 넣어 주세요.';return;}
       if(!v.start_date||!v.end_date||v.end_date<v.start_date){st.textContent='시작일·마지막 날을 확인해 주세요.';return;}
       var row2={id:id,title:v.title||'미니 챌린지',start_date:v.start_date,end_date:v.end_date,read_days:+v.read_days||1,wb_count:+v.wb_count||0,active:!!v.active,updated_at:new Date().toISOString()};
-      if(v.apply_url&&!/^https?:\/\//i.test(v.apply_url)){st.textContent='신청 링크는 https:// 로 시작하는 주소로 넣어 주세요.';return;}
-      row2.apply_url=v.apply_url||null;
       st.textContent='저장 중…';
       var rs=await client.from('challenges').upsert(row2);
-      if(rs.error&&/apply_url/.test(rs.error.message||'')){delete row2.apply_url;rs=await client.from('challenges').upsert(row2);
-        if(!rs.error){st.textContent='✓ 저장했어요. 신청 링크는 supabase/migrate_challenge_apply.sql 을 먼저 실행해야 저장돼요.';return;}}
       if(rs.error){st.textContent='실패: '+rs.error.message;return;}
       st.textContent='✓ 저장했어요. 앱에 바로 반영돼요.';if(!el.dataset.cid)wireChal();
     };});
+    box.querySelectorAll('.chrow[data-cid]').forEach(function(el){if(el.dataset.cid)chalExtra(el,el.dataset.cid);});
+  }
+  // 회차별: 앱 안 신청 현황(준비한 책 수) + 활동지·키트 파일 올리기(2026-12-08, migrate_challenge_joins.sql)
+  async function chalExtra(el,id){
+    var x=el.querySelector('[data-chx]');if(!x)return;
+    var j=await client.from('challenge_joins').select('books_ready,kid_year,done_at,created_at').eq('challenge_id',id);
+    if(j.error){x.innerHTML='⚙️ 앱 안 신청·파일을 쓰려면 Supabase에서 <b>supabase/migrate_challenge_joins.sql</b>을 먼저 실행해 주세요.';return;}
+    var f=await client.from('challenge_files').select('*').eq('challenge_id',id).order('kind').order('sort').order('id');
+    var J=j.data||[],F=f.data||[],cnt=[0,0,0,0,0,0];J.forEach(function(r){cnt[r.books_ready]=(cnt[r.books_ready]||0)+1;});
+    var done=J.filter(function(r){return r.done_at;}).length,yc={};J.forEach(function(r){if(r.kid_year)yc[r.kid_year]=(yc[r.kid_year]||0)+1;});
+    function flist(kind){var L=F.filter(function(r){return r.kind===kind;});
+      return L.length?L.map(function(r){return '<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="flex:1">📄 '+esc(r.label)+'</a><button class="btn" data-fdel="'+r.id+'" style="padding:2px 10px;font-size:.78rem">지우기</button></div>';}).join(''):'<div class="hint" style="margin:4px 0 0">아직 없어요</div>';}
+    x.innerHTML='<b>📝 앱 신청 '+J.length+'명</b> · 완주 '+done+'명'+
+      (J.length?'<div class="hint" style="margin:4px 0 0">준비한 책: '+[5,4,3,2,1].map(function(n){return n+'권 '+cnt[n];}).join(' · ')+' · 아직 없음 '+cnt[0]+'</div><div class="hint" style="margin:2px 0 0">아이 연생: '+(Object.keys(yc).sort().reverse().map(function(y){return y+'년생 '+yc[y];}).join(' · ')||'—')+'</div>':'')+
+      '<div style="margin-top:10px"><b>✏️ 활동지</b> <span class="hint">(신청하면 받음)</span>'+flist('wb')+'</div>'+
+      '<div style="margin-top:8px"><b>🎁 만들기 키트</b> <span class="hint">(완주하면 받음)</span>'+flist('kit')+'</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px">'+
+        '<select class="t" data-fk style="width:auto"><option value="wb">활동지</option><option value="kit">키트</option></select>'+
+        '<input class="t" data-fl placeholder="받는 사람에게 보일 이름(예: 아이 활동지)" style="flex:1;min-width:160px">'+
+        '<input type="file" data-ff accept="application/pdf,image/*" style="font-size:.8rem;max-width:100%">'+
+        '<button class="btn cor" data-fup>올리기</button></div><div class="status" data-fst style="font-size:.8rem;margin-top:4px"></div>';
+    x.querySelectorAll('[data-fdel]').forEach(function(b){b.onclick=async function(){
+      if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더';return;}
+      var r=F.filter(function(q){return String(q.id)===b.dataset.fdel;})[0];if(!r)return;
+      if(r.path)await client.storage.from('challenge-files').remove([r.path]);
+      var d=await client.from('challenge_files').delete().eq('id',r.id);
+      if(d.error){x.querySelector('[data-fst]').textContent='실패: '+d.error.message;return;}chalExtra(el,id);};});
+    x.querySelector('[data-fup]').onclick=async function(){
+      var st=x.querySelector('[data-fst]'),file=x.querySelector('[data-ff]').files[0],label=x.querySelector('[data-fl]').value.trim(),kind=x.querySelector('[data-fk]').value;
+      if(!file){st.textContent='파일을 골라 주세요.';return;}if(!label){st.textContent='보일 이름을 넣어 주세요.';return;}
+      var ext=((/\.([a-z0-9]{2,5})$/i.exec(file.name)||[])[1]||'pdf').toLowerCase();
+      var rnd=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+      var path=id+'/'+kind+'-'+rnd+'.'+ext;st.textContent='올리는 중…';
+      var up=await client.storage.from('challenge-files').upload(path,file,{contentType:file.type||'application/pdf',upsert:false});
+      if(up.error){st.textContent='실패: '+up.error.message;return;}
+      var url=client.storage.from('challenge-files').getPublicUrl(path,{download:label.replace(/[\\/:*?"<>|]/g,'')+'.'+ext}).data.publicUrl;
+      var n=F.filter(function(q){return q.kind===kind;}).length;
+      var ins=await client.from('challenge_files').insert({challenge_id:id,kind:kind,label:label,url:url,path:path,sort:n});
+      if(ins.error){st.textContent='실패: '+ins.error.message;return;}chalExtra(el,id);};
   }
   // 푸시: 받는 폰 수·최근 보낸 기록 표시, 테스트/전체 발송(Edge Function send-push)
   async function sendPushRaw(t,b,u,target,eps){

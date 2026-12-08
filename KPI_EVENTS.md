@@ -104,7 +104,9 @@
 | memo_pop_open | 기록 창에서 '📝 메모·후기 남기기' 눌러 따로 뜨는 창 열기(11/17부터) | book(스터디 책 1), has(이미 메모 있음 1) |
 | book_note / note_book_open | 한 줄 메모 쓰기(이벤트엔 내용 안 남김, del=지우기) / 책 메모 모아보기 — KPI '📝 메모 남긴 사람'(지우기 제외)·날짜별 흐름 | other, del, len |
 | c120_study_open | 로드맵에서 스터디 자료 열기 | |
-| chal_wb_open / chal_wb_save / chal_name / challenge_apply_click / challenge_apply_done | 1주 미니 챌린지 | id |
+| chal_wb_open / chal_wb_save / chal_name | 1주 미니 챌린지 | id |
+| chal_apply_open / chal_apply_save / chal_file_click / chal_done | 미니 챌린지 앱 안 신청(2026-12-08~): 신청 창 열기 / 신청(준비한 스터디 책 수) / 활동지·키트 파일 받기 / 완주 확인(키트 열림, 기기당 1번) | id, from(card·edit·link) / id, books(0~5), year(연생), again / id, kind(wb·kit), label / id, kit(키트 파일 수) |
+| challenge_apply_click / challenge_apply_done | 챌린지 구글폼 신청 버튼 / '신청했어요' — **더 이상 안 남음**(12/8 앱 안 신청으로 바뀜) | id |
 | study_graduate / cert_open / cert_save / cert_share | 이번 달 기록한 날 8번 = 수료(주제당 기기 한 번) / 읽기 기록 수료 표시의 🎓 수료증 열기·저장·공유(11/18~) | theme_key, days |
 | next_preview_open / next_join_click | 맨 위 띠(from=top)·주제 줄 다음 달 ›(from=hero) → 미리보기 창 열기(자료 탭 '다음 달'은 11/18 없앰) / 창 안 다음 달 스터디 미리 신청 버튼. 신청은 join_done(next=1, theme_key=다음 달) | theme_key, from |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
