@@ -1425,8 +1425,7 @@
   function paintToday(){
     var el=$('tdFab');
     if(!el){el=document.createElement('div');el.id='tdFab';el.className='td-fab';document.body.appendChild(el);}
-    // 이번 달 자료 + 읽기 기록 화면에(읽기 기록 머리의 '오늘 기록' 버튼 대신)
-    el.hidden=S.tab!=='study'&&S.tab!=='shelf';if(el.hidden){el.classList.remove('open');return;}
+    // 모든 메뉴에 항상(2026-12-08 운영자). 지난 달 자료 화면은 CSS(.pastv)로 숨김
     var d=logicalToday(),inf=dayInfo(d),done=inf.sum||inf.ph,open=el.classList.contains('open');
     el.innerHTML='<div class="td-menu" role="menu">'+
         (done?'<button type="button" role="menuitem" data-tshare>'+svg(18,IC.share)+'오늘 기록 공유</button>':'')+
@@ -1950,6 +1949,7 @@
     if(id==='stats')id='shelf';if(id==='shop')id='pick';
     if(TAB_IDS.indexOf(id)<0)id='study';
     if(S.tab==='study'&&id!=='study')studyY=window.scrollY;
+    if(S.tab!==id&&$('tdFab'))$('tdFab').classList.remove('open');
     S.tab=id;
     TAB_IDS.forEach(function(t){var v=$('v-'+t);if(v)v.hidden=t!==id;});
     var vs=$('v-shelf');if(vs)vs.hidden=id!=='shelf'&&id!=='books'; // 읽기 인증·내 책장이 같은 칸을 씀
