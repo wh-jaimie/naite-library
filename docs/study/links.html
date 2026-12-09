@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/naite-library/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#245648">
+<title>나이테 링크 모음</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#E4E7DD;color:#23291F;font-family:'Noto Sans KR',system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;line-height:1.55}
+:root{--surface:#FCFCF8;--line:#E2E5DA;--soft:#565E4E;--teal:#2F6E58;--tealD:#245648;--coral:#B87343;--sh:0 1px 2px rgba(43,42,38,.06),0 6px 18px rgba(43,42,38,.07)}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Gowun Batang',Georgia,serif;margin:0;line-height:1.2}
+.top{position:sticky;top:0;z-index:20;background:rgba(228,231,221,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:8px;padding:12px 0}
+.brand{font-weight:700;font-family:'Gowun Batang',Georgia,serif}
+.sp{margin-left:auto}
+.btn{border:1px solid var(--line);background:var(--surface);color:#23291F;font:inherit;font-size:.85rem;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.cor{background:var(--coral);color:#fff;border-color:var(--coral)}
+.btn.on{background:var(--tealD);color:#fff;border-color:var(--tealD)}
+h2{font-size:1.1rem;margin:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 16px;box-shadow:var(--sh)}
+.lk{padding:12px 0;border-top:1px solid var(--line)}.lk:first-child{border-top:0}
+.lk b{display:block;font-size:.95rem}
+.lk .ds{font-size:.82rem;color:var(--soft)}
+.lk .u{display:block;margin-top:3px;font-size:.78rem;color:var(--teal);word-break:break-all;text-decoration:none}
+.lk .ac{display:flex;gap:6px;margin-top:8px}
+.login{max-width:420px;margin:70px auto;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+.login input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:9px}
+.status{margin-top:10px;font-size:.85rem;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#23291F;color:#fff;padding:10px 16px;border-radius:99px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var root=document.getElementById('root');
+  function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var BASE=location.href.replace(/study\/links\.html.*$/,'');
+  /* 새 페이지가 생기면 여기 한 줄만 추가(path는 사이트 맨 위 기준). 앱 메뉴에서 바로 가지지 않는 페이지만 모음 */
+  var GROUPS=[
+    ['스터디',[
+      ['쉐도잉','책 속 문장·생활 문장 따라 말하기(12월 Olivia)','shadow/'],
+      ['12월 스터디 PDF','원서 그림책 읽어주기 자료 PDF 받는 페이지','study-pdf.html'],
+      ['스터디 참여','스터디 참여 신청 안내','join.html'],
+      ['이번 달 미션','이번 달 미션 안내','study/missions.html'],
+      ['앱 설치 방법','스터디 앱 홈 화면에 추가하는 방법','install.html']
+    ]],
+    ['인스타·구매',[
+      ['인스타 상품','인스타 프로필 링크용 상품 모음','shop.html'],
+      ['인기 그림책 100권','책 살 때 참고하는 인기 그림책 목록','domestic.html']
+    ]],
+    ['소개',[
+      ['나이테 메인','나이테 첫 화면','./'],
+      ['엄마표영어 가이드','엄마표영어 가이드 글 모음','guide.html'],
+      ['나이테 120','파닉스 전 첫 영어 그림책 로드맵','challenge.html'],
+      ['5가지 유형','나이테 120이 5가지 유형인 이유','types.html']
+    ]],
+    ['앱',[
+      ['나이테 스터디 앱','이번 달 책·읽기 인증','record/']
+    ]]
+  ];
+  function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on');},1600);}
+  function copy(u){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(u);
+    return new Promise(function(ok,no){try{var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():no();}catch(e){no(e);}});}
+  function shell(){
+    var h='<div class="top"><div class="wrap"><div class="bar1"><span class="brand">🔗 나이테 링크 모음</span><span class="sp"><a class="btn" href="admin.html">← 나이테 관리</a></span></div></div></div><div class="wrap" style="padding-bottom:60px">';
+    GROUPS.forEach(function(g){
+      h+='<h2>'+esc(g[0])+'</h2><div class="card">'+g[1].map(function(x){var u=BASE+(x[2]==='./'?'':x[2]);
+        return '<div class="lk"><b>'+esc(x[0])+'</b><span class="ds">'+esc(x[1])+'</span><a class="u" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>'+
+          '<div class="ac"><button type="button" class="btn" data-cp="'+esc(u)+'">복사</button><button type="button" class="btn cor" data-sh="'+esc(u)+'" data-t="'+esc(x[0])+'">공유</button></div></div>';}).join('')+'</div>';});
+    root.innerHTML=h+'</div>';
+    root.onclick=function(e){var c=e.target.closest('[data-cp]'),s=e.target.closest('[data-sh]');
+      if(c){copy(c.getAttribute('data-cp')).then(function(){toast('링크를 복사했어요');},function(){toast('복사하지 못했어요');});return;}
+      if(s){var u=s.getAttribute('data-sh');
+        if(navigator.share)navigator.share({title:s.getAttribute('data-t')+' · 나이테',url:u}).catch(function(){});
+        else copy(u).then(function(){toast('링크를 복사했어요');},function(){toast('복사하지 못했어요');});}};
+  }
+  if(!window.SUPA_ANON||window.SUPA_ANON.indexOf('PASTE')===0){root.innerHTML='<div class="wrap"><p style="margin-top:40px">config.js 설정이 필요합니다.</p></div>';return;}
+  var client=supabase.createClient(window.SUPA_URL,window.SUPA_ANON);
+  function renderLogin(msg){
+    root.innerHTML='<div class="login"><h1>🔗 나이테 링크 모음</h1><p class="status">관리자 이메일과 비밀번호로 로그인하세요.</p>'+
+      '<input id="email" type="email" placeholder="관리자 이메일" autocomplete="off"><input id="pw" type="password" placeholder="비밀번호" autocomplete="off">'+
+      '<button class="btn cor" id="signin" style="margin-top:12px;width:100%">로그인</button><div class="status" id="lst">'+esc(msg||'')+'</div></div>';
+    var email=document.getElementById('email'),pw=document.getElementById('pw'),st=document.getElementById('lst');
+    async function go(){var e=(email.value||'').trim(),p=pw.value||'';if(!e||!p){st.textContent='이메일과 비밀번호를 입력하세요.';return;}
+      st.textContent='로그인 중…';var r=await client.auth.signInWithPassword({email:e,password:p});if(r.error){st.textContent='로그인 실패: '+r.error.message;return;}boot();}
+    document.getElementById('signin').onclick=go;pw.addEventListener('keydown',function(ev){if(ev.key==='Enter')go();});
+  }
+  async function boot(){
+    var g=await client.auth.getSession(),u=g.data.session&&g.data.session.user;
+    if(!u){renderLogin();return;}
+    if(window.ADMIN_EMAIL&&u.email&&u.email.toLowerCase()!==window.ADMIN_EMAIL.toLowerCase()){await client.auth.signOut();renderLogin('관리자 계정이 아니에요.');return;}
+    shell();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
