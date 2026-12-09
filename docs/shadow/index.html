@@ -5,61 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나이테 쉐도잉</title>
 <meta name="claude:search" content="엄마가 영어 그림책을 읽어 주기 전에 어려운 문장을 원어민 음성으로 듣고 따라 말하는 쉐도잉 앱이에요. 이번 달 책 5권 목록에서 책을 고르면 문장 카드가 나오고, 듣기와 따라 말하기 시간이 번갈아 진행돼요. 속도와 반복 횟수를 고를 수 있어요.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Andika:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 다정하고 차분한 엄마 노트. 밤에 아이 재우고 혼자 연습하는 시간
    IDEA: 그림책 옆에 끼워 둔 따라 읽기 카드 묶음
    PICTURE: 지금 듣는 문장 카드가 화면의 주인공, 따라 말하는 동안 차오르는 나이테 원
    COLOUR and TYPE: 숲 초록(나이테) + 종이 흰색 + 햇살 노랑 포인트 / 한글 Gowun Dodum, 영어 Andika
    LAYOUT: 한 열. 홈 = 이번 달 5권 목록, 책 = 설정 줄 + 문장 카드 목록 */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f5f6f0,#181b17);--card:light-dark(#ffffff,#22261f);--ink:light-dark(#2c2822,#ecebe3);
-  --soft:light-dark(#6b645a,#a9a59a);--line:light-dark(#e1dfd4,#373b33);
-  --leaf:light-dark(#3f7a4c,#8cc394);--leaf-soft:light-dark(#e2eedf,#28362a);--on-leaf:light-dark(#ffffff,#162016);
-  --sun:light-dark(#f2d46a,#d6b950);--sun-soft:light-dark(#fbf3d2,#35311f);
-  --ko:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--en:'Andika','Trebuchet MS',system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#E4E7DD;--card:#FCFCF8;--ink:#23291F;--soft:#565E4E;--line:#E2E5DA;
+  --leaf:#2F6E58;--leafD:#245648;--leaf-soft:#eef3ea;--on-leaf:#fff;--sun:#B87343;--sun-soft:#f6ece2;
+  --sh:0 1px 2px rgba(43,42,38,.06),0 6px 18px rgba(43,42,38,.07);
+  --ko:'Noto Sans KR',system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;--en:'Gowun Batang',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ko);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ko);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .wrap{max-width:640px;margin:0 auto;padding-block:20px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--leaf);font-size:15px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--sun);font-size:13px;font-weight:800;letter-spacing:.1em}
 .brand svg{width:30px;height:30px}
-h1{font-size:30px;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-family:var(--en);font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.2;margin:0;text-wrap:balance;color:var(--ink)}
 h1.en{font-family:var(--en)}
 .lead{margin:0;color:var(--soft);font-size:15px}
 .back{align-self:flex-start;border:0;background:none;color:var(--leaf);font:inherit;font-size:15px;padding:8px 0;cursor:pointer;min-height:44px}
 .month{display:grid;gap:10px}
-.month h2{font-size:17px;margin:0;color:var(--soft);font-weight:400}
-.book{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;min-height:64px}
+.month h2{font-family:var(--en);font-size:1.3rem;margin:0;color:var(--leafD);border-bottom:2px solid var(--line);padding-bottom:7px}
+.book{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;text-decoration:none;color:inherit;min-height:64px}
 .book .t{font-family:var(--en);font-weight:700;font-size:17px;line-height:1.3;flex:1}
-.book .n{font-size:13px;color:var(--soft);white-space:nowrap}
-.book.ready{border-color:var(--leaf)}
+.book .n{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+.book.ready{border-left:4px solid var(--leaf)}
 .book.ready .n{color:var(--leaf)}
 .book.wait{opacity:.6;pointer-events:none}
-.how{background:var(--sun-soft);border-radius:14px;padding:14px 16px;font-size:15px;display:grid;gap:4px}
+.how{background:var(--leaf-soft);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:14px;padding:14px 16px;font-size:15px;display:grid;gap:4px}
 .how p{margin:0}
 .set{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .set .lab{font-size:13px;color:var(--soft);margin-right:6px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:0 16px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--leaf);color:var(--on-leaf)}
-.all{border:0;border-radius:12px;background:var(--leaf);color:var(--on-leaf);font:inherit;font-size:16px;min-height:50px;cursor:pointer;width:100%}
+.all{border:0;border-radius:12px;font-weight:700;background:var(--leaf);color:var(--on-leaf);font:inherit;font-size:16px;min-height:50px;cursor:pointer;width:100%}
 .all.stop{background:var(--ink);color:var(--bg)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ln{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;transition:border-color .2s,background .2s}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;transition:border-color .2s,background .2s}
 .ln.on{border-color:var(--leaf);background:var(--leaf-soft)}
 .play{grid-row:1/span 4;width:52px;height:52px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer;color:var(--leaf);position:relative}
 .play svg{width:52px;height:52px;display:block}
 .ring-bg{fill:none;stroke:var(--line);stroke-width:3}
 .ring{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:26px 26px}
-.grp h2{font-size:16px;margin:10px 0 0;color:var(--leaf);font-weight:400}
+.grp h2{font-family:var(--en);font-size:1.2rem;margin:14px 0 0;color:var(--leafD);border-bottom:2px solid var(--line);padding-bottom:6px}
 .ln .no{font-size:12px;color:var(--soft)}
-.ln .en{font-family:var(--en);font-size:20px;font-weight:700;line-height:1.35}
+.ln .en{font-family:var(--en);font-size:19px;font-weight:700;line-height:1.35}
 .ln .ko{font-size:14px;color:var(--soft)}
 .ln .tip{font-size:13px;color:var(--ink);background:var(--sun-soft);border-radius:8px;padding:6px 10px;margin-top:4px}
-.ln .tip b{font-family:var(--en);font-weight:700}
-.ln .st{grid-column:2;font-size:13px;color:var(--leaf);min-height:20px}
+.ln .tip b{font-family:var(--en);font-weight:700;color:var(--sun)}
+.ln .st{grid-column:2;font-size:13px;font-weight:700;color:var(--leaf);min-height:20px}
 .ln:not(.on) .st{visibility:hidden}
 .foot{font-size:13px;color:var(--soft);margin:0}
 @media(prefers-reduced-motion:reduce){.ln{transition:none}}
@@ -83,7 +80,7 @@ const save = () => { try { localStorage.setItem('naite_shadow', JSON.stringify({
 const audio = new Audio();
 
 function home() {
-  app.innerHTML = `<div class="brand">${LOGO}나이테 쉐도잉</div>
+  app.innerHTML = `<div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
   <h1>읽어 주기 전에, 엄마 먼저 따라 말해요</h1>
   <p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>
   ${D.months.map(m => `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
@@ -97,7 +94,7 @@ function home() {
 function book(key) {
   const B = D.books[key];
   app.innerHTML = `<button class="back" type="button" id="back">‹ 이번 달 책</button>
-  <div class="brand">${LOGO}나이테 쉐도잉</div>
+  <div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
   <h1 class="en">${esc(B.title)}</h1>
   <p class="lead">${esc(B.author)} · ${countText(B)}</p>
   <section class="how"><p>책을 펴 놓고 ▶를 눌러요. 원어민이 읽고 멈추면, 원이 다 찰 때까지 그대로 따라 말해요.</p></section>
