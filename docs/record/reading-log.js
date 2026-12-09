@@ -1128,8 +1128,9 @@
     if(sheetEl)sheetEl.classList.add('rs-page');
     var root=sh.querySelector('.rp'),box=sh.querySelector('[data-rsbody]');
     S.recSheet={day:day,render:render};
-    loadCat().then(function(){render();},function(){});
-    loadShared();
+    // 2026-12-09 운영자: 처음엔 스터디 책만. 나이테 책 목록·다른 엄마 책은 검색할 때 불러옴(창이 늦게 뜨던 것)
+    var catAsked=false;
+    function askCat(){if(catAsked)return;catAsked=true;loadCat().then(function(){render();},function(){});loadShared();}
     function n(bid){var k=0;S.rows.forEach(function(r){if(r.b===bid&&r.d===day&&r.k!=='_other')k++;});return k;}
     function no(t){var x=bkey(t),k=0;S.rows.forEach(function(r){if(r.d===day&&r.k==='_other'&&bkey(r.o)===x)k++;});return k;}
     function idByTitle(t){var x=bkey(t),hit=null;Object.keys(S.byId).forEach(function(k){if(!hit&&bkey(S.byId[k].title)===x)hit=+k;});return hit;}
@@ -1147,10 +1148,10 @@
       secs.push([(kt?themeName(kt):'이번 달')+' 스터디 책',a1,books?'':'<p class="rv-empty">책을 불러오는 중…</p>']);
       var a2=[],mine={};S.rows.slice().sort(function(x,y){return y.t-x.t;}).forEach(function(r){if(r.k==='_other'&&r.o&&!mine[r.o]){mine[r.o]=1;if(ok(r.o))a2.push(row('data-sot="'+esc(r.o)+'"',r.o,'내가 적은 책',catCover(r.o),no(r.o)));}});
       secs.push(['내가 적은 다른 책',a2]);
-      var a3=[];(CAT||[]).forEach(function(b){if(!ok(b.t))return;var id=idByTitle(b.t);
+      var a3=[];(qq?(CAT||[]):[]).forEach(function(b){if(!ok(b.t))return;var id=idByTitle(b.t);
         a3.push(row(id?'data-sb="'+id+'"':'data-sot="'+esc(b.t)+'"',b.t,catSub(b),b.c,id?n(id):no(b.t)));});
-      secs.push(['나이테 책 목록',a3,CAT?'':'<p class="rv-empty">불러오는 중…</p>']);
-      var a4=[];(S.shared||[]).forEach(function(x){if(ok(x.title))a4.push(row('data-sot="'+esc(x.title)+'"',x.title,'다른 엄마 '+x.readers+'명','',no(x.title)));});
+      secs.push(['나이테 책 목록',a3,CAT?'':'<p class="rv-empty">불러오는 중…</p>',1]);
+      var a4=[];(qq?(S.shared||[]):[]).forEach(function(x){if(ok(x.title))a4.push(row('data-sot="'+esc(x.title)+'"',x.title,'다른 엄마 '+x.readers+'명','',no(x.title)));});
       secs.push(['다른 엄마들이 읽은 책',a4]);
       var qraw=String(q||'').trim().slice(0,80);
       box.innerHTML='<p class="rk-status" aria-live="polite">'+(last?'<b>'+esc(last.t)+'</b> 기록했어요 · '+dayWord(day)+' 모두 '+sum+'권 <button type="button" data-sundo>취소</button>':(sum?dayWord(day)+' 모두 <b>'+sum+'권</b> 기록했어요':'읽은 책을 누르면 기록돼요. 여러 번 읽었으면 여러 번 눌러요.'))+'</p>'+
@@ -1165,7 +1166,7 @@
             (rvxOk(memo.key)?((rvxMine(memo.key)||{}).body&&rvxMine(memo.key).body===noteGet(memo.key,day).trim()?'<button type="button" class="rs-m2r" disabled>✓ 후기로 올렸어요</button>':'<button type="button" class="rs-m2r" data-sm2rx'+(noteGet(memo.key,day)?'':' hidden')+'>💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small></button>'):''))+'</div>'+
           (rvMonth(memo.key)&&S.rvSlot?'<div class="rs-rvq rs-inl" data-rvq="'+esc(memo.key.slice(2))+'"></div>':(rvxOk(memo.key)?'<div class="rs-rvq rs-inl rvx">'+rvxHTML(memo.key)+'</div>':'')):'')+
         (qraw&&!exact?'<button type="button" class="rp-new" data-sonew>📚 <b>'+esc(qraw)+'</b> 그대로 기록하기<small>목록에 없는 책이면 이렇게 적어 두세요</small></button>':'')+
-        secs.map(function(x){return x[1].length||(!qq&&x[2])?'<h4 class="rp-h">'+esc(x[0])+(x[1].length&&x[0]!==secs[0][0]?' <span>'+x[1].length+'</span>':'')+'</h4>'+(x[1].join('')||x[2]||''):'';}).join('')+
+        secs.map(function(x){return x[1].length||((!qq||x[3])&&x[2]&&(!x[3]||qq))?'<h4 class="rp-h">'+esc(x[0])+(x[1].length&&x[0]!==secs[0][0]?' <span>'+x[1].length+'</span>':'')+'</h4>'+(x[1].join('')||x[2]||''):'';}).join('')+
         (qq&&!secs.some(function(x){return x[1].length;})?'<p class="rv-empty">찾는 책이 목록에 없어요. 위 버튼으로 제목 그대로 기록하세요.</p>':'')+
         ((S.photoList[day]||[]).length>=PMAX?'<p class="cd-max">사진은 하루 '+PMAX+'장까지예요. 더 찍으면 가장 먼저 찍은 사진이 지워져요.</p>':'');
       var rq=box.querySelector('[data-rvq]');if(rq)try{S.rvSlot(rq,+rq.getAttribute('data-rvq'),day);}catch(e){}
@@ -1197,7 +1198,7 @@
     function saveMemo(){var mi3=box.querySelector('#rsMemo');if(mi3&&memo){clearTimeout(memoT);noteSet(memo.key,day,mi3.value);}}
     var qT=0;
     root.addEventListener('input',function(e){
-      if(e.target.id==='rpQ'){q=e.target.value;clearTimeout(qT);qT=setTimeout(function(){render();try{box.scrollTop=0;}catch(x){}},120);return;}
+      if(e.target.id==='rpQ'){q=e.target.value;if(bkey(q))askCat();clearTimeout(qT);qT=setTimeout(function(){render();try{box.scrollTop=0;}catch(x){}},120);return;}
       if(e.target.id!=='rsMemo'||!memo)return;var m2r=box.querySelector('[data-sm2r],[data-sm2rx]');if(m2r){m2r.hidden=!e.target.value.trim();m2r.disabled=false;m2r.innerHTML='💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small>';}var k0=memo.key,v0=e.target.value,ok=box.querySelector('.rs-memo .ok'),sb=box.querySelector('[data-smemo]');if(ok)ok.textContent='';if(sb){sb.classList.remove('done','pop');sb.textContent='저장';}
       clearTimeout(memoT);memoT=setTimeout(function(){noteSet(k0,day,v0);if(ok&&document.body.contains(ok)&&v0.trim())ok.textContent='자동으로 저장됐어요';},700);});
     root.addEventListener('keydown',function(e){
