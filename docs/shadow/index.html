@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나이테 쉐도잉</title>
+<meta name="claude:search" content="엄마가 영어 그림책을 읽어 주기 전에 어려운 문장을 원어민 음성으로 듣고 따라 말하는 쉐도잉 앱이에요. 이번 달 책 5권 목록에서 책을 고르면 문장 카드가 나오고, 듣기와 따라 말하기 시간이 번갈아 진행돼요. 속도와 반복 횟수를 고를 수 있어요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 다정하고 차분한 엄마 노트. 밤에 아이 재우고 혼자 연습하는 시간
+   IDEA: 그림책 옆에 끼워 둔 따라 읽기 카드 묶음
+   PICTURE: 지금 듣는 문장 카드가 화면의 주인공, 따라 말하는 동안 차오르는 나이테 원
+   COLOUR and TYPE: 나이테 스터디 앱과 같은 색·글꼴(--teal #2F6E58, --coral #B87343, Gowun Batang + Noto Sans KR)
+   LAYOUT: 한 열. 홈 = 이번 달 5권 목록, 책 = 설정 줄 + 문장 카드 목록 */
+:root{--bg:#E4E7DD;--card:#FCFCF8;--ink:#23291F;--soft:#565E4E;--line:#E2E5DA;
+  --leaf:#2F6E58;--leafD:#245648;--leaf-soft:#eef3ea;--on-leaf:#fff;--sun:#B87343;--sun-soft:#f6ece2;
+  --sh:0 1px 2px rgba(43,42,38,.06),0 6px 18px rgba(43,42,38,.07);
+  --ko:'Noto Sans KR',system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;--en:'Gowun Batang',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ko);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding-block:20px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--sun);font-size:13px;font-weight:800;letter-spacing:.1em}
+.brand svg{width:30px;height:30px}
+h1{font-family:var(--en);font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.2;margin:0;text-wrap:balance;color:var(--ink)}
+h1.en{font-family:var(--en)}
+.lead{margin:0;color:var(--soft);font-size:15px}
+.back{align-self:flex-start;border:0;background:none;color:var(--leaf);font:inherit;font-size:15px;padding:8px 0;cursor:pointer;min-height:44px}
+.month{display:grid;gap:10px}
+.month h2{font-family:var(--en);font-size:1.3rem;margin:0;color:var(--leafD);border-bottom:2px solid var(--line);padding-bottom:7px}
+.book{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;text-decoration:none;color:inherit;min-height:64px}
+.book .t{font-family:var(--en);font-weight:700;font-size:17px;line-height:1.3;flex:1}
+.book .n{font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+.book.ready{border-left:4px solid var(--leaf)}
+.book.ready .n{color:var(--leaf)}
+.book.wait{opacity:.6;pointer-events:none}
+.how{background:var(--leaf-soft);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:14px;padding:14px 16px;font-size:15px;display:grid;gap:4px}
+.how p{margin:0}
+.set{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.set .lab{font-size:13px;color:var(--soft);margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:0 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--leaf);color:var(--on-leaf)}
+.all{border:0;border-radius:12px;font-weight:700;background:var(--leaf);color:var(--on-leaf);font:inherit;font-size:16px;min-height:50px;cursor:pointer;width:100%}
+.all.stop{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;transition:border-color .2s,background .2s}
+.ln.on{border-color:var(--leaf);background:var(--leaf-soft)}
+.play{grid-row:1/span 4;width:52px;height:52px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer;color:var(--leaf);position:relative}
+.play svg{width:52px;height:52px;display:block}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:3}
+.ring{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;transform:rotate(-90deg);transform-origin:26px 26px}
+.grp h2{font-family:var(--en);font-size:1.2rem;margin:14px 0 0;color:var(--leafD);border-bottom:2px solid var(--line);padding-bottom:6px}
+.ln .no{font-size:12px;color:var(--soft)}
+.ln .en{font-family:var(--en);font-size:19px;font-weight:700;line-height:1.35}
+.ln .ko{font-size:14px;color:var(--soft)}
+.ln .tip{font-size:13px;color:var(--ink);background:var(--sun-soft);border-radius:8px;padding:6px 10px;margin-top:4px}
+.ln .tip b{font-family:var(--en);font-weight:700;color:var(--sun)}
+.ln .st{grid-column:2;font-size:13px;font-weight:700;color:var(--leaf);min-height:20px}
+.ln:not(.on) .st{visibility:hidden}
+.foot{font-size:13px;color:var(--soft);margin:0}
+@media(prefers-reduced-motion:reduce){.ln{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" aria-live="polite"></div>
+<script>
+{
+const D = {"months": [{"month": "2026-12", "label": "12월", "theme": "크리스마스", "books": [{"key": "dearsanta", "title": "Dear Santa"}, {"key": "pinetree", "title": "Pick a Pine Tree"}, {"key": "suzygoose", "title": "Suzy Goose and the Christmas Star"}, {"key": "olivia", "title": "Olivia Helps with Christmas"}, {"key": "pipposy", "title": "Pip and Posy: The Christmas Tree"}]}], "books": {"olivia": {"key": "olivia", "title": "Olivia Helps with Christmas", "author": "Ian Falconer", "lines": [{"en": "'Twas the day before Christmas.", "ko": "크리스마스 전날이었어요.", "word": "'Twas", "note": "It was의 옛말이에요. 첫 문장부터 옛날이야기 느낌을 내요.", "group": "book"}, {"en": "Olivia was exhausted, yet there was still so much to do.", "ko": "올리비아는 지쳤는데, 할 일은 아직도 많았어요.", "word": "exhausted · yet", "note": "exhausted는 녹초가 된, yet은 '그런데도'예요. 쉼표에서 잠깐 쉬어요.", "group": "book"}, {"en": "By four o'clock Olivia was getting impatient.", "ko": "네 시쯤 되자 올리비아는 조바심이 났어요.", "word": "impatient", "note": "조바심 나는, 못 기다리는. im-PAY-shunt처럼 가운데를 세게 읽어요.", "group": "book"}, {"en": "Wipe that soot off your snout.", "ko": "코에 묻은 그을음 좀 닦으렴.", "word": "soot · snout", "note": "엄마의 대사예요. soot는 그을음, snout는 돼지 코. 두 s 소리를 또렷하게요.", "group": "book"}, {"en": "Finally the tree was trimmed.", "ko": "드디어 트리 장식이 끝났어요.", "word": "trimmed", "note": "trim은 트리를 장식하다예요. 끝에 d를 살짝 붙여요.", "group": "book"}, {"en": "Olivia always lets go for the chorus.", "ko": "올리비아는 후렴에선 늘 목청껏 불러요.", "word": "let go for the chorus", "note": "후렴에서 마음껏 부르다. chorus는 '코러스'예요.", "group": "book"}, {"en": "She tossed . . . and she turned.", "ko": "올리비아는 이리 뒤척, 저리 뒤척.", "word": "toss and turn", "note": "잠 못 들고 뒤척이다. 점 세 개에서 한 박자 쉬어요.", "group": "book"}, {"en": "Noiselessly they crept down the stairs.", "ko": "소리 없이 살금살금 계단을 내려갔어요.", "word": "noiselessly · crept", "note": "crept는 creep(살금살금 걷다)의 과거형. 속삭이듯 읽어요.", "group": "book"}, {"en": "Olivia wanted to be even more of a help.", "ko": "올리비아는 더 많이 돕고 싶었어요.", "word": "even more of a help", "note": "'훨씬 더 도움이 되는'. of a help를 한 덩어리로 붙여 읽어요.", "group": "book"}, {"en": "Some of Santa's offerings were better than others.", "ko": "산타 선물 중엔 더 좋은 것도, 덜 좋은 것도 있었어요.", "word": "offerings", "note": "준비해 준 선물들. OFF-er-ings, 앞을 세게 읽어요.", "group": "book"}, {"en": "'Twas the night before your birthday.", "ko": "네 생일 전날 밤이었단다.", "word": "'Twas", "note": "문장 1 응용. 옛날이야기처럼 들려주는 말투예요.", "group": "life"}, {"en": "I'm exhausted, but I'll read you one more book.", "ko": "엄마 너무 지쳤지만, 한 권 더 읽어 줄게.", "word": "exhausted", "note": "문장 2 응용. 잠자리 독서 끝에 써 보세요.", "group": "life"}, {"en": "Are you getting impatient? Just five more minutes.", "ko": "기다리기 힘들어? 5분만 더.", "word": "getting impatient", "note": "문장 3 응용. 간식·외출 기다릴 때.", "group": "life"}, {"en": "Wipe that milk off your mouth.", "ko": "입에 묻은 우유 좀 닦으렴.", "word": "wipe ~ off", "note": "문장 4 응용. 밥 먹은 뒤 바로 써요.", "group": "life"}, {"en": "Can you help me untangle this string?", "ko": "이 줄 엉킨 거 푸는 것 좀 도와줄래?", "word": "untangle", "note": "책 속 단어예요. 이어폰 줄, 털실 풀 때.", "group": "life"}, {"en": "Let's trim the tree together.", "ko": "같이 트리 꾸미자.", "word": "trim the tree", "note": "문장 5 응용. 트리 장식할 때.", "group": "life"}, {"en": "Let go and sing the chorus with me!", "ko": "후렴은 엄마랑 목청껏 부르자!", "word": "let go · chorus", "note": "문장 6 응용. 동요 부를 때.", "group": "life"}, {"en": "You're tossing and turning. Can't you sleep?", "ko": "계속 뒤척이네. 잠이 안 와?", "word": "toss and turn", "note": "문장 7 응용. 잠 못 드는 밤에.", "group": "life"}, {"en": "Let's creep down the hall quietly.", "ko": "복도를 살금살금 걸어가자.", "word": "creep", "note": "문장 8 응용. 동생 잘 때, 숨바꼭질할 때.", "group": "life"}, {"en": "Whoops! Let's wipe it up together.", "ko": "어이쿠! 같이 닦자.", "word": "Whoops", "note": "책 속 감탄사예요. 쏟았을 때 혼내지 말고.", "group": "life"}]}}};
+const app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOGO = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="15" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="15" r="4" fill="currentColor"/></svg>';
+const C = 2 * Math.PI * 22;
+const GRP = { book: '책 속 문장', life: '엄마 생활 문장', before: '읽기 전 질문', during: '읽는 중 질문', after: '읽은 후 질문' };
+const countText = B => { const n = g => B.lines.filter(l => (l.group || 'book') === g).length; const q = B.lines.length - n('book') - n('life'); return `책 속 문장 ${n('book')} · 생활 문장 ${n('life')}` + (q ? ` · 질문 ${q}` : ''); };
+const ICON = s => `<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="22"/><circle class="ring" cx="26" cy="26" r="22" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>${s ? '<rect x="20" y="20" width="12" height="12" rx="2" fill="currentColor"/>' : '<path d="M21 17l14 9-14 9z" fill="currentColor"/>'}</svg>`;
+const st = { speed: 'n', rep: 3, run: 0 };
+try { const s = JSON.parse(localStorage.getItem('naite_shadow') || '{}'); if (s.speed) st.speed = s.speed; if (s.rep !== undefined) st.rep = s.rep; } catch (e) {}
+const save = () => { try { localStorage.setItem('naite_shadow', JSON.stringify({ speed: st.speed, rep: st.rep })); } catch (e) {} };
+const audio = new Audio();
+
+function home() {
+  app.innerHTML = `<div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
+  <h1>읽어 주기 전에, 엄마 먼저 따라 말해요</h1>
+  <p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>
+  ${D.months.map(m => `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
+    ${m.books.map(b => { const bk = D.books[b.key]; return bk
+      ? `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${bk.lines.length}개 ›</span></a>`
+      : `<div class="book wait" aria-disabled="true"><span class="t">${esc(b.title)}</span><span class="n">준비 중</span></div>`; }).join('')}
+  </section>`).join('')}
+  <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
+}
+
+function book(key) {
+  const B = D.books[key];
+  app.innerHTML = `<button class="back" type="button" id="back">‹ 이번 달 책</button>
+  <div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
+  <h1 class="en">${esc(B.title)}</h1>
+  <p class="lead">${esc(B.author)} · ${countText(B)}</p>
+  <section class="how"><p>책을 펴 놓고 ▶를 눌러요. 원어민이 읽고 멈추면, 원이 다 찰 때까지 그대로 따라 말해요.</p></section>
+  <div class="set">
+    <div><span class="lab">속도</span><span class="seg" id="speed"><button type="button" data-v="n">보통</button><button type="button" data-v="s">천천히</button></span></div>
+    <div><span class="lab">반복</span><span class="seg" id="rep"><button type="button" data-v="1">1번</button><button type="button" data-v="3">3번</button><button type="button" data-v="0">계속</button></span></div>
+  </div>
+  <button type="button" class="all" id="all">▶ 처음부터 이어서 따라 하기</button>
+  <ol id="list">${B.lines.map((l, i) => `${(i === 0 || l.group !== B.lines[i - 1].group) ? `<li class="grp"><h2>${GRP[l.group] || ''}</h2></li>` : ''}<li class="ln" id="l${i}">
+    <button type="button" class="play" aria-label="문장 ${i + 1} 듣기">${ICON(false)}</button>
+    <div class="no">문장 ${i + 1}</div><div class="en">${esc(l.en)}</div><div class="ko">${esc(l.ko)}</div>
+    ${l.word ? `<div class="tip"><b>${esc(l.word)}</b> · ${esc(l.note)}</div>` : l.note ? `<div class="tip">${esc(l.note)}</div>` : ''}<div class="st"></div></li>`).join('')}</ol>
+  <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
+  document.getElementById('back').onclick = () => { location.hash = ''; };
+  seg('speed', 'speed', v => v); seg('rep', 'rep', Number);
+  const list = document.getElementById('list'), allBtn = document.getElementById('all');
+  const setIcon = (li, on) => { li.querySelector('.play').innerHTML = ICON(on); li.querySelector('.play').setAttribute('aria-label', on ? '멈추기' : '문장 ' + (Number(li.id.slice(1)) + 1) + ' 듣기'); };
+  const clearOn = () => document.querySelectorAll('.ln.on').forEach(x => { x.classList.remove('on'); setIcon(x, false); });
+  const stopAll = () => { st.run++; audio.pause(); clearOn(); allBtn.textContent = '▶ 처음부터 이어서 따라 하기'; allBtn.classList.remove('stop'); };
+  stopRef = stopAll;
+  const wait = (ms, token, ring) => new Promise(r => { const t0 = performance.now(); const tick = () => {
+    if (token !== st.run) return r(false); const p = Math.min(1, (performance.now() - t0) / ms);
+    if (ring) ring.style.strokeDashoffset = C * (1 - p); if (p >= 1) return r(true); requestAnimationFrame(tick); }; tick(); });
+  const playOnce = (i, token) => new Promise(res => {
+    audio.src = `audio/${key}/${String(i + 1).padStart(2, '0')}${st.speed}.mp3`;
+    const done = () => { audio.onended = audio.onerror = null; res(token === st.run); };
+    audio.onended = done; audio.onerror = done; audio.play().catch(done);
+  });
+  async function shadow(i, token) {
+    const li = document.getElementById('l' + i), stEl = li.querySelector('.st');
+    clearOn(); li.classList.add('on'); setIcon(li, true);
+    li.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    for (let k = 0; st.rep === 0 || k < st.rep; k++) {
+      const ring = li.querySelector('.ring'); ring.style.strokeDashoffset = C;
+      stEl.textContent = st.rep === 1 ? '들어요' : `들어요 · ${k + 1}${st.rep ? ' / ' + st.rep : ''}`;
+      if (!(await playOnce(i, token))) return false;
+      stEl.textContent = '따라 말해요';
+      if (!(await wait(Math.max(1800, (audio.duration || 2) * 1300 + 600), token, li.querySelector('.ring')))) return false;
+    }
+    clearOn(); return true;
+  }
+  list.addEventListener('click', async e => {
+    const b = e.target.closest('.play'); if (!b) return;
+    const li = b.closest('.ln'), on = li.classList.contains('on'); stopAll(); if (on) return;
+    await shadow(Number(li.id.slice(1)), st.run);
+  });
+  allBtn.addEventListener('click', async () => {
+    if (allBtn.classList.contains('stop')) return stopAll();
+    stopAll(); const token = st.run; allBtn.textContent = '■ 멈추기'; allBtn.classList.add('stop');
+    for (let i = 0; i < B.lines.length; i++) if (!(await shadow(i, token))) return;
+    stopAll();
+  });
+}
+let stopRef = null;
+function seg(id, k, conv) {
+  const el = document.getElementById(id);
+  const paint = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(conv(b.dataset.v) === st[k])));
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[k] = conv(b.dataset.v); save(); paint(); });
+  paint();
+}
+function route() {
+  if (stopRef) { stopRef(); stopRef = null; }
+  const k = location.hash.slice(1);
+  D.books[k] ? book(k) : home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
