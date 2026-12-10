@@ -201,18 +201,26 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
   function inRd(ds,a,b){return ds>=dstr(a)&&ds<dstr(b);} // read_on(YYYY-MM-DD)이 [a, b) 안인지
 
   // ---------- 데이터 (PostgREST 한 번에 최대 1000줄 → 나눠서 끝까지) ----------
+  // 2026-12-10 운영자(느림): 첫 1000줄이 꽉 차면 다음부터는 5쪽씩 한꺼번에 받음(순서는 그대로)
   async function pageAll(build){
-    var out=[],from=0,size=1000;
-    for(var i=0;i<100;i++){var r=await build().range(from,from+size-1);if(r.error)throw r.error;out=out.concat(r.data||[]);if(!r.data||r.data.length<size)break;from+=size;}
+    var size=1000,get=async function(i){var r=await build().range(i*size,i*size+size-1);if(r.error)throw r.error;return r.data||[];};
+    var out=await get(0);if(out.length<size)return out;
+    for(var i=1;i<100;i+=5){
+      var ps=[];for(var j=i;j<i+5&&j<100;j++)ps.push(get(j));
+      var res=await Promise.all(ps);
+      for(var k=0;k<res.length;k++){out=out.concat(res[k]);if(res[k].length<size)return out;}
+    }
     return out;
   }
   async function loadPeriod(){
     var R=periodRange(),key=S.period+'|'+dstr(R.pstart);
     if(S.cache[key])return S.cache[key];
     var since=R.pstart.toISOString();
-    var ev=await pageAll(function(){return client.from('events').select('type,theme_key,session_id,path,meta,book_id,created_at').gte('created_at',since).order('created_at',{ascending:false});});
-    var logs=[];try{logs=await pageAll(function(){return client.from('reading_logs').select('reader,book_id,read_on,theme_key').gte('read_on',dstr(R.pstart)).order('id');});}catch(e){logs=null;}
-    return (S.cache[key]={ev:ev,logs:logs});
+    var got=await Promise.all([
+      pageAll(function(){return client.from('events').select('type,theme_key,session_id,path,meta,book_id,created_at').gte('created_at',since).order('created_at',{ascending:false});}),
+      pageAll(function(){return client.from('reading_logs').select('reader,book_id,read_on,theme_key').gte('read_on',dstr(R.pstart)).order('id');}).catch(function(){return null;})
+    ]);
+    return (S.cache[key]={ev:got[0],logs:got[1]});
   }
   async function loadAllLogs(){if(S.allLogs)return S.allLogs;var l=[];try{l=await pageAll(function(){return client.from('reading_logs').select('reader,read_on').order('id');});}catch(e){l=null;}return (S.allLogs=l);}
   async function loadTheme(k){
@@ -446,8 +454,12 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
   function isAppView(e){return e.type==='page_view'&&(e.path||'').indexOf('/record/')>=0;}
   function isInst(e){return e.type==='app_installed'||(e.type==='page_view'&&e.meta&&(e.meta.pwa===1||e.meta.pwa==='1'));}
   // 전체 기간 스터디 앱 기록(앱 연 것 + 설치) — 한 번만 불러옴
-  async function loadAppAll(){
-    if(S.appAll)return S.appAll;
+  // 같은 화면에서 두 곳이 동시에 부르므로 받는 중인 것도 함께 씀(2026-12-10, 두 번 받던 것)
+  function loadAppAll(){
+    if(!S.appAllP)S.appAllP=fetchAppAll().catch(function(e){S.appAllP=null;throw e;});
+    return S.appAllP;
+  }
+  async function fetchAppAll(){
     // 2026-11-26 운영자(느림): 전체 기간 대신 최근 30일만 불러옴
     var since30=addDays(midnight(new Date()),-29).toISOString();
     var ev=await pageAll(function(){return client.from('events').select('type,session_id,meta,created_at').gte('created_at',since30).or('type.eq.app_installed,and(type.eq.page_view,path.like.*/record/*)').order('created_at',{ascending:true});});
@@ -455,7 +467,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     ev.forEach(function(e){var k=e.session_id;if(!k)return;var d=dstr(e.created_at);
       if(e.type==='page_view'){if(!first[k]||d<first[k])first[k]=d;(byDay[d]=byDay[d]||{})[k]=1;}
       if(isInst(e)&&(!inst[k]||d<inst[k]))inst[k]=d;});
-    return (S.appAll={first:first,inst:inst,byDay:byDay});
+    return {first:first,inst:inst,byDay:byDay};
   }
   function lineChart(days,vals,col,unit){
     var narrow=window.innerWidth<700,max=Math.max.apply(null,vals.concat([3])),W=narrow?380:700,H=narrow?150:130,n=days.length,step=n>1?W/(n-1):W;
@@ -1119,9 +1131,8 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     var g=await client.auth.getSession();var u=g.data.session&&g.data.session.user;
     if(!u){renderLogin();return;}
     if(window.ADMIN_EMAIL&&u.email&&u.email.toLowerCase()!==window.ADMIN_EMAIL.toLowerCase()){await client.auth.signOut();renderLogin('관리자 계정이 아니에요.');return;}
-    var th=await client.from('themes').select('*').order('sort');S.themes=th.data||[];
-    S.pubs=(await client.rpc('list_published')).data||[];
-    var st=await client.from('settings').select('current_theme').eq('id',1).maybeSingle();S.current=(st.data&&st.data.current_theme)||'';
+    var got=await Promise.all([client.from('themes').select('*').order('sort'),client.rpc('list_published'),client.from('settings').select('current_theme').eq('id',1).maybeSingle()]);
+    S.themes=got[0].data||[];S.pubs=got[1].data||[];S.current=(got[2].data&&got[2].data.current_theme)||'';
     shell();
   }
   boot();
