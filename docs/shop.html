@@ -66,6 +66,7 @@ body{background:#F7F3EA;color:var(--ink);font-family:'Pretendard',system-ui,-app
     <a class="lg" href="./?from=shop"><img src="naite-profile.jpg" alt="나이테(드니맘)"></a><h1>나이테 - 영어책육아 메이트</h1><p class="intro">한달5권 원서 스터디 운영중입니다.<br>엄마표영어에 필요한 모든 자료를 제공합니다.<br>문의 : <a href="mailto:naite_library@naver.com">naite_library@naver.com</a></p></div>
   <section class="sec"><h2 id="mH">이번 달 스터디 책 5권</h2><div class="grid" id="month"><p class="empty">불러오는 중…</p></div></section>
   <div class="cards"><a class="pc" href="challenge.html?from=shop" data-pc="나이테 120"><span class="pi">🎯</span><b>스터디 전체 과정</b><span class="pa">›</span></a><a class="pc" href="domestic.html?from=shop" data-pc="국내 인기 책장"><span class="pi">🛒</span><b>인기 원서 100</b><span class="pa">›</span></a></div>
+  <section class="sec"><h2>엄마표 준비물</h2><div class="grid" id="gear"></div></section>
   <section class="sec"><h2>나이테가 활용한 원서들</h2><div class="grid" id="road"></div></section>
   <section class="sec"><h2>나이테 대박책</h2><div class="grid" id="best"></div></section>
   <p class="foot"><a href="./?from=shop">나이테 둘러보기 ›</a></p>
@@ -83,6 +84,8 @@ function mon(w){var m=/(\d{4})년 (\d{1,2})월/.exec(w||'');return m?((+m[1]-202
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
 function row(it,from){return '<a class="row" href="'+esc(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-t="'+esc(it.name)+'" data-from="'+from+'"><span class="im">'+(it.img||'📚')+'</span><span class="tx"><span class="nm">'+esc(it.name)+'</span>'+(it.meta?'<span class="mt">'+esc(it.meta)+'</span>':'')+'</span></a>';}
 function get(path){return fetch(U+'/rest/v1/'+path,{headers:H}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];});}
+// 2026-12-10 운영자: 나이테 Pick의 '엄마표 준비물'(road-data.js GEAR)을 그대로 보여 줌
+function gear(){document.getElementById('gear').innerHTML=(typeof GEAR!=='undefined'?GEAR:[]).filter(function(i){return i.buy;}).map(function(i){return row({name:i.n,img:i.photo?'<img loading="lazy" src="'+esc(i.photo)+'" alt="" onerror="this.replaceWith(\'🧰\')">':'🧰',url:i.buy},'gear');}).join('');}
 Promise.all([
   get('link_prices?select=url,price'),
   fetch(U+'/rest/v1/rpc/list_buy_urls',{method:'POST',headers:H,body:'{}'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}),
@@ -93,6 +96,7 @@ Promise.all([
 ]).then(function(R){
   var PIMG=R[5]||{};
   (R[0]||[]).forEach(function(r){if(r.price>0)LP[r.url]=r.price;});
+  gear();
   var BU={};(R[1]||[]).forEach(function(r){if(r.buy_url)BU[norm(r.title)]=r.buy_url;});
   var cur=R[2]&&R[2][0]&&R[2][0].current_theme,th=(R[3].themes||[]).filter(function(t){return t.key===cur;})[0];
   var m=document.getElementById('month');
