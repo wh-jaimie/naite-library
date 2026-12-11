@@ -15,9 +15,10 @@
   if(!SEL)return;
   function nb(){try{return window.parent&&window.parent!==window&&window.parent.NaiteBook||null;}catch(e){return null;}}
   if(!nb())return;
-  function titleOf(el){
+  // 재밌어요 버튼은 그 카드 안에서만 찾음(카드 밖까지 올라가면 화면 첫 책 제목이 잡힘, 2026-12-11)
+  function titleOf(el,box){
     var t=el.getAttribute('data-book');if(t)return t;
-    for(var p=el,i=0;p&&i<5;p=p.parentElement,i++){var lk=p.querySelector&&p.querySelector('[data-like]');if(lk)return lk.getAttribute('data-like');}
+    var lk=box.querySelector('[data-like]');if(lk)return lk.getAttribute('data-like');
     t=el.getAttribute('aria-label')||'';return t.replace(/\s*자세히$/,'').trim();
   }
   var css=document.createElement('style');
@@ -31,7 +32,7 @@
     var els=document.querySelectorAll(SEL);
     for(var i=0;i<els.length;i++){
       var el=els[i],box=BOX?el.closest(BOX):el.parentElement;if(!box||box.querySelector('.nb-info,.nb-more'))continue;
-      var t=titleOf(el);if(!t)continue;
+      var t=titleOf(el,box);if(!t)continue;
       var b=document.createElement('button');b.type='button';b.setAttribute('data-book',t);
       if(EXP&&box.matches(EXP)){b.className='nb-more';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','책 정보 펼치기');b.innerHTML='책 정보 <i></i>';box.appendChild(b);}
       else{b.className='nb-info';b.textContent='책 정보';((IN&&box.querySelector(IN))||box).appendChild(b);}
