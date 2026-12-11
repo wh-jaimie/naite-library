@@ -413,7 +413,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
       st.textContent='저장 중…';
       var rs=await client.from('challenges').upsert(row2);
       if(rs.error){st.textContent='실패: '+rs.error.message;return;}
-      st.textContent='✓ 저장했어요. 앱에 바로 반영돼요.';if(!el.dataset.cid)wireChal();
+      st.textContent='✓ 저장했어요. 앱에 바로 반영돼요.';if(!el.dataset.cid)wireChal();else chalExtra(el,el.dataset.cid);
     };});
     box.querySelectorAll('.chrow[data-cid]').forEach(function(el){if(el.dataset.cid)chalExtra(el,el.dataset.cid);});
   }
@@ -430,12 +430,14 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
     x.innerHTML='<b>📝 앱 신청 '+J.length+'명</b> · 완주 '+done+'명'+
       (J.length?'<div class="hint" style="margin:4px 0 0">준비한 책: '+[5,4,3,2,1].map(function(n){return n+'권 '+cnt[n];}).join(' · ')+' · 아직 없음 '+cnt[0]+'</div><div class="hint" style="margin:2px 0 0">아이 연생: '+(Object.keys(yc).sort().reverse().map(function(y){return y+'년생 '+yc[y];}).join(' · ')||'—')+'</div>':'')+
       '<div style="margin-top:10px"><b>✏️ 활동지</b> <span class="hint">(신청하면 받음)</span>'+flist('wb')+'</div>'+
+      '<div data-ws style="margin-top:8px"></div>'+
       '<div style="margin-top:8px"><b>🎁 만들기 키트</b> <span class="hint">(완주하면 받음)</span>'+flist('kit')+'</div>'+
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px">'+
         '<select class="t" data-fk style="width:auto"><option value="wb">활동지</option><option value="kit">키트</option></select>'+
         '<input class="t" data-fl placeholder="받는 사람에게 보일 이름(예: 아이 활동지)" style="flex:1;min-width:160px">'+
         '<input type="file" data-ff accept="application/pdf,image/*" style="font-size:.8rem;max-width:100%">'+
         '<button class="btn cor" data-fup>올리기</button></div><div class="status" data-fst style="font-size:.8rem;margin-top:4px"></div>';
+    wsRender(x.querySelector('[data-ws]'),el,id,F.filter(function(r){return r.kind==='wb';}),!f.error);
     x.querySelectorAll('[data-fdel]').forEach(function(b){b.onclick=async function(){
       if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더';return;}
       var r=F.filter(function(q){return String(q.id)===b.dataset.fdel;})[0];if(!r)return;
@@ -454,6 +456,36 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
       var n=F.filter(function(q){return q.kind===kind;}).length;
       var ins=await client.from('challenge_files').insert({challenge_id:id,kind:kind,label:label,url:url,path:path,sort:n});
       if(ins.error){st.textContent='실패: '+ins.error.message;return;}chalExtra(el,id);};
+  }
+  // 워크지 받기 페이지(worksheet.html, 2026-12-11): 챌린지에 올린 활동지를 신청 없이 받는 공개 주소.
+  // 어느 챌린지를 보여 줄지는 Storage challenge-files/page/worksheet.json 한 파일. 보이는 중이면 활동지·이름이 바뀔 때 따라 바뀜
+  async function wsRender(box,el,id,wb,filesOk){
+    if(!box||!filesOk)return;
+    var bk=client.storage.from('challenge-files'),JP='page/worksheet.json',cur=null;
+    try{var r=await fetch(bk.getPublicUrl(JP).data.publicUrl+'?t='+Date.now(),{cache:'no-store'});if(r.ok)cur=await r.json();}catch(e){}
+    var on=!!cur&&cur.challenge_id===id;
+    function make(intro){var t=el.querySelector('[data-f="title"]');
+      return {challenge_id:id,title:(t&&t.value.trim())||'챌린지 워크지',intro:intro,sets:wb.map(function(w){return {name:w.label,url:w.url};})};}
+    function put(d){return bk.upload(JP,new Blob([JSON.stringify(d)],{type:'application/json'}),{contentType:'application/json',upsert:true,cacheControl:'0'});}
+    var syncErr='';
+    if(on){var nd=make(cur.intro||'');
+      if(JSON.stringify(nd)!==JSON.stringify(cur)){var sy=await put(nd);if(sy.error)syncErr=sy.error.message;else cur=nd;}}
+    box.innerHTML='<div style="background:var(--paper,#f4f4ee);border-radius:10px;padding:10px">'+
+      '<b>🔗 받기 페이지</b> <span class="hint">(신청 없이 누구나 활동지를 받는 주소 · 인스타 DM용)</span>'+
+      (on?'<div style="margin-top:4px">✓ 지금 이 챌린지의 활동지가 보여요<br><code style="word-break:break-all">https://wh-jaimie.github.io/naite-library/worksheet.html?from=insta</code></div>':'')+
+      '<input class="t" data-wsi value="'+esc(on?cur.intro||'':'')+'" placeholder="안내 문구(선택)" style="margin-top:6px">'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px"><button class="btn'+(on?'':' cor')+'" data-wsgo>'+(on?'문구 저장':'받기 페이지에 보이기')+'</button>'+
+      (on?'<a class="btn" href="../worksheet.html" target="_blank" rel="noopener">페이지 보기</a>':'')+'<span class="status" data-wst>'+(syncErr?'반영 실패: '+esc(syncErr):'')+'</span></div></div>';
+    box.querySelector('[data-wsgo]').onclick=async function(){
+      var st=box.querySelector('[data-wst]');
+      if(!wb.length){st.textContent='활동지를 먼저 올려 주세요.';return;}
+      this.disabled=true;st.textContent='저장 중…';
+      var res=await put(make(box.querySelector('[data-wsi]').value.trim()));
+      if(res.error){this.disabled=false;st.textContent='실패: '+res.error.message;return;}
+      // 다른 챌린지 칸의 '보이는 중' 표시도 같이 갱신
+      var list=document.getElementById('chalBox');
+      list.querySelectorAll('.chrow[data-cid]').forEach(function(c){if(c.dataset.cid)chalExtra(c,c.dataset.cid);});
+    };
   }
   // 푸시: 받는 폰 수·최근 보낸 기록 표시, 테스트/전체 발송(Edge Function send-push)
   async function sendPushRaw(t,b,u,target,eps){
