@@ -416,7 +416,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
 <script src="likes.js?v=20261201b" data-page="국내 인기 책장"></script>
 <script src="swipe-tabs.js?v=20261202a" data-tabs="#vt" data-on=".on"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
-<script src="book-link.js?v=20261201a" data-sel="a.cvl" data-box=".card,.sbx" data-in=".bb" data-from="shop"></script>
+<script src="book-link.js?v=20261211a" data-sel="a.cvl" data-box=".card,.sbx" data-in=".bb" data-from="shop"></script>
 </body></html>"""
 
 open(os.path.join(DOCS, "domestic.html"), "w", encoding="utf-8").write(PAGE.replace("__DATA__", json.dumps({"checked": PRICE_DAY, "items": items}, ensure_ascii=False)).replace("__SETS__", json.dumps(SETS, ensure_ascii=False)))
