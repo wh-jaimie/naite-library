@@ -300,6 +300,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
     // ③-0 스터디 참여 신청(2026-11-18) — 스터디 앱 '이번 달 책' 맨 위 [참여하기]
     h+='<div class="card" id="joinCard"><h2>🌱 이번 달 스터디 참여</h2><p class="sub">스터디 앱 <b>이번 달 책</b> 맨 위에서 [참여하기]를 누른 엄마들이에요. 달마다 따로 받아요. 주말엔 이번 주 2번 안 된 엄마를 독려하고, 8번 기록하면 수료(앱에서 수료증을 받아요). 12월 자료부터 신청자만 자료가 열려요.</p><div id="joinBox" class="hint">불러오는 중…</div></div>';
     // ③-1 미니 챌린지(2026-11-12) — 스터디 앱 읽기 기록 맨 위 카드·완주 보고 이미지
+    h+='<div class="card" id="sulCard"><h2>🌿 술술 스터디</h2><p class="sub">신청 기간에만 스터디 앱에 신청 팝업이 떠요. 이메일·입금자명은 이 화면에서만 볼 수 있어요. 입금을 확인하면 <b>입금</b>, 술술북을 메일로 보냈으면 <b>발송</b>에 표시하세요.</p><div id="sulBox">불러오는 중…</div></div>';
     h+='<div class="card" id="chalCard"><h2>🏁 미니 챌린지</h2><p class="sub">정한 기간 동안 스터디 앱 <b>읽기 인증</b> 맨 위에 챌린지 카드가 떠요(시작 3일 전부터 끝나고 7일까지). 신청은 카드에서 받아요(준비한 스터디 책 수·아이 연생). 신청하면 활동지, 완주하면 키트 파일을 카드에서 받아요. 인스타·블로그 링크: <code>https://wh-jaimie.github.io/naite-library/record/app.html?tab=log&amp;chal=1</code> (누르면 신청 창이 바로 떠요). 읽어주기 인증 = 그 기간에 책을 기록했거나 인증샷을 남긴 날, 워크북 = 카드의 워크북 인증 사진.</p><div id="chalBox" class="hint">불러오는 중…</div></div>';
     // ③-2 푸시 알림 보내기(2026-11-08) — 스터디 앱에서 '알림 받기'를 켠 폰에만 감
     h+='<div class="card" id="pushCard"><h2>🔔 앱 푸시 알림 보내기</h2><p class="sub">스터디 앱에서 <b>알림 받기</b>를 켠 폰에 알림이 가요. 새 달 자료가 열릴 때·중요한 공지 때만 보내요(자주 보내면 알림을 꺼요).</p>'+
@@ -330,11 +331,11 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
       '<a class="btn" href="'+SITE_URL+'" target="_blank" rel="noopener">🌱 나이테 사이트</a></div></div>';
     h+='</div>';
     body.innerHTML=h;
-    wireOps();wirePush();wireChal();wireJoins();
+    wireOps();wirePush();wireChal();wireJoins();wireSul();
     foldOps(body);
   }
   // 2026-11-23 운영자: 운영 탭이 너무 길어서 → 자주 쓰는 공지를 맨 위에 펼쳐 두고 나머지는 접기. 펼친 상태는 이 기기에 기억
-  var OPS_ORDER=[['📣 공지 작성기','📣 공지 쓰기',1],['✅ 최근 공지','✅ 최근 공지',1],['🔔 앱 푸시','🔔 푸시',0],['🌱 이번 달 스터디 참여','🌱 스터디 참여',0],['🏁 미니 챌린지','🏁 챌린지',0],['🥕 메인','🥕 메인 숫자',0],['🔗 바로가기','🔗 바로가기',0]];
+  var OPS_ORDER=[['📣 공지 작성기','📣 공지 쓰기',1],['✅ 최근 공지','✅ 최근 공지',1],['🔔 앱 푸시','🔔 푸시',0],['🌱 이번 달 스터디 참여','🌱 스터디 참여',0],['🌿 술술 스터디','🌿 술술',0],['🏁 미니 챌린지','🏁 챌린지',0],['🥕 메인','🥕 메인 숫자',0],['🔗 바로가기','🔗 바로가기',0]];
   function foldOps(body){var ops=body.querySelector('.ops');if(!ops)return;var st={};try{st=JSON.parse(localStorage.getItem('naite_admin_fold')||'{}');}catch(e){}
     var cards=[].slice.call(ops.children).filter(function(c){return c.classList.contains('card')&&c.querySelector(':scope>h2');}),jump=[];
     OPS_ORDER.forEach(function(o,i){var c=cards.filter(function(x){return x.querySelector(':scope>h2').textContent.indexOf(o[0])===0;})[0];if(!c)return;
@@ -346,10 +347,11 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
   // 스터디 참여 목록(달별 인원 + 이번 달 명단 + CSV)
   async function wireJoins(){
     var box=document.getElementById('joinBox');if(!box)return;
-    var r=await client.from('study_joins').select('theme_key,reader,created_at');
+    var r=await client.from('study_joins').select('theme_key,reader,created_at,books_ready');if(r.error)r=await client.from('study_joins').select('theme_key,reader,created_at'); // books_ready = migrate_study_files.sql 이후
     if(r.error){box.innerHTML='⚙️ Supabase에서 <b>supabase/migrate_study_joins.sql</b>을 먼저 실행해 주세요.<br><small>'+esc(r.error.message||'')+'</small>';return;}
     var L=r.data||[],st=await client.from('settings').select('current_theme').eq('id',1).maybeSingle(),cur=st.data&&st.data.current_theme;
     var AG={1:'0~3세',2:'4~6세',3:'7~9세'},FR={kakao:'카톡 오픈채팅방',daangn:'당근모임',insta:'인스타',blog:'블로그',friend:'지인 소개',etc:'기타'};
+    var RD={1:'다 있음',2:'일부',3:'아직'},rdy={};L.forEach(function(x){if(x.books_ready)rdy[x.theme_key+'|'+x.reader]=x.books_ready;});
     var cnt={};L.forEach(function(x){cnt[x.theme_key]=(cnt[x.theme_key]||0)+1;});
     var keys=Object.keys(cnt).sort(function(a,b){return a===cur?-1:b===cur?1:(a<b?1:-1);});
     var sel=cur&&cnt[cur]?cur:keys[0];
@@ -361,21 +363,86 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
         (old?'<p class="hint">⚙️ 기록 현황을 보려면 <b>migrate_study_joins.sql</b>을 다시 실행해 주세요(수료 규칙 추가분).</p>':'')+
         (rows.length?'<p class="hint" style="margin:0 0 8px">수료 = 그 달 기록한 날 <b>8번</b> 이상 + 책 후기 <b>3건</b> 이상(12월부터 · 어떤 책이든) · 주 목표 <b>2번</b>(월~일) · 기록 = 책을 기록한 날(하루 여러 권은 1번)</p>'+
           (isCur&&nudge.length?'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:.84rem"><b style="color:#B87343">이번 주 2번 안 된 엄마 '+nudge.length+'명</b><button class="btn" id="joinNudge" style="padding:4px 10px;font-size:.78rem">📋 닉네임 복사</button></div>':'')+
-          '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.84rem"><tr style="text-align:left;color:var(--soft)"><th style="padding:4px">닉네임</th><th>그 달 기록·후기</th>'+(isCur?'<th>이번 주</th><th>지난 주</th>':'')+'<th>아이</th><th>어디서</th><th>공구</th><th>참여</th></tr>'+
+          '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.84rem"><tr style="text-align:left;color:var(--soft)"><th style="padding:4px">닉네임</th><th>그 달 기록·후기</th>'+(isCur?'<th>이번 주</th><th>지난 주</th>':'')+'<th>아이</th><th>책 준비</th><th>어디서</th><th>공구</th><th>참여</th></tr>'+
           rows.map(function(x){var hasRv=x.month_reviews!=null,ok=x.month_days>=8&&(!hasRv||x.month_reviews>=3);
             return '<tr style="border-top:1px solid #E2E5DA'+(isCur&&x.week_days<2?';background:#FBF4E9':'')+'"><td style="padding:5px 4px;font-weight:800">'+esc(x.nickname)+'</td>'+
               '<td>'+x.month_days+'/8'+(hasRv?' · 후기 '+x.month_reviews+'/3':'')+(ok?' 🎓':'')+'</td>'+(isCur?'<td style="'+(x.week_days<2?'color:#B87343;font-weight:800':'')+'">'+x.week_days+'번</td><td>'+x.last_week_days+'번</td>':'')+
-              '<td>'+(AG[x.kid_age]||'')+'</td><td>'+(FR[x.came_from]||'')+'</td><td>'+(x.gb_interest?'🙋':'')+'</td><td>'+new Date(x.created_at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' <span style="font-size:.74rem;color:'+(prev[x.reader]?'var(--tealD)">이어서':'#B87343">처음')+'</span></td>'+
+              '<td>'+(AG[x.kid_age]||'')+'</td><td>'+(RD[rdy[sel+'|'+x.reader]]||'')+'</td><td>'+(FR[x.came_from]||'')+'</td><td>'+(x.gb_interest?'🙋':'')+'</td><td>'+new Date(x.created_at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' <span style="font-size:.74rem;color:'+(prev[x.reader]?'var(--tealD)">이어서':'#B87343">처음')+'</span></td>'+
               '</tr>';}).join('')+'</table></div>'+
-          '<button class="btn" id="joinCsv" style="margin-top:10px">⬇️ CSV 내려받기</button>':'');
+          '<button class="btn" id="joinCsv" style="margin-top:10px">⬇️ CSV 내려받기</button>':'')+'<div data-sfx style="margin-top:14px;border-top:1px dashed #E2E5DA;padding-top:10px;font-size:.85rem"></div>';
+      studyFiles(box.querySelector('[data-sfx]'),cur);
       box.querySelectorAll('[data-jk]').forEach(function(b){b.onclick=function(){sel=b.dataset.jk;draw();};});
       var nb=document.getElementById('joinNudge');if(nb)nb.onclick=function(){var t=nudge.map(function(x){return x.nickname;}).join(', ');navigator.clipboard.writeText(t).then(function(){nb.textContent='✓ 복사함';},function(){prompt('복사해서 쓰세요',t);});};
       var cv=document.getElementById('joinCsv');if(cv)cv.onclick=function(){
         var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';};
-        var csv='﻿'+['주제,닉네임,그 달 기록한 날,그 달 후기,수료,이번 주,지난 주,아이 나이,어디서,공구 관심,참여한 날,처음/이어서'].concat(rows.map(function(x){return [sel,x.nickname,x.month_days,x.month_reviews==null?'':x.month_reviews,(x.month_days>=8&&(x.month_reviews==null||x.month_reviews>=3))?'수료':'',x.week_days,x.last_week_days,AG[x.kid_age]||'',FR[x.came_from]||'',x.gb_interest?'관심':'',String(x.created_at).slice(0,10),prev[x.reader]?'이어서':'처음'].map(q).join(',');})).join('\n');
+        var csv='﻿'+['주제,닉네임,그 달 기록한 날,그 달 후기,수료,이번 주,지난 주,아이 나이,책 준비,어디서,공구 관심,참여한 날,처음/이어서'].concat(rows.map(function(x){return [sel,x.nickname,x.month_days,x.month_reviews==null?'':x.month_reviews,(x.month_days>=8&&(x.month_reviews==null||x.month_reviews>=3))?'수료':'',x.week_days,x.last_week_days,AG[x.kid_age]||'',RD[rdy[sel+'|'+x.reader]]||'',FR[x.came_from]||'',x.gb_interest?'관심':'',String(x.created_at).slice(0,10),prev[x.reader]?'이어서':'처음'].map(q).join(',');})).join('\n');
         var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='스터디참여_'+sel+'.csv';a.click();};
     }
     draw();
+  }
+  // 달별 워크지·만들기 키트 올리기(2026-12-12, migrate_study_files.sql): 신청하면 워크지, 수료하면 키트. 1월 주제부터 앱에 보임
+  async function studyFiles(x,cur,pick){
+    if(!x)return;var r=await client.from('study_files').select('*').order('kind').order('sort').order('id');
+    if(r.error){x.innerHTML='⚙️ 워크지·키트를 올리려면 Supabase에서 <b>supabase/migrate_study_files.sql</b>을 먼저 실행해 주세요.';return;}
+    var T=(STATE.themes||[]),i=T.findIndex(function(t){return t.key===cur;}),key=pick||(cur==='christmas'&&T[i+1]?T[i+1].key:cur)||(T[0]&&T[0].key),F=(r.data||[]).filter(function(f){return f.theme_key===key;});
+    function fl(k){var L=F.filter(function(f){return f.kind===k;});return L.length?L.map(function(f){return '<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><a href="'+esc(f.url)+'" target="_blank" rel="noopener" style="flex:1">📄 '+esc(f.label)+'</a><button class="btn" data-sfdel="'+f.id+'" style="padding:2px 10px;font-size:.78rem">지우기</button></div>';}).join(''):'<div class="hint" style="margin:4px 0 0">아직 없어요</div>';}
+    x.innerHTML='<b>📄 워크지 · 🎁 만들기 키트</b> <span class="hint">(1월 주제부터 앱에 보여요)</span> <select class="t" data-sft style="width:auto;margin-left:6px">'+T.slice(Math.max(0,i)).map(function(t){return '<option value="'+esc(t.key)+'"'+(t.key===key?' selected':'')+'>'+esc((t.emoji||'')+' '+(t.ko||t.key))+'</option>';}).join('')+'</select>'+
+      '<div style="margin-top:8px"><b>워크지</b> <span class="hint">(신청하면 받음)</span>'+fl('wb')+'</div><div style="margin-top:8px"><b>만들기 키트</b> <span class="hint">(수료하면 받음)</span>'+fl('kit')+'</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><select class="t" data-sfk style="width:auto"><option value="wb">워크지</option><option value="kit">만들기 키트</option></select><input class="t" data-sfl placeholder="앱에 보일 이름(예: 아이 워크지)" style="flex:1;min-width:160px"><input type="file" data-sff accept="application/pdf,image/*" style="font-size:.8rem;max-width:100%"><button class="btn cor" data-sfup>올리기</button></div><div class="status" data-sfst style="font-size:.8rem;margin-top:4px"></div>';
+    var st=x.querySelector('[data-sfst]'),bk=client.storage.from('challenge-files');
+    x.querySelector('[data-sft]').onchange=function(){studyFiles(x,cur,this.value);};
+    x.querySelectorAll('[data-sfdel]').forEach(function(b){b.onclick=async function(){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더';return;}
+      var f=F.filter(function(q){return String(q.id)===b.dataset.sfdel;})[0];if(!f)return;if(f.path)await bk.remove([f.path]);
+      var d=await client.from('study_files').delete().eq('id',f.id);if(d.error){st.textContent='실패: '+d.error.message;return;}studyFiles(x,cur,key);};});
+    x.querySelector('[data-sfup]').onclick=async function(){
+      var file=x.querySelector('[data-sff]').files[0],label=x.querySelector('[data-sfl]').value.trim(),kind=x.querySelector('[data-sfk]').value;
+      if(!file){st.textContent='파일을 골라 주세요.';return;}if(!label){st.textContent='앱에 보일 이름을 넣어 주세요.';return;}
+      var ext=((/\.([a-z0-9]{2,5})$/i.exec(file.name)||[])[1]||'pdf').toLowerCase(),rnd=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+      var path='study/'+key+'/'+kind+'-'+rnd+'.'+ext;this.disabled=true;st.textContent='올리는 중…';
+      var up=await bk.upload(path,file,{contentType:file.type||'application/pdf',upsert:false});if(up.error){this.disabled=false;st.textContent='실패: '+up.error.message;return;}
+      var url=bk.getPublicUrl(path,{download:label.replace(/[\\/:*?"<>|]/g,'')+'.'+ext}).data.publicUrl;
+      var ins=await client.from('study_files').insert({theme_key:key,kind:kind,label:label,url:url,path:path,sort:F.filter(function(q){return q.kind===kind;}).length});
+      if(ins.error){this.disabled=false;st.textContent='실패: '+ins.error.message;return;}studyFiles(x,cur,key);};
+  }
+  // 🌿 술술 스터디(2026-12-12, migrate_sulsul.sql): 회차(기간·계좌) + 신청자(입금·발송)
+  async function wireSul(openId){
+    var box=document.getElementById('sulBox');if(!box)return;
+    var r=await client.from('sulsul_rounds').select('*').order('start_date',{ascending:false});
+    if(r.error){box.innerHTML='⚙️ Supabase에서 <b>supabase/migrate_sulsul.sql</b>을 먼저 실행해 주세요.<br><small>'+esc(r.error.message||'')+'</small>';return;}
+    var R=r.data||[],a=await client.from('sulsul_applies').select('*').order('created_at'),AL=a.data||[];
+    function fm(v,isNew){function d(f,l){return '<label style="display:inline-flex;flex-direction:column;font-size:.78rem">'+l+'<input class="t" type="date" data-f="'+f+'" value="'+esc(v[f]||'')+'" style="width:150px"></label>';}
+      return '<div class="sulf" data-rid="'+(isNew?'':esc(v.id||''))+'" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">'+
+        (isNew?'<label style="font-size:.78rem">회차 id<input class="t" data-f="id" placeholder="2027-01" value="'+esc(v.id||'')+'" style="width:110px"></label>':'')+
+        '<label style="font-size:.78rem;flex:1;min-width:160px">앱에 보일 이름<input class="t" data-f="title" value="'+esc(v.title||'')+'" placeholder="1월 술술 스터디"></label>'+
+        d('start_date','스터디 시작')+d('end_date','스터디 끝')+d('apply_from','신청 시작')+d('apply_to','신청 마감(이날까지)')+
+        '<label style="font-size:.78rem">참가비(원)<input class="t" type="number" min="0" data-f="price" value="'+(v.price==null?20000:v.price)+'" style="width:110px"></label>'+
+        '<label style="font-size:.78rem;width:100%">입금 계좌 <span class="hint">(신청한 사람에게만 보여요)</span><input class="t" data-f="account" value="'+esc(v.account||'')+'" placeholder="은행 계좌번호 예금주"></label>'+
+        '<label style="font-size:.78rem;width:100%">환불 안내 <span class="hint">(신청 창에 보여요 · 비워도 돼요)</span><input class="t" data-f="refund" value="'+esc(v.refund||'')+'"></label>'+
+        '<label style="display:inline-flex;gap:4px;align-items:center;font-size:.85rem"><input type="checkbox" data-f="active"'+(v.active===false?'':' checked')+'> 앱에 보이기</label><button class="btn cor" data-sulsave>'+(isNew?'만들기':'저장')+'</button><span class="status" data-sulst style="font-size:.8rem"></span></div>';}
+    function tbl(x){var L=AL.filter(function(q){return q.round_id===x.id;}),pd=L.filter(function(q){return q.paid_at;}),wait=pd.filter(function(q){return !q.sent_at;});
+      return '<p style="margin:10px 0 6px;font-size:.88rem"><b>신청 '+L.length+'명</b> · 입금 '+pd.length+'명 · 발송 '+L.filter(function(q){return q.sent_at;}).length+'명</p>'+
+        (L.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.84rem"><tr style="text-align:left;color:var(--soft)"><th style="padding:4px">닉네임</th><th>입금자명</th><th>이메일</th><th>신청일</th><th>입금</th><th>발송</th><th></th></tr>'+
+          L.map(function(q){return '<tr style="border-top:1px solid #E2E5DA"><td style="padding:5px 4px;font-weight:800">'+esc(q.nickname)+'</td><td>'+esc(q.depositor)+'</td><td>'+esc(q.email)+'</td><td>'+new Date(q.created_at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+'</td><td><input type="checkbox" data-sulck="paid_at" data-aid="'+q.id+'"'+(q.paid_at?' checked':'')+' aria-label="입금 확인"></td><td><input type="checkbox" data-sulck="sent_at" data-aid="'+q.id+'"'+(q.sent_at?' checked':'')+' aria-label="술술북 발송"></td><td><button class="btn" data-suldel="'+q.id+'" style="padding:2px 8px;font-size:.76rem">지우기</button></td></tr>';}).join('')+'</table></div>'+
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-sulmail="'+esc(x.id)+'"'+(wait.length?'':' disabled')+'>📋 입금 확인·발송 전 메일 '+wait.length+'개 복사</button><button class="btn" data-sulcsv="'+esc(x.id)+'">⬇️ CSV</button></div>':'');}
+    box.innerHTML=(R.length?R.map(function(x,i){return '<details'+((openId?openId===x.id:i===0)?' open':'')+' style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">'+esc(x.title)+' <span class="hint">신청 '+esc(x.apply_from)+' ~ '+esc(x.apply_to)+(x.active?'':' · 꺼짐')+'</span></summary>'+tbl(x)+'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:.85rem">기간·계좌 고치기</summary>'+fm(x,false)+'</details></details>';}).join(''):'<p class="hint" style="margin:0">아직 만든 회차가 없어요.</p>')+
+      '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800;font-size:.88rem">＋ 새 회차 만들기</summary>'+fm(R.length?{}:{id:'2027-01',title:'1월 술술 스터디',start_date:'2027-01-04',end_date:'2027-01-31',apply_from:'2026-12-25',apply_to:'2027-01-03'},true)+'</details>';
+    box.querySelectorAll('[data-sulsave]').forEach(function(b){b.onclick=async function(){var el=b.closest('.sulf'),st=el.querySelector('[data-sulst]'),v={};
+      el.querySelectorAll('[data-f]').forEach(function(i){v[i.dataset.f]=i.type==='checkbox'?i.checked:i.value.trim();});v.id=el.dataset.rid||v.id;
+      if(!/^[a-z0-9_-]{2,20}$/i.test(v.id||'')){st.textContent='회차 id는 2027-01처럼 넣어 주세요.';return;}
+      if(!el.dataset.rid&&R.some(function(q){return q.id===v.id;})){st.textContent='이미 있는 회차 id예요.';return;}
+      if(!v.title||!v.start_date||!v.end_date||!v.apply_from||!v.apply_to||v.end_date<v.start_date||v.apply_to<v.apply_from){st.textContent='이름과 날짜를 확인해 주세요.';return;}
+      v.price=+v.price||0;v.updated_at=new Date().toISOString();st.textContent='저장 중…';
+      var q=await client.from('sulsul_rounds').upsert(v);if(q.error){st.textContent='실패: '+q.error.message;return;}wireSul(v.id);};});
+    box.querySelectorAll('[data-sulck]').forEach(function(ch){ch.onchange=async function(){var o={updated_at:new Date().toISOString()};o[ch.dataset.sulck]=ch.checked?new Date().toISOString():null;ch.disabled=true;
+      var q=await client.from('sulsul_applies').update(o).eq('id',+ch.dataset.aid);if(q.error){ch.checked=!ch.checked;ch.disabled=false;alert('저장하지 못했어요: '+q.error.message);return;}
+      var y=AL.filter(function(z){return z.id===+ch.dataset.aid;})[0];wireSul(y&&y.round_id);};});
+    box.querySelectorAll('[data-suldel]').forEach(function(b){b.onclick=async function(){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더';return;}
+      var y=AL.filter(function(z){return z.id===+b.dataset.suldel;})[0],q=await client.from('sulsul_applies').delete().eq('id',+b.dataset.suldel);if(q.error){alert('지우지 못했어요: '+q.error.message);return;}wireSul(y&&y.round_id);};});
+    box.querySelectorAll('[data-sulmail]').forEach(function(b){b.onclick=function(){var t=AL.filter(function(q){return q.round_id===b.dataset.sulmail&&q.paid_at&&!q.sent_at;}).map(function(q){return q.email;}).join(', ');
+      navigator.clipboard.writeText(t).then(function(){b.textContent='✓ 복사함 · 메일은 숨은참조(BCC)로 보내세요';},function(){prompt('복사해서 쓰세요',t);});};});
+    box.querySelectorAll('[data-sulcsv]').forEach(function(b){b.onclick=function(){var q=function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+      var csv='\ufeff'+['닉네임,입금자명,이메일,신청일,입금 확인,술술북 발송'].concat(AL.filter(function(z){return z.round_id===b.dataset.sulcsv;}).map(function(z){return [z.nickname,z.depositor,z.email,z.created_at.slice(0,10),(z.paid_at||'').slice(0,10),(z.sent_at||'').slice(0,10)].map(q).join(',');})).join('\n');
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='술술스터디_'+b.dataset.sulcsv+'.csv';a.click();};});
   }
   // 미니 챌린지: 목록 + 새로 만들기/고치기
   async function wireChal(){

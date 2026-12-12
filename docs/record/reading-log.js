@@ -1794,7 +1794,7 @@
     if(S._gr===undefined){S._gr=null;certGrads().then(function(r){S._gr=r||[];if(S&&S._gr.length)paint();});}
     var ym=mi.year+'-'+pad(mi.month),g=(S._gr||[]).filter(function(x){return x&&String(x.month||'').slice(0,7)===ym;})[0];
     if(!g)return '';
-    return '<div class="nx-st"><button type="button" class="czD" data-certpast data-ckey="'+esc(g.key)+'" data-cym="'+ym+'" data-cname="'+esc(certName())+'"><img alt="" data-czthumb><span>'+mi.month+'월 수료증</span><u>다시 보기 ›</u></button></div>';}
+    return '<div class="nx-st"><button type="button" class="czD" data-certpast data-ckey="'+esc(g.key)+'" data-cym="'+ym+'" data-cname="'+esc(certName())+'"><img alt="" data-czthumb><span>'+mi.month+'월 수료증</span><u>다시 보기 ›</u></button>'+(window.NaitePastKit?window.NaitePastKit(g.key,ym):'')+'</div>';}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-certpast]');if(!b||!S)return;
     openCert({name:b.dataset.cname||'',ym:b.dataset.cym,key:b.dataset.ckey});});
   function shareChal(){
