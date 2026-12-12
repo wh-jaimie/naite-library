@@ -1947,11 +1947,13 @@
         var a=d.createElement('a');a.className='rl-study';a.href='#';a.textContent='📖 스터디 자료';
         a.addEventListener('click',function(ev){ev.preventDefault();if(S&&S.onEvent)S.onEvent('c120_study_open',{theme:k});
           try{localStorage.setItem(TAB_KEY,'study');}catch(e){}
-          location.href='app.html'+(k===S.home.key?'':'?m='+encodeURIComponent(k));});
+          location.href='app.html?m='+encodeURIComponent(k)+'&from=c120';}); // 2026-12-12: 맨 위 뒤로가기가 '‹ 스터디 과정'(누른 주제 자리로)
         var th=el.querySelector('.th');if(th)th.insertBefore(a,th.querySelector('.done'));else el.insertBefore(a,el.firstChild);
       });
     }
     apply();
+    // 책 목록에서 '‹ 스터디 과정'으로 돌아오면 누른 주제를 화면 맨 위로(주제 칸이 그려질 때까지 잠깐 기다림)
+    try{var at=localStorage.getItem('naite_c120_at');if(at){localStorage.removeItem('naite_c120_at');var tries=0,iv=setInterval(function(){var el=d.querySelector('.theme[data-key="'+at+'"]');if(el){clearInterval(iv);el.scrollIntoView({block:'start'});}else if(++tries>30)clearInterval(iv);},100);}}catch(e){}
     var body=d.getElementById('course-body')||d.body;
     try{new f.contentWindow.MutationObserver(function(){apply();}).observe(body,{childList:true,subtree:true});}catch(e){}
     if(!(S&&S.pubs&&S.pubs.length))rpc('list_published').then(function(list){if(S){S.pubs=list||S.pubs;apply();}},function(){});
