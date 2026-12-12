@@ -2043,7 +2043,11 @@
       if((t=e.target.closest('[data-mnext]'))){if(!t.disabled){S.viewOff=Math.min(MAX_OFF,(S.viewOff||0)+1);paint();}return;}
       if((t=e.target.closest('[data-rmore]'))){S.recentOpen=!S.recentOpen;paintShelf();return;}
       if((t=e.target.closest('[data-msview]'))){var mv=t.getAttribute('data-msview');if(mv!==msView()){try{localStorage.setItem(MSV_KEY,mv);}catch(x){}S.msView=mv;if(mv==='books')bpShelf(true).then(function(){paintShelf();});paintShelf();window.scrollTo(0,0);if(mv==='books'&&S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf||'read'});}return;}
-      if((t=e.target.closest('[data-msf]'))){S.msf=t.getAttribute('data-msf');paintShelf();if(S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf,tap:1});return;}
+      if((t=e.target.closest('[data-msedit]'))){S.msedit=S.msedit?0:1;paintShelf();if(S.msedit&&S.onEvent)S.onEvent('shelf_edit_open',{status:S.msf||''});return;}
+      if((t=e.target.closest('[data-msrm]'))){var rk0=t.getAttribute('data-msrm'),rt0=t.getAttribute('data-msrmt'),rf0=t.getAttribute('data-msrmf');
+        shelfSet(rk0,rt0,rf0,false,'edit');
+        toast('<b>'+esc(shortTitle(rt0))+'</b> 책장에서 뺐습니다',[['되돌리기',function(){shelfSet(rk0,rt0,rf0,true,'edit_undo');}]]);return;}
+      if((t=e.target.closest('[data-msf]'))){S.msf=t.getAttribute('data-msf');S.msedit=0;paintShelf();if(S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf,tap:1});return;}
       if((t=e.target.closest('[data-msort]'))){S.msort=S.msort==='many'?'recent':'many';paintShelf();return;}
       if((t=e.target.closest('[data-msadd]'))){openShelfAdd(t.getAttribute('data-msadd'));return;}
       if((t=e.target.closest('[data-chfold]'))){var ch0=curChal();if(ch0){var f0=!chalFolded(ch0);try{if(f0)localStorage.setItem(CHFOLD_KEY,String(ch0.id));else localStorage.removeItem(CHFOLD_KEY);}catch(x){}paintShelf();if(S.onEvent)S.onEvent('chal_fold',{id:ch0.id,fold:f0?1:0});}return;}
@@ -2211,6 +2215,9 @@
   function mdKo(d){var p=String(d||'').split('-');return p.length<3?'':(+p[1])+'월 '+(+p[2])+'일';}
   function msCell(x,badge,mode){return '<button type="button" class="ms-cv" data-bpopen="'+esc(x.t)+'" data-bpfrom="'+(mode==='want'?'want':'myshelf')+'" aria-label="'+esc(x.t)+'"><span class="fb">'+esc(shortTitle(x.t))+'</span>'+
     (x.c?'<img src="'+esc(x.c)+'" alt="" loading="lazy" onload="if(this.naturalWidth<10)this.remove()" onerror="this.remove()">':'')+(badge||'')+'</button>';}
+  // 책장 편집(2026-12-11): 표지에 ×, 누르면 책장에서만 빠짐(읽은 기록은 그대로). 알림의 [되돌리기]로 복구
+  function msEditCell(x,f){return '<button type="button" class="ms-cv ms-ed" data-msrm="'+esc(x.k)+'" data-msrmf="'+f+'" data-msrmt="'+esc(x.t)+'" aria-label="'+esc(x.t)+' 책장에서 빼기"><span class="fb">'+esc(shortTitle(x.t))+'</span>'+
+    (x.c?'<img src="'+esc(x.c)+'" alt="" loading="lazy" onload="if(this.naturalWidth<10)this.remove()" onerror="this.remove()">':'')+'<span class="ms-x" aria-hidden="true">×</span></button>';}
   function msGrid(cells){var h='',i;for(i=0;i<cells.length;i++){h+=cells[i];if(i%4===3)h+='<i class="ms-bar"></i>';}if(cells.length%4)h+='<i class="ms-bar"></i>';return '<div class="ms-grid">'+h+'</div>';}
   function myShelfHtml(){
     if(!CAT){loadCat().then(function(){if(S.tab==='books')paintShelf();},function(){});}
@@ -2234,9 +2241,12 @@
     if(!sh)return h+'<p class="ms-empty">불러오는 중입니다…</p>';
     var M=Object.keys(sh[f]).map(function(k){var r=R[k],t=typeof sh[f][k]==='string'?sh[f][k]:(r&&r.t)||k;return {k:k,t:t,c:(r&&r.c)||catCover(t),n:r?r.n:0,at:sh.at[f+'|'+k]||''};})
       .sort(many?function(a,b){return b.n-a.n||(a.at<b.at?1:-1);}:function(a,b){return a.at<b.at?1:a.at>b.at?-1:0;});
-    var cells=['<button type="button" class="ms-cv ms-add" data-msadd="'+f+'"><i aria-hidden="true">+</i>책 추가</button>'].concat(M.map(function(x){
+    if(!M.length)S.msedit=0;
+    var ed=!!S.msedit,cells=(ed?[]:['<button type="button" class="ms-cv ms-add" data-msadd="'+f+'"><i aria-hidden="true">+</i>책 추가</button>']).concat(M.map(function(x){
+      if(ed)return msEditCell(x,f);
       return msCell(x,x.n?'<span class="ms-n">'+x.n+'번</span>':(f==='have'?'<span class="ms-w">아직 안 읽음</span>':''),f==='want'?'want':'read');}));
-    return h+'<div class="ms-tool"><span>표지를 누르면 책 화면</span>'+(M.length>1?srt:'')+'</div>'+msGrid(cells)+
+    return h+'<div class="ms-tool"><span>'+(ed?'빼고 싶은 책의 표지를 누르세요':'표지를 누르면 책 화면')+'</span><span>'+(M.length>1&&!ed?srt:'')+
+      (M.length?'<button type="button" class="ms-sort" data-msedit>'+(ed?'완료':'편집')+'</button>':'')+'</span></div>'+msGrid(cells)+
       (M.length?'':'<p class="ms-empty">책 화면에서 \''+(f==='have'?'집에 있어요':'읽고 싶어요')+'\'를 누르거나 \'+ 책 추가\'로 넣으면 여기에 모입니다.</p>');
   }
   // 책 추가 창: 나이테 책 목록에서 찾아서 바로 넣기(창을 닫지 않고 여러 권). 목록에 없는 책은 적은 제목 그대로. 검색 전엔 읽은 책 중 아직 안 넣은 책

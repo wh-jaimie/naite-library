@@ -71,7 +71,8 @@
 | book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정 표지에서, 인기 책장 단행본·Pick 대박책은 카드 아래 꺽쇠 '책 정보 ⌄'(그 줄 밑에 펼침), 세트·Pick 시기별 추천템은 '책 정보' 버튼(앱 안에서만)(2026-11-30 밤부터 — 그 전엔 표지를 누르면 열렸음, 이제 표지·카드는 쿠팡) | key(책 키), title, from(shelf / c120 / shop / pick / myshelf = 내 책장), study(스터디 책이면 1) |
 | book_related_open | 책 화면 아래 '같은 시리즈 · ○○' / '○○의 다른 책' 표지 누름(2026-12-01) → 같은 칸에 그 책 화면. 구매는 그 다음 buy_click(from=book_page, via=처음 연 곳) | key, title, to, kind(series/author), from |
 | book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
-| book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로 / next_preview = 다음 달 미리 보기 표지 아래, 2026-12-01부터) |
+| book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로 / next_preview = 다음 달 미리 보기 표지 아래, 2026-12-01부터 / edit = 내 책장 [편집]에서 × 로 뺌, edit_undo = 그 알림의 [되돌리기], 2026-12-11부터) |
+| shelf_edit_open | 내 책장 집에 있어요·읽고 싶어요 목록의 [편집] 누름(2026-12-11) | status(have/want) |
 | worksheet_open / worksheet_download | 📄 챌린지 워크지 페이지(worksheet.html?from=insta, 2026-12-11~) 열기 / [PDF 받기] 누름 | title, from, page='worksheet', set(몇 번째), name |
 | study_pdf_open / study_pdf_download | 📄 한 달 스터디 자료 PDF 받기 페이지(study-pdf.html?m=theme&from=insta, 2026-12-03~, 인스타 DM 링크) 열기 / [PDF 받기] 누름 | m, from, page='study_pdf' |
 | study_page_open / study_page_click | 📘 책 한 권 스터디 자료(2026-12-03~). 책에 붙인 QR → app.html?study=책키&from=qr → 앱 위 덮인 화면(record/book.html). meta.page='study_page', key, from(qr·app·web). 클릭 what: read(오늘 이 책 읽었어요 — 기록은 이번 달 자료 '읽었어요'와 같은 길) · other(이번 달 다른 책) · buy(놀이 준비물 쿠팡) · video_yt(유튜브에서 보기) · tab_tip/words/expr/play/plot(탭, 12/3부터 — 그 전 jump_*는 바로가기 스크롤) | key, title, theme, from, what, page |
