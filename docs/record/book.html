@@ -161,7 +161,7 @@ function paint(th,c,b){
     document.getElementById('app').innerHTML=P;try{window.__bookReady=true;}catch(x){}return;}
   var J=[],h='<a class="top" href="app.html">'+RING+'나이테 스터디</a>';
   var BL=DATA?DATA.books:[],bi=BL.indexOf(b);
-  var BACK=FROM==='book_page'?'‹ 책 정보':FROM==='c120'?'‹ 스터디 과정':FROM==='past'?'‹ 지난 달':'‹ 이번 달 책';
+  var BACK=FROM==='book_page'?'‹ 책 정보':FROM==='c120'?'‹ 스터디 과정':FROM==='past'?'‹ 목록':'‹ 이번 달 책';
   if(EMB)h+='<div class="tb"><button type="button" data-back>'+BACK+'</button><span>'+e(mon)+' '+e(th.ko||'')+(bi>=0?' · '+(bi+1)+'/'+BL.length:'')+'</span></div>';
   if(EMB&&BL.length>1)h+='<nav class="bsw" aria-label="이 달 책">'+BL.map(function(x){return '<button type="button" data-sw="'+e(bkey(x.title))+'"'+(x===b?' class="on"':'')+' aria-label="'+e(x.title)+'">'+(x.cover?'<img src="'+e(x.cover)+'" alt="">':'')+'</button>';}).join('')+'</nav>';
   h+='<div class="head"><section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><div class="mon">'+(PR?'나이테 스터디 · ':'')+e(mon)+' · '+e(th.ko||'')+'</div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
