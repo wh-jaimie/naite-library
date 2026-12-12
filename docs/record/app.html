@@ -2010,7 +2010,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function mbBook(){return MB.books.filter(function(b){return mbKey(b.title)===MB.sel;})[0];}
   function mbSelect(k,how){var f=document.getElementById('mbFrame');if(!f)return;var first=!MB.sel;MB.sel=k;mbPaint();
     var from=curParam()?'past':'month';
-    if(first||!f.dataset.ld){f.src='book.html?embed=record&inline=1&from='+from+'&auto='+(how==='auto'?1:0)+'&k='+encodeURIComponent(k)+'&v=20261212p';}
+    if(first||!f.dataset.ld){f.src='book.html?embed=record&inline=1&from='+from+'&auto='+(how==='auto'?1:0)+'&k='+encodeURIComponent(k)+'&v=20261212q';}
     else{try{f.contentWindow.postMessage({naite:'select',k:k,auto:how==='auto'?1:0},location.origin);}catch(e){}}
     var cb=document.querySelector('#mbCovers .mbc.on'),nav=document.getElementById('mbCovers');
     if(cb&&nav&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cb.offsetLeft-16,behavior:'smooth'});
@@ -2474,7 +2474,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       pn.innerHTML='<div class="pn-top"><button type="button" data-pnclose>← 닫기</button><b id="pnT"></b></div><div class="pn-body" id="pnB"></div>';document.body.appendChild(pn);}
     document.getElementById('pnT').textContent=kind==='news'?'📢 공지':kind==='guide'?'📚 엄마표영어 가이드':kind==='study'?'📘 이 책 스터디 자료':'🌱 처음 오셨나요?';
     pn.classList.toggle('pn-frame',kind==='guide'||kind==='study');
-    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="../guide.html?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&v=20261212p&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'&v=20261212b" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
+    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="../guide.html?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&v=20261212q&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'&v=20261212b" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
     pn.hidden=false;pn.scrollTop=0;document.body.style.overflow='hidden';
     try{history.replaceState(history.state,'',location.pathname+location.search+'#'+kind);}catch(e){}
     if(kind==='news'&&NEWS.length){lsSet(NEWS_SEEN_KEY,String(Math.max.apply(null,NEWS.map(function(n){return n.id;}))));paintNewsBar();}
