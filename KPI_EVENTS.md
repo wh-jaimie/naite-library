@@ -120,7 +120,11 @@
 | chal_apply_open / chal_apply_save / chal_file_click / chal_done | 미니 챌린지 앱 안 신청(2026-12-08~): 신청 창 열기 / 신청(준비한 스터디 책 수) / 활동지·키트 파일 받기 / 완주 확인(키트 열림, 기기당 1번) | id, from(card·edit·link) / id, books(0~5), year(연생), again / id, kind(wb·kit), label / id, kit(키트 파일 수) |
 | challenge_apply_click / challenge_apply_done | 챌린지 구글폼 신청 버튼 / '신청했어요' — **더 이상 안 남음**(12/8 앱 안 신청으로 바뀜) | id |
 | study_graduate / cert_open / cert_save / cert_share | 이번 달 기록한 날 8번 = 수료(주제당 기기 한 번) / 읽기 기록 수료 표시의 🎓 수료증 열기·저장·공유(11/18~) · cert_open meta: first=1(처음 받기)/0(다시 보기), past=1(지난 달 수료증, 읽기 인증 ‹ 달에서 수료한 달만 '다시 보기') (12/12~) | theme_key, days |
-| next_preview_open / next_join_click | 맨 위 띠(from=top)·주제 줄 다음 달 ›(from=hero) → 미리보기 창 열기(자료 탭 '다음 달'은 11/18 없앰) / 창 안 다음 달 스터디 미리 신청 버튼. 신청은 join_done(next=1, theme_key=다음 달) | theme_key, from |
+| next_preview_open | 다음 달 미리보기 창 열기(from=top 맨 위 띠 · hero 주제 줄). 관리자 '다음 달 미리보기'가 켜졌을 때만 | theme_key, from |
+| next_join_click | 다음 달 미리 신청 — **더 이상 안 남음**(2026-12-12 뺌: 월이 바뀌어 자료가 열리면 신청). 12월 신청까지의 옛 기록만 | theme_key |
+| study_file_click | 📄 신청하면 받는 워크지(kind=wb) · 수료하면 받는 만들기 키트(kind=kit) 누름(2027-01 스터디부터) | kind, theme_key, label |
+| sulsul_open / sulsul_apply | 🌿 술술 스터디 신청 창 열기 / 신청 완료(from=popup 팝업 · line 이번 달 책 위 한 줄). 이메일·입금자명은 안 남김 — 명단은 관리 › 운영 | id, from, applied |
+| sulsul_today / sulsul_account_copy | 🌿 술술 팝업 '오늘 하루 보지 않기' / 입금 계좌 복사 | id |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
 | contact_click | 💬 운영자에게 문의하기(운영자 카톡 오픈프로필로 이동): 처음 오셨나요? 운영자 칸(welcome_owner), 11/21~ | from |
 | room_click | '처음 오셨나요?'의 💬 오픈채팅방 참여하기(오픈채팅방으로 바로, 11/19~) | at |
