@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261211a',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261212a',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1084,12 +1084,14 @@
     // 한 화면에 다 들어오게: 작은 갤러리 + 공유·저장·기록하기 + 글자 링크. 인증 사진 찍기는 '기록하기'(표지 누르기 + 날짜 스탬프 사진) 안에
     var sh=openSheet('<div class="cd-day"><div class="cd-head"><h3>'+esc(dayFull(day))+'</h3><span class="sub">'+(sum?'영어책 '+sum+'권':'사진만 있어요')+'</span></div>'+
       // 사진(최근 것 먼저) + 읽은 책 표지를 옆으로 넘겨 보기
-      '<div class="cd-gal'+(pl.length+it.length===1?' solo':'')+'">'+
+      (pl.length?'<div class="cd-gal'+(pl.length===1?' solo':'')+'">'+
         pl.map(function(x,pi){return {x:x,pi:pi};}).reverse().map(function(o){return '<figure class="gi ph" data-gpi="'+o.pi+'"><img src="'+o.x.u+'" alt="이날 인증 사진"><figcaption>'+svg(11,IC.cam,2.4)+'인증샷</figcaption></figure>';}).join('')+
-        it.map(function(x){return '<figure class="gi bk'+(x.other?' o':'')+'"><span class="cv">'+(x.cover?'<img src="'+esc(x.cover)+'" alt="">':'<i>📚</i>')+'</span><figcaption><b>'+esc(x.title)+'</b>'+(x.n>1?' <em>×'+x.n+'</em>':'')+'</figcaption></figure>';}).join('')+
-      '</div>'+
-      (it.length?'<div class="cd-notes">'+it.map(function(x){var v=noteGet(x.id,day);
-        return '<button type="button" class="cd-note'+(v?' has':'')+'" data-dnote="'+esc(x.id)+'"><span class="t">'+esc(shortTitle(x.title.split(',')[0]))+'</span><span class="v">'+(v?esc(v):'+ 한 줄 메모')+'</span></button>';}).join('')+'</div>':'')+
+      '</div>':'')+
+      // 2026-12-12 사용성 개편: 책마다 한 줄(표지·제목·N번·한 줄 메모·지우기). 지우기 = 그 책의 그날 마지막 기록 1번
+      (it.length?'<div class="nx-rows">'+it.map(function(x){var v=noteGet(x.id,day);
+        return '<div class="nx-row"><span class="nx-cv">'+(x.cover?'<img src="'+esc(x.cover)+'" alt="">':'📚')+'</span><span class="nx-tx"><b>'+esc(x.title)+(x.n>1?' <em>'+x.n+'번</em>':'')+'</b>'+
+          '<button type="button" data-dnote="'+esc(x.id)+'">'+(v?esc(v):'＋ 한 줄 메모')+'</button></span>'+
+          '<button type="button" class="nx-del" data-ddel="'+esc(x.id)+'" aria-label="'+esc(x.title)+' 기록 1번 지우기">지우기</button></div>';}).join('')+'</div>':'')+
       '<div class="cd-acts">'+
         '<button type="button" data-dshare>'+svg(18,IC.share)+'<span>공유·저장</span></button>'+
         '<button type="button" class="fill" data-dadd>'+svg(18,IC.plus,2.4)+'<span>기록하기</span></button>'+
@@ -1099,6 +1101,13 @@
         '<button type="button" data-sclose>닫기</button></div></div>');
     sh.querySelector('[data-sclose]').onclick=closeSheet;
     sh.querySelector('[data-dadd]').onclick=function(){openRecordSheet(day);};
+    [].forEach.call(sh.querySelectorAll('[data-ddel]'),function(el){el.onclick=function(){
+      var id=el.getAttribute('data-ddel'),hit=it.filter(function(x){return x.id===id;})[0];
+      var r=S.rows.filter(function(r){return r.d===day&&(r.k==='_other'?'o:'+(r.o||''):'b:'+r.b)===id;}).sort(function(a,b){return b.t-a.t;})[0];if(!r)return;
+      var row=dropRow(r.c);if(!row)return;save();paint();flush();
+      if(S.onEvent)S.onEvent('record_delete',{from:'day',other:hit&&hit.other?1:0});
+      if(dayItems(day).length||(S.photoList[day]||[]).length)openDay(day);else closeSheet();
+      toast('<b>'+esc(shortTitle(hit?hit.title.split(',')[0]:'책'))+'</b> 기록을 지웠습니다',[['되돌리기',function(){restore(row);if(sheetEl&&!sheetEl.hidden)openDay(day);}]]);};});
     [].forEach.call(sh.querySelectorAll('[data-dnote]'),function(el){el.onclick=function(){openNoteEdit(el.getAttribute('data-dnote'),day,function(){openDay(day);});};});
     var gal=sh.querySelector('.cd-gal'),ds=sh.querySelector('[data-dsave]'),dsh=sh.querySelector('[data-dshare]'),db=sh.querySelector('[data-cddel]');
     // 고른 사진(테두리) = '고른 사진 지우기' 대상. 처음엔 마지막에 찍은 사진
@@ -1573,8 +1582,9 @@
       },function(){go.dataset.busy='';go.textContent='다시 보내기';toast('신청을 보내지 못했습니다. 잠시 뒤 다시 해 주세요.');});};
     if(S.onEvent)S.onEvent('chal_apply_open',{id:ch.id,again:st.joined?1:0,from:from||'card'});
   }
-  var CHFOLD_KEY='naite_chal_fold';
-  function chalFolded(ch){try{return (localStorage.getItem(CHFOLD_KEY)||'')===String(ch.id);}catch(e){return false;}}
+  // 2026-12-12 사용성 개편: 챌린지 카드는 접힌 게 기본(위 칸이 길어 달력이 밀려남). 펼친 챌린지 id만 기억
+  var CHOPEN_KEY='naite_chal_open';
+  function chalFolded(ch){try{return (localStorage.getItem(CHOPEN_KEY)||'')!==String(ch.id);}catch(e){return true;}}
   function chalCard(){
     var ch=curChal();if(!ch)return '';var I=chalInfo(ch),WDS=['일','월','화','수','목','금','토'];
     function bar(n,m){return '<span class="bar"><b style="width:'+Math.min(100,Math.round(n/m*100))+'%"></b></span>';}
@@ -1582,7 +1592,8 @@
     // 2026-11-19 운영자: 챌린지 안 하는 사람도 있으니 접을 수 있게(챌린지마다 기억)
     var top='<div class="top"><div class="tt"><h3>🏁 '+esc(ch.title)+'</h3><span class="dt">'+(+ch.start.slice(5,7))+'/'+(+ch.start.slice(8))+' ~ '+(+ch.end.slice(5,7))+'/'+(+ch.end.slice(8))+'</span></div>'+
       '<button type="button" class="ch-fold" data-chfold aria-expanded="'+(!fold)+'" aria-label="'+(fold?'챌린지 펼치기':'챌린지 접기')+'">'+(fold?'▾':'▴')+'</button></div>';
-    if(fold)return '<div class="ch-card folded">'+top+'<p class="ch-mini">📖 읽어주기 '+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+' · ✏️ 워크북 '+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</p>'+(CHST[ch.id]&&CHST[ch.id]!=='na'&&!CHST[ch.id].joined?chalApplyHtml(ch,started,I):'')+'</div>';
+    var needJoin=!!(CHST[ch.id]&&CHST[ch.id]!=='na'&&!CHST[ch.id].joined);
+    if(fold)return '<div class="ch-card folded'+(needJoin?' hj':'')+'">'+top+'<p class="ch-mini">📖 읽어주기 '+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+' · ✏️ 워크북 '+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</p>'+(needJoin?'<button type="button" class="ch-join-s" data-chjoin>신청하기</button>':'')+'</div>';
     return '<div class="ch-card">'+top+
       (started?'':'<p class="pre">'+(+ch.start.slice(5,7))+'월 '+(+ch.start.slice(8))+'일('+WD[dateOf(ch.start).getDay()]+')에 시작해요. '+I.days.length+'일 동안 읽어주기 인증 '+ch.read+'일 + 워크북 활용 '+ch.wb+'번이면 완주!</p>')+
       '<div class="days"'+(I.days.length!==7?' style="grid-template-columns:repeat('+Math.min(7,I.days.length)+',1fr)"':'')+'>'+I.days.map(function(x,i){return '<div class="d'+(x.read?' ok':'')+(x.today?' today':'')+'"'+(x.future?'':' data-rcal="'+x.d+'" role="button" tabindex="0" aria-label="'+(+x.d.slice(5,7))+'월 '+(+x.d.slice(8))+'일 '+(x.read?'기록 보기':'기록하기')+'"')+'>'+WDS[dateOf(x.d).getDay()]+'<i>'+(x.read?'📖':'')+(x.wb?'<em>✏️</em>':'')+'</i></div>';}).join('')+'</div>'+
@@ -1772,10 +1783,10 @@
     if(S.recSheet)S.recSheet.render();
     // 읽기 기록(2026-11-07): 기록하기 + 읽기 통계를 한 화면으로 — 달 넘기기 하나, 숫자 3개 → 달력 → 통계 카드 → 최근 기록·백업
     el.innerHTML='<div class="rv rk">'+msSeg()+
-      '<div class="rk-calhead rk-onehead"><h2>'+(mi?monthNav((mi.year!==monthInfo().year?mi.year+'년 ':'')+mi.month+'월 읽기 기록'):'읽기 기록')+'</h2></div>'+
-      (off?'':(S.studyBadge?S.studyBadge(met(S.books),S.books.length,recDays()):'')+chalCard())+
-      (mi?'<div class="rk-kpigap"></div>'+(off?'':calToggle())+(!off&&calMode()==='w'?wk5Html():calendarHtml(mi,!S.rows.length&&!off)):'')+
-      '<div class="rk-hint">'+svg(15,IC.hand,2.2)+'<span>날짜를 누르면 그날 읽은 책을 <b>표지로</b> 기록하거나 <b>사진으로</b> 남겨요</span></div>'+
+      '<div class="rk-calhead nx"><h2>'+(mi?monthNav((mi.year!==monthInfo().year?mi.year+'년 ':'')+mi.month+'월'):'읽기 기록')+'</h2>'+(mi?(off?'<button type="button" class="nx-now" data-nxnow>이번 달로</button>':calToggle()):'')+'</div>'+
+      (mi?(!off&&calMode()==='w'?wk5Html():calendarHtml(mi,!S.rows.length&&!off)):'')+
+      '<div class="rk-hint">'+svg(15,IC.hand,2.2)+'<span>날짜를 누르면 그날 기록을 <b>넣거나 지울 수 있습니다</b></span></div>'+
+      (off?'':(function(){var b=S.studyBadge?S.studyBadge(met(S.books),S.books.length,recDays()):'',c=chalCard();return b||c?'<div class="nx-st">'+b+c+'</div>':'';})())+
       '<div id="v-statsin"></div>'+
       '<button type="button" class="fam-cta" data-rfamily><span class="fi">👨‍👩‍👧</span><span class="ft"><b>아빠와 같이 쓰기</b><small>아빠 폰에서도 같은 기록·메모·사진을 함께 써요</small></span><span class="fa" aria-hidden="true">›</span></button>'+
       '<h3 class="rv-h3">최근 기록</h3>'+
@@ -1823,7 +1834,7 @@
   var CALMODE_KEY='naite_cal_mode';
   function calMode(){try{return localStorage.getItem(CALMODE_KEY)==='w'?'w':'m';}catch(e){return 'm';}}
   function calToggle(){var w=calMode()==='w';
-    return '<div class="cal-tg" role="tablist"><button type="button" role="tab" data-calmode="m" aria-selected="'+(!w)+'"'+(w?'':' class="on"')+'>📅 이번 달</button><button type="button" role="tab" data-calmode="w" aria-selected="'+w+'"'+(w?' class="on"':'')+'>🌿 최근 5주</button></div>';}
+    return '<div class="cal-tg" role="tablist"><button type="button" role="tab" data-calmode="m" aria-selected="'+(!w)+'"'+(w?'':' class="on"')+'>달력</button><button type="button" role="tab" data-calmode="w" aria-selected="'+w+'"'+(w?' class="on"':'')+'>최근 5주</button></div>';}
   function wk5Data(){ // KPI 사람별 5주 달력과 같은 방식: 오늘로 끝나는 35일, 하루 기록 수 1·2·3+ → 색 진하기
     var td=logicalToday(),cnt={},out=[],nd=0,nr=0;S.rows.forEach(function(r){cnt[r.d]=(cnt[r.d]||0)+1;});
     for(var i=0;i<35;i++){var d=addDays(td,i-34),v=cnt[d]||((S.photoList[d]||[]).length?1:0);if(v){nd++;nr+=cnt[d]||0;}out.push({d:d,v:v,lv:v>=3?3:v,td:d===td});}
@@ -1951,6 +1962,7 @@
     if(TAB_IDS.indexOf(id)<0)id='study';
     if(S.tab==='study'&&id!=='study')studyY=window.scrollY;
     if(S.tab!==id&&$('tdFab'))$('tdFab').classList.remove('open');
+    document.body.classList.remove('bd-open'); // 스터디 과정 펼침에서 숨겼던 '오늘 기록' 버튼은 탭을 옮기면 다시 보임
     S.tab=id;
     TAB_IDS.forEach(function(t){var v=$('v-'+t);if(v)v.hidden=t!==id;});
     var vs=$('v-shelf');if(vs)vs.hidden=id!=='shelf'&&id!=='books'; // 읽기 인증·내 책장이 같은 칸을 씀
@@ -2028,7 +2040,7 @@
       if((t=e.target.closest('[data-rtab]'))){if(t.tagName==='A')e.preventDefault();showTab(t.getAttribute('data-rtab'));return;} // a href=#… 이 주소 기록을 쌓지 않게(뒤로가기 처리와 엉키지 않도록)
       if((t=e.target.closest('[data-rday]'))){S.recDay=t.getAttribute('data-rday');paintShelf();return;}
       if((t=e.target.closest('[data-rshelf]'))){S.shelfKey=t.getAttribute('data-rshelf');S.shelfScroll=true;paintShelf();if(S.onEvent)S.onEvent('shelf_month',{theme:S.shelfKey});return;}
-      if((t=e.target.closest('[data-rdel]'))){remove(t.getAttribute('data-rdel'),false);return;}
+      if((t=e.target.closest('[data-rdel]'))){remove(t.getAttribute('data-rdel'),false);if(S.onEvent)S.onEvent('record_delete',{from:'recent'});return;}
       if((t=e.target.closest('[data-rbackup]'))){openBackup();return;}
       if((t=e.target.closest('[data-rfamily]'))){openFamily();return;}
       if((t=e.target.closest('[data-rshare]'))){openShareCard(t.getAttribute('data-rshare'));return;}
@@ -2039,6 +2051,7 @@
       if((t=e.target.closest('[data-tcam]'))){fabToggle(false);openStampCamera(logicalToday());if(S.onEvent)S.onEvent('today_cam',{});return;}
       if((t=e.target.closest('[data-tbook]'))){fabToggle(false);openRecordSheet(logicalToday());if(S.onEvent)S.onEvent('today_book',{});return;}
       if((t=e.target.closest('[data-tshare]'))){fabToggle(false);shareDay(logicalToday());if(S.onEvent)S.onEvent('today_share',{});return;}
+      if((t=e.target.closest('[data-nxnow]'))){S.viewOff=0;paint();if(S.onEvent)S.onEvent('month_nav',{off:0,tab:S.tab,now:1});return;}
       if((t=e.target.closest('[data-mprev]'))){if(!t.disabled){S.viewOff=Math.max(MIN_OFF,(S.viewOff||0)-1);paint();if(S.onEvent)S.onEvent('month_nav',{off:S.viewOff,tab:S.tab});}return;}
       if((t=e.target.closest('[data-mnext]'))){if(!t.disabled){S.viewOff=Math.min(MAX_OFF,(S.viewOff||0)+1);paint();}return;}
       if((t=e.target.closest('[data-rmore]'))){S.recentOpen=!S.recentOpen;paintShelf();return;}
@@ -2050,7 +2063,7 @@
       if((t=e.target.closest('[data-msf]'))){S.msf=t.getAttribute('data-msf');S.msedit=0;paintShelf();if(S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf,tap:1});return;}
       if((t=e.target.closest('[data-msort]'))){S.msort=S.msort==='many'?'recent':'many';paintShelf();return;}
       if((t=e.target.closest('[data-msadd]'))){openShelfAdd(t.getAttribute('data-msadd'));return;}
-      if((t=e.target.closest('[data-chfold]'))){var ch0=curChal();if(ch0){var f0=!chalFolded(ch0);try{if(f0)localStorage.setItem(CHFOLD_KEY,String(ch0.id));else localStorage.removeItem(CHFOLD_KEY);}catch(x){}paintShelf();if(S.onEvent)S.onEvent('chal_fold',{id:ch0.id,fold:f0?1:0});}return;}
+      if((t=e.target.closest('[data-chfold]'))){var ch0=curChal();if(ch0){var f0=!chalFolded(ch0);try{if(f0)localStorage.removeItem(CHOPEN_KEY);else localStorage.setItem(CHOPEN_KEY,String(ch0.id));}catch(x){}paintShelf();if(S.onEvent)S.onEvent('chal_fold',{id:ch0.id,fold:f0?1:0});}return;}
       if((t=e.target.closest('[data-chwb]'))){openWbSheet();return;}
       if((t=e.target.closest('[data-chshare]'))){shareChal();return;}
       if((t=e.target.closest('[data-chjoin]'))){openJoinSheet(t.getAttribute('data-again')?'edit':'card');return;}
@@ -2125,6 +2138,8 @@
     function likeBtn(){return D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'" aria-label="추천'+(D.like.mine?' 취소':'')+'">👍 추천 <b>'+D.like.n+'</b></button>':'';}
     // 후기 남기기(2026-12-01 운영자: 모든 책에서. 추천과 별개 = 아이 반응 + 한 줄 후기, 이름 없이)
     function rvWrite(){if(!window.NaiteRv||D.my===undefined)return '';var m=D.my,on={};(m&&m.reactions||[]).forEach(function(x){on[x]=1;});
+      // 2026-12-12 사용성 개편: 평소엔 한 줄, 누르면 펼침(책 화면이 너무 길어서)
+      if(!D.wr)return '<button type="button" class="bp-wr1" data-bpwr><span>✍️ '+(m?'우리 아이 후기를 남겼습니다':'우리 아이 후기 남기기')+'</span><i>'+(m?'고치기':'＋')+'</i></button>';
       return '<div class="bp-wr"><p class="bp-wr-h">✍️ 우리 아이 후기 남기기</p><div class="bp-wr-x">'+RXL.map(function(x){return '<button type="button" data-bprx="'+x[0]+'" aria-pressed="'+!!on[x[0]]+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>'+
         '<div class="bp-wr-in"><input type="text" data-bprvin maxlength="100" placeholder="한 줄 후기 (이름 없이 올라갑니다)" value="'+esc(m&&m.body||'')+'"><button type="button" data-bppost>'+(m&&m.body?'고치기':'올리기')+'</button></div>'+
         (D.msg?'<p class="bp-wr-ok">'+D.msg+'</p>':(m?'<p class="bp-wr-ok">✓ 우리 아이 후기를 남겼습니다</p>':''))+'</div>';}
@@ -2147,24 +2162,24 @@
       var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
         (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
-        (B.d?'<p class="bp-d">'+esc(B.d)+'</p>':'');
+        (B.d&&!o.noDesc?'<p class="bp-d">'+esc(B.d)+'</p>':'');
       var mine='<p class="bp-mine">'+(me.n?'우리 집에서 <b>'+me.n+'번</b> 읽었습니다 · 마지막 '+esc(md(me.last)):'아직 우리 집 기록이 없습니다')+'</p>'+
-        (BP.shelfOk?'<div class="bp-sh"><button type="button" data-bpsh="have" aria-pressed="'+have+'">'+(have?'✓ ':'')+'집에 있어요</button><button type="button" data-bpsh="want" aria-pressed="'+want+'">'+(want?'✓ ':'')+'읽고 싶어요</button></div>':'')+
-        '<button type="button" class="rk-btn '+(buyFirst?'out':'fill')+' bp-read" data-bpread>오늘 읽었어요</button>';
-      var moms='<section class="bp-sec'+(buyFirst?' bp-first':'')+'"><h4>나이테 엄마들</h4>'+
-          (D.cnt&&D.cnt.readers?'<p class="bp-cnt"><b>'+D.cnt.readers+'집</b>에서 <b>'+D.cnt.reads+'번</b> 읽었습니다</p>':'')+
+        '<div class="bp-sh">'+(BP.shelfOk?'<button type="button" data-bpsh="have" aria-pressed="'+have+'">'+(have?'✓ ':'')+'집에 있어요</button><button type="button" data-bpsh="want" aria-pressed="'+want+'">'+(want?'✓ ':'')+'읽고 싶어요</button>':'')+
+        '<button type="button" class="bp-rd'+(buyFirst?'':' on')+'" data-bpread>오늘 읽었어요</button></div>';
+      var moms='<section class="bp-sec'+(buyFirst?' bp-first':'')+'"><div class="bp-hrow"><h4>나이테 엄마들</h4>'+
+          (D.cnt&&D.cnt.readers?'<p class="bp-cnt"><b>'+D.cnt.readers+'집</b>에서 <b>'+D.cnt.reads+'번</b> 읽었습니다</p>':'')+'</div>'+
           (n?'<div class="bp-rx">'+[['laugh','😆','웃었어요'],['again','🔁','또 읽어 달래요'],['talk','🗣️','따라 말했어요'],['notyet','😴','아직 관심 없어요']].filter(function(x){return cnt[x[0]];}).map(function(x){return '<span>'+x[1]+' '+x[2]+' <b>'+cnt[x[0]]+'</b></span>';}).join('')+'</div>':'')+
           (bodies.length?'<ul class="bp-rv">'+bodies.slice(0,D.more?50:3).map(function(r){return '<li>“'+esc(r.body)+'”<small>'+(AGE[r.age]?AGE[r.age]+' · ':'')+esc(md(String(r.created_at||'').slice(0,10)))+'</small></li>';}).join('')+'</ul>'+
             (bodies.length>3&&!D.more?'<button type="button" class="bp-more" data-bpmore>후기 '+bodies.length+'개 모두 보기</button>':''):'')+
           (D.rv&&!n&&!(D.cnt&&D.cnt.readers)?'<p class="bp-none">아직 남긴 기록이 없습니다. 읽고 나서 첫 후기를 남겨 주세요.</p>':'')+
-          (o.noTop&&!o.noLike?likeBtn():'')+(buyFirst?'':rvWrite())+
+          (o.noTop&&!o.noLike?likeBtn():'')+rvWrite()+
         '</section>';
-      var mat=(B.id&&pub&&!o.noMat?'<section class="bp-sec"><h4>이 책 자료</h4><button type="button" class="bp-go" data-bpmat>읽어주는 법·영상·영어표현 보기 <span aria-hidden="true">›</span></button></section>':'');
+      var mat=(B.id&&pub&&!o.noMat?'<button type="button" class="bp-mat1" data-bpmat><span>📖 읽어주는 법·영상·영어표현</span><i aria-hidden="true">›</i></button>':'');
       var buy=(D.link&&!o.noBuy?'<a class="bp-buy'+(buyFirst?' main':'')+'" href="'+esc(D.link)+'" target="_blank" rel="noopener sponsored nofollow" data-bpbuy>구매하기</a><p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
-      var wr=buyFirst?rvWrite():''; // 2026-12-01 운영자: 사러 들어온 곳은 구매하기 → 후기 남기기
       // 2026-12-01: 같은 시리즈(없으면 같은 작가) 다른 책 한 줄 — 표지 누르면 그 책 화면. 기록 화면은 엄마들 아래, 사러 온 곳은 맨 아래(반응 → 구매하기 흐름 그대로)
-      var rel=bpRel(B,D.relAll);
-      h+=buyFirst?moms+buy+(wr?'<section class="bp-sec">'+wr+'</section>':'')+'<section class="bp-sec bp-home"><h4>우리 집</h4>'+mine+'</section>'+mat+rel:mine+moms+rel+mat+buy;
+      var rel=o.noRel?'':bpRel(B,D.relAll); // 스터디 과정 펼침은 소개 한 줄(noDesc)·같은 시리즈 줄(noRel)을 뺌
+      // 사러 온 곳: 엄마들 반응·후기 한 줄 → 구매하기 → 우리 집. 기록하러 온 곳: 우리 집 → 엄마들 → 자료 → 구매하기
+      h+=buyFirst?moms+buy+'<section class="bp-home">'+mine+'</section>'+mat+rel:mine+moms+mat+buy+rel;
       var inp=box.querySelector('[data-bprvin]'),typed=inp?inp.value:null,foc=inp&&box.ownerDocument.activeElement===inp;
       box.innerHTML=h;
       if(typed!=null){var i2=box.querySelector('[data-bprvin]');if(i2){i2.value=typed;if(foc){i2.focus();try{i2.setSelectionRange(typed.length,typed.length);}catch(x){}}}}
@@ -2177,6 +2192,7 @@
     bpLinks().then(function(m){D.link=m[k]||null;draw();});
     bpShelf().then(function(s){D.shelf=s;draw();});
     box.onclick=function(e){var t;
+      if((t=e.target.closest('[data-bpwr]'))){D.wr=1;draw();if(S.onEvent)S.onEvent('review_expand',{title:B.t,from:'book_page',via:from||'',edit:D.my?1:0});return;}
       if((t=e.target.closest('[data-bpread]'))){var day=logicalToday(),row=B.id?addRead(B.id,day):addOtherRead(B.t,day);if(!row)return;
         try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}
         draw();toast('<b>'+esc(shortTitle(B.t))+'</b> 오늘 기록했습니다 ✓',[['취소',function(){remove(row.c,true);draw();}]]);
@@ -2197,7 +2213,10 @@
       if((t=e.target.closest('[data-bprel]'))){var nt=t.getAttribute('data-bprel');if(S.onEvent)S.onEvent('book_related_open',{key:k,title:B.t,to:nt,kind:t.getAttribute('data-bprelk')||'',from:from||''});
         if(o.noTop){openBook(nt,from);return;} // 나이테 120 표지 밑 칸(제목 없이 그림)은 그 칸을 바꾸지 않고 책 화면 창으로
         bpFill(box,nt,from,o);var sc=box.closest('.rl-sheet')||box.closest('.bp-bd');if(sc&&sc.scrollTo)sc.scrollTo(0,0);if(box.scrollIntoView&&!box.closest('.rl-sheet'))box.scrollIntoView({block:'start'});return;}
-      if((t=e.target.closest('[data-bpmat]'))){if(S.onEvent)S.onEvent('book_page_material',{key:k,title:B.t});location.href='app.html?tab=month&m='+encodeURIComponent(B.theme);return;}
+      if((t=e.target.closest('[data-bpmat]'))){if(S.onEvent)S.onEvent('book_page_material',{key:k,title:B.t});
+        // 2026-12-12: 그 책 스터디 자료를 바로 열기(‹ 책 정보로 돌아옴). 열 수 없으면 예전처럼 이번 달 책 탭으로
+        if(window.NaiteOpenStudy){window.NaiteOpenStudy(k,'book_page');return;}
+        location.href='app.html?tab=month&m='+encodeURIComponent(B.theme);return;}
       if((t=e.target.closest('[data-bpbuy]'))){if(S.onEvent)S.onEvent('buy_click',{title:B.t,from:'book_page',via:from||''});return;}
     };
     if(S.onEvent)S.onEvent('book_page_open',{key:k,title:B.t,from:from||'',study:B.id?1:0});
