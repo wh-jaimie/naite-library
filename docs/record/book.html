@@ -61,6 +61,17 @@ details.sec[open] summary{margin-bottom:8px}
 .bar .rd{flex:1.4;border:0;background:var(--clay);color:#fff;font-size:15.5px}
 .bar .ot{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--pine);font-size:14px}
 .bar .rd.done{background:var(--pine)}
+.tb{display:flex;align-items:center;gap:8px;margin:-4px 0 8px}
+.tb button{border:0;background:none;padding:0 4px 0 0;min-height:36px;font:inherit;font-size:14px;font-weight:800;color:var(--pine);cursor:pointer}
+.tb span{font-size:12.5px;color:var(--ink-soft)}
+.bsw{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scrollbar-width:none}.bsw::-webkit-scrollbar{display:none}
+.bsw button{flex:none;width:44px;aspect-ratio:3/4;border:2px solid transparent;border-radius:6px;padding:0;background:var(--pine-soft);overflow:hidden;cursor:pointer;opacity:.7}
+.bsw button.on{border-color:var(--pine);opacity:1}.bsw img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .buy{display:inline-flex;align-items:center;margin-top:8px;border:1px solid var(--clay);color:var(--clay-ink);background:var(--surface);border-radius:999px;padding:0 14px;min-height:36px;font-size:12.5px;font-weight:800;text-decoration:none}
+.rvl{list-style:none;margin:0;padding:0}.rvl li{padding:8px 0;border-bottom:1px dashed var(--line)}.rvl li:last-child{border:0}
+.rvl small{display:block;font-size:11px;color:var(--muted)}.rvx{display:flex;flex-wrap:wrap;gap:3px 12px;margin-bottom:8px;font-size:12.5px;color:var(--ink-soft)}
+.sub{margin:14px 0 4px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.prep{margin-top:12px}.prep h2{font-size:14px}
 .msg{padding:40px 0;text-align:center;color:var(--ink-soft)}
 /* PDF(?print=1, 2026-12-03 UX 시안: 책 한 권 = A4 앞뒤 2쪽, 한 단, 큰 글씨). 앞면 = 읽어 줄 때, 뒷면 = 단어·놀이 */
 .qrs{display:flex;gap:3mm}
@@ -116,7 +127,18 @@ function act(l){var p=l.split(/\s*\|\s*/),t=p[0].replace(/^\s*\[[^\]]+\]\s*/,'')
   while(i+1<p.length){if(!isU(p[i+1])){i++;continue;}var it={name:p[i]||'준비물',url:p[i+1],img:''};i+=2;if(isU(p[i])){it.img=p[i];i++;}items.push(it);}return {text:t,items:items};}
 function paras(t){return String(t||'').split(/(?<=[.!?)])\s+(?=[가-힣『"(])/).map(function(s){return s.trim();}).filter(Boolean);}
 var RING='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#245648" stroke-width="3"/><circle cx="24" cy="24" r="13" stroke="#245648" stroke-width="3" opacity=".7"/><circle cx="24" cy="24" r="6" stroke="#245648" stroke-width="3" opacity=".5"/></svg>';
-var B=null,TH=null;
+var B=null,TH=null,DATA=null,RVC={};
+function common(l){return !/\[[^\]]+\]/.test(l);}
+function revSec(){return '<section class="sec" id="rv"><h2>💬 엄마들 후기</h2><p class="msg" style="padding:8px 0">불러오는 중…</p></section>';}
+function revFill(){var el=document.getElementById('rv');if(!el)return;var k=KEY;
+  function show(d){if(k!==KEY)return;var n=0,cnt={},bodies=[];(d||[]).forEach(function(r){if(!r||!(r.body||(r.reactions||[]).length))return;n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
+    var X=[['laugh','😆','웃었어요'],['again','🔁','또 읽어 달래요'],['talk','🗣️','따라 말했어요'],['notyet','😴','아직 관심 없어요']].filter(function(x){return cnt[x[0]];});
+    var AG={1:'0~3세',2:'4~6세',3:'7~9세'};
+    el.innerHTML='<h2>💬 엄마들 후기</h2>'+(X.length?'<div class="rvx">'+X.map(function(x){return '<span>'+x[1]+' '+x[2]+' <b>'+cnt[x[0]]+'</b></span>';}).join('')+'</div>':'')+
+      (bodies.length?'<ul class="rvl">'+bodies.map(function(r){return '<li>“'+e(r.body)+'”<small>'+(AG[r.age]?AG[r.age]+' · ':'')+e(String(r.created_at||'').slice(5,10).replace('-','/'))+'</small></li>';}).join('')+'</ul>':'<p>아직 남긴 후기가 없습니다. 읽고 나서 첫 후기를 남겨 주세요.</p>');
+    var tb=document.querySelector('[data-tab="rv"]');if(tb&&n)tb.textContent='후기 '+n;}
+  if(RVC[k])return show(RVC[k]);
+  rpc('list_reviews_by_keys',{p_keys:[k]}).then(function(d){RVC[k]=d||[];show(RVC[k]);},function(){show([]);});}
 function paint(th,c,b){
   B=b;TH=th;
   var mon=((c.month_label||'').match(/(\d{1,2})월/)||[])[0]||'',lv=level(b),id=ytid(b.read_aloud);
@@ -138,35 +160,50 @@ function paint(th,c,b){
     P=P.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]\s?/gu,''); // PDF엔 이모지 빼기(컬러 이모지는 Type3로 박혀 깨짐)
     document.getElementById('app').innerHTML=P;try{window.__bookReady=true;}catch(x){}return;}
   var J=[],h='<a class="top" href="app.html">'+RING+'나이테 스터디</a>';
+  var BL=DATA?DATA.books:[],bi=BL.indexOf(b);
+  var BACK=FROM==='book_page'?'‹ 책 정보':FROM==='c120'?'‹ 스터디 과정':FROM==='past'?'‹ 지난 달':'‹ 이번 달 책';
+  if(EMB)h+='<div class="tb"><button type="button" data-back>'+BACK+'</button><span>'+e(mon)+' '+e(th.ko||'')+(bi>=0?' · '+(bi+1)+'/'+BL.length:'')+'</span></div>';
+  if(EMB&&BL.length>1)h+='<nav class="bsw" aria-label="이 달 책">'+BL.map(function(x){return '<button type="button" data-sw="'+e(bkey(x.title))+'"'+(x===b?' class="on"':'')+' aria-label="'+e(x.title)+'">'+(x.cover?'<img src="'+e(x.cover)+'" alt="">':'')+'</button>';}).join('')+'</nav>';
   h+='<div class="head"><section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><div class="mon">'+(PR?'나이테 스터디 · ':'')+e(mon)+' · '+e(th.ko||'')+'</div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
-    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+'</div></section>'+
+    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매</a>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
   if(id&&!PR)h+='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" title="'+e(b.title)+' 읽어주기 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="yt" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video_yt">영상이 안 나오면 유튜브에서 보기 ›</a>';
   var S='';
   if(b.tip){J.push(['tip','팁']);S+='<section class="sec" id="tip"><h2>📖 이렇게 읽어 주세요</h2>'+paras(b.tip).map(function(p){return '<p>'+e(p)+'</p>';}).join('')+'</section>';}
   if(ws.length){J.push(['words','단어']);S+='<section class="sec" id="words"><h2>🔤 엄마가 알아 두면 좋은 단어</h2>'+ws.map(function(w){return '<div class="w"><b>'+e(w.en)+'</b>'+e(w.ko)+(w.ex?'<span class="ex">'+e(w.ex)+'</span>':'')+'</div>';}).join('')+'</section>';}
-  if(ex.length){J.push(['expr','영어표현']);S+='<section class="sec" id="expr"><h2>💬 책 속 문장, 이렇게 써 보세요</h2>'+ex.map(function(x){return '<div class="x"><div class="en">'+e(x.en)+'</div>'+(x.ko?'<div class="ko">'+e(x.ko)+'</div>':'')+(x.use?'<div class="use">💡 '+e(x.use)+'</div>':'')+'</div>';}).join('')+'</section>';}
-  if(ac.length){J.push(['play','놀이']);S+='<section class="sec" id="play"><h2>🧸 책 읽고 놀아 보기</h2>'+ac.map(function(a){return '<div class="act">'+e(a.text)+
+  var exC=lines(c.expressions).filter(common).map(expr),acC=lines(c.activities).filter(common).map(act);
+  function exHtml(x){return '<div class="x"><div class="en">'+e(x.en)+'</div>'+(x.ko?'<div class="ko">'+e(x.ko)+'</div>':'')+(x.use?'<div class="use">💡 '+e(x.use)+'</div>':'')+'</div>';}
+  if(ex.length||exC.length){J.push(['expr','영어표현']);S+='<section class="sec" id="expr"><h2>💬 책 속 문장, 이렇게 써 보세요</h2>'+ex.map(function(x){return '<div class="x"><div class="en">'+e(x.en)+'</div>'+(x.ko?'<div class="ko">'+e(x.ko)+'</div>':'')+(x.use?'<div class="use">💡 '+e(x.use)+'</div>':'')+'</div>';}).join('')+(exC.length?'<p class="sub">이 달 공통</p>'+exC.map(exHtml).join(''):'')+'</section>';}
+  if(ac.length||acC.length){ac=ac.concat(acC);J.push(['play','놀이']);S+='<section class="sec" id="play"><h2>🧸 책 읽고 놀아 보기</h2>'+ac.map(function(a){return '<div class="act">'+e(a.text)+
     a.items.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span>'+e(it.name)+'<small>쿠팡 준비물</small></span><i>보기 ›</i></a>';}).join('')+
     (a.items.length?'<span class="pnote">준비물: '+a.items.map(function(it){return e(it.name);}).join(', ')+' (앱에서 링크)</span>':'')+'</div>';}).join('')+(ac.some(function(a){return a.items.length;})?'<p class="disc">※ 준비물 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</section>';}
   if(b.plot){J.push(['plot','줄거리']);S+='<section class="sec" id="plot"><h2>📚 줄거리</h2><p>'+e(b.plot)+'</p></section>';}
+  if(EMB){J.push(['rv','후기']);S+=revSec();}
+  // 이 책과 함께 준비하면 좋습니다(놀이 탭 밖의 탭 끝에): 책 + 놀이 준비물
+  var pitems=[];if(b.buy_url)pitems.push({name:b.title,url:b.buy_url,img:b.cover||'',sm:'책'});ac.forEach(function(a){a.items.forEach(function(it){if(!pitems.some(function(q){return q.url===it.url;}))pitems.push({name:it.name,url:it.url,img:it.img,sm:'놀이 준비물'});});});
+  var PREP=pitems.length?'<section class="sec prep" id="prep"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2>'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span>'+e(it.name)+'<small>'+it.sm+' · 쿠팡</small></span><i>보기 ›</i></a>';}).join('')+'<p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>':'';
   // 2026-12-03 운영자: 바로가기는 스크롤 이동이 아니라 탭(누르면 그 칸만 보임, 옆으로 밀어도 넘어감)
   if(J.length)h+='<nav class="jump" role="tablist">'+J.map(function(j,i){return '<button type="button" role="tab" data-tab="'+j[0]+'"'+(i?'':' class="on"')+'>'+j[1]+'</button>';}).join('')+'</nav>';
-  h+='<div class="cols">'+S+'</div>';
+  h+='<div class="cols">'+S+PREP+'</div>';
 
   h+='<p class="foot">🌳 나이테 영어책육아 메이트 · @naite_library · 무단 전재·배포 금지, 공유할 때는 출처(나이테)를 밝혀 주세요.</p>';
-  h+='<div class="bar"><div class="in"><button type="button" class="rd" id="rd" data-ev="read">✏️ 오늘 이 책 읽었어요</button><a class="ot" href="app.html" id="ot" data-ev="other">이번 달 다른 책 ›</a></div></div>';
+  h+='<div class="bar"><div class="in"><button type="button" class="rd" id="rd" data-ev="read">✏️ 오늘 이 책 읽었어요</button><a class="ot" href="app.html" id="ot" data-ev="other">'+(DATA&&DATA.books.length>1?'다음 책 ›':'이번 달 다른 책 ›')+'</a></div></div>';
   document.getElementById('app').innerHTML=h;
   J.forEach(function(j,i){var el=document.getElementById(j[0]);if(el){el.classList.add('tabsec');el.hidden=i>0;}});
+  var pp=document.getElementById('prep');if(pp&&J.length&&J[0][0]==='play')pp.hidden=true;
+  revFill();
   var nv=document.querySelector('.jump');if(nv)window.NAVY=nv.getBoundingClientRect().top+window.scrollY;
   ev('study_page_open',{title:b.title,theme:th.key});
   try{window.__bookReady=true;}catch(x){}
 }
 // 기록: 앱 안(덮인 화면)이면 앱의 기록 함수로 바로, 아니면 앱으로 이 책 주소를 넘김
 function app(){try{return EMB&&parent!==window&&parent.NaiteReading?parent:null;}catch(x){return null;}}
-document.addEventListener('click',function(x){var t=x.target.closest('[data-tab]');if(t){var id=t.dataset.tab,nav=t.parentNode;
+document.addEventListener('click',function(x){var bk=x.target.closest('[data-back]');if(bk){var p0=app();if(p0&&p0.NaiteReading.closeStudy)p0.NaiteReading.closeStudy();else history.back();ev('study_page_click',{what:'back'});return;}
+  var sw=x.target.closest('[data-sw]');if(sw&&DATA){var nb=DATA.books.filter(function(y){return bkey(y.title)===sw.dataset.sw;})[0];if(nb){KEY=sw.dataset.sw;paint(DATA.th,DATA.c,nb);window.scrollTo(0,0);ev('study_page_click',{what:'switch'});}return;}
+  var t=x.target.closest('[data-tab]');if(t){var id=t.dataset.tab,nav=t.parentNode;
     [].forEach.call(nav.children,function(c){c.classList.toggle('on',c===t);c.setAttribute('aria-selected',c===t?'true':'false');});
     [].forEach.call(document.querySelectorAll('.tabsec'),function(s){s.hidden=s.id!==id;});
+    var pp=document.getElementById('prep');if(pp)pp.hidden=id==='play';
     if(window.NAVY!=null&&window.scrollY>window.NAVY)window.scrollTo(0,window.NAVY); // 탭이 위에 붙은 채로 바꾸면 새 칸 맨 위부터(그 밖엔 화면 그대로)
     ev('study_page_click',{what:'tab_'+id});return;}
   var a=x.target.closest('[data-ev]');if(!a)return;var w=a.dataset.ev;
@@ -174,14 +211,16 @@ document.addEventListener('click',function(x){var t=x.target.closest('[data-tab]
     if(p&&B&&p.NaiteReading.readBook){var r=p.NaiteReading.readBook({id:B.id,title:B.title,cover:B.cover,tier_label:B.tier_label,tier:B.tier,theme:TH&&TH.key});
       if(r){a.classList.add('done');a.textContent='✓ 오늘 기록했어요';}}
     else location.href='app.html?study='+encodeURIComponent(KEY)+'&from='+encodeURIComponent(FROM||'web');}
-  if(w==='other'){var p2=app();if(p2&&p2.NaiteReading.closeStudy){x.preventDefault();p2.NaiteReading.closeStudy();}}
+  if(w==='other'){x.preventDefault();var BL2=DATA?DATA.books:[],i2=BL2.indexOf(B);
+    if(BL2.length>1&&i2>=0){var nb2=BL2[(i2+1)%BL2.length];KEY=bkey(nb2.title);paint(DATA.th,DATA.c,nb2);window.scrollTo(0,0);}
+    else{var p2=app();if(p2&&p2.NaiteReading.closeStudy)p2.NaiteReading.closeStudy();else location.href='app.html';}}
   ev('study_page_click',{what:w});});
 function fail(m){document.getElementById('app').innerHTML='<p class="msg">'+e(m)+'</p>';}
 if(!KEY)return fail('책을 찾지 못했습니다.');
 rpc('list_published').then(function(ths){ths=(ths||[]).slice().reverse();var i=0;
   (function next(){if(i>=ths.length)return fail('이 책의 스터디 자료가 아직 없습니다.');var th=ths[i++];
     rpc('get_study_member',{p_key:th.key,p_code:''}).then(function(d){var b=(d&&d.books||[]).filter(function(x){return bkey(x.title)===KEY;})[0];
-      if(b)paint(d.theme||th,d.content||{},b);else next();},next);})();
+      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[]};paint(DATA.th,DATA.c,b);}else next();},next);})();
 },function(){fail('불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');});
 })();
 </script>

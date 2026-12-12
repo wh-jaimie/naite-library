@@ -87,9 +87,13 @@
 | record_sheet_open | 읽은 책 기록 창 열기 | |
 | other_read | 다른 책 기록 | titled |
 | today_fab / today_cam / today_book / today_share | ✏️ 오늘 기록 버튼과 그다음 행동 | |
-| cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | |
+| cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
 | cal_mode | 읽기 인증 달력 보기 바꾸기(2026-11-19) | mode: month / 5w |
-| chal_fold | 읽기 인증 챌린지 카드 접기/펼치기(2026-11-19) | id, fold: 1 접음 / 0 펼침 |
+| study_page_enter | 이번 달 책 목록 카드의 '이 책 자료 보기'를 눌러 책 자료 화면을 엶(2026-12-12). 책 정보 화면의 '읽어주는 법·영상·영어표현'은 book_page_material 뒤 study_page_open(from=book_page) | key, from(month) |
+| (study_tab) | 이번 달 책 안 종류별 탭(책소개·단어·영상…)을 2026-12-12에 없앰 → study_tab은 더 이상 안 남음. 책 자료 화면 안 탭은 study_page_click what=tab_* | |
+| review_expand | 책 화면에서 '우리 아이 후기 남기기' 한 줄을 눌러 펼침(2026-12-12). 쓴 뒤 저장은 review_save | title, from(book_page), via(책 화면을 연 곳), edit(1=이미 쓴 후기 고치기) |
+| record_delete | 읽기 기록 지우기(2026-12-12) — 날짜 창 책 줄의 [지우기](from=day, 그 책의 그날 마지막 1번) / 최근 기록 줄의 [지우기](from=recent) | from(day/recent), other(1=직접 적은 책) |
+| chal_fold | 읽기 인증 챌린지 카드 접기/펼치기(2026-11-19) | id, fold: 1 접음 / 0 펼침. 2026-12-12부터 접힌 게 기본이라 처음 누르면 fold=0(펼침) |
 | stamp_camera_open / stamp_photo_save / stamp_photo_share / stamp_photo_open / stamp_album / camera_fail / photo_reload | 인증샷 (**stamp_photo_open = 인증샷이 달력에 저장된 순간** → KPI 📸 인증의 '인증샷 찍은 폰') | day, tpl |
 | share_card_open / _save / _share / _photo | 오늘 카드 이미지 — **더 이상 안 남음**('읽은 책 카드' 버튼 10/30 제거, 오늘 기록 공유도 11/10부터 day_card/day_photo로). KPI는 예전 기간용으로만 같이 셈 | day |
 | month_card_open / _save / _share | 달력 이미지 | month, ver: month(그 달 달력) / 5w(최근 5주, 2026-11-19) |

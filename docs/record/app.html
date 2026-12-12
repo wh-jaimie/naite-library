@@ -134,6 +134,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .newscard{display:block;width:100%;text-align:left;margin-top:10px;background:#FBF1DC;border:1px solid #E7CF9E;border-radius:12px;padding:11px 14px;font:inherit;color:#5E4318;cursor:pointer}
 .newscard b{display:block;font-size:.92rem;color:#23291F}
 .newscard small{color:#7A5212;font-size:.76rem}
+.pn.pn-frame{z-index:85} /* 책 정보 창(80) 위에 책 자료·가이드가 덮이게 */
 .pn{position:fixed;inset:0;z-index:80;background:#E4E7DD;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pn-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(228,231,221,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .pn-top button{border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:800;font-size:.85rem;padding:7px 12px;border-radius:9px;cursor:pointer;color:var(--tealD)}
@@ -1030,6 +1031,7 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .sd-start .mb span span,.sd-start .mt>span{display:block;font-size:11px;opacity:.88;margin-top:1px}
 .sd-start .mt>.mg{font-weight:800;opacity:1;color:#F3D9BF}
 .sd-start .rest{margin:9px 0 0;font-size:12.5px;opacity:.92;line-height:1.45}
+.bk-mat{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:40px;margin-top:10px;padding:0 14px;border:1px solid var(--pine);border-radius:999px;background:var(--pine);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .sd-book.binfo.flash{animation:calFlash 1.6s ease 2}
 .shelf-more{display:flex;align-items:center;justify-content:center;gap:4px;margin:14px auto 0;border:0;background:none;color:var(--pine);font:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:6px 10px}
 /* 책 소개 목록(책장 아래) */
@@ -1525,17 +1527,18 @@ html .sd-classic .sh h2{font-size:16.5px}
 .bp-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bp-cv i{font-style:normal;font-size:22px;font-weight:700;color:#6b7a64}
 .bp-ti{min-width:0}.bp-ti h2{margin:2px 0 4px;font-family:var(--serif);font-size:17px;line-height:1.3;color:var(--ink)}
 .bp-ti .au{margin:0;font-size:12.5px;color:var(--ink-soft)}.bp-ti .sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
-.bp-mine{margin:14px 0 8px;padding:9px 12px;background:#F1F3EC;border-radius:10px;font-size:13px;color:var(--ink-soft)}.bp-mine b{color:var(--ink)}
-.bp-sh{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bp-sh button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font:inherit;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.bp-mine{margin:10px 0 6px;font-size:12.5px;color:var(--ink-soft)}.bp-mine b{color:var(--ink)}
+.bp-sh{display:flex;gap:6px}
+.bp-sh button{flex:1;min-width:0;height:36px;padding:0;border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;cursor:pointer}
 .bp-sh button[aria-pressed="true"]{background:#E3EEE8;border-color:#BFD5C7;color:#245648}
-.bp-read{width:100%;margin-top:8px;padding:8px 12px;font-size:14px;border-radius:11px} /* 2026-11-30 운영자: 오늘 읽었어요가 너무 큼 → 집에 있어요 버튼 정도로 */
-.bp-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.bp-sec h4{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
-.bp-cnt{margin:0 0 8px;font-size:13px;color:var(--ink-soft)}.bp-cnt b{color:var(--ink)}
-.bp-rx{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.bp-rx span{background:#fff;border:1px solid #E3CFB4;border-radius:999px;padding:3px 9px;font-size:12px}
-.bp-rv{list-style:none;margin:0;padding:0}.bp-rv li{padding:8px 0;border-top:1px solid #EEF0E8;font-size:13px;line-height:1.5}.bp-rv li:first-child{border-top:0}
-.bp-rv small{display:block;font-size:11px;color:var(--muted)}
+.bp-sh .bp-rd{color:var(--pine);border-color:var(--pine)}.bp-sh .bp-rd.on{background:var(--pine);color:#fff}
+.bp-sec{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.bp-sec h4{margin:0 0 5px;font-size:13.5px;color:var(--ink)}
+.bp-hrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.bp-cnt{margin:0 0 5px;font-size:12.5px;color:var(--ink-soft)}.bp-cnt b{color:var(--ink)}
+.bp-rx{display:flex;flex-wrap:wrap;gap:3px 11px;margin-bottom:2px}.bp-rx span{font-size:12px;color:var(--ink-soft)}
+.bp-rv{list-style:none;margin:0;padding:0}.bp-rv li{padding:5px 0;border-top:1px solid #EEF0E8;font-size:13px;line-height:1.5}.bp-rv li:first-child{border-top:0}
+.bp-rv small{display:inline;margin-left:6px;font-size:11px;color:var(--muted)}
 .bp-relg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
 .bp-relc{display:flex;flex-direction:column;gap:3px;border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit;min-width:0}
 .bp-relcv{position:relative;display:block;aspect-ratio:3/4;border-radius:2px 5px 5px 2px;overflow:hidden;background:#EBEDE3;box-shadow:0 1px 3px rgba(35,41,31,.22),0 3px 8px rgba(35,41,31,.14)}
@@ -1548,21 +1551,24 @@ html .sd-classic .sh h2{font-size:16.5px}
 .bp-like[aria-pressed="true"]{background:#FCEBDD;border-color:#E2A877}
 /* 2026-12-01 책 정보: 👍 추천(제목 아래)·한 줄 소개·우리 아이 후기 남기기 */
 .bp-ti .bp-like{margin-top:8px;border:1.5px solid #245648;color:#245648;font-weight:800;padding:4px 12px}.bp-like[aria-pressed="true"]{background:#245648;border-color:#245648;color:#fff}
-.bp-d{margin:10px 0 0;font-size:13px;line-height:1.55;color:#3B4235;background:#F3F5EE;border-radius:10px;padding:8px 11px}
-.bp-wr{margin-top:12px;background:#FFF8F0;border:1px solid #F0DCC6;border-radius:12px;padding:10px 11px 11px}
+.bp-d{margin:9px 0 0;font-size:13px;line-height:1.55;color:#3B4235}
+.bp-wr{margin-top:8px;background:#FFF8F0;border:1px solid #F0DCC6;border-radius:12px;padding:9px 10px 10px}
+.bp-wr1,.bp-mat1{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:36px;border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:700;color:#8A4A1F;cursor:pointer}
+.bp-wr1 i{font-style:normal;border:1px solid #E2C5A6;border-radius:999px;padding:2px 10px;background:#FFF8F0}
+.bp-mat1{margin-top:10px;min-height:40px;border-top:1px solid var(--line);color:#245648}.bp-mat1 i{font-style:normal}
 .bp-wr-h{margin:0 0 7px;font-size:13.5px;font-weight:800;color:#8A4A1F}
-.bp-wr-x{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.bp-wr-x button{border:1px solid #E2D2BF;background:#fff;border-radius:10px;font:inherit;font-size:12.5px;font-weight:700;padding:7px 2px;cursor:pointer;color:#3B4235}
+.bp-wr-x{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.bp-wr-x button{border:1px solid #E2D2BF;background:#fff;border-radius:10px;font:inherit;font-size:12px;font-weight:700;padding:5px 2px;min-height:36px;cursor:pointer;color:#3B4235}
 .bp-wr-x button[aria-pressed="true"]{background:#245648;border-color:#245648;color:#fff}
-.bp-wr-in{display:flex;gap:6px;margin-top:8px}
+.bp-wr-in{display:flex;gap:6px;margin-top:6px}
 .bp-wr-in input{flex:1;min-width:0;border:1px solid #E2D2BF;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;background:#fff;color:#23291F}
 .bp-wr-in button{flex:none;border:0;background:#B87343;color:#fff;font:inherit;font-weight:800;font-size:13px;border-radius:10px;padding:0 12px;cursor:pointer}
 .bp-wr-ok{margin:7px 0 0;font-size:12px;font-weight:700;color:#245648}
-.bp-buy{display:block;margin-top:18px;text-align:center;border:1px solid #B87343;color:#8A4A1F;background:#fff;border-radius:12px;padding:10px;font-size:14px;font-weight:700;text-decoration:none}
+.bp-buy{display:block;margin-top:12px;text-align:center;border:1px solid #B87343;color:#8A4A1F;background:#fff;border-radius:12px;padding:9px;font-size:14px;font-weight:700;text-decoration:none}
 .bp-first{margin-top:4px;padding-top:0;border-top:0}
-.bp-buy.main{margin-top:14px;background:#B87142;border-color:#B87142;color:#fff;font-size:15px;font-weight:800;padding:12px}
-.bp-home .bp-mine{margin-top:0}
-.bp-disc{margin:6px 0 0;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.4}
+.bp-buy.main{margin-top:10px;background:#B87142;border-color:#B87142;color:#fff;font-size:15px;font-weight:800;padding:8px 10px}
+.bp-home{margin-top:12px;padding-top:2px;border-top:1px solid var(--line)}.bp-home .bp-mine{margin-top:10px}
+.bp-disc{margin:4px 0 0;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.4}
 /* 내 책장(2026-11-30): 읽기 인증 맨 위 '읽기 기록 | 내 책장', 한 줄 4권 + 흰 벽 선반(운영자 B안) */
 .ms-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .ms-seg button{border:1px solid var(--line);background:var(--surface);color:#4B5343;font:inherit;font-size:13.5px;font-weight:800;padding:7px 0;border-radius:11px;cursor:pointer}
@@ -1604,12 +1610,37 @@ html .sd-classic .sh h2{font-size:16.5px}
 .mnav button{width:26px;height:26px;font-size:16px}
 .cal-tg{padding:3px;margin-bottom:8px}
 .cal-tg button{font-size:13px;padding:6px 0}
+/* 2026-12-12 사용성 개편: 읽기 인증 — 달 넘기기를 달력 바로 위로, 참여 현황·챌린지는 한 카드 */
+.rk-calhead.nx{margin:4px 0 8px;justify-content:space-between}.rk-calhead.nx h2{font-size:21px}
+.rk-calhead.nx .mnav button{width:36px;height:36px}
+.rk-calhead.nx .cal-tg{margin:0;width:154px;flex:none}.rk-calhead.nx .cal-tg button{font-size:12px;padding:5px 0;white-space:nowrap}
+.nx-now{flex:none;min-height:36px;border:1px solid var(--line-2,#D4D9C9);background:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;color:var(--pine,#245648);padding:0 14px;cursor:pointer}
+.rk .rk-hint{margin:9px 0 2px}
+.nx-st{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:10px 0}
+.nx-st .sj-badge{background:none;margin:0;padding:10px 0;border-radius:0;gap:9px}.nx-st .sj-badge .ic{font-size:17px!important;align-self:flex-start}
+.nx-st .sj-badge .wk{display:none}.nx-st .sj-badge .bar{margin:5px 0 3px}.nx-st .sj-badge b.t{font-size:14px}
+.nx-st .ch-card{border:0;box-shadow:none;margin:0;padding:8px 0;border-radius:0;border-top:1px solid var(--line)}
+.nx-st .sj-badge:empty+.ch-card,.nx-st>.ch-card:first-child{border-top:0}
+.nx-st .ch-card.folded{padding:8px 0;position:relative}.nx-st .ch-card.folded h3{font-size:14px}.nx-st .ch-card .dt{font-size:11px}
+.nx-st .ch-card.folded .ch-mini{margin:2px 0 0;font-size:12.5px}
+.nx-st .ch-card.folded .ch-join-s{position:absolute;right:0;bottom:8px}.nx-st .ch-card.folded.hj .ch-mini{padding-right:92px;min-height:36px;line-height:36px}.nx-st .ch-card.folded.hj .ch-mini{margin:0}
+.ch-join-s{border:0;background:var(--pine,#245648);color:#fff;font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;height:36px;padding:0 14px;cursor:pointer}
+.nx-st .ch-fold{width:36px;height:36px}
+body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안 '오늘 기록' 버튼 숨김(2026-12-12) */
+/* 2026-12-12 사용성 개편: 날짜 창 — 책마다 한 줄. 알림은 창(80) 위로 */
+.rl-toast{z-index:90}
+.nx-rows{margin:6px 0 0}.nx-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.nx-cv{flex:none;width:42px;height:54px;border-radius:5px;overflow:hidden;background:#EEF0E8;display:grid;place-items:center}.nx-cv img{width:100%;height:100%;object-fit:cover}
+.nx-tx{flex:1;min-width:0}.nx-tx b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nx-tx em{font-style:normal;color:var(--clay,#B87343);font-size:12.5px}
+.nx-tx button{border:0;background:none;padding:4px 0 0;min-height:28px;font:inherit;font-size:12.5px;color:var(--clay-ink,#7A4520);text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.nx-del{flex:none;min-height:36px;border:1px solid var(--line-2,#D4D9C9);background:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);padding:0 14px;cursor:pointer}
+.cd-acts>*{flex-direction:row;height:42px;padding:0}
 </style>
 </head>
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261211b"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261212e"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261119a"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -2039,7 +2070,7 @@ html .sd-classic .sh h2{font-size:16.5px}
         '<div class="bk-info"><div class="tags"><span class="type ty t'+tyCls(b)+'">'+esc(b.tier_label)+'</span>'+(lv?'<span class="lv l'+lv+'">'+LV_EMO[lv]+' '+LV_TXT[lv]+'</span>':'')+'</div>'+
           '<h3>'+esc(b.title)+'<button type="button" class="cp-ic" data-copy="'+esc(b.title)+'" data-cpfrom="study" aria-label="제목 복사" title="제목 복사">'+ic('copy',15)+'</button></h3><div class="au">'+esc(b.author)+'</div>'+(b.reason?'<p class="desc">'+esc(b.reason)+'</p>':'')+
           (meta.length?'<div class="bdg">'+meta.map(function(x){return '<span class="'+x[0]+'">'+x[1]+'</span>';}).join('')+'</div>':'')+
-          (b.workbook?'<a class="act wb" href="'+esc(b.workbook)+'" target="_blank" rel="noopener" data-wb="'+esc(b.title)+'">'+ic('doc',15)+'워크지</a>':'')+'</div></div>'+(PREVIEW?'':'<div class="rv" data-rvb="'+b.id+'" hidden></div>')+'</article>';
+          (b.workbook?'<a class="act wb" href="'+esc(b.workbook)+'" target="_blank" rel="noopener" data-wb="'+esc(b.title)+'">'+ic('doc',15)+'워크지</a>':'')+'</div></div>'+'<button type="button" class="bk-mat" data-bkmat="'+esc(b.title)+'">📖 이 책 자료 보기 <span aria-hidden="true">›</span></button>'+(PREVIEW?'':'<div class="rv" data-rvb="'+b.id+'" hidden></div>')+'</article>';
     }).join('');
     var vids=books.map(function(b){var id=ytid(b.read_aloud);if(!id)return '';
       return '<div class="sd-vcard"><div class="sd-vid"><div class="fr" data-yt="'+id+'" data-title="'+esc(b.title)+'"><img loading="lazy" src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg" alt="'+esc(b.title)+' 읽어주기 영상" onerror="this.remove()"><span class="play"><span>'+ic('play',16)+'</span></span></div></div><div class="vt">'+esc(b.title)+'<small>'+ic('play',13)+'눌러서 영상 보기</small></div></div>';}).filter(Boolean).join('');
@@ -2078,14 +2109,13 @@ html .sd-classic .sh h2{font-size:16.5px}
        '<a class="sd-prevm" id="sdPrevM" hidden></a><button type="button" class="sd-nextm" id="sdNextM" hidden></button></div>'+
        (theme.blog_url?'<a class="sublink" href="'+esc(theme.blog_url)+'" target="_blank" rel="noopener" data-blog="cur">이 '+NB+'권을 고른 이유'+ic('right',14)+'</a>':'')+
        '<div class="prog" data-rprog></div></div>';
-    h+='<nav class="sd-chips" id="sdChips" role="tablist" aria-label="이번 달 자료">'+secs.map(function(s,i){return '<button type="button" role="tab" class="chip'+(i?'':' on')+'" data-sdt="'+s[0]+'"'+(s[0]==='s-next'?' hidden':'')+'>'+s[1]+'</button>';}).join('')+'</nav>';
+    // 2026-12-12 사용성 개편: 종류별 탭(책소개·단어·읽어주기 영상…)을 없애고 책 한 권씩 — 각 책 카드의 '자료 보기'가 그 책 자료(영상·팁·단어·영어표현·놀이·줄거리·후기)를 엶. 맨 아래엔 공통 읽어주는 방법
     // 1. 이번 달 5권(표지 책장 먼저 → 공동구매 → 책 소개 → 안내)
     h+='<section id="s-books"><div class="sh">'+ic('book',20)+'<h2>이번 달 '+NB+'권</h2></div>'+
-       hero+'<div class="sd-shelf">'+bh+'</div>'+
+       hero+
        // 2026-11-17 시안 B: 나이 표시·활용법·공동구매를 한 상자에 세 줄로(표지 아래를 얇게), 5권 소개 보기는 그 아래
        '<div class="sd-mid"><div id="sdAge"></div>'+(PREVIEW?'':useLineHTML())+
        (gbApply(mlYm(c.month_label))?(gbOver(theme.key)?'':'<div class="sd-gbline gbapply only"><a class="gbgo" href="'+GB_FORM+'" target="_blank" rel="noopener" data-gbapply="month" data-gbtheme="'+esc(theme.key)+'">🛒 공구 구매하기</a></div>'+gbNote(theme.key)):'<div class="sd-gbline" id="sdGb"><span>🙋 이 5권 <b>공동구매</b> 준비 중이에요</span><button type="button" id="sdGbBtn">관심 있어요</button></div>')+'</div>'+
-       '<button type="button" class="shelf-more" id="sdInfoGo">'+NB+'권 소개 보기'+ic('chev',15)+'</button>'+
        '<h3 class="binfo-h" id="sdInfo">'+NB+'권 소개</h3><div class="sd-books">'+binfo+'</div>'+
        (exhtml?'<div id="s-extra"><h3 class="binfo-h">부가자료</h3><p class="note">이번 달 주제와 관련된 추가 영상·자료예요.</p><div class="card extras">'+exhtml+'</div></div>':'')+
        '<details class="guide"><summary><span><b>글밥 적은 책부터</b> · 다 못 읽어도 괜찮아요</span>'+ic('chev',14)+'</summary>'+
@@ -2146,7 +2176,12 @@ html .sd-classic .sh h2{font-size:16.5px}
     app.querySelectorAll('.sd-book .cvlink, .sd-book.cvlink').forEach(function(el){el.addEventListener('click',function(ev){ev.stopPropagation();if(ev.isTrusted){var bk=el.closest('.sd-book');logEvent('book_click',{book_id:+bk.dataset.bid,title:bk.dataset.title,pick:bk.classList.contains('agepick')?1:0});}logEvent('buy_click',{title:el.dataset.buy,at:ev.target.closest&&ev.target.closest('.ggo')?'btn':'cover',pick:(el.closest('.sd-book')||el).classList.contains('agepick')?1:0});});});
     var more=document.getElementById('sdMore'),intro=document.getElementById('sdIntro');
     if(more&&intro){if(intro.scrollHeight<=intro.clientHeight+2)more.hidden=true;more.onclick=function(){var o=intro.classList.toggle('open');more.textContent=o?'접기':'더 보기';};}
-    initChips();
+    (function(){var v=document.getElementById('v-study');if(!v)return;
+      v.querySelectorAll('section[id^="s-"]').forEach(function(s){s.hidden=s.id!=='s-books'&&s.id!=='s-how';}); // 책 자료는 책별 화면 안에, 공통 읽어주는 방법만 맨 아래
+      v.addEventListener('click',function(e){var m=e.target.closest('[data-bkmat]');if(!m||!window.NaiteOpenStudy)return;e.preventDefault();
+        var t=m.getAttribute('data-bkmat'),k=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'').replace(/[^0-9a-z가-힣]/g,'').slice(0,80);
+        logEvent('study_page_enter',{key:k,from:'month'});window.NaiteOpenStudy(k,'month');});
+    })();
     paintAge(books);
     loadReviews(books);
     var gg=app.querySelector('[data-guidego]');if(gg)gg.addEventListener('click',function(){logEvent('guide_click',{from:'app_top'});});
@@ -2213,49 +2248,6 @@ html .sd-classic .sh h2{font-size:16.5px}
       for(var q=0;q<L;q++){var a=p[(q-1+L)%L],b=p[q],c=p[(q+1)%L],e=p[(q+2)%L];d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+' '+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+' '+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0].toFixed(1)+' '+c[1].toFixed(1);}
       s+='<path d="'+d+'Z" fill="none" stroke="#245648" stroke-width="'+(1.2+t).toFixed(1)+'" opacity="'+(0.08+0.3*t).toFixed(2)+'"/>';}
     return s;
-  }
-  // 자료 탭(2026-11-07): 칩을 누르면 그 섹션만 보여줌 — 한 화면이 짧아지게
-  var sdTab='s-books';
-  function applyTab(){
-    var v=document.getElementById('v-study');if(!v)return;
-    v.querySelectorAll('section[id^="s-"]').forEach(function(s){s.hidden=s.id!==sdTab;});
-    v.querySelectorAll('#sdChips [data-sdt]').forEach(function(c){var on=c.dataset.sdt===sdTab;c.classList.toggle('on',on);c.setAttribute('aria-selected',on?'true':'false');});
-  }
-  function showTab(id){
-    sdTab=id;applyTab();
-    var nav=document.getElementById('sdChips');if(!nav)return;
-    var c=nav.querySelector('[data-sdt="'+id+'"]');
-    if(c&&nav.scrollWidth>nav.clientWidth){var l=c.offsetLeft-16;if(l<nav.scrollLeft||c.offsetLeft+c.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:l,behavior:'smooth'});}
-    // 탭 줄이 화면 위에 붙어 있으면, 바뀐 내용의 처음이 보이도록 탭 줄 자리로 올림
-    var hero=nav.previousElementSibling,y=hero?hero.getBoundingClientRect().bottom+scrollY:0;
-    if(scrollY>y)window.scrollTo({top:y});
-  }
-  function initChips(){
-    var nav=document.getElementById('sdChips');if(!nav)return;
-    nav.addEventListener('click',function(e){var b=e.target.closest('[data-sdt]');if(!b)return;showTab(b.dataset.sdt);logEvent('study_tab',{tab:b.dataset.sdt,label:b.textContent.trim().slice(0,20)});});
-    applyTab();
-    // 옆으로 밀어서 탭 넘기기(2026-11-08): 왼쪽으로 밀면 다음 탭, 오른쪽으로 밀면 이전 탭
-    (function(){
-      var v=document.getElementById('v-study');if(!v)return;var x0=0,y0=0,t0=0,ok=false;
-      v.addEventListener('touchstart',function(e){
-        var t=e.touches[0];ok=e.touches.length===1&&!e.target.closest('.shelf,.np-row,.sd-vid iframe,input,textarea,select,.sd-chips');
-        x0=t.clientX;y0=t.clientY;t0=Date.now();
-      },{passive:true});
-      v.addEventListener('touchend',function(e){
-        if(!ok||v.hidden)return;ok=false;
-        var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-        if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6)return; // 짧고 분명한 가로 밀기만
-        if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))return; // 위에 창이 열려 있으면 무시
-        var ids=[].slice.call(nav.querySelectorAll('[data-sdt]:not([hidden])')).map(function(c){return c.dataset.sdt;}),i=ids.indexOf(sdTab);
-        var j=dx<0?i+1:i-1;if(i<0||j<0||j>=ids.length)return;
-        showTab(ids[j]);var lb=nav.querySelector('[data-sdt="'+ids[j]+'"]');logEvent('study_tab',{tab:ids[j],label:lb?lb.textContent.trim().slice(0,20):'',via:'swipe'});
-        var sec=document.getElementById(ids[j]);if(sec){sec.classList.remove('sd-swin','sd-swinl');void sec.offsetWidth;sec.classList.add(dx<0?'sd-swin':'sd-swinl');}
-      },{passive:true});
-    })();
-    var raf=0;window.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;
-      var v=document.getElementById('v-study');if(!v||v.hidden)return;
-      nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=0.5);
-    });},{passive:true});
   }
   function curParam(){try{return new URLSearchParams(location.search).get('m')||'';}catch(e){return '';}}
 
@@ -2414,7 +2406,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       pn.innerHTML='<div class="pn-top"><button type="button" data-pnclose>← 닫기</button><b id="pnT"></b></div><div class="pn-body" id="pnB"></div>';document.body.appendChild(pn);}
     document.getElementById('pnT').textContent=kind==='news'?'📢 공지':kind==='guide'?'📚 엄마표영어 가이드':kind==='study'?'📘 이 책 스터디 자료':'🌱 처음 오셨나요?';
     pn.classList.toggle('pn-frame',kind==='guide'||kind==='study');
-    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="../guide.html?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'&v=20261203b" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
+    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="../guide.html?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'&v=20261212a" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
     pn.hidden=false;pn.scrollTop=0;document.body.style.overflow='hidden';
     try{history.replaceState(history.state,'',location.pathname+location.search+'#'+kind);}catch(e){}
     if(kind==='news'&&NEWS.length){lsSet(NEWS_SEEN_KEY,String(Math.max.apply(null,NEWS.map(function(n){return n.id;}))));paintNewsBar();}
@@ -2424,6 +2416,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   // 가이드 링크(공지 창 맨 위·처음 오셨나요? 안)는 새 창 대신 앱 안 가이드 화면
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="guide.html"],a[data-guidego],a[data-guidewel]');if(!a)return;
     e.preventDefault();e.stopPropagation();logEvent('guide_click',{from:a.hasAttribute('data-guidewel')?'welcome':(a.closest('#pn')?'news':'app_top')});openPanel('guide');},true);
+  // 다른 메뉴의 책 정보에서 '읽어주는 법·영상·영어표현' → 그 책 스터디 자료를 바로 위에 덮어 엶(2026-12-12). 닫으면 원래 보던 곳
+  window.NaiteOpenStudy=function(k,from){STUDY.k=String(k||'').toLowerCase().replace(/[^0-9a-z가-힣]/g,'').slice(0,80);STUDY.from=from||'';if(!STUDY.k)return;
+    try{window.NaiteReading.closeStudy=closePanel;}catch(e){}openPanel('study');};
   window.NaiteClosePanel=function(){closePanel();}; // 챌린지 신청 창이 열릴 때 위 창 닫기(reading-log.js)
   function closePanel(){var pn=document.getElementById('pn');if(!pn)return;
     if(PNS.length&&!pn.hidden){var k=PNS.pop();window.NaitePanelDepth=PNS.length;openPanel(k,true);return;}

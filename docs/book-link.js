@@ -6,6 +6,7 @@
  * <script src="book-link.js" data-sel="a.cvl" data-box=".card,.sbx" data-in=".acts" data-expand=".card" data-fill='{"noTop":1}' data-from="shop"></script>
  *   data-sel: 제목을 읽을 표지 요소 · data-box: 카드(표지에서 가장 가까운 것) · data-in: '책 정보' 버튼을 넣을 칸(없으면 카드 맨 끝)
  *   data-expand: 꺽쇠로 펼칠 카드 · data-fill: 펼친 칸 옵션(noTop 제목줄 빼기, noLike 재밌어요 빼기, noBuy 구매하기 빼기)
+ * 펼친 칸 옵션 더: noDesc 책 소개 한 줄 빼기, noRel 같은 시리즈 줄 빼기(스터디 과정)
  * 책 제목: 표지의 data-book → 같은 카드 안 재밌어요 버튼(data-like) → aria-label('… 자세히' 빼고) 순서로 찾음 */
 (function(){
   if(!/[?&]embed=record/.test(location.search))return;
