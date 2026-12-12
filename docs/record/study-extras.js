@@ -41,7 +41,7 @@
     synth.speak(u);
   }
   function noVoice(text,btn){
-    var li=btn&&btn.closest('li,.xw-w');if(!li)return;
+    var li=btn&&btn.closest('li,.xw-w,.w,.x');if(!li)return;
     var old=document.querySelector('.xs-novoice');if(old)old.remove();
     var p=document.createElement('p');p.className='xs-novoice';
     p.innerHTML='이 기기에는 영어 음성이 없어요. <a href="'+gtUrl(text)+'" target="_blank" rel="noopener">구글 번역에서 듣기 →</a>';
@@ -104,5 +104,5 @@
     '.xw-card.lock{display:flex;gap:12px;align-items:center;opacity:.85}.xw-card.lock p{margin:3px 0 0;font-size:13px;color:var(--muted)}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
-  window.NaiteExtras={after:after,hasWords:hasWords,speak:speak,clean:clean,parseWords:parseWords};
+  window.NaiteExtras={after:after,ttsBtns:ttsBtns,hasWords:hasWords,speak:speak,clean:clean,parseWords:parseWords};
 })();
