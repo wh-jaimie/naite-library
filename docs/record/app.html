@@ -1284,7 +1284,10 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .sj-badge .wk{display:block;font-size:12px;color:var(--soft)}.sj-badge .wk b{color:#B87343}
 .sd-join.off{background:#F3F4EE;border-color:var(--line)}.sd-join.off .tx{color:var(--soft)}
 .join-sheet .rule{margin:14px 0 0;background:#F3F4EE;border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.6;color:#3A4236}.join-sheet .rule b{color:var(--tealD)}
-.ch-files.sd-wb{flex-direction:row;margin:0 0 12px}.sd-wb a{flex:1 1 0;min-width:0;justify-content:center;padding:8px 10px;text-align:center;line-height:1.3} /* 2026-12-12 운영자: 워크지 버튼은 한 줄에 */
+.sd-wb{display:flex;gap:8px;margin:0 0 12px} /* 2026-12-12 운영자: 챌린지 활동지 버튼과 같은 모양을 작게, 한 줄에 */
+.sd-wb a{flex:1 1 0;min-width:0;max-width:200px;display:flex;align-items:center;gap:6px;min-height:40px;padding:2px 8px;box-sizing:border-box;border-radius:10px;border:1px solid #D4D9C9;background:#E4EEE7;color:#23291F;text-decoration:none}
+.sd-wb .ds{flex:none;width:22px;height:22px;border-radius:50%;background:#245648;color:#fff;display:grid;place-items:center}.sd-wb .ds svg{width:13px;height:13px}
+.sd-wb .dx{min-width:0;font-size:12.5px;font-weight:700;line-height:1.2}.sd-wb .dx small{display:block;font-size:11px;font-weight:700;color:#245648}
 /* 수료증 + 만들기 키트(1월부터): 수료증 받기 옆에 키트 버튼 */
 .czK{margin:14px 0 4px;border-radius:18px;background:#FBF1DF;border:1.5px solid #E6C79C;overflow:hidden}
 .czK .czA{margin:0;border:0;border-radius:0;background:none;height:100px}.czK .czA .go{display:none}
@@ -1668,7 +1671,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261212s"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261212t"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261212p"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1913,8 +1916,10 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     return PK[key].length?fileLinks(PK[key],'kit',key):'';};
   function sfHas(k){return SF.d&&JS_.theme&&SF.key===JS_.theme.key&&SF.d[k]&&SF.d[k].length?SF.d[k]:null;}
   function fileLinks(L,kind,key){return L.map(function(f){return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener" data-stfile="'+kind+'" data-stkey="'+esc(key)+'">'+(kind==='kit'?'🎁 ':'📄 ')+esc(f.label)+'</a>';}).join('');}
-  function paintFiles(){var b=document.getElementById('sdFiles'),L=sfHas('wb');if(b)b.innerHTML=L&&JS_.st&&JS_.st.joined?'<div class="ch-files sd-wb">'+fileLinks(L,'wb',SF.key)+'</div>':'';}
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-stfile]');if(a)logEvent('study_file_click',{kind:a.dataset.stfile,theme_key:a.dataset.stkey,label:a.textContent.replace(/^\S+\s/,'').slice(0,40)});});
+  function wbLinks(L,key){var ios=/iP(hone|ad|od)/.test(navigator.userAgent);return L.map(function(f){var u=String(f.url||''),direct=!ios&&/[?&]download=/.test(u);
+    return '<a href="'+esc(u)+'"'+(direct?' download':' target="_blank"')+' rel="noopener" data-stfile="wb" data-stkey="'+esc(key)+'" data-label="'+esc(f.label)+'"><span class="ds"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><span class="dx">'+esc(f.label)+'<small>'+(/\.pdf($|[?&#])/i.test(u)?'PDF ':'')+'내려받기</small></span></a>';}).join('');}
+  function paintFiles(){var b=document.getElementById('sdFiles'),L=sfHas('wb');if(b)b.innerHTML=L&&JS_.st&&JS_.st.joined?'<div class="sd-wb">'+wbLinks(L,SF.key)+'</div>':'';}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-stfile]');if(a)logEvent('study_file_click',{kind:a.dataset.stfile,theme_key:a.dataset.stkey,label:(a.dataset.label||a.textContent.replace(/^\S+\s/,'')).slice(0,40)});});
   function paintJoin(){
     var box=document.getElementById('sdJoin'),st=JS_.st,th=JS_.theme;if(!box||!st||!th||st.cur!==th.key)return;
     var nm=(th.emoji?th.emoji+' ':'')+esc(th.ko),cnt=+st.count||0,cl=cnt>=5?'지금 '+cnt+'명 같이 하고 있어요':'';
