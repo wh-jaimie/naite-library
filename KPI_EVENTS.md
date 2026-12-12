@@ -90,6 +90,8 @@
 | cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
 | cal_mode | 읽기 인증 달력 보기 바꾸기(2026-11-19) | mode: month / 5w |
 | study_page_enter | 이번 달 책 목록 카드의 '이 책 자료 보기'를 눌러 책 자료 화면을 엶(2026-12-12). 책 정보 화면의 '읽어주는 법·영상·영어표현'은 book_page_material 뒤 study_page_open(from=book_page) | key, from(month) |
+| (최근 기록 지우기) | 읽기 인증 맨 밑 '최근 기록' 목록을 2026-12-12에 없앰 → record_delete의 from=recent는 더 이상 안 남음(날짜 창 from=day만) | |
+| (study_page_enter) | 이번 달 책 목록의 '이 책 자료 보기'(data-bkmat)를 2026-12-12에 없앰(이번 달 책은 열면 바로 자료) → 더 이상 안 남음. 대신 study_page_click what=cover·next·read, study_page_open auto=1(저절로 열린 책)/0(눌러서 연 책) | |
 | (study_tab) | 이번 달 책 안 종류별 탭(책소개·단어·영상…)을 2026-12-12에 없앰 → study_tab은 더 이상 안 남음. 책 자료 화면 안 탭은 study_page_click what=tab_* | |
 | review_expand | 책 화면에서 '우리 아이 후기 남기기' 한 줄을 눌러 펼침(2026-12-12). 쓴 뒤 저장은 review_save | title, from(book_page), via(책 화면을 연 곳), edit(1=이미 쓴 후기 고치기) |
 | record_delete | 읽기 기록 지우기(2026-12-12) — 날짜 창 책 줄의 [지우기](from=day, 그 책의 그날 마지막 1번) / 최근 기록 줄의 [지우기](from=recent) | from(day/recent), other(1=직접 적은 책) |
@@ -114,7 +116,7 @@
 | chal_wb_open / chal_wb_save / chal_name | 1주 미니 챌린지 | id |
 | chal_apply_open / chal_apply_save / chal_file_click / chal_done | 미니 챌린지 앱 안 신청(2026-12-08~): 신청 창 열기 / 신청(준비한 스터디 책 수) / 활동지·키트 파일 받기 / 완주 확인(키트 열림, 기기당 1번) | id, from(card·edit·link) / id, books(0~5), year(연생), again / id, kind(wb·kit), label / id, kit(키트 파일 수) |
 | challenge_apply_click / challenge_apply_done | 챌린지 구글폼 신청 버튼 / '신청했어요' — **더 이상 안 남음**(12/8 앱 안 신청으로 바뀜) | id |
-| study_graduate / cert_open / cert_save / cert_share | 이번 달 기록한 날 8번 = 수료(주제당 기기 한 번) / 읽기 기록 수료 표시의 🎓 수료증 열기·저장·공유(11/18~) | theme_key, days |
+| study_graduate / cert_open / cert_save / cert_share | 이번 달 기록한 날 8번 = 수료(주제당 기기 한 번) / 읽기 기록 수료 표시의 🎓 수료증 열기·저장·공유(11/18~) · cert_open meta: first=1(처음 받기)/0(다시 보기), past=1(지난 달 수료증, 읽기 인증 ‹ 달에서 수료한 달만 '다시 보기') (12/12~) | theme_key, days |
 | next_preview_open / next_join_click | 맨 위 띠(from=top)·주제 줄 다음 달 ›(from=hero) → 미리보기 창 열기(자료 탭 '다음 달'은 11/18 없앰) / 창 안 다음 달 스터디 미리 신청 버튼. 신청은 join_done(next=1, theme_key=다음 달) | theme_key, from |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
 | contact_click | 💬 운영자에게 문의하기(운영자 카톡 오픈프로필로 이동): 처음 오셨나요? 운영자 칸(welcome_owner), 11/21~ | from |
