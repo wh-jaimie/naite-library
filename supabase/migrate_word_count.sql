@@ -15,7 +15,7 @@ update public.books set word_count = 377 where theme_key = 'vehicles' and tier =
 update public.books set word_count = 161 where theme_key = 'vehicles' and tier = 4 and title = 'Don''t Let the Pigeon Drive the Bus!';
 update public.books set word_count = 526 where theme_key = 'vehicles' and tier = 5 and title = 'Goodnight, Goodnight, Construction Site';
 update public.books set word_count = 208 where theme_key = 'food' and tier = 1 and title = 'Ketchup on Your Cornflakes?';
-update public.books set word_count = 268 where theme_key = 'food' and tier = 2 and title = 'Jamberry';
+update public.books set word_count = 110 where theme_key = 'food' and tier = 2 and title = 'Jamberry';
 update public.books set word_count = 95 where theme_key = 'food' and tier = 3 and title = 'Today Is Monday';
 update public.books set word_count = 141 where theme_key = 'food' and tier = 4 and title = 'The Watermelon Seed';
 update public.books set word_count = 579 where theme_key = 'food' and tier = 5 and title = 'I Will Not Ever Never Eat a Tomato';
