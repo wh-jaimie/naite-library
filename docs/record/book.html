@@ -122,7 +122,8 @@ var q=new URLSearchParams(location.search),INL=q.get('inline')==='1',AUTO=q.get(
 if(EMB)document.documentElement.classList.add('emb');if(INL)document.documentElement.classList.add('inl');if(PR)document.documentElement.classList.add('pr');
 // 영어표현·놀이 활동 줄의 [책 별명] → 책 제목 앞부분. 새 달 책을 넣을 때 여기에 별명 추가
 var ALIAS={'산타':'Dear Santa','트리':'Pick a Pine Tree','수지':'Suzy Goose','올리비아':'Olivia Helps','핍과 포지':'Pip and Posy','블루':'Little Blue Truck',
-  '검피':'Mr Gumpy','공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon"};
+  '검피':'Mr Gumpy','공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon",
+  '케첩':'Ketchup on Your Cornflakes','잼베리':'Jamberry','월요일':'Today Is Monday','수박씨':'The Watermelon Seed','토마토':'I Will Not Ever Never Eat a Tomato'};
 var LV={1:'🌱 글밥 적음',2:'🌿 글밥 보통',3:'🌳 글밥 많음'};
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}
