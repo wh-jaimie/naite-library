@@ -1544,16 +1544,24 @@
     if(S.chalAuto)return;var q='';try{q=new URLSearchParams(location.search).get('chal')||'';}catch(e){}
     if(!q)return;S.chalAuto=1;var st=CHST[ch.id];if(!st||st==='na'||st.joined)return;setTimeout(function(){openJoinSheet('link');},500);
   }
-  function chalFileLinks(L,kind){return '<div class="ch-files'+(kind==='kit'?' kit':'')+'">'+L.map(function(f,i){return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener" data-chfile="'+kind+'" data-i="'+i+'">'+(kind==='kit'?'🎁 ':'📄 ')+esc(f.label)+'</a>';}).join('')+'</div>';}
+  // 2026-12-12 UX: 누르면 바로 내려받는 버튼. 저장소 주소(?download=)는 내려받기 응답이라 같은 창에서 열어도 화면이 그대로
+  // (아이폰은 홈 화면 앱이 파일 화면에 갇히지 않게 예전처럼 새 창)
+  var DLSVG='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
+  function chalFileLinks(L,kind){var ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+    return '<div class="ch-files'+(L.length===1?' one':'')+'">'+L.map(function(f,i){var u=String(f.url||''),direct=!ios&&/[?&]download=/.test(u),pdf=/\.pdf($|[?&#])/i.test(u);
+      return '<a href="'+esc(u)+'"'+(direct?' download':' target="_blank"')+' rel="noopener" data-chfile="'+kind+'" data-i="'+i+'" data-label="'+esc(f.label)+'"><span class="ds">'+DLSVG+'</span><span class="dx">'+(kind==='kit'?'🎁 ':'')+esc(f.label)+'<small>'+(pdf?'PDF ':'')+'내려받기</small></span></a>';}).join('')+'</div>';}
   function chalApplyHtml(ch,started,I){
-    var st=CHST[ch.id];if(!st||st==='na')return '';
-    if(!st.joined)return '<div class="ch-ap"><button type="button" class="ch-ap-btn" data-chjoin>📝 신청하고 활동지 받기</button>'+
-      '<p>신청하면 아이 활동지와 엄마 영어 한 마디를 바로 받으실 수 있습니다. 완주하면 만들기 키트도 드립니다 🎁'+(started?' 늦게 시작하셔도 괜찮습니다.':'')+'</p></div>';
+    var st=CHST[ch.id],md=function(d){return (+d.slice(5,7))+'/'+(+d.slice(8));},term=md(ch.start)+'~'+md(ch.end);
+    var shot=I.done?'<button type="button" class="fill" data-chshare>📸 완주샷 만들기</button>':'<button type="button" class="lock" data-chshare>🔒 완주샷</button>';
+    var acts='<div class="acts"><button type="button" class="fill" data-chwb>✏️ 워크북 인증</button>'+shot+'</div>';
+    if(!st||st==='na')return acts+'<p class="ch-nt"><span>'+term+'</span></p>';
+    if(!st.joined)return '<button type="button" class="ch-ap-btn" data-chjoin>📝 신청하고 활동지 받기</button>'+(I.done?acts:'')+
+      '<p class="ch-nt"><span>'+term+' · 완주하면 만들기 키트 🎁</span></p>';
     if(I.done&&!st.done&&!CHFIN[ch.id]){CHFIN[ch.id]=1;finishChal(ch);}
     var F=st.files||[],K=st.kit||[];
-    return '<div class="ch-ap on"><p class="ch-ap-min">✓ 신청했습니다 · 책 '+(st.books?st.books+'권':'아직 없음')+(st.year?' · '+st.year+'년생':'')+'<button type="button" data-chjoin data-again="1">고치기</button></p>'+
-      (F.length?chalFileLinks(F,'wb'):'<p class="ch-ap-wait">활동지는 곧 올라옵니다.</p>')+
-      (K.length?'<p class="ch-kit-t">🎉 완주 선물 만들기 키트</p>'+chalFileLinks(K,'kit'):(st.done||I.done?'':'<p class="ch-ap-wait">완주하면 여기서 만들기 키트를 받으실 수 있습니다.</p>'))+'</div>';
+    return (F.length?chalFileLinks(F,'wb'):'<p class="ch-ap-wait">활동지는 곧 올라옵니다.</p>')+
+      (K.length?chalFileLinks(K,'kit'):'')+acts+
+      '<p class="ch-nt"><span>'+term+(K.length?' · 완주했습니다 🎉':' · 완주하면 만들기 키트 🎁')+'</span><button type="button" data-chjoin data-again="1">신청 고치기</button></p>';
   }
   function finishChal(ch){
     try{S.client.rpc('challenge_finish',{p_id:ch.id,p_reader:S.reader}).then(function(r){if(!S||r.error||!r.data)return;
@@ -1594,20 +1602,17 @@
   function chalFolded(ch){try{return (localStorage.getItem(CHOPEN_KEY)||'')!==String(ch.id);}catch(e){return true;}}
   function chalCard(){
     var ch=curChal();if(!ch)return '';var I=chalInfo(ch),WDS=['일','월','화','수','목','금','토'];
-    function bar(n,m){return '<span class="bar"><b style="width:'+Math.min(100,Math.round(n/m*100))+'%"></b></span>';}
     var started=logicalToday()>=ch.start,fold=chalFolded(ch);
-    // 2026-11-19 운영자: 챌린지 안 하는 사람도 있으니 접을 수 있게(챌린지마다 기억)
-    var top='<div class="top"><div class="tt"><h3>🏁 '+esc(ch.title)+'</h3><span class="dt">'+(+ch.start.slice(5,7))+'/'+(+ch.start.slice(8))+' ~ '+(+ch.end.slice(5,7))+'/'+(+ch.end.slice(8))+'</span></div>'+
-      '<button type="button" class="ch-fold" data-chfold aria-expanded="'+(!fold)+'" aria-label="'+(fold?'챌린지 펼치기':'챌린지 접기')+'">'+(fold?'▾':'▴')+'</button></div>';
     var needJoin=!!(CHST[ch.id]&&CHST[ch.id]!=='na'&&!CHST[ch.id].joined);
-    if(fold)return '<div class="ch-card folded'+(needJoin?' hj':'')+'">'+top+'<p class="ch-mini">📖 읽어주기 '+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+' · ✏️ 워크북 '+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</p>'+(needJoin?'<button type="button" class="ch-join-s" data-chjoin>신청하기</button>':'')+'</div>';
+    // 2026-11-19 운영자: 챌린지 안 하는 사람도 있으니 접을 수 있게 · 2026-12-12 UX: 접으면 한 줄
+    var top='<div class="ch-h"><button type="button" class="ch-t" data-chfold aria-expanded="'+(!fold)+'"><b>🏁 미니 챌린지</b><span>읽기 <i>'+I.read+'</i>/'+ch.read+(I.read>=ch.read?' ✓':'')+' · 워크북 <i>'+I.wb+'</i>/'+ch.wb+(I.wb>=ch.wb?' ✓':'')+'</span></button>'+
+      (fold&&needJoin?'<button type="button" class="ch-join-s" data-chjoin>신청</button>':'')+
+      '<button type="button" class="ch-fold" data-chfold aria-label="'+(fold?'챌린지 펼치기':'챌린지 접기')+'">'+(fold?'▾':'▴')+'</button></div>';
+    if(fold)return '<div class="ch-card folded">'+top+'</div>';
     return '<div class="ch-card">'+top+
-      (started?'':'<p class="pre">'+(+ch.start.slice(5,7))+'월 '+(+ch.start.slice(8))+'일('+WD[dateOf(ch.start).getDay()]+')에 시작해요. '+I.days.length+'일 동안 읽어주기 인증 '+ch.read+'일 + 워크북 활용 '+ch.wb+'번이면 완주!</p>')+
-      '<div class="days"'+(I.days.length!==7?' style="grid-template-columns:repeat('+Math.min(7,I.days.length)+',1fr)"':'')+'>'+I.days.map(function(x,i){return '<div class="d'+(x.read?' ok':'')+(x.today?' today':'')+'"'+(x.future?'':' data-rcal="'+x.d+'" role="button" tabindex="0" aria-label="'+(+x.d.slice(5,7))+'월 '+(+x.d.slice(8))+'일 '+(x.read?'기록 보기':'기록하기')+'"')+'>'+WDS[dateOf(x.d).getDay()]+'<i>'+(x.read?'📖':'')+(x.wb?'<em>✏️</em>':'')+'</i></div>';}).join('')+'</div>'+
-      '<div class="ms"><div class="m'+(I.read>=ch.read?' done':'')+'">📖 읽어주기 인증'+bar(I.read,ch.read)+'<span class="n">'+I.read+'/'+ch.read+'일'+(I.read>=ch.read?' ✓':'')+'</span></div>'+
-        '<div class="m'+(I.wb>=ch.wb?' done':'')+'">✏️ 워크북 활용'+bar(I.wb,ch.wb)+'<span class="n">'+I.wb+'/'+ch.wb+'번'+(I.wb>=ch.wb?' ✓':'')+'</span></div></div>'+
-      '<p class="hint">읽어주기 인증은 달력에 책을 기록하거나 인증샷을 남긴 날이에요.</p>'+chalApplyHtml(ch,started,I)+
-      '<div class="acts"><button type="button" data-chwb>✏️ 워크북 인증</button>'+(I.done?'<button type="button" class="fill" data-chshare>📸 완주샷 만들기</button>':'<button type="button" class="lock" data-chshare>🔒 완주하면 완주샷</button>')+'</div></div>';
+      (started?'':'<p class="pre">'+(+ch.start.slice(5,7))+'월 '+(+ch.start.slice(8))+'일('+WD[dateOf(ch.start).getDay()]+')에 시작해요.</p>')+
+      '<div class="days"'+(I.days.length!==7?' style="grid-template-columns:repeat('+Math.min(7,I.days.length)+',1fr)"':'')+'>'+I.days.map(function(x){return '<div class="d'+(x.read?' ok':'')+(x.today?' today':'')+'"'+(x.future?'':' data-rcal="'+x.d+'" role="button" tabindex="0" aria-label="'+(+x.d.slice(5,7))+'월 '+(+x.d.slice(8))+'일 '+(x.read?'기록 보기':'기록하기')+'"')+'>'+WDS[dateOf(x.d).getDay()]+(x.wb?'<em>✏️</em>':'')+'</div>';}).join('')+'</div>'+
+      chalApplyHtml(ch,started,I)+'</div>';
   }
   // 워크북 인증: 찍거나 앨범에서 골라 날짜 스탬프를 넣어 저장(달력 인증샷과 따로)
   function openWbSheet(){
@@ -2111,7 +2116,7 @@
       if((t=e.target.closest('[data-chwb]'))){openWbSheet();return;}
       if((t=e.target.closest('[data-chshare]'))){shareChal();return;}
       if((t=e.target.closest('[data-chjoin]'))){openJoinSheet(t.getAttribute('data-again')?'edit':'card');return;}
-      if((t=e.target.closest('[data-chfile]'))){var c1=curChal();if(c1&&S.onEvent)S.onEvent('chal_file_click',{id:c1.id,kind:t.getAttribute('data-chfile'),label:(t.textContent||'').replace(/^\S+\s/,'').slice(0,40)});return;} // 링크는 그대로 새 창으로 열림
+      if((t=e.target.closest('[data-chfile]'))){var c1=curChal();if(c1&&S.onEvent)S.onEvent('chal_file_click',{id:c1.id,kind:t.getAttribute('data-chfile'),label:(t.getAttribute('data-label')||'').slice(0,40)});return;} // 링크는 그대로 새 창으로 열림
       if((t=e.target.closest('[data-calmode]'))){var cm=t.getAttribute('data-calmode');if(cm!==calMode()){try{localStorage.setItem(CALMODE_KEY,cm);}catch(x){}paintShelf();if(S.onEvent)S.onEvent('cal_mode',{mode:cm==='w'?'5w':'month'});}return;}
       if((t=e.target.closest('[data-rcal]'))){openDay(t.getAttribute('data-rcal'));return;}
       if((t=e.target.closest('[data-rother]'))){recordOther(t.getAttribute('data-rother'));return;}
