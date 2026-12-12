@@ -1937,15 +1937,15 @@
       if(st!==S||!r||r.error||!r.data||typeof r.data.today!=='number')return null;
       st.live={d:day,t:r.data.today,y:r.data.yesterday||0,sd:r.data.d};paintTop();return st.live;},function(){return null;});}
   function liveHtml(){var L=S.live;if(!L||L.d!==logicalToday()||L.sd!==L.d)return '';
-    if(L.t>=5)return ' · <span class="at-lv"><i></i>오늘 <b>'+L.t+'명</b>이 읽었습니다</span>';
-    if(L.y>0)return ' · <span class="at-lv">어제 <b>'+L.y+'명</b>이 읽었습니다</span>';return '';}
+    if(L.t>=5)return ' · <span class="at-lv"><i></i>오늘 읽은 엄마 <b>'+L.t+'명</b></span>';
+    if(L.y>0)return ' · <span class="at-lv">어제 읽은 엄마 <b>'+L.y+'명</b></span>';return '';}
   function paintTop(){if(!S)return;var el=$('apptop');
     if(!el){el=document.createElement('header');el.id='apptop';el.className='apptop';document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('has-top');
       el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0});openBackup(backupName()?'done':'make');return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
     var nm=backupName(),mo=+logicalToday().slice(5,7),n=monthBooks(),dot=el.querySelector('#atNews.has')?' has':'';
     var h='<div class="at-me">'+(nm?'<button type="button" class="at-nm" data-atnick>'+esc(nm)+'<small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+
-      '<p class="at-cnt">'+mo+'월 <b>'+n+'권</b> 읽었습니다'+liveHtml()+'</p></div>'+
+      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+liveHtml()+'</p></div>'+
       '<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
