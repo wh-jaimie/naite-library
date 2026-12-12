@@ -92,7 +92,7 @@
 | cal_mode | 읽기 인증 달력 보기 바꾸기(2026-11-19) | mode: month / 5w |
 | study_page_enter | 이번 달 책 목록 카드의 '이 책 자료 보기'를 눌러 책 자료 화면을 엶(2026-12-12). 책 정보 화면의 '읽어주는 법·영상·영어표현'은 book_page_material 뒤 study_page_open(from=book_page) | key, from(month) |
 | (최근 기록 지우기) | 읽기 인증 맨 밑 '최근 기록' 목록을 2026-12-12에 없앰 → record_delete의 from=recent는 더 이상 안 남음(날짜 창 from=day만) | |
-| (study_page_enter) | 이번 달 책 목록의 '이 책 자료 보기'(data-bkmat)를 2026-12-12에 없앰(이번 달 책은 열면 바로 자료) → 더 이상 안 남음. 대신 study_page_click what=cover·next·read, study_page_open auto=1(저절로 열린 책)/0(눌러서 연 책) | |
+| (study_page_enter) | 이번 달 책 목록의 '이 책 자료 보기'(data-bkmat)를 2026-12-12에 없앰(이번 달 책은 열면 바로 자료) → 더 이상 안 남음. 대신 study_page_click what=cover·next·read, study_page_open auto=1(저절로 열린 책)/0(눌러서 연 책). what=next·read는 같은 날 아래 고정 버튼을 빼면서 더 이상 안 남음(cover만 남음, 기록은 '오늘 기록' 버튼) | |
 | (study_tab) | 이번 달 책 안 종류별 탭(책소개·단어·영상…)을 2026-12-12에 없앰 → study_tab은 더 이상 안 남음. 책 자료 화면 안 탭은 study_page_click what=tab_* | |
 | review_expand | 책 화면에서 '우리 아이 후기 남기기' 한 줄을 눌러 펼침(2026-12-12). 쓴 뒤 저장은 review_save | title, from(book_page), via(책 화면을 연 곳), edit(1=이미 쓴 후기 고치기) |
 | record_delete | 읽기 기록 지우기(2026-12-12) — 날짜 창 책 줄의 [지우기](from=day, 그 책의 그날 마지막 1번) / 최근 기록 줄의 [지우기](from=recent) | from(day/recent), other(1=직접 적은 책) |
