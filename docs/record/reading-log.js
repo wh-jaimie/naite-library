@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261212a',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261212b',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -78,7 +78,10 @@
     S.rows.forEach(function(r){if(r.d.indexOf(pre)===0)m[r.d]=1;if(r.d>=wk&&r.d<=t)w[r.d]=1;});
     return {month:Object.keys(m).length,week:Object.keys(w).length};
   }
-  function met(books){return books.filter(function(b){return count(b.id);}).length;}
+  // 스터디 책을 '만났다' = 그 책 읽기 기록이 날짜와 상관없이 하나라도 있음. 달이 시작되기 전에 미리 읽은 기록도 포함하고,
+  // 아직 스터디 책으로 등록되기 전에 책 이름으로 적은 기록(_other)도 같은 책으로 센다(2026-12-12 운영자)
+  function bookReads(b){var n=count(b.id),k=bkey(b.title);if(k)S.rows.forEach(function(r){if(r.k==='_other'&&bkey(r.o)===k)n++;});return n;}
+  function met(books){return books.filter(function(b){return bookReads(b);}).length;}
   function themeTotal(books){var ids={};books.forEach(function(b){ids[b.id]=1;});return S.rows.filter(function(r){return ids[r.b];}).length;}
   // 날짜 기준: 이번 스터디 달(yyyy-mm)에 읽은 기록
   // 기록하기·읽기 통계에서 보는 달: 이번 달(오늘 기준)에서 S.viewOff 만큼 앞(지난 달)으로
@@ -1688,12 +1691,22 @@
     g.textAlign='center';g.textBaseline='middle';g.font=px+'px sans-serif';g.fillText(em,s/2,s/2+px*.06);
     try{var im=g.getImageData(0,0,s,s),d=im.data;for(var i=0;i<d.length;i+=4){var y=d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=y;}g.putImageData(im,0,0);}catch(e){}
     return cv;}
-  function drawCert(o){
+  // 수료증 내용(2026-12-12): 이번 달이면 이번 달 주제·책, 지난 달(o.ym='2026-11'·o.key)이면 그 달 주제·책·기록한 날. 책은 그 달 전부
+  function monthDays(ym){var m={};S.rows.forEach(function(r){if(r.d.indexOf(ym+'-')===0)m[r.d]=1;});return Object.keys(m).length;}
+  function waitBooks(key,n){var b=shelfBooks(key);if(b)return Promise.resolve(b);if(n<=0)return Promise.resolve([]);
+    return new Promise(function(r){setTimeout(r,300);}).then(function(){return waitBooks(key,n-1);});}
+  function certCur(o){var mi=monthInfo();return !o.ym||o.ym===mi.year+'-'+pad(mi.month);}
+  function certCtx(o){
+    if(certCur(o))return Promise.resolve({key:S.home.key||'',ko:S.home.ko||'',emoji:S.home.emoji||'',books:S.books||[],days:recDays().month,mon:o.month||monthInfo().month,cur:true});
+    var th=shelfThemes().filter(function(t){return t.key===o.key;})[0]||{key:o.key,ko:'',emoji:''};
+    return waitBooks(o.key,14).then(function(bs){return {key:o.key,ko:th.ko||'',emoji:th.emoji||'',books:bs,days:monthDays(o.ym),mon:+o.ym.slice(5,7),cur:false};});}
+  function drawCert(o){return certCtx(o).then(function(X){return drawCertX(o,X);});}
+  function drawCertX(o,X){
     var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
     var serif='"Gowun Batang",Georgia,serif',sans='"Noto Sans KR",sans-serif',PINE='#245648',HONEY='#D1965C',CORAL='#B87343',INK='#2E2A22';
-    var bks=(S.books||[]).slice(0,5),rec=recDays(),mon=o.month||monthInfo().month,name=(o.name||'').trim(),curKey=S.home.key||'';
+    var bks=X.books,rec={month:X.days},mon=X.mon,name=(o.name||'').trim(),curKey=X.key;
     var td=dateOf(logicalToday()),dstr=td.getFullYear()+'년 '+(td.getMonth()+1)+'월 '+td.getDate()+'일';
-    var txt='수료증나이테영어그림책스터디님월에서엄마목소리로을번읽어주었어요이번달권중만났어요주제개를함께했어요'+name+(S.home.ko||'')+dstr+'0123456789';
+    var txt='수료증나이테영어그림책스터디님월에서엄마목소리로을번읽어주었어요이번달권중만났어요주제개를함께했어요'+name+X.ko+dstr+'0123456789';
     return Promise.all([document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 90px "Gowun Batang"',txt),document.fonts.load('800 30px "Noto Sans KR"',txt+'@naite_library STUDY CERTIFICATE')]).catch(function(){}):null,certThemes(),certGrads()]
       .concat(bks.map(function(b){return loadImg(b.cover);}))).then(function(res){
       var TH=res[1],GR=res[2]||[],ims=res.slice(3);
@@ -1714,7 +1727,7 @@
       var nm=name?name+' 님':'우리 집 엄마 님',fs=60;c.font='700 '+fs+'px '+serif;while(fs>40&&c.measureText(nm).width>760){fs-=4;c.font='700 '+fs+'px '+serif;}
       c.fillStyle=INK;c.fillText(nm,cx,412);var nw=c.measureText(nm).width;c.strokeStyle=HONEY;c.lineWidth=4;c.beginPath();c.moveTo(cx-nw/2-20,438);c.lineTo(cx+nw/2+20,438);c.stroke();
       c.fillStyle='#4A4538';c.font='700 34px '+serif;
-      [mon+'월 '+(S.home.emoji||'')+' '+(S.home.ko||'')+' 스터디에서','엄마 목소리로 영어 그림책을 '+rec.month+'번 읽어 주었어요.'].forEach(function(t,i){c.fillText(t,cx,505+i*52);});
+      [mon+'월 '+X.emoji+' '+X.ko+' 스터디에서','엄마 목소리로 영어 그림책을 '+rec.month+'번 읽어 주었어요.'].forEach(function(t,i){c.fillText(t,cx,505+i*52);});
       // 나이테 120 링 그림: 바깥 12 + 안쪽 12, 수료한 주제는 컬러 + 수료한 달
       if(TH&&TH.length){
         var done={},M=372,ry=752,cell=M*.12,nd=0,badges=[];
@@ -1742,12 +1755,12 @@
         c.fillStyle='#6A6C60';c.font='700 28px '+sans;c.fillText('꾸준히 함께한 마음을 칭찬하며 이 수료증을 드려요',cx,800);
       }
       // 만난 책 표지
-      var n=bks.length,tw=104,th=tw*4/3,gap=18,x0=cx-(n*tw+(n-1)*gap)/2,ty=1018,met=0;
-      bks.forEach(function(b,i){var x=x0+i*(tw+gap),im=ims[i],read=count(b.id)>0;if(read)met++;
+      var n=bks.length,gap=18,tw=Math.min(104,Math.floor((W-240-(n-1)*gap)/Math.max(n,1))),th=tw*4/3,x0=cx-(n*tw+(n-1)*gap)/2,ty=1018,met=0;
+      bks.forEach(function(b,i){var x=x0+i*(tw+gap),im=ims[i],read=bookReads(b)>0;if(read)met++;
         c.save();c.globalAlpha=read?1:.3;c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=8;c.shadowOffsetY=3;rrect(c,x,ty,tw,th,10);c.fillStyle='#EBE3D2';c.fill();c.restore();
         c.save();c.globalAlpha=read?1:.3;rrect(c,x,ty,tw,th,10);c.clip();if(im){var k=Math.max(tw/im.width,th/im.height);c.drawImage(im,x+(tw-im.width*k)/2,ty+(th-im.height*k)/2,im.width*k,im.height*k);}c.restore();
         if(read){dot(x+tw-6,ty+6,14,PINE);c.strokeStyle='#fff';c.lineWidth=3.5;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x+tw-12,ty+6);c.lineTo(x+tw-7,ty+11);c.lineTo(x+tw+2,ty+1);c.stroke();}});
-      c.fillStyle=PINE;c.font='800 24px '+sans;c.fillText('이번 달 '+n+'권 중 '+met+'권 만났어요'+(met>=n&&n?' 🎉':''),cx,1194);
+      c.fillStyle=PINE;c.font='800 24px '+sans;c.fillText((X.cur?'이번 달 ':mon+'월 ')+n+'권 중 '+met+'권 만났어요'+(met>=n&&n?' 🎉':''),cx,1194);
       // 날짜·도장
       c.textAlign='left';c.fillStyle='#4A4538';c.font='700 28px '+serif;c.fillText(dstr,140,1238);
       c.font='700 32px '+serif;c.fillText('나이테',140,1280);
@@ -1757,8 +1770,29 @@
       return new Promise(function(r2){try{cv.toBlob(function(bl){r2(bl);},'image/jpeg',.92);}catch(e){r2(null);}});
     });
   }
-  function openCert(o){if(!S)return;var mon=o.month||monthInfo().month;
-    shareSheet('🎓 '+mon+'월 스터디 수료증','수료를 축하해요! 저장해서 간직하거나 채팅방에 자랑해 주세요 :)',drawCert(o),'naite-certificate-'+(S.home.key||'')+'.jpg','cert',{theme_key:S.home.key,days:recDays().month});}
+  function certName(){var n='';try{n=(window.NaiteNick&&window.NaiteNick())||'';}catch(e){}return n||backupName()||getDN()||'';}
+  function openCert(o){if(!S)return;var cur=certCur(o),mon=cur?(o.month||monthInfo().month):+o.ym.slice(5,7),key=cur?(S.home.key||''):o.key,gk='naite_cert_got_'+key,first=1;
+    try{first=localStorage.getItem(gk)?0:1;localStorage.setItem(gk,'1');}catch(e){}
+    shareSheet('🎓 '+mon+'월 스터디 수료증','수료를 축하해요! 저장해서 간직하거나 채팅방에 자랑해 주세요 :)',drawCert(o),'naite-certificate-'+key+'.jpg','cert',{theme_key:key,days:cur?recDays().month:monthDays(o.ym),first:first,past:cur?0:1});
+    setTimeout(function(){if(S&&(S.tab==='shelf'||S.tab==='books'))paint();document.dispatchEvent(new Event('naite-cert'));},300);}
+  // 읽기 인증 달력 아래 수료 카드의 작은 수료증 그림: 기록이 바뀌면 새로 그림(같은 내용이면 그린 걸 다시 씀)
+  var CZC={};
+  function certThumbs(){
+    [].forEach.call(document.querySelectorAll('[data-czthumb]'),function(img){
+      if(img.dataset.done)return;img.dataset.done='1';var h=img.closest('[data-cert],[data-certpast]');if(!h)return;
+      var o={name:h.dataset.cname||'',month:+h.dataset.cmon||0,ym:h.dataset.cym||'',key:h.dataset.ckey||''};
+      certCtx(o).then(function(X){var sig=[X.key,X.mon,X.days,met(X.books),X.books.length,o.name].join('|');
+        if(CZC[sig]){img.src=CZC[sig];return;}
+        drawCertX(o,X).then(function(bl){if(bl){CZC[sig]=URL.createObjectURL(bl);img.src=CZC[sig];}});});});}
+  // 지난 달 수료증 다시 보기: 수료한 달(my_grad_themes)에만 한 줄
+  function pastCert(mi){
+    if(!mi||!S.client)return '';
+    if(S._gr===undefined){S._gr=null;certGrads().then(function(r){S._gr=r||[];if(S&&S._gr.length)paint();});}
+    var ym=mi.year+'-'+pad(mi.month),g=(S._gr||[]).filter(function(x){return x&&String(x.month||'').slice(0,7)===ym;})[0];
+    if(!g)return '';
+    return '<div class="nx-st"><button type="button" class="czD" data-certpast data-ckey="'+esc(g.key)+'" data-cym="'+ym+'" data-cname="'+esc(certName())+'"><img alt="" data-czthumb><span>'+mi.month+'월 수료증</span><u>다시 보기 ›</u></button></div>';}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-certpast]');if(!b||!S)return;
+    openCert({name:b.dataset.cname||'',ym:b.dataset.cym,key:b.dataset.ckey});});
   function shareChal(){
     var ch=curChal();if(!ch)return;var I=chalInfo(ch);
     // 2026-11-19 운영자 요청: 완주 조건(읽어주기 인증 일수 + 워크북 활용 횟수)을 채워야 완주샷을 만들 수 있음
@@ -1786,18 +1820,14 @@
       '<div class="rk-calhead nx"><h2>'+(mi?monthNav((mi.year!==monthInfo().year?mi.year+'년 ':'')+mi.month+'월'):'읽기 기록')+'</h2>'+(mi?(off?'<button type="button" class="nx-now" data-nxnow>이번 달로</button>':calToggle()):'')+'</div>'+
       (mi?(!off&&calMode()==='w'?wk5Html():calendarHtml(mi,!S.rows.length&&!off)):'')+
       '<div class="rk-hint">'+svg(15,IC.hand,2.2)+'<span>날짜를 누르면 그날 기록을 <b>넣거나 지울 수 있습니다</b></span></div>'+
-      (off?'':(function(){var b=S.studyBadge?S.studyBadge(met(S.books),S.books.length,recDays()):'',c=chalCard();return b||c?'<div class="nx-st">'+b+c+'</div>':'';})())+
+      (off?pastCert(mi):(function(){var b=S.studyBadge?S.studyBadge(met(S.books),S.books.length,recDays()):'',c=chalCard();return b||c?'<div class="nx-st">'+b+c+'</div>':'';})())+
       '<div id="v-statsin"></div>'+
       '<button type="button" class="fam-cta" data-rfamily><span class="fi">👨‍👩‍👧</span><span class="ft"><b>아빠와 같이 쓰기</b><small>아빠 폰에서도 같은 기록·메모·사진을 함께 써요</small></span><span class="fa" aria-hidden="true">›</span></button>'+
-      '<h3 class="rv-h3">최근 기록</h3>'+
-      (recent.length?'<ul class="rs-list'+(S.recentOpen?' open':'')+'">'+recent.map(function(r,i){var b=r.k==='_other'?{title:'📚 '+(r.o||'다른 책')}:(S.byId[r.b]||{title:'(지난 달 책)'});
-        return '<li'+(i>=5?' class="x"':'')+'><span class="dl">'+dayLabel(r.d,true).replace('/','.')+'</span>'+(b.cover?'<img src="'+esc(b.cover)+'" alt="" data-bpopen="'+esc(r.k==='_other'?(r.o||''):b.title)+'">':'')+'<span class="tt" data-bpopen="'+esc(r.k==='_other'?(r.o||''):b.title)+'">'+esc(b.title)+'</span><button type="button" data-rdel="'+esc(r.c)+'" aria-label="'+esc(b.title)+' '+dayLabel(r.d)+' 기록 지우기">지우기</button></li>';}).join('')+'</ul>'+
-          (recent.length>5?'<button type="button" class="rs-more" data-rmore>'+(S.recentOpen?'접기':'더 보기 ('+(recent.length-5)+'개)')+'</button>':'')
-        :'<p class="rv-empty">아직 기록이 없어요. 위 달력의 날짜나 \'오늘 기록\' 버튼으로 기록하면 여기에 쌓여요.</p>')+
       (backupName()?'<p class="rv-note">기록이 <b>'+esc(backupName())+'</b> 이름으로 백업돼 있어요. 폰을 바꿔도 이어보기로 다시 볼 수 있어요.</p>'
         :'<p class="rv-note">기록은 이 폰(브라우저)에 저장돼요. 폰을 바꾸거나 앱을 지워도 이어 보려면 <b>기록 백업</b>을 해 두세요.</p>')+
       '<div class="rk-footlinks">'+(isStandalone()?'':'<button type="button" class="rv-leave" data-rinstall="shelf">'+svg(14,'<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>',2)+'앱 설치하기</button><span aria-hidden="true">·</span>')+
         '<button type="button" class="rv-leave" data-rbackup>'+(backupName()?'기록 백업됨 · '+esc(backupName()):'기록 백업 · 이어보기')+'</button></div></div>';
+    setTimeout(certThumbs,0);
     paintStats(); // 통계 카드는 같은 화면 안(v-statsin)에 — paintShelf만 다시 그려도 함께 그려지게
   }
   // 읽기 기록 맨 위 숫자 3개(이번 달 책 · 총 읽기 · 읽은 날)
@@ -1890,7 +1920,7 @@
     el.innerHTML=h+'</div>';
   }
   function cntKeys(o){return Object.keys(o).length;}
-  function paint(anim){paintCards();paintTabs(anim);paintShelf();paintTop();}
+  function paint(anim){paintCards();paintTabs(anim);paintShelf();paintTop();try{document.dispatchEvent(new Event('naite-rows'));}catch(e){}} // naite-rows: 이번 달 책 표지 줄의 ✓ 갱신(app.html)
   /* ── 맨 위 바(2026-12-01 운영자) ── 모든 메뉴 맨 위: 닉네임 + 이번 달 몇 권 + 🔍 모든 책 검색 + 📢 공지
    * 닉네임 = 기록 백업 닉네임. 없으면 '닉네임 정하기' → 기록 백업 만들기(닉네임과 백업이 한 번에). 권수 = 이번 달 읽은 책(같은 책은 한 권) */
   function monthBooks(){var mo=logicalToday().slice(0,7),seen={};(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)!==mo)return;
@@ -2042,7 +2072,6 @@
       if((t=e.target.closest('[data-rtab]'))){if(t.tagName==='A')e.preventDefault();showTab(t.getAttribute('data-rtab'));return;} // a href=#… 이 주소 기록을 쌓지 않게(뒤로가기 처리와 엉키지 않도록)
       if((t=e.target.closest('[data-rday]'))){S.recDay=t.getAttribute('data-rday');paintShelf();return;}
       if((t=e.target.closest('[data-rshelf]'))){S.shelfKey=t.getAttribute('data-rshelf');S.shelfScroll=true;paintShelf();if(S.onEvent)S.onEvent('shelf_month',{theme:S.shelfKey});return;}
-      if((t=e.target.closest('[data-rdel]'))){remove(t.getAttribute('data-rdel'),false);if(S.onEvent)S.onEvent('record_delete',{from:'recent'});return;}
       if((t=e.target.closest('[data-rbackup]'))){openBackup();return;}
       if((t=e.target.closest('[data-rfamily]'))){openFamily();return;}
       if((t=e.target.closest('[data-rshare]'))){openShareCard(t.getAttribute('data-rshare'));return;}
@@ -2056,7 +2085,6 @@
       if((t=e.target.closest('[data-nxnow]'))){S.viewOff=0;paint();if(S.onEvent)S.onEvent('month_nav',{off:0,tab:S.tab,now:1});return;}
       if((t=e.target.closest('[data-mprev]'))){if(!t.disabled){S.viewOff=Math.max(MIN_OFF,(S.viewOff||0)-1);paint();if(S.onEvent)S.onEvent('month_nav',{off:S.viewOff,tab:S.tab});}return;}
       if((t=e.target.closest('[data-mnext]'))){if(!t.disabled){S.viewOff=Math.min(MAX_OFF,(S.viewOff||0)+1);paint();}return;}
-      if((t=e.target.closest('[data-rmore]'))){S.recentOpen=!S.recentOpen;paintShelf();return;}
       if((t=e.target.closest('[data-msview]'))){var mv=t.getAttribute('data-msview');if(mv!==msView()){try{localStorage.setItem(MSV_KEY,mv);}catch(x){}S.msView=mv;if(mv==='books')bpShelf(true).then(function(){paintShelf();});paintShelf();window.scrollTo(0,0);if(mv==='books'&&S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf||'read'});}return;}
       if((t=e.target.closest('[data-msedit]'))){S.msedit=S.msedit?0:1;paintShelf();if(S.msedit&&S.onEvent)S.onEvent('shelf_edit_open',{status:S.msf||''});return;}
       if((t=e.target.closest('[data-msrm]'))){var rk0=t.getAttribute('data-msrm'),rt0=t.getAttribute('data-msrmt'),rf0=t.getAttribute('data-msrmf');
@@ -2308,6 +2336,8 @@
       loadCat().then(function(){bpFill(el,title,from,o);},function(){bpFill(el,title,from,o);});return true;}};
 
   window.NaiteReading={
+    // 책 id별로 읽은 횟수(이번 달 책 표지 줄 ✓ 표시, 처음 열 책 고르기에 씀. 2026-12-12)
+    readCounts:function(){var m={};if(S){(S.rows||[]).forEach(function(r){if(r&&r.k!=='_other'&&r.b)m[r.b]=(m[r.b]||0)+1;});(S.books||[]).forEach(function(b){var n=bookReads(b);if(n)m[b.id]=n;});}return m;},
     // 책 한 권 스터디 자료(book.html, QR) '오늘 이 책 읽었어요' — 이번 달 자료 '읽었어요'와 같은 기록(2026-12-03)
     readBook:function(b){if(!S||!S.member||!b||!+b.id)return null;var id=+b.id;
       if(!S.byId[id]){S.byId[id]={id:id,title:b.title,cover:b.cover,type:b.tier_label||'',tier:b.tier,k:b.theme||S.home.key};try{localStorage.setItem(META_KEY,JSON.stringify(S.byId));}catch(e){}}

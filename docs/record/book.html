@@ -72,6 +72,10 @@ details.sec[open] summary{margin-bottom:8px}
 .rvl small{display:block;font-size:11px;color:var(--muted)}.rvx{display:flex;flex-wrap:wrap;gap:3px 12px;margin-bottom:8px;font-size:12.5px;color:var(--ink-soft)}
 .sub{margin:14px 0 4px;font-size:12.5px;font-weight:800;color:var(--muted)}
 .prep{margin-top:12px}.prep h2{font-size:14px}
+.inl body{background:transparent}.inl .wrap{padding:0 0 12px;max-width:none}
+.inl .bar,.inl .tb,.inl .bsw,.inl .top,.inl .foot{display:none}
+.inl .jump{position:static}
+.hero .buy+.buy{margin-left:6px}
 .msg{padding:40px 0;text-align:center;color:var(--ink-soft)}
 /* PDF(?print=1, 2026-12-03 UX 시안: 책 한 권 = A4 앞뒤 2쪽, 한 단, 큰 글씨). 앞면 = 읽어 줄 때, 뒷면 = 단어·놀이 */
 .qrs{display:flex;gap:3mm}
@@ -103,8 +107,8 @@ details.sec[open] summary{margin-bottom:8px}
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
-var q=new URLSearchParams(location.search),KEY=(q.get('k')||'').toLowerCase(),FROM=q.get('from')||'',EMB=!!q.get('embed'),PR=q.get('print')==='1';
-if(EMB)document.documentElement.classList.add('emb');if(PR)document.documentElement.classList.add('pr');
+var q=new URLSearchParams(location.search),INL=q.get('inline')==='1',AUTO=q.get('auto')==='1',KEY=(q.get('k')||'').toLowerCase(),FROM=q.get('from')||'',EMB=!!q.get('embed'),PR=q.get('print')==='1';
+if(EMB)document.documentElement.classList.add('emb');if(INL)document.documentElement.classList.add('inl');if(PR)document.documentElement.classList.add('pr');
 // 영어표현·놀이 활동 줄의 [책 별명] → 책 제목 앞부분. 새 달 책을 넣을 때 여기에 별명 추가
 var ALIAS={'산타':'Dear Santa','트리':'Pick a Pine Tree','수지':'Suzy Goose','올리비아':'Olivia Helps','핍과 포지':'Pip and Posy','블루':'Little Blue Truck',
   '검피':'Mr Gumpy','공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon"};
@@ -165,7 +169,7 @@ function paint(th,c,b){
   if(EMB)h+='<div class="tb"><button type="button" data-back>'+BACK+'</button><span>'+e(mon)+' '+e(th.ko||'')+(bi>=0?' · '+(bi+1)+'/'+BL.length:'')+'</span></div>';
   if(EMB&&BL.length>1)h+='<nav class="bsw" aria-label="이 달 책">'+BL.map(function(x){return '<button type="button" data-sw="'+e(bkey(x.title))+'"'+(x===b?' class="on"':'')+' aria-label="'+e(x.title)+'">'+(x.cover?'<img src="'+e(x.cover)+'" alt="">':'')+'</button>';}).join('')+'</nav>';
   h+='<div class="head"><section class="hero">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><div class="mon">'+(PR?'나이테 스터디 · ':'')+e(mon)+' · '+e(th.ko||'')+'</div><h1>'+e(b.title)+'</h1><div class="au">'+e(b.author||'')+'</div>'+
-    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매</a>':'')+'</div></section>'+
+    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매</a>':'')+(b.workbook?'<a class="buy" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
   if(id&&!PR)h+='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" title="'+e(b.title)+' 읽어주기 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="yt" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video_yt">영상이 안 나오면 유튜브에서 보기 ›</a>';
   var S='';
@@ -193,7 +197,7 @@ function paint(th,c,b){
   var pp=document.getElementById('prep');if(pp&&J.length&&J[0][0]==='play')pp.hidden=true;
   revFill();
   var nv=document.querySelector('.jump');if(nv)window.NAVY=nv.getBoundingClientRect().top+window.scrollY;
-  ev('study_page_open',{title:b.title,theme:th.key});
+  ev('study_page_open',{title:b.title,theme:th.key,auto:AUTO?1:0,inline:INL?1:0});AUTO=false;
   try{window.__bookReady=true;}catch(x){}
 }
 // 기록: 앱 안(덮인 화면)이면 앱의 기록 함수로 바로, 아니면 앱으로 이 책 주소를 넘김
@@ -215,12 +219,17 @@ document.addEventListener('click',function(x){var bk=x.target.closest('[data-bac
     if(BL2.length>1&&i2>=0){var nb2=BL2[(i2+1)%BL2.length];KEY=bkey(nb2.title);paint(DATA.th,DATA.c,nb2);window.scrollTo(0,0);}
     else{var p2=app();if(p2&&p2.NaiteReading.closeStudy)p2.NaiteReading.closeStudy();else location.href='app.html';}}
   ev('study_page_click',{what:w});});
+function sendH(){if(!INL||parent===window)return;try{var h=Math.ceil(document.getElementById('app').getBoundingClientRect().height)+12;parent.postMessage({naite:'h',h:h},location.origin);}catch(x){}}
+if(INL){try{new ResizeObserver(sendH).observe(document.getElementById('app'));}catch(x){}window.addEventListener('load',sendH);
+  window.addEventListener('message',function(m){var d=m.data;if(m.origin!==location.origin||!d||d.naite!=='select')return;PEND=String(d.k||'');AUTO=!!d.auto;selPend();});}
+var PEND='';
+function selPend(){if(!PEND||!DATA)return;var nb=DATA.books.filter(function(y){return bkey(y.title)===PEND;})[0];if(!nb)return;KEY=PEND;PEND='';paint(DATA.th,DATA.c,nb);}
 function fail(m){document.getElementById('app').innerHTML='<p class="msg">'+e(m)+'</p>';}
 if(!KEY)return fail('책을 찾지 못했습니다.');
 rpc('list_published').then(function(ths){ths=(ths||[]).slice().reverse();var i=0;
   (function next(){if(i>=ths.length)return fail('이 책의 스터디 자료가 아직 없습니다.');var th=ths[i++];
     rpc('get_study_member',{p_key:th.key,p_code:''}).then(function(d){var b=(d&&d.books||[]).filter(function(x){return bkey(x.title)===KEY;})[0];
-      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[]};paint(DATA.th,DATA.c,b);}else next();},next);})();
+      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[]};paint(DATA.th,DATA.c,b);selPend();}else next();},next);})();
 },function(){fail('불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');});
 })();
 </script>

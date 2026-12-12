@@ -89,6 +89,9 @@ var AGES={1:[0,47,'0~3세'],2:[48,83,'4~6세'],3:[84,999,'7~9세']};
 var TIERS=[[1,'조작북'],[3,'반복·패턴'],[2,'라임·운율'],[4,'유머·반전'],[5,'스토리']];
 function paint(){
   var h='';
+  // 🧰 엄마표 준비물(2026-12-12 운영자: Pick 맨 위로)
+  if(typeof GEAR!=='undefined'&&GEAR.length)h+=row('gear','🧰 엄마표 준비물','엄마표영어 할 때 필요한 준비물',GEAR.map(function(i){
+    return '<div class="pk">'+cover(i.n,i.photo,'gear','cv2 sq',i.buy)+'<span class="bt">'+e(i.n)+'</span></div>';}).join(''),sub('road.html','&tab=gearSec'));
   // ① 💛 나이테 대박책(👍 많은 순)
   var best=BEST.map(function(b,i){return {t:b[0],c:b[1],n:D.likes[bkey(b[0])]||0,i:i};}).sort(function(a,b){return b.n-a.n||a.i-b.i;});
   h+=row('best','💛 나이테 대박책','나이테가 읽혀서 반응이 좋았던 책과 엄마들 추천 책',best.slice(0,OPEN.best?best.length:16).map(function(b){return card(b.t,b.c,'best','<button type="button" data-like="'+e(b.t)+'" hidden></button>');}).join(''),sub('road.html','&tab=bestSec'));
@@ -112,9 +115,6 @@ function paint(){
     h+=row('shop','🛒 서점 인기 100','국내 서점에서 많이 산 책',D.shop.items.slice(0,OPEN.shop?100:16).map(function(it){var t=it.en||it.ko;return card(t,it.cover,'shop','');}).join(''),sub('domestic.html','&view=top'));
     if(D.shop.sets&&D.shop.sets.length)h+=row('sets','📦 노부영 세트','누르면 들어 있는 책이 보입니다',D.shop.sets.map(function(st,i){
       return '<div class="pk set"><a class="cv2 mosa" href="'+e(sub('domestic.html','&view=sets&set='+i))+'" data-set="'+e(st.name)+'" data-row="sets" aria-label="'+e(st.name)+'"><span class="mos">'+st.books.slice(0,4).map(function(b){return b.c?'<img loading="lazy" src="'+e(b.c)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<i></i>';}).join('')+'</span></a><span class="bt">'+e(st.name)+'</span><div class="bf"><span class="n">'+st.books.length+'권</span></div></div>';}).join(''),sub('domestic.html','&view=sets'));}
-  // ⑦ 🧰 엄마표 준비물
-  if(typeof GEAR!=='undefined'&&GEAR.length)h+=row('gear','🧰 엄마표 준비물','엄마표영어 할 때 필요한 준비물',GEAR.map(function(i){
-    return '<div class="pk">'+cover(i.n,i.photo,'gear','cv2 sq',i.buy)+'<span class="bt">'+e(i.n)+'</span></div>';}).join(''),sub('road.html','&tab=gearSec'));
   document.getElementById('rows').innerHTML=h;
   [].forEach.call(document.querySelectorAll('#age [data-age]'),function(b){b.classList.toggle('on',+b.dataset.age===AGE);});
 }
