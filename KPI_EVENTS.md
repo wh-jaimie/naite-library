@@ -93,6 +93,7 @@
 | study_page_enter | 이번 달 책 목록 카드의 '이 책 자료 보기'를 눌러 책 자료 화면을 엶(2026-12-12). 책 정보 화면의 '읽어주는 법·영상·영어표현'은 book_page_material 뒤 study_page_open(from=book_page) | key, from(month) |
 | (최근 기록 지우기) | 읽기 인증 맨 밑 '최근 기록' 목록을 2026-12-12에 없앰 → record_delete의 from=recent는 더 이상 안 남음(날짜 창 from=day만) | |
 | (study_page_enter) | 이번 달 책 목록의 '이 책 자료 보기'(data-bkmat)를 2026-12-12에 없앰(이번 달 책은 열면 바로 자료) → 더 이상 안 남음. 대신 study_page_click what=cover·next·read, study_page_open auto=1(저절로 열린 책)/0(눌러서 연 책). what=next·read는 같은 날 아래 고정 버튼을 빼면서 더 이상 안 남음(cover만 남음, 기록은 '오늘 기록' 버튼) | |
+| (tab_tip) | 책 자료 첫 탭 이름이 12/12부터 '팁' → '읽어주기'(영상+팁). 이벤트 what=tab_tip은 그대로 | |
 | (study_tab) | 이번 달 책 안 종류별 탭(책소개·단어·영상…)을 2026-12-12에 없앰 → study_tab은 더 이상 안 남음. 책 자료 화면 안 탭은 study_page_click what=tab_* | |
 | review_expand | 책 화면에서 '우리 아이 후기 남기기' 한 줄을 눌러 펼침(2026-12-12). 쓴 뒤 저장은 review_save | title, from(book_page), via(책 화면을 연 곳), edit(1=이미 쓴 후기 고치기) |
 | record_delete | 읽기 기록 지우기(2026-12-12) — 날짜 창 책 줄의 [지우기](from=day, 그 책의 그날 마지막 1번) / 최근 기록 줄의 [지우기](from=recent) | from(day/recent), other(1=직접 적은 책) |
@@ -110,7 +111,7 @@
 | book_search_open / book_search / book_search_pick | 맨 위 바 🔍 책 찾기 열기 / 검색(입력 멈추고 1.2초, 2글자 이상, 같은 검색어 1번) / 결과 눌러 책 정보 열기(2026-12-01) | tab / q, hits / title, q |
 | top_nick_click | 맨 위 바 닉네임(또는 '닉네임 정하기') 누름 → 기록 백업 창(2026-12-01) | has(닉네임 있었으면 1) |
 | pick_form_open / pick_post_save / pick_post_delete / pick_vote | 나이테 Pick 엄마들 추천(11/17~): 쓰기 창 열기 / 올림 / 내 추천 지움 / 👍 추천(kind act = 엄마들 활동, road = 나이테 걸어온 길 항목, 키 roadit<제목>). 대박책 투표는 재밌어요(likes.js)와 같은 표 | kind(book·act), age_m |
-| past_month_go / past_month_list | 이번 달 책 맨 위 '‹ 지난 달 자료'로 지난 달 가기 / 지난 달이 여럿일 때 목록 펼치기(11/18~) | to, from / n |
+| past_month_go / past_month_list | 이번 달 책 맨 위 '‹ 지난 달 자료'로 지난 달 가기 / 지난 달이 여럿일 때 목록 펼치기(11/18~12/12). 12/12에 맨 위 버튼을 빼서 더 이상 안 남음(지난 달 자료는 스터디 과정에서) | to, from / n |
 | memo_pop_open | 기록 창에서 '📝 메모·후기 남기기' 눌러 따로 뜨는 창 열기(11/17부터) | book(스터디 책 1), has(이미 메모 있음 1) |
 | book_note / note_book_open | 한 줄 메모 쓰기(이벤트엔 내용 안 남김, del=지우기) / 책 메모 모아보기 — KPI '📝 메모 남긴 사람'(지우기 제외)·날짜별 흐름 | other, del, len |
 | c120_study_open | 로드맵에서 스터디 자료 열기 | |
