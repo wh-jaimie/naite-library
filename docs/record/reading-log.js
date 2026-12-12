@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261212b',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261212c',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -137,6 +137,8 @@
       if(st!==S)return;
       if(op.op==='add'&&res&&res.error==='member')return; // 서버가 아직 예전 함수(비밀번호 확인)면 outbox에 남겨 두고 다음에 재전송
       S.outbox=S.outbox.filter(function(o){return o!==op;});
+      if(op.op==='add'&&res&&res.ok!==false&&S.ft&&S.ft.c===op.c){var fr=S.ft;S.ft=null;loadLive().then(function(L){if(L&&S&&S.rows.some(function(r){return r.c===fr.c;})&&L.t>0)toast('✓ 기록했습니다<br>오늘 '+L.t+'번째로 읽은 집입니다',[['취소',function(){remove(fr.c,true);}]]);});}
+      else if(op.op==='add'&&res&&res.ok!==false)loadLive();
       if(op.op==='add'&&res&&res.ok===false){ // 날짜 범위·상한 등으로 거절 → 화면에서도 제거
         S.rows=S.rows.filter(function(r){return r.c!==op.c;});
         toast(res.error==='limit'?'오늘 기록이 너무 많아 더 저장할 수 없어요.':'이 기록은 저장할 수 없어요. 날짜를 확인해 주세요.');
@@ -211,7 +213,8 @@
     var now=Date.now(),key=src+bid;
     if(S.lastTap[key]&&now-S.lastTap[key]<DOUBLE_TAP_MS){bump(bid,src);return;}
     S.lastTap[key]=now;
-    var today=logicalToday(),row=addRow(bid,src==='shelf'?S.recDay:today);
+    var today=logicalToday(),first=!S.rows.some(function(r){return r.d===today;}),row=addRow(bid,src==='shelf'?S.recDay:today);
+    if(first&&row.d===today)S.ft=row;
     save();paint();bump(bid,src);
     try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
     var b=S.byId[bid],acts=[];
@@ -234,7 +237,8 @@
     var now=Date.now(),key='other:'+title;
     if(S.lastTap[key]&&now-S.lastTap[key]<DOUBLE_TAP_MS)return;
     S.lastTap[key]=now;
-    var today=logicalToday(),row=addOther(title,S.recDay);
+    var today=logicalToday(),first=!S.rows.some(function(r){return r.d===today;}),row=addOther(title,S.recDay);
+    if(first&&row.d===today)S.ft=row;
     save();paint();flush();stampOn(document.querySelector('.rk-other'));
     try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
     var acts=[];
@@ -1926,13 +1930,22 @@
   function monthBooks(){var mo=logicalToday().slice(0,7),seen={};(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)!==mo)return;
       var b=r.k==='_other'?null:S.byId[r.b],t=r.k==='_other'?String(r.o||'').trim():(b&&b.title);var k=bkey(t);if(k)seen[k]=1;});
     return Object.keys(seen).length;}
+  // 앱 맨 위 '오늘 n명이 읽었습니다'(2026-12-12): 오늘 5명 미만이면 어제 인원. 하루 기준은 앱의 logicalToday를 서버에 보냄. RPC 없거나 실패하면 예전 문구 그대로
+  function loadLive(){
+    if(!S||!S.client)return Promise.resolve(null);var st=S,day=logicalToday();
+    return Promise.resolve(S.client.rpc('today_readers',{p_today:day})).then(function(r){
+      if(st!==S||!r||r.error||!r.data||typeof r.data.today!=='number')return null;
+      st.live={d:day,t:r.data.today,y:r.data.yesterday||0,sd:r.data.d};paintTop();return st.live;},function(){return null;});}
+  function liveHtml(){var L=S.live;if(!L||L.d!==logicalToday()||L.sd!==L.d)return '';
+    if(L.t>=5)return ' · <span class="at-lv"><i></i>오늘 <b>'+L.t+'명</b>이 읽었습니다</span>';
+    if(L.y>0)return ' · <span class="at-lv">어제 <b>'+L.y+'명</b>이 읽었습니다</span>';return '';}
   function paintTop(){if(!S)return;var el=$('apptop');
     if(!el){el=document.createElement('header');el.id='apptop';el.className='apptop';document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('has-top');
       el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0});openBackup(backupName()?'done':'make');return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
     var nm=backupName(),mo=+logicalToday().slice(5,7),n=monthBooks(),dot=el.querySelector('#atNews.has')?' has':'';
     var h='<div class="at-me">'+(nm?'<button type="button" class="at-nm" data-atnick>'+esc(nm)+'<small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+
-      '<p class="at-cnt">'+mo+'월 <b>'+n+'권</b> 읽었습니다</p></div>'+
+      '<p class="at-cnt">'+mo+'월 <b>'+n+'권</b> 읽었습니다'+liveHtml()+'</p></div>'+
       '<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
@@ -2355,7 +2368,8 @@
       // 공개된 달 목록(기록하기 탭 달 칩)
       rpc('list_published').then(function(list){if(!S)return;S.pubs=list||[];(S.pubs||[]).forEach(function(t){if(t.key!==S.home.key)shelfBooks(t.key);});paint();},function(){});
       wire();
-      loadPhotos();loadChals();
+      loadPhotos();loadChals();loadLive();
+      if(!window.__naiteLive){window.__naiteLive=1;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S)loadLive();});}
       try{var pk=+localStorage.getItem('naite_pick');clearPick();
         if(pk&&Date.now()-pk<180000){setTimeout(function(){toast('사진을 고르는 사이 앱이 다시 시작됐어요. 인증 카드에서 📷 바로 찍기로 해 주세요.');},900);if(S.onEvent)S.onEvent('photo_reload',{});}}catch(e){}
       // 주소의 #탭 → 없으면 마지막에 보던 탭(앱을 다시 열 때)
