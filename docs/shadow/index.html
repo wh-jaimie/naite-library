@@ -54,6 +54,8 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ln .no{font-size:12px;color:var(--soft)}
 .ln .en{font-family:var(--en);font-size:19px;font-weight:700;line-height:1.35}
 .ln .ko{font-size:14px;color:var(--soft)}
+.hide-ko .ln .ko{filter:blur(5px);cursor:pointer;user-select:none;transition:filter .2s}
+.hide-ko .ln .ko.show{filter:none}
 .ln .tip{font-size:13px;color:var(--ink);background:var(--sun-soft);border-radius:8px;padding:6px 10px;margin-top:4px}
 .ln .tip b{font-family:var(--en);font-weight:700;color:var(--sun)}
 .ln .st{grid-column:2;font-size:13px;font-weight:700;color:var(--leaf);min-height:20px}
@@ -74,9 +76,9 @@ const C = 2 * Math.PI * 22;
 const GRP = { book: '책 속 문장', life: '엄마 생활 문장', before: '읽기 전 질문', during: '읽는 중 질문', after: '읽은 후 질문' };
 const countText = B => { const n = g => B.lines.filter(l => (l.group || 'book') === g).length; const q = B.lines.length - n('book') - n('life'); return `책 속 문장 ${n('book')} · 생활 문장 ${n('life')}` + (q ? ` · 질문 ${q}` : ''); };
 const ICON = s => `<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="22"/><circle class="ring" cx="26" cy="26" r="22" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>${s ? '<rect x="20" y="20" width="12" height="12" rx="2" fill="currentColor"/>' : '<path d="M21 17l14 9-14 9z" fill="currentColor"/>'}</svg>`;
-const st = { speed: 'n', rep: 3, run: 0 };
-try { const s = JSON.parse(localStorage.getItem('naite_shadow') || '{}'); if (s.speed) st.speed = s.speed; if (s.rep !== undefined) st.rep = s.rep; } catch (e) {}
-const save = () => { try { localStorage.setItem('naite_shadow', JSON.stringify({ speed: st.speed, rep: st.rep })); } catch (e) {} };
+const st = { speed: 'n', rep: 3, ko: 1, run: 0 };
+try { const s = JSON.parse(localStorage.getItem('naite_shadow') || '{}'); if (s.speed) st.speed = s.speed; if (s.rep !== undefined) st.rep = s.rep; if (s.ko !== undefined) st.ko = s.ko; } catch (e) {}
+const save = () => { try { localStorage.setItem('naite_shadow', JSON.stringify({ speed: st.speed, rep: st.rep, ko: st.ko })); } catch (e) {} };
 const audio = new Audio();
 
 function home() {
@@ -101,6 +103,7 @@ function book(key) {
   <div class="set">
     <div><span class="lab">속도</span><span class="seg" id="speed"><button type="button" data-v="n">보통</button><button type="button" data-v="s">천천히</button></span></div>
     <div><span class="lab">반복</span><span class="seg" id="rep"><button type="button" data-v="1">1번</button><button type="button" data-v="3">3번</button><button type="button" data-v="0">계속</button></span></div>
+    <div><span class="lab">뜻</span><span class="seg" id="ko"><button type="button" data-v="1">보이기</button><button type="button" data-v="0">숨기기</button></span></div>
   </div>
   <button type="button" class="all" id="all">▶ 처음부터 이어서 따라 하기</button>
   <ol id="list">${B.lines.map((l, i) => `${(i === 0 || l.group !== B.lines[i - 1].group) ? `<li class="grp"><h2>${GRP[l.group] || ''}</h2></li>` : ''}<li class="ln" id="l${i}">
@@ -111,6 +114,8 @@ function book(key) {
   document.getElementById('back').onclick = () => { location.hash = ''; };
   seg('speed', 'speed', v => v); seg('rep', 'rep', Number);
   const list = document.getElementById('list'), allBtn = document.getElementById('all');
+  const paintKo = () => { list.classList.toggle('hide-ko', !st.ko); list.querySelectorAll('.ko.show').forEach(x => x.classList.remove('show')); };
+  seg('ko', 'ko', Number); document.getElementById('ko').addEventListener('click', paintKo); paintKo();
   const setIcon = (li, on) => { li.querySelector('.play').innerHTML = ICON(on); li.querySelector('.play').setAttribute('aria-label', on ? '멈추기' : '문장 ' + (Number(li.id.slice(1)) + 1) + ' 듣기'); };
   const clearOn = () => document.querySelectorAll('.ln.on').forEach(x => { x.classList.remove('on'); setIcon(x, false); });
   const stopAll = () => { st.run++; audio.pause(); clearOn(); allBtn.textContent = '▶ 처음부터 이어서 따라 하기'; allBtn.classList.remove('stop'); };
@@ -137,6 +142,7 @@ function book(key) {
     clearOn(); return true;
   }
   list.addEventListener('click', async e => {
+    const ko = e.target.closest('.ko'); if (ko && !st.ko) { ko.classList.toggle('show'); return; }
     const b = e.target.closest('.play'); if (!b) return;
     const li = b.closest('.ln'), on = li.classList.contains('on'); stopAll(); if (on) return;
     await shadow(Number(li.id.slice(1)), st.run);
