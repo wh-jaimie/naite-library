@@ -418,7 +418,9 @@
       if(mode==='make'){
         rpc('backup_reader',{p_reader:S.reader,p_name:name,p_pin:pin}).then(function(d){
           done();if(!d||!d.ok){er.textContent=BK_ERR[d&&d.error]||'백업하지 못했어요. 잠시 뒤 다시 해 주세요.';return;}
-          setBackupName(d.name||name);paint();openBackup('done');toast('기록을 백업했어요 ✓');
+          var nn=d.name||name,was=cur;setBackupName(nn);
+          if(nn!==was&&window.NaiteNickSync){try{window.NaiteNickSync(nn);}catch(e){}} // 2026-12-14: 닉네임을 바꾸면 스터디 닉네임(수료증·관리자 목록)도 같이
+          paint();openBackup('done');toast('기록을 백업했어요 ✓');
           if(S.onEvent)S.onEvent('backup_made',{});
         },function(){done();er.textContent='연결이 불안정해요. 잠시 뒤 다시 해 주세요.';});
       }else{
@@ -1780,7 +1782,8 @@
       return new Promise(function(r2){try{cv.toBlob(function(bl){r2(bl);},'image/jpeg',.92);}catch(e){r2(null);}});
     });
   }
-  function certName(){var n='';try{n=(window.NaiteNick&&window.NaiteNick())||'';}catch(e){}return n||backupName()||getDN()||'';}
+  // 수료증 이름(2026-12-14): 맨 위 바 닉네임(기록 백업 이름)이 먼저 — 닉네임을 바꿔도 수료증에 예전 스터디 신청 닉네임이 나오던 문제. 없으면 스터디 신청 닉네임 → 표시 이름
+  function certName(){var n=backupName();if(n)return n;try{n=(window.NaiteNick&&window.NaiteNick())||'';}catch(e){}return n||getDN()||'';}
   function openCert(o){if(!S)return;var cur=certCur(o),mon=cur?(o.month||monthInfo().month):+o.ym.slice(5,7),key=cur?(S.home.key||''):o.key,gk='naite_cert_got_'+key,first=1;
     try{first=localStorage.getItem(gk)?0:1;localStorage.setItem(gk,'1');}catch(e){}
     shareSheet('🎓 '+mon+'월 스터디 수료증','수료를 축하해요! 저장해서 간직하거나 채팅방에 자랑해 주세요 :)',drawCert(o),'naite-certificate-'+key+'.jpg','cert',{theme_key:key,days:cur?recDays().month:monthDays(o.ym),first:first,past:cur?0:1});
@@ -2363,7 +2366,7 @@
       if(!S.byId[id]){S.byId[id]={id:id,title:b.title,cover:b.cover,type:b.tier_label||'',tier:b.tier,k:b.theme||S.home.key};try{localStorage.setItem(META_KEY,JSON.stringify(S.byId));}catch(e){}}
       var n=S.rows.length;record(id,'card');return S.rows.length>n?S.rows[S.rows.length-1]:null;},
     getCode:getCode,setCode:setCode,openBackup:function(m){if(S)openBackup(m);},
-    repaint:function(){if(S)paint();},openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
+    repaint:function(){if(S)paint();},certName:function(){return S?certName():'';},openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
     mount:function(o){
       var code=getCode(),theme=o.theme||{};
       S={client:o.client,theme:theme,books:[],byId:loadMeta(),monthLabel:o.monthLabel||'',onEvent:o.onEvent||null,onRead:o.onRead||null,rvSlot:o.rvSlot||null,studyBadge:o.studyBadge||null,
