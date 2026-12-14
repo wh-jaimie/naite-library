@@ -27,6 +27,7 @@ p{margin:0;color:var(--ink-soft)}
 .set .go{margin:12px 0 0}
 #s{white-space:pre-line}
 #sets{margin:16px 0 12px}
+.join{display:block;margin:16px 0 4px;background:var(--clay);color:#fff;font-weight:800;font-size:15.5px;border-radius:999px;padding:13px;text-decoration:none;box-shadow:0 6px 18px rgba(184,115,67,.35)}
 </style>
 </head>
 <body>
@@ -35,6 +36,7 @@ p{margin:0;color:var(--ink-soft)}
   <h1 id="t">챌린지 워크지</h1>
   <p id="s"></p>
   <div id="sets"><p class="hint">불러오는 중…</p></div>
+  <a class="join" id="join" href="record/app.html?tab=month&amp;join=1&amp;from=worksheet">🌱 무료 스터디 상시모집 신청 ›</a>
   <p class="hint">인스타에서 안 받아지면 오른쪽 위 ⋯ → 외부 브라우저로 열기를 눌러 주세요.</p>
   <p class="foot">🌳 나이테 영어책육아 메이트 · 무단 전재·배포 금지</p>
 </main>
@@ -47,6 +49,7 @@ function ev(type,meta){try{if(localStorage.getItem('naite_notrack')==='1')return
   meta.from=FROM;meta.page='worksheet';meta.title=D&&D.title||'';
   fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:sid,path:location.pathname,meta:meta})}).catch(function(){});}catch(e){}}
 var box=document.getElementById('sets');
+document.getElementById('join').addEventListener('click',function(){ev('study_join_link',{});});
 fetch(U+'/storage/v1/object/public/challenge-files/page/worksheet.json?t='+Date.now(),{cache:'no-store'})
  .then(function(r){if(!r.ok)throw 0;return r.json();})
  .then(function(d){D=d;

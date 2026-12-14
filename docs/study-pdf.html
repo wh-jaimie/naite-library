@@ -8,7 +8,7 @@
 <meta name="description" content="원서 그림책 읽어주기 자료와 영어표현 PDF">
 <link rel="icon" href="favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
-<!-- 그림책 읽어주기 자료 PDF 받기(2026-12-03 운영자: 인스타 DM 링크는 PDF 다운로드만. 팔로워용 배포 자료라 '스터디' 말 안 씀). 주소: study-pdf.html?m=<theme_key>&from=insta
+<!-- 그림책 읽어주기 자료 PDF 받기(2026-12-03 운영자: 인스타 DM 링크는 PDF 다운로드만. 팔로워용 배포 자료. 2026-12-14부터 신청 버튼 있음). 주소: study-pdf.html?m=<theme_key>&from=insta
      m이 없으면 맨 위(최신) 달. 새 달은 PDFS 맨 위에 한 줄 추가 + docs/pdf/에 파일(로컬 C:\Users\user1\.naite\book_qr.py로 만듦). -->
 <style>
 :root{--paper:#EFF1EA;--surface:#FCFCF8;--ink:#23291F;--ink-soft:#545C4B;--muted:#8A917E;--line:#DDE1D4;--pine:#245648;--clay:#B87343}
@@ -21,6 +21,7 @@ p{margin:0;color:var(--ink-soft)}
 .go{display:block;margin:20px 0 12px;background:var(--pine);color:#fff;font-weight:800;font-size:15.5px;border-radius:999px;padding:13px;text-decoration:none}
 .hint{font-size:12.5px;color:var(--muted)}
 .foot{margin-top:16px;font-size:11px;color:var(--muted)}
+.join{display:block;margin:16px 0 4px;background:var(--clay);color:#fff;font-weight:800;font-size:15.5px;border-radius:999px;padding:13px;text-decoration:none;box-shadow:0 6px 18px rgba(184,115,67,.35)}
 </style>
 </head>
 <body>
@@ -29,6 +30,7 @@ p{margin:0;color:var(--ink-soft)}
   <h1 id="t">원서 그림책 읽어주기 자료</h1>
   <p id="s"></p>
   <a class="go" id="go" href="#" download>PDF 받기</a>
+  <a class="join" id="join" href="record/app.html?tab=month&amp;join=1&amp;from=study_pdf">🌱 무료 스터디 상시모집 신청 ›</a>
   <p class="hint">인스타에서 안 받아지면 오른쪽 위 ⋯ → 외부 브라우저로 열기를 눌러 주세요.</p>
   <p class="foot">🌳 나이테 영어책육아 메이트 · 무단 전재·배포 금지</p>
 </main>
@@ -48,6 +50,7 @@ function ev(type){try{if(localStorage.getItem('naite_notrack')==='1')return;var 
   fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:sid,path:location.pathname,meta:{m:P.m,from:FROM,page:'study_pdf'}})}).catch(function(){});}catch(x){}}
 ev('study_pdf_open');
 go.addEventListener('click',function(){ev('study_pdf_download');});
+document.getElementById('join').addEventListener('click',function(){ev('study_join_link');});
 })();
 </script>
 </body>
