@@ -1199,7 +1199,8 @@
       var t;
       if((t=e.target.closest('[data-sb]'))){var bid=+t.getAttribute('data-sb');added(addRead(bid,day),shortTitle((S.byId[bid]||{}).title||''),bid);return;}
       if((t=e.target.closest('[data-sot]'))){var o=t.getAttribute('data-sot');added(addOtherRead(o,day),'📚 '+shortTitle(o),'o');return;}
-      if((t=e.target.closest('[data-sonew]'))){var v=String(q||'').trim().slice(0,80);if(!v)return;q='';root.querySelector('#rpQ').value='';added(addOtherRead(v,day),'📚 '+shortTitle(v),'o');if(S.onEvent)S.onEvent('record_new_title',{});return;}
+      if((t=e.target.closest('[data-sonew]'))){var v=String(q||'').trim().slice(0,80);if(!v)return;q='';root.querySelector('#rpQ').value='';added(addOtherRead(v,day),'📚 '+shortTitle(v),'o');if(S.onEvent)S.onEvent('record_new_title',{});
+        var nk=bkey(v);if(nk&&!catCover(v))toast('<b>'+esc(shortTitle(v))+'</b> 기록했습니다',[['📷 표지 사진',function(){pickCover(nk,v,'record_new',function(){render();});}]]);return;}
       if((t=e.target.closest('[data-sundo]'))){if(last){dropRow(last.c);save();paint();flush();last=null;render();}return;}
       if((t=e.target.closest('[data-sstamp]'))){closeSheet();openStampCamera(day);return;}
       if((t=e.target.closest('[data-salbum]'))){closeSheet();openStampAlbum(day);return;}
@@ -1264,14 +1265,54 @@
   function loadCat(){if(CAT)return Promise.resolve(CAT);if(S&&S.catP)return S.catP;
     // + 회원이 등록한 책(2026-11-30 운영자: 엄마들이 적은 책·내 책장에 넣은 책도 다같이 쓰는 책 목록) = 서버 added_books(), 표지는 book_covers
     var added=(S&&S.client)?rpcAll('added_books',{}).then(null,function(){return [];}):Promise.resolve([]);
-    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CATG=(d&&d.grp)||{};CAT.forEach(function(b){CATK[b.k]=b;});
+    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added,loadUserCovers()]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CATG=(d&&d.grp)||{};CAT.forEach(function(b){CATK[b.k]=b;});
       (a[1]||[]).forEach(function(x){var k=bkey(x.book_key),b=CATK[k];if(!k||k.length<2)return;
         if(b){if(!b.c&&x.cover)b.c=x.cover;return;}
         b=CATK[k]={k:k,t:String(x.title||'').trim()||k,c:x.cover||'',a:'',s:['added'],r:+x.readers||0};CAT.push(b);});
+      Object.keys(UC).forEach(function(k){if(CATK[k]&&!CATK[k].c)CATK[k].c=UC[k];});
       if(S)S.catP=null;return CAT;});
     if(S)S.catP=pr;return pr;}
   function catOf(t){return CATK[bkey(t)]||null;}
-  function catCover(t){var b=catOf(t);return b&&b.c||'';}
+  function catCover(t){var b=catOf(t);return (b&&b.c)||UC[bkey(t)]||'';}
+  /* 직접 찍은 표지(2026-12-15 운영자: 모두가 같이 봄). 저장 = Edge Function photo-backup의 cover, 주소는 book_covers. 파일 이름 뒤 12자리 = 올린 사람 표시 */
+  var UC={},MYTAG='';
+  function userCover(u){return String(u||'').indexOf('/book-covers/')>=0;}
+  function myCover(u){return !!MYTAG&&userCover(u)&&String(u).indexOf('.'+MYTAG+'.jpg')>=0;}
+  function loadUserCovers(){
+    if(!S||!S.client)return Promise.resolve();
+    var tag=(window.crypto&&crypto.subtle)?crypto.subtle.digest('SHA-256',new TextEncoder().encode(S.reader)).then(function(h){MYTAG=[].map.call(new Uint8Array(h),function(x){return (x<16?'0':'')+x.toString(16);}).join('').slice(0,12);},function(){}):Promise.resolve();
+    var list=S.client.from('book_covers').select('book_key,cover').like('cover','%/book-covers/%').then(function(r){(r.data||[]).forEach(function(x){UC[x.book_key]=x.cover;});},function(){});
+    return Promise.all([tag,list]);
+  }
+  function setUserCover(k,url){
+    var b=CATK[k];if(url){UC[k]=url;if(b)b.c=url;}else{delete UC[k];if(b&&userCover(b.c))b.c='';}
+  }
+  // 표지 사진 고르기 → 긴 변 600px JPEG → 올리기. 방금 넣은 책은 서버에 기록이 닿기 전일 수 있어 한 번 다시 시도
+  function pickCover(k,title,from,cb){
+    var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+    inp.onchange=function(){clearPick();var f=inp.files&&inp.files[0];if(!f)return;
+      toast('표지 사진을 올리는 중입니다…');
+      loadPhoto(f).then(function(im){
+        var w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,r=Math.min(1,600/Math.max(w,h)),c=document.createElement('canvas');
+        c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        var data=c.toDataURL('image/jpeg',.82).split(',')[1];
+        function send(){return pfetch({a:'cover',reader:S.reader,bkey:k,data:data});}
+        return send().catch(function(e){if(!e||e.error!=='noreader')throw e;return new Promise(function(res){setTimeout(res,2500);}).then(send);});
+      }).then(function(j){
+        if(!j||!j.url)throw {};
+        setUserCover(k,j.url);toast('표지 사진을 올렸습니다 ✓');paint();if(cb)cb();
+        if(S.onEvent)S.onEvent('book_cover_add',{key:k,title:title,from:from||''});
+      }).catch(function(e){var er=e&&e.error;
+        toast(er==='taken'||er==='official'?'이 책은 이미 표지가 있습니다.':'표지 사진을 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');});
+    };
+    markPick();inp.click();
+  }
+  function removeCover(k,title,cb){
+    pfetch({a:'cover_del',reader:S.reader,bkey:k}).then(function(){
+      setUserCover(k,'');toast('표지 사진을 지웠습니다.');paint();if(cb)cb();
+      if(S.onEvent)S.onEvent('book_cover_del',{key:k,title:title});
+    },function(){toast('지우지 못했습니다. 잠시 뒤 다시 해 주세요.');});
+  }
   var SRC_NM={'120':'120권',best:'대박책',shop:'인기 책장',added:'엄마들이 등록한 책'};
   function catSub(b){var x=[];if(b.g)x.push(b.g);b.s.forEach(function(k){if((k!=='120'||!b.g)&&SRC_NM[k])x.push(SRC_NM[k]);});if(b.ser)x.push('시리즈');return x.join(' · ');}
   // 메모·후기 창(2026-11-17): 기록 창 위에 화면 위쪽에 따로 띄움 — 키보드가 올라와도 입력칸이 안 가려지게
@@ -2159,7 +2200,7 @@
   function bpIdOf(k){var hit=null;Object.keys(S.byId).forEach(function(id){if(!hit&&bkey(S.byId[id].title)===k)hit=+id;});return hit;}
   function bpMine(k){var n=0,last='';S.rows.forEach(function(r){var t=r.k==='_other'?r.o:(S.byId[r.b]||{}).title;if(bkey(t)===k){n++;if(r.d>last)last=r.d;}});return {n:n,last:last};}
   function bpBook(title){var k=bkey(title),c=CATK[k],id=bpIdOf(k),b=id?S.byId[id]:null;
-    return {k:k,t:(c&&c.t)||(b&&b.title)||String(title||'').trim(),c:(b&&b.cover)||(c&&c.c)||'',a:(c&&c.a)||'',sub:c?catSub(c):((b&&b.type)||''),d:(c&&c.d)||'',id:id,theme:b&&b.k};}
+    return {k:k,t:(c&&c.t)||(b&&b.title)||String(title||'').trim(),c:(b&&b.cover)||(c&&c.c)||UC[k]||'',a:(c&&c.a)||'',sub:c?catSub(c):((b&&b.type)||''),d:(c&&c.d)||'',id:id,theme:b&&b.k};}
   function openBook(title,from){
     if(!S||!title)return;
     loadCat().then(function(){bpRender(title,from);},function(){bpRender(title,from);});
@@ -2216,6 +2257,9 @@
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
         (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
         (B.d&&!o.noDesc?'<p class="bp-d">'+esc(B.d)+'</p>':'');
+      // 표지가 없는 책만: 사진 넣기. 내가 넣은 사진은 바꾸기·지우기
+      if(!o.noTop&&!B.id&&(!B.c||myCover(B.c)))h+=B.c?'<p class="bp-cov2">내가 넣은 표지 · <button type="button" data-bpcov>바꾸기</button> · <button type="button" data-bpcovdel>지우기</button></p>':
+        '<button type="button" class="bp-cov" data-bpcov>📷 표지 사진 넣기</button>';
       var mine='<p class="bp-mine">'+(me.n?'우리 집에서 <b>'+me.n+'번</b> 읽었습니다 · 마지막 '+esc(md(me.last)):'아직 우리 집 기록이 없습니다')+'</p>'+
         '<div class="bp-sh">'+(BP.shelfOk?'<button type="button" data-bpsh="have" aria-pressed="'+have+'">'+(have?'✓ ':'')+'집에 있어요</button><button type="button" data-bpsh="want" aria-pressed="'+want+'">'+(want?'✓ ':'')+'읽고 싶어요</button>':'')+
         '<button type="button" class="bp-rd'+(buyFirst?'':' on')+'" data-bpread>오늘 읽었어요</button></div>';
@@ -2245,6 +2289,8 @@
     bpLinks().then(function(m){D.link=m[k]||null;draw();});
     bpShelf().then(function(s){D.shelf=s;draw();});
     box.onclick=function(e){var t;
+      if(e.target.closest('[data-bpcov]')){pickCover(k,B.t,'book_page',function(){B=bpBook(title);draw();});return;}
+      if(e.target.closest('[data-bpcovdel]')){removeCover(k,B.t,function(){B=bpBook(title);draw();});return;}
       if((t=e.target.closest('[data-bpwr]'))){D.wr=1;draw();if(S.onEvent)S.onEvent('review_expand',{title:B.t,from:'book_page',via:from||'',edit:D.my?1:0});return;}
       if((t=e.target.closest('[data-bpread]'))){var day=logicalToday(),row=B.id?addRead(B.id,day):addOtherRead(B.t,day);if(!row)return;
         try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}
@@ -2328,7 +2374,7 @@
     var sh=openSheet('<div class="bp ms-addsh"><div class="rp-hd"><button type="button" class="bk" data-msx aria-label="닫기">‹</button><h3>'+(st==='have'?'집에 있는 책 추가':'읽고 싶은 책 추가')+'</h3></div>'+
       '<div class="ms-q"><input type="search" enterkeyhint="search" placeholder="책 제목으로 찾기 (영어 제목)" autocomplete="off"></div><div class="bp-bd" data-msbody></div></div>');
     if(sheetEl)sheetEl.classList.add('rs-page');
-    var inp=sh.querySelector('input'),box=sh.querySelector('[data-msbody]'),last='',items={},msg='';
+    var inp=sh.querySelector('input'),box=sh.querySelector('[data-msbody]'),last='',items={},msg='',noCov=null;
     function row(k,t,a,c){items[k]=t;var on=!!BP.shelf[st][k];
       return '<li><span class="cv">'+(c?'<img src="'+esc(c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="t"><b>'+esc(t)+'</b>'+(a?'<small>'+esc(a)+'</small>':'')+'</span>'+
         '<button type="button" data-msput="'+esc(k)+'" aria-pressed="'+on+'">'+(on?'✓ '+nm:'+ 추가')+'</button></li>';}
@@ -2339,13 +2385,14 @@
           .sort(function(a,b){var x=a.k.indexOf(qk)===0?0:1,y=b.k.indexOf(qk)===0?0:1;return x-y||a.t.length-b.t.length;}).slice(0,30);
         h=(hit.length?'<ul class="ms-res">'+hit.map(function(b){return row(b.k,b.t,b.a,b.c);}).join('')+'</ul>':'<p class="ms-empty">나이테 책 목록에 없는 책입니다.</p>')+
           (qk&&!CATK[qk]?'<button type="button" class="ms-own" data-msown>목록에 없으면 <b>\''+esc(q)+'\' 그대로 추가</b></button>':'');}
-      box.innerHTML=h+(msg?'<p class="ms-msg">'+msg+'</p>':'');}
-    inp.addEventListener('input',function(){if(inp.value===last)return;last=inp.value;msg='';draw();});
+      box.innerHTML=h+(msg?'<p class="ms-msg">'+msg+(noCov?' <button type="button" data-mscov>📷 표지 사진 넣기</button>':'')+'</p>':'');}
+    inp.addEventListener('input',function(){if(inp.value===last)return;last=inp.value;msg='';noCov=null;draw();});
     box.onclick=function(e){var t,k,ti;
-      if((t=e.target.closest('[data-msput]'))){k=t.getAttribute('data-msput');ti=items[k]||k;var on=!BP.shelf[st][k];
+      if(e.target.closest('[data-mscov]')){if(noCov)pickCover(noCov.k,noCov.t,'shelf_add',function(){noCov=null;draw();});return;}
+      if((t=e.target.closest('[data-msput]'))){noCov=null;k=t.getAttribute('data-msput');ti=items[k]||k;var on=!BP.shelf[st][k];
         shelfSet(k,ti,st,on,'add',draw);msg=on?'<b>'+esc(shortTitle(ti))+'</b> 넣었습니다':'<b>'+esc(shortTitle(ti))+'</b> 뺐습니다';draw();return;}
       if((t=e.target.closest('[data-msown]'))){ti=inp.value.trim().slice(0,120);k=bkey(ti);if(!k)return;
-        if(!BP.shelf[st][k])shelfSet(k,ti,st,true,'add_own',draw);msg='<b>'+esc(shortTitle(ti))+'</b> 넣었습니다';inp.value='';last='';draw();return;}
+        if(!BP.shelf[st][k])shelfSet(k,ti,st,true,'add_own',draw);noCov=catCover(ti)?null:{k:k,t:ti};msg='<b>'+esc(shortTitle(ti))+'</b> 넣었습니다';inp.value='';last='';draw();return;}
     };
     sh.querySelector('[data-msx]').onclick=closeSheet;
     loadCat().then(draw,draw);draw();
