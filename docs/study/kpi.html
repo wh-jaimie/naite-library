@@ -126,6 +126,46 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
 .cal{display:grid;grid-template-columns:repeat(7,16px);gap:3px;margin-top:6px}.cal i{width:16px;height:16px;border-radius:3px;background:#ECEEE6}
 .cal i.l1{background:#B9D8C6}.cal i.l2{background:#6FAE8C}.cal i.l3{background:#2F6E58}.cal i.td{outline:2px solid #B87343;outline-offset:1px}
 .pdl{flex:1 1 260px;font-size:.86rem;line-height:1.7}
+.tab i,.tab .ls{display:none}
+/* 2026-12-16 모바일 개편: 탭은 아래 고정, 기간은 제목 줄에, 표는 카드로 */
+@media (max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 12px}
+  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#E4E7DD}
+  .top .wrap{display:flex;align-items:center;gap:6px;padding:8px 12px}
+  .bar1{display:contents}
+  .brand{font-size:.95rem;white-space:nowrap}
+  .bar1 .sp{order:3}
+  .bar1 .btn{min-height:38px;display:inline-flex;align-items:center;padding:6px 10px}
+  .bar2{order:2;padding:0;margin-left:auto;flex-wrap:nowrap;gap:0}
+  .bar1 .sp{margin-left:0}
+  .top .wrap:not(:has(.seg)) .bar2{margin-left:auto}
+  .seg button{padding:9px 8px;font-size:.78rem}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;gap:0;overflow:visible;padding:4px 2px calc(4px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:12px;background:none;padding:6px 0 5px;font-size:11px;line-height:1.2}
+  .tab i{display:block;font-style:normal;font-size:19px;line-height:1.15}
+  .tab .lf{display:none}.tab .ls{display:inline}
+  .tab.on{background:#E1EEE7;color:var(--tealD)}
+  .card{padding:14px;margin:12px 0;border-radius:12px}
+  select.t,select.sm,input.t{font-size:16px}
+  div:has(>#xall){display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  div:has(>#xall)>*{width:100%;margin:0!important}
+  div:has(>#xall)>#xall,div:has(>#xall)>#xst{grid-column:1/-1}
+  .tblw:has(>table.mcards){border:0;border-radius:0;overflow:visible}
+  table.mcards,.rep table.mcards{display:block;min-width:0}
+  table.mcards thead,table.mcards tr:has(th){display:none}
+  table.mcards tbody{display:block}
+  table.mcards tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin-top:8px}
+  table.mcards tr[hidden]{display:none}
+  table.mcards tr.sum{background:#F7F8F2}
+  table.mcards td{display:flex;gap:6px;align-items:baseline;justify-content:space-between;border:0;padding:3px 0;min-width:0;text-align:right;background:none!important;white-space:normal}
+  table.mcards td::before{content:attr(data-l);flex:none;font-size:11px;font-weight:700;color:var(--soft);text-align:left}
+  table.mcards td[data-full]{grid-column:1/-1;justify-content:flex-start;text-align:left}
+  table.mcards td[data-full]::before{display:none}
+  table.mcards td[colspan]{display:block;text-align:left}
+  table.mcards td:empty{display:none}
+  table.mcards td.num small{display:inline}
+}
 </style>
 </head>
 <body>
@@ -141,6 +181,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
   }
   var client=supabase.createClient(window.SUPA_URL, window.SUPA_ANON);
   var TABS=[['home','한눈에'],['naite','🌱 나이테<span class="x"> (유입)</span>'],['record','📖 나이테 스터디<span class="x"> (앱)</span>'],['people','👤 사람별']];
+  var TABM={home:['📊','한눈에'],naite:['🌱','유입'],record:['📖','앱'],people:['👤','사람별']};
   // 2026-11-26 운영자: 30일·이번 스터디 달은 불러오기가 느려서 뺌 — 오늘·최근 7일만
   var PERIODS=[['today','오늘'],['7','최근 7일']];
   var S={tab:'home',period:'7',themes:[],pubs:[],current:'',bookKey:'',cache:{},themeCache:{}};
@@ -304,7 +345,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
       '<div class="bar1"><span class="brand">📊 나이테 KPI</span><span class="sp"><a class="btn" href="admin.html">🛠 관리</a>'+
         '<span class="menu" id="menu"><button class="btn" id="mbtn" aria-label="더보기">⋯</button><div class="dd">'+
           '<a href="../" target="_blank">🌱 나이테 열기 ↗</a><a href="../record/" target="_blank">📖 나이테 스터디 열기 ↗</a><button id="logout">로그아웃</button></div></span></span></div>'+
-      '<div class="bar2"><div class="tabs">'+TABS.map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'+
+      '<div class="bar2"><div class="tabs">'+TABS.map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-t="'+t[0]+'"><i>'+TABM[t[0]][0]+'</i><span class="lf">'+t[1]+'</span><span class="ls">'+TABM[t[0]][1]+'</span></button>';}).join('')+'</div>'+
         (S.tab==='people'?'':'<div class="seg">'+PERIODS.map(function(p){return '<button class="'+(S.period===p[0]?'on':'')+'" data-p="'+p[0]+'">'+p[1]+'</button>';}).join('')+'</div>')+
       '</div></div></div><div class="wrap" id="body"><div class="card"><p class="status">불러오는 중…</p></div></div>';
     root.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;try{history.replaceState(null,'','#'+S.tab);}catch(e){}shell();};});
@@ -1170,6 +1211,14 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     document.getElementById('ps').onchange=function(){S.ps=this.value;draw();};
     draw();
   }
+
+  // 폰에서 열이 많은 표를 카드로: 머리글을 칸 이름표로 붙임(표는 늦게 그려져서 지켜봄). 이름 칸(머리글 '책'·'이름'·빈칸)은 한 줄 전체
+  function labelTables(){document.querySelectorAll('#body table').forEach(function(t){
+    var hd=[].map.call(t.querySelectorAll('tr:first-child th'),function(x){return x.textContent.trim();});
+    if(hd.length<4)return;t.classList.add('mcards');
+    t.querySelectorAll('tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(c.tagName!=='TD'||c.dataset.l!==undefined)return;
+      c.dataset.l=hd[i]||'';if(i===0||hd[i]==='책'||c.colSpan>1)c.dataset.full='1';});});});}
+  new MutationObserver(labelTables).observe(root,{childList:true,subtree:true});
 
   function renderLogin(msg){
     root.innerHTML='<div class="wrap"><div class="login card"><h1>📊 나이테 KPI</h1>'+
