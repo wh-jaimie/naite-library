@@ -100,6 +100,49 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
 .nlist .nt{font-weight:800;font-size:.9rem}
 .nlist .nd{font-size:.75rem;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
+.tab i{font-style:normal}.tab .ls{display:none}
+/* 2026-12-16 모바일 개편: 폰 폭에서는 탭을 아래에 고정, 표는 카드로, 입력 줄은 두 줄로 */
+@media (max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 12px}
+  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#E4E7DD}
+  .top .wrap{padding:0 12px!important}
+  .bar1{padding:8px 0}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;gap:0;overflow:visible;padding:4px 2px calc(4px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:12px;background:none;padding:6px 0 5px;font-size:11px;line-height:1.2}
+  .tab i{font-size:19px;line-height:1.15}.tab .lf{display:none}.tab .ls{display:inline}
+  .tab.on{background:#E1EEE7;color:var(--tealD)}
+  .card{padding:14px;margin:12px 0;border-radius:12px}
+  .btn{min-height:40px}
+  a.btn{display:inline-flex;align-items:center}
+  input.t:not([type=checkbox]),select.t,textarea.t{font-size:16px!important}
+  .jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -12px 0;padding:0 12px 2px}
+  .jump::-webkit-scrollbar{display:none}
+  .jump button{flex:none;min-height:38px}
+  #form .jump{margin:12px -14px 0;padding:0 14px 2px}
+  .tojump{bottom:calc(72px + env(safe-area-inset-bottom));right:12px}
+  .calm{z-index:90}
+  .bk{gap:8px}.bk img{width:44px;height:59px}
+  /* 쿠팡 링크: 책 제목 한 줄, 아래에 링크 + 가격 */
+  div:has(>input.buyurl),div:has(>input.shopurl),div:has(>input.roadurl){flex-wrap:wrap;gap:6px!important;margin:12px 0!important}
+  div:has(>input.buyurl)>div,div:has(>input.shopurl)>div,div:has(>input.roadurl)>div{flex:1 1 100%!important;white-space:normal!important;font-size:14px!important;font-weight:700}
+  input.buyurl,input.shopurl,input.roadurl{flex:1 1 0!important;min-width:0}
+  input.lprice{flex:0 0 96px!important}
+  /* 가이드: 제목 / 주소 / 순서+삭제 */
+  .grow{display:grid!important;grid-template-columns:1fr 64px 48px;gap:6px!important;margin:0!important;padding:12px 0;border-top:1px dashed var(--line)}
+  .grow .gt{grid-column:1/-1}.grow .gu{grid-column:1;grid-row:2;min-width:0!important}.grow .gs{grid-row:2}.grow .gdel{grid-row:2}
+  .grow input.t{min-width:0!important}
+  /* 표 → 카드 */
+  table.mcards,table.mcards tbody,table.mcards td{display:block}
+  table.mcards tr{display:block;border:1px solid var(--line)!important;border-radius:12px;background:#fff;padding:8px 12px;margin-top:8px}
+  table.mcards tr:has(th){display:none}
+  table.mcards td{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border:0!important;padding:4px 0!important;white-space:normal!important;text-align:right}
+  table.mcards td::before{content:attr(data-l);flex:none;font-size:11px;font-weight:700;color:var(--soft);text-align:left}
+  table.mcards td:empty{display:none}
+  table.mcards td input[type=checkbox]{width:24px;height:24px;margin:0}
+  .sulf>label,.sulf>label input.t{width:100%!important}
+  .pvmask{padding:8px}
+}
 #pdfout{display:none}
 @media print{
   .top,#root{display:none!important}
@@ -133,6 +176,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
 <div id="pdfout"></div>
 <script src="config.js"></script>
 <script src="../road-data.js?v=20261120b"></script>
+<script src="admin-cal.js?v=20261216a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
@@ -145,7 +189,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
   var client=supabase.createClient(window.SUPA_URL, window.SUPA_ANON);
   var _hv=(location.hash||'').slice(1);
   var DEFAULT_STUDY_ROOM_URL='https://open.kakao.com/o/p8qXEfUi';
-  var STATE={view:(['ops','content','buyurls','road','guides','members'].indexOf(_hv)>=0?_hv:'ops'),tab:'content', themes:[], booksByTheme:{}, contentByTheme:{}, current:null, studyRoomUrl:null, editKey:null, user:null};
+  var STATE={view:(['ops','cal','content','reviews'].indexOf(_hv)>=0?_hv:'ops'),tab:'content', themes:[], booksByTheme:{}, contentByTheme:{}, current:null, studyRoomUrl:null, editKey:null, user:null};
   // 글밥 단계(2026-11-22 운영자): 책 전체 단어 수 기준 🌱 250 미만 / 🌿 250~449 / 🌳 450 이상. 조작북도 단어 수로(LV_T1_EASY=false, 운영자 2026-11-22).
   // 단어 수 = books.word_count(나이테 120은 output/word_counts.json). 단어 수가 없을 때만 예전 AR 기준(2.0/3.0)으로.
   var WC_EASY_MAX=250, WC_MID_MAX=450, LV_T1_EASY=false, LV_EASY_MAX=2.0, LV_MID_MAX=3.0;
@@ -210,22 +254,23 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
   function renderApp(){
     var v=STATE.view||'ops';
     if(v==='members')v=STATE.view='ops'; // 회원 비밀번호 탭은 2026-11-23에 뺌(앱은 비밀번호 없이 열림)
-    var TABS=[['ops','🌳 운영'],['content','📝 스터디 내용'],['buyurls','🛒 쿠팡 링크'],['guides','📚 가이드'],['reviews','💬 후기']];
+    var TABS=[['ops','🌳 운영','운영'],['cal','🗓️ 일정','일정'],['content','📝 스터디 내용','내용'],['reviews','💬 후기','후기']];
     var tabOn=function(k){return v===k||(k==='buyurls'&&v==='road');};
     var h='<div class="top"><div class="wrap" style="display:block;padding:0 18px">'+
       '<div class="bar1"><span class="brand">🛠️ 나이테 관리</span><span class="sp"><a class="btn" href="links.html">🔗 링크</a><a class="btn" href="kpi.html">📊 KPI</a>'+
         '<span class="menu" id="menu"><button class="btn" id="mbtn" aria-label="더보기">⋯</button><div class="dd">'+
           '<a href="../" target="_blank">🌱 나이테 열기 ↗</a><a href="../record/" target="_blank">📖 나이테 스터디 열기 ↗</a>'+
           '<button id="logout">로그아웃</button></div></span></span></div>'+
-      '<div class="tabs">'+TABS.map(function(t){return '<button class="tab'+(tabOn(t[0])?' on':'')+'" data-v="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'+
+      '<div class="tabs">'+TABS.map(function(t){return '<button class="tab'+(tabOn(t[0])?' on':'')+'" data-v="'+t[0]+'"><i>'+t[1].split(' ')[0]+'</i><span class="lf">'+t[1].slice(t[1].indexOf(' '))+'</span><span class="ls">'+t[2]+'</span></button>';}).join('')+'</div>'+
       '</div></div><div class="wrap" id="body"></div>';
+    h=h.replace('<div class="top">','<div class="top" data-view="'+v+'">');
     root.innerHTML=h;var _tj=document.querySelector('.tojump');if(_tj)_tj.remove();
     root.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){STATE.view=b.dataset.v;try{history.replaceState(null,'','#'+STATE.view);}catch(e){}renderApp();});});
     var menu=document.getElementById('menu');
     document.getElementById('mbtn').addEventListener('click',function(ev){ev.stopPropagation();menu.classList.toggle('open');});
     document.addEventListener('click',function(){menu.classList.remove('open');});
     document.getElementById('logout').addEventListener('click',async function(){await client.auth.signOut();STATE.user=null;renderLogin(null);});
-    if(v==='ops')renderOps(); else if(v==='buyurls'||v==='road')Promise.resolve(v==='road'?renderRoadLinks():renderBuyUrls()).then(function(){linkSeg(v);}); else if(v==='guides')renderGuides(); else if(v==='reviews')renderReviews(); else renderContent();
+    if(v==='ops')renderOps(); else if(v==='cal')NaiteCal.render(document.getElementById('body'),client); else if(v==='buyurls'||v==='road')Promise.resolve(v==='road'?renderRoadLinks():renderBuyUrls()).then(function(){linkSeg(v);}); else if(v==='guides')renderGuides(); else if(v==='reviews')renderReviews(); else renderContent();
   }
   // 쿠팡 링크 탭 안에서 고르기: 나이테 120·스터디 책 / 나이테 Pick(시기별 추천템·대박책)
   function linkSeg(v){var b=document.getElementById('body');if(!b||b.querySelector('.lseg'))return;
@@ -1071,6 +1116,13 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
     body.querySelectorAll('[data-rvh]').forEach(function(b){b.addEventListener('click',async function(){b.disabled=true;
       var q=await client.rpc('admin_hide_review',{p_id:+b.dataset.rvh,p_hidden:b.dataset.h==='1'});if(q.error){alert('바꾸지 못했어요: '+q.error.message);b.disabled=false;return;}renderReviews();});});
   }
+
+  // 폰에서 표를 카드로 보이게: 머리글을 칸마다 이름표로 붙임(표는 화면마다 늦게 그려져서 지켜봄)
+  function labelTables(){document.querySelectorAll('#body table').forEach(function(t){
+    var hd=[].map.call(t.querySelectorAll('tr:first-child th'),function(x){return x.textContent.trim();});
+    if(hd.length<4)return;t.classList.add('mcards');
+    t.querySelectorAll('tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(c.tagName==='TD'&&c.dataset.l===undefined)c.dataset.l=hd[i]||'';});});});}
+  new MutationObserver(labelTables).observe(root,{childList:true,subtree:true});
 
   boot();
 })();
