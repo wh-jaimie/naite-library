@@ -438,7 +438,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
       (j.data||[]).forEach(function(x){var r=row(x.theme_key);r.n++;if(x.gb_interest)r.gb++;if(x.books_ready)r.rd[x.books_ready]++;if(dstr(x.created_at)>=since)r.nw++;if(x.created_at>r.last)r.last=x.created_at;});
       ev.forEach(function(e){var k=(e.meta&&e.meta.theme_key)||e.theme_key||'';if(k&&e.type==='study_file_click'){row(k)[e.meta&&e.meta.kind==='kit'?'kit':'wb'][e.session_id||Math.random()]=1;return;}if(!k||!r0(e.type))return;row(k).s[e.type][e.session_id||Math.random()]=1;});
       function r0(t){return t==='join_lock_click'||t==='join_open';}
-      var FR={kakao:'카톡',daangn:'당근',insta:'인스타',blog:'블로그',friend:'지인',etc:'기타'},fr={};
+      var FR={kakao:'카톡',daangn:'당근',insta:'인스타',threads:'쓰레드',blog:'블로그',friend:'지인',etc:'기타'},fr={};
       (j.data||[]).forEach(function(x){var f=FR[x.came_from]||'안 고름';fr[f]=(fr[f]||0)+1;});
       var keys=Object.keys(o).sort(function(a,b){var ta=themeBy(a),tb=themeBy(b);return ((tb&&tb.sort)||0)-((ta&&ta.sort)||0);});
       el.innerHTML='<h3>🙋 스터디 참여 신청 <span class="hint">주제(달)별 · 전체 기간</span></h3>'+
