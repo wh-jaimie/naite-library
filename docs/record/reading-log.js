@@ -1978,8 +1978,8 @@
   function paint(anim){paintCards();paintTabs(anim);paintShelf();paintTop();try{document.dispatchEvent(new Event('naite-rows'));}catch(e){}} // naite-rows: 이번 달 책 표지 줄의 ✓ 갱신(app.html)
   /* ── 맨 위 바(2026-12-01 운영자) ── 모든 메뉴 맨 위: 닉네임 + 이번 달 몇 권 + 🔍 모든 책 검색 + 📢 공지
    * 닉네임 = 기록 백업 닉네임. 없으면 '닉네임 정하기' → 기록 백업 만들기(닉네임과 백업이 한 번에). 권수 = 이번 달 읽은 책(같은 책은 한 권) */
-  function monthBooks(){var mo=logicalToday().slice(0,7),seen={};(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)!==mo)return;
-      var b=r.k==='_other'?null:S.byId[r.b],t=r.k==='_other'?String(r.o||'').trim():(b&&b.title);var k=bkey(t);if(k)seen[k]=1;});
+  function monthBooks(en){var mo=logicalToday().slice(0,7),seen={};(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)!==mo)return;
+      var b=r.k==='_other'?null:S.byId[r.b],t=r.k==='_other'?String(r.o||'').trim():(b&&b.title);var k=bkey(t);if(k&&(!en||/[a-z]/.test(k)))seen[k]=1;});
     return Object.keys(seen).length;}
   // 앱 맨 위 '오늘 n명이 읽었습니다'(2026-12-12): 오늘 5명 미만이면 어제 인원. 하루 기준은 앱의 logicalToday를 서버에 보냄. RPC 없거나 실패하면 예전 문구 그대로
   function loadLive(){
@@ -1987,12 +1987,59 @@
     return Promise.resolve(S.client.rpc('today_readers',{p_today:day})).then(function(r){
       if(st!==S||!r||r.error||!r.data||typeof r.data.today!=='number')return null;
       st.live={d:day,t:r.data.today,y:r.data.yesterday||0,sd:r.data.d};paintTop();return st.live;},function(){return null;});}
-  function liveHtml(){var L=S.live;if(!L||L.d!==logicalToday()||L.sd!==L.d)return '';
+  function liveHtml(){var L=S.live,ok=L&&L.d===logicalToday()&&L.sd===L.d;
+    if(S.rank)return ' · <button type="button" class="at-rk" data-atrank>🏆 '+(ok&&L.t>=5?'오늘 읽은 엄마 <b>'+L.t+'명</b>':'이번 달 랭킹')+' ›</button>';
+    if(!ok)return '';
     if(L.t>=5)return ' · <span class="at-lv"><i></i>오늘 읽은 엄마 <b>'+L.t+'명</b></span>';
     if(L.y>0)return ' · <span class="at-lv">어제 읽은 엄마 <b>'+L.y+'명</b></span>';return '';}
+  /* 🏆 이번 달 랭킹(2026-12-16): 수료 선착순 10 · 다독맘 5 · 또 읽어줘 3. 순위는 서버 month_rank(), 함수가 없으면 버튼도 안 보임 */
+  function loadRank(){
+    if(!S||!S.client)return Promise.resolve(null);var st=S,a={p_reader:S.reader};
+    try{var vo=localStorage.getItem('naite_voice');if(vo&&vo.length>=16)a.p_voice=vo;}catch(e){}
+    return Promise.resolve(S.client.rpc('month_rank',a)).then(function(r){
+      if(st!==S||!r||r.error||!r.data||!r.data.me)return null;st.rank=r.data;paintTop();return r.data;},function(){return null;});}
+  function rankHtml(){
+    var R=S.rank,me=R.me,h='<div class="nrk"><div class="nrk-hd"><h3>🏆 '+R.month+'월 랭킹</h3><button type="button" data-rkx aria-label="닫기">✕</button></div>';
+    function nm(x){return esc(x||'나이테맘');}
+    h+='<div class="nrk-me">나는 이번 달 영어책 <b>'+monthBooks(1)+'권</b> 읽었습니다.';
+    if(R.study&&me.joined){var d=Math.max(0,8-(+me.days||0)),v=Math.max(0,3-(+me.reviews||0));
+      h+='<br>'+(d||v?'수료까지 '+[d?'기록 <b>'+d+'번</b>':'',v?'후기 <b>'+v+'건</b>':''].filter(Boolean).join(', ')+' 남았습니다.':'이번 달 수료했습니다 🎓');}
+    h+='</div>';
+    if(R.study){var G=R.grads||[];
+      h+='<h4>🎓 수료 선착순 10'+(G.length&&G.length<10?' <small>'+(10-G.length)+'자리 남았습니다</small>':!G.length?' <small>첫 번째 자리가 비어 있습니다</small>':'')+'</h4><div class="nrk-10">';
+      for(var i=0;i<10;i++)h+=G[i]?'<div class="on"><i>'+(i+1)+'</i><b>'+nm(G[i].name)+'</b><small>'+(+G[i].day)+'일</small></div>':'<div><i>'+(i+1)+'</i><small>비어 있음</small></div>';
+      h+='</div>';}
+    var T=R.readers||[],mx=T.length?T[0].books:1;
+    h+='<h4>📚 이달의 다독맘 <small>'+(T.length?'이번 달 읽은 영어책':'첫 번째 자리가 비어 있습니다')+'</small></h4>'+
+      T.map(function(x,i){return '<div class="nrk-dd"><em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em><b>'+nm(x.name)+'</b><u><s style="width:'+Math.round(x.books*100/mx)+'%"></s></u><span>'+(+x.books)+'권</span></div>';}).join('');
+    var A=R.again||[];
+    if(A.length)h+='<h4>🔁 또 읽어줘 상 <small>한 집에서 가장 여러 번 읽은 책</small></h4><div class="nrk-ag">'+A.map(function(x){var c=catCover(x.title);
+      return '<div><span>'+(c?'<img src="'+esc(c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><b>'+(+x.n)+'번</b>'+esc(x.title)+'</div>';}).join('')+'</div>';
+    return h+'<button type="button" class="nrk-nk" role="switch" aria-checked="'+(!!me.show)+'" data-rknick><span>내 닉네임 올리기<small>끄면 \'나이테맘\'으로 보입니다.</small></span><i></i></button></div>';}
+  function openRank(){
+    if(!S||!S.rank)return;
+    var sh=openSheet(rankHtml()),busy=false;
+    function draw(){if(sheetEl&&!sheetEl.hidden&&sh.querySelector('.nrk'))sh.innerHTML='<div class="grab" aria-hidden="true"></div>'+rankHtml();}
+    sh.onclick=function(e){
+      if(!e.target.closest('.nrk'))return;
+      if(e.target.closest('[data-rkx]')){closeSheet();return;}
+      var t=e.target.closest('[data-rknick]');if(!t||busy)return;
+      var on=!S.rank.me.show;
+      if(on&&!backupName()&&!S.rank.me.joined){toast('닉네임을 먼저 정하세요.');openBackup('make');return;}
+      busy=true;
+      Promise.resolve(S.client.rpc('set_rank_show',{p_reader:S.reader,p_on:on})).then(function(r){
+        if(!r||r.error||!r.data||!r.data.ok){busy=false;toast(r&&r.data&&r.data.error==='empty'?'책을 한 권 기록한 뒤에 켤 수 있습니다.':'저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');return;}
+        if(S.onEvent)S.onEvent('rank_name_toggle',{on:on?1:0});
+        S.rank.me.show=on;draw();
+        loadRank().then(function(){busy=false;draw();});
+      },function(){busy=false;toast('저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');});};
+    loadRank().then(draw);loadCat().then(draw,function(){});
+    if(S.onEvent)S.onEvent('rank_open',{tab:S.tab||''});
+  }
   function paintTop(){if(!S)return;var el=$('apptop');
     if(!el){el=document.createElement('header');el.id='apptop';el.className='apptop';document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('has-top');
       el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0});openBackup(backupName()?'done':'make');return;}
+        if(e.target.closest('[data-atrank]')){openRank();return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
     var nm=backupName(),mo=+logicalToday().slice(5,7),n=monthBooks(),dot=el.querySelector('#atNews.has')?' has':'';
     var h='<div class="at-me">'+(nm?'<button type="button" class="at-nm" data-atnick>'+esc(nm)+'<small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+
@@ -2425,8 +2472,8 @@
       // 공개된 달 목록(기록하기 탭 달 칩)
       rpc('list_published').then(function(list){if(!S)return;S.pubs=list||[];(S.pubs||[]).forEach(function(t){if(t.key!==S.home.key)shelfBooks(t.key);});paint();},function(){});
       wire();
-      loadPhotos();loadChals();loadLive();
-      if(!window.__naiteLive){window.__naiteLive=1;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S)loadLive();});}
+      loadPhotos();loadChals();loadLive();loadRank();
+      if(!window.__naiteLive){window.__naiteLive=1;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S){loadLive();loadRank();}});}
       try{var pk=+localStorage.getItem('naite_pick');clearPick();
         if(pk&&Date.now()-pk<180000){setTimeout(function(){toast('사진을 고르는 사이 앱이 다시 시작됐어요. 인증 카드에서 📷 바로 찍기로 해 주세요.');},900);if(S.onEvent)S.onEvent('photo_reload',{});}}catch(e){}
       // 주소의 #탭 → 없으면 마지막에 보던 탭(앱을 다시 열 때)
