@@ -1,9 +1,9 @@
 -- 🏆 이번 달 랭킹(2026-12-16): 수료 선착순 10 · 다독맘 5 · 또 읽어줘 3.
 -- 다독맘·또 읽어줘는 영어책만(제목에 영문이 없는 책 제외). 수료는 모든 기록.
--- 닉네임은 '내 닉네임 올리기'를 켠 사람 것만 나가고, 기록 ID는 응답에 넣지 않는다. 여러 번 실행해도 안전.
+-- 닉네임은 기본 공개, '내 닉네임 올리기'를 끈 사람은 빼고, 기록 ID는 응답에 넣지 않는다. 여러 번 실행해도 안전.
 create table if not exists public.rank_prefs (
   reader     text primary key,
-  show_name  boolean     not null default false,
+  show_name  boolean     not null default true,
   updated_at timestamptz not null default now()
 );
 create table if not exists public.rank_exclude (reader text primary key); -- 운영자·테스트 기록
@@ -73,7 +73,7 @@ nm as (
   select p.reader, coalesce(
       (select nullif(btrim(name),'') from reader_backups rb where rb.reader = p.reader order by updated_at desc limit 1),
       (select nullif(btrim(nickname),'') from jn where jn.reader = p.reader limit 1)) name
-    from rank_prefs p where p.show_name)
+    from (select reader from grads union select reader from dd) p where not exists (select 1 from rank_prefs q where q.reader = p.reader and not q.show_name))
 select jsonb_build_object(
   'month', (select extract(month from m)::int from t),
   'study', exists (select 1 from th),
@@ -83,7 +83,7 @@ select jsonb_build_object(
                        from dd d left join nm on nm.reader = d.reader), '[]'::jsonb),
   'again', coalesce((select jsonb_agg(jsonb_build_object('title', title, 'n', n) order by n desc, k) from ag), '[]'::jsonb),
   'me', jsonb_build_object(
-    'show', coalesce((select show_name from rank_prefs where reader = p_reader), false),
+    'show', coalesce((select show_name from rank_prefs where reader = p_reader), true),
     'joined', exists (select 1 from jn where jn.reader = p_reader),
     'days', (select rec_days(p_reader, t.m, (t.m + interval '1 month')::date) from t),
     'reviews', (select rev_count(array_remove(array[p_reader, p_voice, (select voice from jn where jn.reader = p_reader limit 1)], null), t.m, (t.m + interval '1 month')::date) from t)))
