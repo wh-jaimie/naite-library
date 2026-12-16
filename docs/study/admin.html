@@ -177,6 +177,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
 <script src="config.js"></script>
 <script src="../road-data.js?v=20261120b"></script>
 <script src="admin-cal.js?v=20261216a"></script>
+<script src="admin-money.js?v=20261216a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
@@ -189,7 +190,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
   var client=supabase.createClient(window.SUPA_URL, window.SUPA_ANON);
   var _hv=(location.hash||'').slice(1);
   var DEFAULT_STUDY_ROOM_URL='https://open.kakao.com/o/p8qXEfUi';
-  var STATE={view:(['ops','cal','content','reviews'].indexOf(_hv)>=0?_hv:'ops'),tab:'content', themes:[], booksByTheme:{}, contentByTheme:{}, current:null, studyRoomUrl:null, editKey:null, user:null};
+  var STATE={view:(['ops','cal','money','content','reviews'].indexOf(_hv)>=0?_hv:'ops'),tab:'content', themes:[], booksByTheme:{}, contentByTheme:{}, current:null, studyRoomUrl:null, editKey:null, user:null};
   // 글밥 단계(2026-11-22 운영자): 책 전체 단어 수 기준 🌱 250 미만 / 🌿 250~449 / 🌳 450 이상. 조작북도 단어 수로(LV_T1_EASY=false, 운영자 2026-11-22).
   // 단어 수 = books.word_count(나이테 120은 output/word_counts.json). 단어 수가 없을 때만 예전 AR 기준(2.0/3.0)으로.
   var WC_EASY_MAX=250, WC_MID_MAX=450, LV_T1_EASY=false, LV_EASY_MAX=2.0, LV_MID_MAX=3.0;
@@ -254,7 +255,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
   function renderApp(){
     var v=STATE.view||'ops';
     if(v==='members')v=STATE.view='ops'; // 회원 비밀번호 탭은 2026-11-23에 뺌(앱은 비밀번호 없이 열림)
-    var TABS=[['ops','🌳 운영','운영'],['cal','🗓️ 일정','일정'],['content','📝 스터디 내용','내용'],['reviews','💬 후기','후기']];
+    var TABS=[['ops','🌳 운영','운영'],['cal','🗓️ 일정','일정'],['money','💰 수익','수익'],['content','📝 스터디 내용','내용'],['reviews','💬 후기','후기']];
     var tabOn=function(k){return v===k||(k==='buyurls'&&v==='road');};
     var h='<div class="top"><div class="wrap" style="display:block;padding:0 18px">'+
       '<div class="bar1"><span class="brand">🛠️ 나이테 관리</span><span class="sp"><a class="btn" href="links.html">🔗 링크</a><a class="btn" href="kpi.html">📊 KPI</a>'+
@@ -270,7 +271,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
     document.getElementById('mbtn').addEventListener('click',function(ev){ev.stopPropagation();menu.classList.toggle('open');});
     document.addEventListener('click',function(){menu.classList.remove('open');});
     document.getElementById('logout').addEventListener('click',async function(){await client.auth.signOut();STATE.user=null;renderLogin(null);});
-    if(v==='ops')renderOps(); else if(v==='cal')NaiteCal.render(document.getElementById('body'),client); else if(v==='buyurls'||v==='road')Promise.resolve(v==='road'?renderRoadLinks():renderBuyUrls()).then(function(){linkSeg(v);}); else if(v==='guides')renderGuides(); else if(v==='reviews')renderReviews(); else renderContent();
+    if(v==='ops')renderOps(); else if(v==='cal')NaiteCal.render(document.getElementById('body'),client); else if(v==='money')NaiteMoney.render(document.getElementById('body'),client); else if(v==='buyurls'||v==='road')Promise.resolve(v==='road'?renderRoadLinks():renderBuyUrls()).then(function(){linkSeg(v);}); else if(v==='guides')renderGuides(); else if(v==='reviews')renderReviews(); else renderContent();
   }
   // 쿠팡 링크 탭 안에서 고르기: 나이테 120·스터디 책 / 나이테 Pick(시기별 추천템·대박책)
   function linkSeg(v){var b=document.getElementById('body');if(!b||b.querySelector('.lseg'))return;
