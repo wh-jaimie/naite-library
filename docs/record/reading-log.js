@@ -2507,6 +2507,7 @@
     loadCat().then(draw,draw);draw();
     if(S.onEvent)S.onEvent('shelf_add_open',{status:st});
   }
+  window.NaiteSheet={open:openSheet,close:closeSheet}; // 책 화면(액자 안) 등에서 앱의 아래에서 올라오는 창을 쓸 때
   window.NaiteBook={open:function(title,from){openBook(title,from);},
     // 2026-12-01: 다음 달 미리 보기 '집에 있어요'(app.html paintHave) — 책장 읽기·켜기만 빌려 씀
     key:bkey,shelf:function(){return S?bpShelf():Promise.resolve(null);},
