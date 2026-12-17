@@ -113,22 +113,12 @@ details.sec[open] summary{margin-bottom:8px}
 .scr .sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}.scb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .scb a,.scb button,.scv button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 8px;border-radius:999px;border:1px solid var(--pine);background:var(--surface);color:var(--pine);font:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}
 .scb a.on{background:var(--pine-soft)}.scb a small{font-size:11px;font-weight:600;color:var(--ink-soft)}
-.scv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.scv .q{font-size:14px;font-weight:800;margin:0 0 8px}
-.scv .opt{display:flex;flex-direction:column;gap:8px}.scv button{justify-content:flex-start;width:100%;border-color:var(--line);color:var(--ink);font-weight:600;border-radius:12px;padding:0 14px}
-.scv button.on{border-color:var(--pine);background:var(--pine-soft);color:var(--pine);font-weight:800}
-.scl{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}.scl li{font-size:14px}.scl small{display:block;font-size:12.5px;color:var(--ink-soft)}
-.scd{margin:0 0 10px}.scd summary{font-size:14px;font-weight:800;color:var(--pine);cursor:pointer;min-height:36px;display:flex;align-items:center}
-.scr3{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px;display:flex;flex-direction:column;gap:2px}.scr3 b{font-size:14px}.scn{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}.scn b{color:var(--ink)}
-.scv .ok{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}
-.scb.one{grid-template-columns:1fr}.scp{position:relative}.scp .sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}.scp h3{font-family:var(--serif);font-size:17px;margin:0 36px 8px 0}
-.scs{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.scs-bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
-.scs-box{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:12px 12px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
-.scs-box h3{font-family:var(--serif);font-size:17px;margin:0 36px 8px 0}.scs-x{position:absolute;top:0;right:0;width:40px;height:40px;border:0;background:none;font-size:24px;color:var(--ink-soft);cursor:pointer}
+.scb.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"><p class="msg">불러오는 중…</p></div>
-<script src="study-extras.js?v=20261212p"></script>
+<script src="study-extras.js?v=20261212p"></script><script src="scribble.js?v=20261217k"></script>
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
@@ -161,65 +151,14 @@ var B=null,TH=null,DATA=null,RVC={};
 // 🔊 듣기 버튼(study-extras.js). 2026-12-12: 이번 달 책이 이 화면으로 바뀌면서 빠졌던 것
 function say(t,small){return window.NaiteExtras&&NaiteExtras.ttsBtns&&t?NaiteExtras.ttsBtns(t,small):'';}
 function common(l){return !/\[[^\]]+\]/.test(l);}
-// ✏️ 끄적북(아이용 활동북, 2026-12-17): 책마다 무료 샘플 3단계(각 15쪽) + 구매 의향 투표. 1월 책부터 sale:{url} 을 넣으면 같은 자리에 판매 버튼
+// ✏️ 끄적북(아이용 활동북, 2026-12-17): 책 화면엔 샘플 버튼만 두고, 누르면 scribble.js 의 창(앱 안에선 앱의 아래에서 올라오는 창)이 그 책을 고른 채로 열림
 var SCR={'pipandposy':{id:'pipposy'},'oliviahelps':{id:'olivia'}};
-var SCR_STAGE=[['1','🌱','새싹'],['2','🌿','줄기'],['3','🌳','나무']];
-// 끄적북 구성 설명(2026-12-17 운영자 확정 문구, 술술북 세션 전달). 행 = [이름, 새싹, 줄기, 나무]
-var SCR_ROWS=[['연필 잡기','선 따라 긋기, 길 따라가기','그림 반쪽 그려 완성하기','책 속 문장 따라 쓰기'],['파닉스','첫소리 3개 (s, t, p)','짧은 단어 (bed, pig)','긴소리 (tree, snow, pie)'],
-  ['사이트워드 5개','찾아서 색칠, 따라 쓰기','따라 쓰고 혼자 쓰기, 단어 길 찾기','혼자 쓰기, 문장 읽고 그림 고르기'],['단어','그림자 짝 찾기','단어 쓰기, 메모리 카드','빈칸에 넣어 문장 완성'],
-  ['수학','1~5 세기, 크고 작은 것·더 많은 것','패턴, 숫자 쓰기, 5 만들기','더하기·빼기, 시계, 그래프'],['독후활동','책에서 본 것 찾기','그림 3장 순서대로 붙이기','이야기 순서 1~6 쓰기'],
-  ['그리기','트리 꾸미기','장면 상상해서 그리기','그리고 한 줄 쓰기'],['만들기','스티커 붙이기','세워지는 트리, 종이 고리','소리 카드, 미니북 접기']];
-function scrDesc(){return '<p>끄적북은 그림책 한 권마다 새싹·줄기·나무 세 권이 나오고, 각각 표지 포함 15쪽입니다. 한 쪽에 활동 하나씩이고 쪽마다 도장칸이 있습니다.</p>'+
-  '<ul class="scl"><li><b>🌱 새싹</b> 보고, 색칠하고, 붙이기<small>아직 글자를 모르거나 이제 관심이 생긴 아이</small></li><li><b>🌿 줄기</b> 짧은 단어 읽기 시작<small>알파벳 소리를 알고 짧은 단어를 읽어 보려는 아이</small></li><li><b>🌳 나무</b> 문장 읽고 한 줄 쓰기<small>짧은 단어를 읽고 문장에 도전하는 아이</small></li></ul>'+
-  '<details class="scd"><summary>단계별로 자세히 보기</summary>'+SCR_ROWS.map(function(r){return '<div class="scr3"><b>'+e(r[0])+'</b><span>🌱 '+e(r[1])+'</span><span>🌿 '+e(r[2])+'</span><span>🌳 '+e(r[3])+'</span></div>';}).join('')+
-  '<p class="scn"><b>책에서 나온 내용.</b> 사이트워드는 그 책에 실제로 나오는 단어만 씁니다. 수학과 만들기도 책 장면에서 가져옵니다. Pip and Posy에서는 핍이 먹은 간식 수를 빼기로 셉니다.</p>'+
-  '<p class="scn"><b>책마다 다른 소리와 단어.</b> 여러 권을 하면 겹치지 않고 쌓이고, 한 권만 사도 그 안에서 끝납니다.</p>'+
-  '<p class="scn"><b>부담 줄이기.</b> 점수와 나이·레벨 표시가 없고, 말하기 쪽도 없습니다. 글쓰기는 나무에서만 짧게 합니다.</p></details>';}
-var SCR_VOTE=[[1,'살 것 같아요'],[2,'샘플 써 보고 정할래요'],[3,'안 살 것 같아요']];
 function scrOf(b){var k=bkey(b&&b.title),i;for(i in SCR)if(k.indexOf(i)===0)return SCR[i];return null;}
-function scrBody(m){
-  return '<div class="scp"><h3>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h3>'+scrDesc()+
-    '<p class="sub">'+(m.sale?'':'세 단계를 모두 받아 보실 수 있습니다. ')+'단계마다 15쪽입니다.</p><div class="scb">'+
-    SCR_STAGE.map(function(t){return '<a href="scribble/'+m.id+'_'+t[0]+'.pdf" target="_blank" rel="noopener" data-scr="'+m.id+':'+t[0]+'">'+t[1]+' '+t[2]+'</a>';}).join('')+
-    (m.sale?'<a style="grid-column:1/-1" href="'+e(m.sale.url)+'" target="_blank" rel="noopener" data-scr-buy="'+m.id+'">끄적북 구매하기</a>':'')+'</div>'+
-    '<div class="scv" id="scv" hidden><p class="q">1월 책 끄적북이 단계별 1,000원이면?</p><div class="opt">'+
-    SCR_VOTE.map(function(o){return '<button type="button" data-scv="'+o[0]+'">'+e(o[1])+'</button>';}).join('')+'</div><p class="ok" id="scvok"></p></div></div>';}
 function scrHtml(b){var m=scrOf(b);if(!m)return '';
-  return '<section class="sec scr" id="scr"><h2>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h2><p class="sub">아이가 직접 해 보는 활동북입니다. 단계마다 15쪽입니다.</p>'+
-    '<div class="scb one"><button type="button" data-scr-open="'+m.id+'">'+(m.sale?'끄적북 보기':'샘플 받기')+'</button></div></section>';}
-// 앱 안에서는 랭킹처럼 앱의 아래에서 올라오는 창(NaiteSheet)에 띄움. 책 화면은 긴 액자(iframe)라 그 안에선 화면 밖으로 밀리기 때문. 앱 밖(단독 페이지)에서는 이 페이지 안 창
-var SCROOT=document,SCP=null;
-function scq(id){return SCROOT===document?document.getElementById(id):SCROOT.querySelector('#'+id);}
-function scrCss(){try{var P=parent.document;if(P.getElementById('scrcss'))return;var t='',k,i;
-  for(k=0;k<document.styleSheets.length;k++){var rs;try{rs=document.styleSheets[k].cssRules;}catch(x){continue;}for(i=0;i<rs.length;i++){var st=rs[i].selectorText||'';if(/\.(scb|scv|scl|scd|scr3|scn|scp|scs-x)\b/.test(st))t+=rs[i].cssText;}}
-  var el=P.createElement('style');el.id='scrcss';el.textContent=t;P.head.appendChild(el);}catch(x){}}
-function scrOpen(b){var m=scrOf(b);if(!m)return;SCP=null;
-  try{if(INL&&parent!==window&&parent.NaiteSheet)SCP=parent.NaiteSheet;}catch(x){}
-  if(SCP){scrCss();var sh=SCP.open(scrBody(m).replace('<h3>','<button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button><h3>'));SCROOT=sh;sh.onclick=scrClick;}
-  else{SCROOT=document;var o=document.getElementById('scsheet');if(o)o.remove();
-    o=document.createElement('div');o.id='scsheet';o.className='scs';
-    o.innerHTML='<div class="scs-bg" data-scr-close></div><div class="scs-box" role="dialog" aria-modal="true"><button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button>'+scrBody(m)+'</div>';
-    document.body.appendChild(o);document.body.style.overflow='hidden';}
-  ev('scribble_open',{book:m.id});scrVote();}
-function scrClose(){if(SCP){try{SCP.close();}catch(x){}SCP=null;SCROOT=document;return;}var o=document.getElementById('scsheet');if(o)o.remove();document.body.style.overflow='';}
-function scrReader(){try{var r=localStorage.getItem('naite_reader');return r&&r.length>=16?r:'';}catch(x){return '';}}
-var SCV=null;
-function scrPaint(){var v=scq('scv');if(!v)return;v.hidden=false;
-  [].forEach.call(v.querySelectorAll('[data-scv]'),function(b){b.classList.toggle('on',+b.dataset.scv===SCV);});
-  var o=scq('scvok');if(o)o.textContent=SCV?'답해 주셔서 감사합니다. 누르면 바꿀 수 있습니다.':'';}
-function scrVote(){if(!scq('scv'))return;var r=scrReader();if(!r)return;
-  rpc('my_scribble',{p_reader:r}).then(function(d){SCV=d&&d.choice?+d.choice:null;scrPaint();},function(){});} // 서버에 함수가 없으면 투표 칸은 숨김
-document.addEventListener('keydown',function(x){if(x.key==='Escape')scrClose();});
-function scrClick(x){
-  if(x.target.closest('[data-scr-close]')){scrClose();return;}
-  var op=x.target.closest('[data-scr-open]');if(op){scrOpen(B);return;}
-  var a=x.target.closest('[data-scr]');
-  if(a){var p=a.dataset.scr.split(':'),r=scrReader();a.classList.add('on');ev('scribble_sample_open',{book:p[0],stage:+p[1]});if(r)rpc('scribble_sample',{p_reader:r,p_sample:a.dataset.scr}).then(function(){if(SCV==null)scrVote();},function(){});return;}
-  var bu=x.target.closest('[data-scr-buy]');if(bu){ev('scribble_buy_click',{book:bu.dataset.scrBuy});return;}
-  var v=x.target.closest('[data-scv]');if(v){var c=+v.dataset.scv,r2=scrReader();if(!r2)return;var had=SCV;
-    rpc('scribble_vote',{p_reader:r2,p_choice:c}).then(function(ok){if(ok===false)return;SCV=c;scrPaint();ev('scribble_vote',{choice:c,changed:had?1:0});},function(){});}
-}
-document.addEventListener('click',scrClick,false);
+  return '<section class="sec scr" id="scr"><h2>✏️ 끄적북 무료 샘플</h2><p class="sub">색칠하고 선 긋는 활동북</p>'+
+    '<div class="scb one"><button type="button" data-scr-open="'+m.id+'">샘플 받기</button></div></section>';}
+function scrApp(){try{if(window.parent!==window&&window.parent.NaiteScr)return window.parent.NaiteScr;}catch(x){}return window.NaiteScr;}
+document.addEventListener('click',function(x){var op=x.target.closest('[data-scr-open]');if(op){var S=scrApp();if(S)S.open({book:op.dataset.scrOpen,from:'book'});}},false);
 function revSec(){return '<section class="sec" id="rv"><h2>💬 엄마들 후기</h2><p class="msg" style="padding:8px 0">불러오는 중…</p></section>';}
 function revFill(){var el=document.getElementById('rv');if(!el)return;var k=KEY;
   function show(d){if(k!==KEY)return;var n=0,cnt={},bodies=[];(d||[]).forEach(function(r){if(!r||!(r.body||(r.reactions||[]).length))return;n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
@@ -285,7 +224,7 @@ function paint(th,c,b){
   document.getElementById('app').innerHTML=h;
   J.forEach(function(j,i){var el=document.getElementById(j[0]);if(el){el.classList.add('tabsec');el.hidden=i>0;}});
   var pp=document.getElementById('prep');if(pp&&J.length&&J[0][0]==='play')pp.hidden=true;
-  revFill();scrVote();
+  revFill();
   var nv=document.querySelector('.jump');if(nv)window.NAVY=nv.getBoundingClientRect().top+window.scrollY;
   ev('study_page_open',{title:b.title,theme:th.key,auto:AUTO?1:0,inline:INL?1:0});AUTO=false;
   try{window.__bookReady=true;}catch(x){}
