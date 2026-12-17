@@ -120,10 +120,10 @@ details.sec[open] summary{margin-bottom:8px}
 .scd{margin:0 0 10px}.scd summary{font-size:14px;font-weight:800;color:var(--pine);cursor:pointer;min-height:36px;display:flex;align-items:center}
 .scr3{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px;display:flex;flex-direction:column;gap:2px}.scr3 b{font-size:14px}.scn{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}.scn b{color:var(--ink)}
 .scv .ok{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}
-.scb.one{grid-template-columns:1fr}
+.scb.one{grid-template-columns:1fr}.scp{position:relative}.scp .sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}.scp h3{font-family:var(--serif);font-size:17px;margin:0 36px 8px 0}
 .scs{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.scs-bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 .scs-box{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:12px 12px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
-.scs-box h3{font-family:var(--serif);font-size:17px;margin:0 36px 8px 0}.scs-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:24px;color:var(--ink-soft);cursor:pointer}
+.scs-box h3{font-family:var(--serif);font-size:17px;margin:0 36px 8px 0}.scs-x{position:absolute;top:0;right:0;width:40px;height:40px;border:0;background:none;font-size:24px;color:var(--ink-soft);cursor:pointer}
 </style>
 </head>
 <body>
@@ -178,33 +178,39 @@ function scrDesc(){return '<p>끄적북은 그림책 한 권마다 새싹·줄�
 var SCR_VOTE=[[1,'살 것 같아요'],[2,'샘플 써 보고 정할래요'],[3,'안 살 것 같아요']];
 function scrOf(b){var k=bkey(b&&b.title),i;for(i in SCR)if(k.indexOf(i)===0)return SCR[i];return null;}
 function scrBody(m){
-  return '<h3>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h3>'+scrDesc()+
+  return '<div class="scp"><h3>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h3>'+scrDesc()+
     '<p class="sub">'+(m.sale?'':'세 단계를 모두 받아 보실 수 있습니다. ')+'단계마다 15쪽입니다.</p><div class="scb">'+
     SCR_STAGE.map(function(t){return '<a href="scribble/'+m.id+'_'+t[0]+'.pdf" target="_blank" rel="noopener" data-scr="'+m.id+':'+t[0]+'">'+t[1]+' '+t[2]+'</a>';}).join('')+
     (m.sale?'<a style="grid-column:1/-1" href="'+e(m.sale.url)+'" target="_blank" rel="noopener" data-scr-buy="'+m.id+'">끄적북 구매하기</a>':'')+'</div>'+
     '<div class="scv" id="scv" hidden><p class="q">1월 책 끄적북이 단계별 1,000원이면?</p><div class="opt">'+
-    SCR_VOTE.map(function(o){return '<button type="button" data-scv="'+o[0]+'">'+e(o[1])+'</button>';}).join('')+'</div><p class="ok" id="scvok"></p></div>';}
+    SCR_VOTE.map(function(o){return '<button type="button" data-scv="'+o[0]+'">'+e(o[1])+'</button>';}).join('')+'</div><p class="ok" id="scvok"></p></div></div>';}
 function scrHtml(b){var m=scrOf(b);if(!m)return '';
   return '<section class="sec scr" id="scr"><h2>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h2><p class="sub">아이가 직접 해 보는 활동북입니다. 단계마다 15쪽입니다.</p>'+
     '<div class="scb one"><button type="button" data-scr-open="'+m.id+'">'+(m.sale?'끄적북 보기':'샘플 받기')+'</button></div></section>';}
-function scrOpen(b){var m=scrOf(b);if(!m)return;var o=document.getElementById('scsheet');if(o)o.remove();
-  o=document.createElement('div');o.id='scsheet';o.className='scs';
-  o.innerHTML='<div class="scs-bg" data-scr-close></div><div class="scs-box" role="dialog" aria-modal="true"><button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button>'+scrBody(m)+'</div>';
-  document.body.appendChild(o);document.body.style.overflow='hidden';scrPlace();ev('scribble_open',{book:m.id});scrVote();}
-// 앱 안에서는 책 화면이 내용 길이만큼 길어진 액자(iframe)라서, 창을 맨 아래에 두면 폰 화면 밖으로 밀림 → 앱 화면에 보이는 부분에 맞춰 놓음(같은 주소라 앱 화면 크기를 읽을 수 있음)
-function scrPlace(){var o=document.getElementById('scsheet');if(!o||!INL)return;try{var f=window.frameElement;if(!f)return;var r=f.getBoundingClientRect(),H=window.parent.innerHeight,top=Math.max(0,-r.top),vis=H-96-r.top-top;
-  o.style.position='absolute';o.style.inset='auto';o.style.left='0';o.style.right='0';o.style.top=top+'px';o.style.height=Math.max(260,vis)+'px';}catch(x){}}
-try{if(INL&&window.parent!==window)window.parent.addEventListener('scroll',scrPlace,true);}catch(x){}
-function scrClose(){var o=document.getElementById('scsheet');if(o)o.remove();document.body.style.overflow='';}
+// 앱 안에서는 랭킹처럼 앱의 아래에서 올라오는 창(NaiteSheet)에 띄움. 책 화면은 긴 액자(iframe)라 그 안에선 화면 밖으로 밀리기 때문. 앱 밖(단독 페이지)에서는 이 페이지 안 창
+var SCROOT=document,SCP=null;
+function scq(id){return SCROOT===document?document.getElementById(id):SCROOT.querySelector('#'+id);}
+function scrCss(){try{var P=parent.document;if(P.getElementById('scrcss'))return;var t='',k,i;
+  for(k=0;k<document.styleSheets.length;k++){var rs;try{rs=document.styleSheets[k].cssRules;}catch(x){continue;}for(i=0;i<rs.length;i++){var st=rs[i].selectorText||'';if(/\.(scb|scv|scl|scd|scr3|scn|scp|scs-x)\b/.test(st))t+=rs[i].cssText;}}
+  var el=P.createElement('style');el.id='scrcss';el.textContent=t;P.head.appendChild(el);}catch(x){}}
+function scrOpen(b){var m=scrOf(b);if(!m)return;SCP=null;
+  try{if(INL&&parent!==window&&parent.NaiteSheet)SCP=parent.NaiteSheet;}catch(x){}
+  if(SCP){scrCss();var sh=SCP.open(scrBody(m).replace('<h3>','<button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button><h3>'));SCROOT=sh;sh.onclick=scrClick;}
+  else{SCROOT=document;var o=document.getElementById('scsheet');if(o)o.remove();
+    o=document.createElement('div');o.id='scsheet';o.className='scs';
+    o.innerHTML='<div class="scs-bg" data-scr-close></div><div class="scs-box" role="dialog" aria-modal="true"><button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button>'+scrBody(m)+'</div>';
+    document.body.appendChild(o);document.body.style.overflow='hidden';}
+  ev('scribble_open',{book:m.id});scrVote();}
+function scrClose(){if(SCP){try{SCP.close();}catch(x){}SCP=null;SCROOT=document;return;}var o=document.getElementById('scsheet');if(o)o.remove();document.body.style.overflow='';}
 function scrReader(){try{var r=localStorage.getItem('naite_reader');return r&&r.length>=16?r:'';}catch(x){return '';}}
 var SCV=null;
-function scrPaint(){var v=document.getElementById('scv');if(!v)return;v.hidden=false;
+function scrPaint(){var v=scq('scv');if(!v)return;v.hidden=false;
   [].forEach.call(v.querySelectorAll('[data-scv]'),function(b){b.classList.toggle('on',+b.dataset.scv===SCV);});
-  var o=document.getElementById('scvok');if(o)o.textContent=SCV?'답해 주셔서 감사합니다. 누르면 바꿀 수 있습니다.':'';}
-function scrVote(){if(!document.getElementById('scv'))return;var r=scrReader();if(!r)return;
+  var o=scq('scvok');if(o)o.textContent=SCV?'답해 주셔서 감사합니다. 누르면 바꿀 수 있습니다.':'';}
+function scrVote(){if(!scq('scv'))return;var r=scrReader();if(!r)return;
   rpc('my_scribble',{p_reader:r}).then(function(d){SCV=d&&d.choice?+d.choice:null;scrPaint();},function(){});} // 서버에 함수가 없으면 투표 칸은 숨김
 document.addEventListener('keydown',function(x){if(x.key==='Escape')scrClose();});
-document.addEventListener('click',function(x){
+function scrClick(x){
   if(x.target.closest('[data-scr-close]')){scrClose();return;}
   var op=x.target.closest('[data-scr-open]');if(op){scrOpen(B);return;}
   var a=x.target.closest('[data-scr]');
@@ -212,7 +218,8 @@ document.addEventListener('click',function(x){
   var bu=x.target.closest('[data-scr-buy]');if(bu){ev('scribble_buy_click',{book:bu.dataset.scrBuy});return;}
   var v=x.target.closest('[data-scv]');if(v){var c=+v.dataset.scv,r2=scrReader();if(!r2)return;var had=SCV;
     rpc('scribble_vote',{p_reader:r2,p_choice:c}).then(function(ok){if(ok===false)return;SCV=c;scrPaint();ev('scribble_vote',{choice:c,changed:had?1:0});},function(){});}
-},false);
+}
+document.addEventListener('click',scrClick,false);
 function revSec(){return '<section class="sec" id="rv"><h2>💬 엄마들 후기</h2><p class="msg" style="padding:8px 0">불러오는 중…</p></section>';}
 function revFill(){var el=document.getElementById('rv');if(!el)return;var k=KEY;
   function show(d){if(k!==KEY)return;var n=0,cnt={},bodies=[];(d||[]).forEach(function(r){if(!r||!(r.body||(r.reactions||[]).length))return;n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
