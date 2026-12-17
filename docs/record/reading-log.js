@@ -383,18 +383,18 @@
     document.documentElement.classList.add('rl-lock');hideToast();
     return sheetEl.firstChild;
   }
-  function closeSheet(){if(!sheetEl)return;sheetEl.hidden=true;document.documentElement.classList.remove('rl-lock');try{if(sheetReturn)sheetReturn.focus();}catch(e){}if(S&&S.fnPending){S.fnPending=0;setTimeout(firstNudge,700);}}
+  function closeSheet(){if(!sheetEl)return;sheetEl.hidden=true;document.documentElement.classList.remove('rl-lock');try{if(sheetReturn)sheetReturn.focus();}catch(e){}if(S&&S.fnPending){S.fnPending=0;setTimeout(firstNudge,700);}if(S&&S.pinPending){var pa=S.pinPending;S.pinPending=0;setTimeout(function(){pinNudge(pa);},700);}}
   /* ── 기록 백업(닉네임 + 숫자 4자리) ── 폰을 바꾸거나 앱을 지워도 이어 보기 */
   function backupName(){try{return localStorage.getItem(BACKUP_KEY)||'';}catch(e){return '';}}
   function setBackupName(n){try{if(n)localStorage.setItem(BACKUP_KEY,n);else localStorage.removeItem(BACKUP_KEY);}catch(e){}}
   function checkBackup(){ // 다른 기기에서 닉네임을 바꾼 경우 등을 맞춤(오프라인·함수 없음이면 그대로)
     rpc('my_backup',{p_reader:S.reader}).then(function(d){if(!S||!d)return;var n=d.ok?d.name:'';if(n!==backupName()){setBackupName(n);paint();}},function(){});
   }
-  var BK_ERR={name:'닉네임은 2~12자로 적어 주세요.',pin:'숫자 4자리를 넣어 주세요.',taken:'이미 다른 분이 쓰는 닉네임이에요. 다른 닉네임으로 해 주세요.',
+  var BK_ERR={name:'닉네임은 1~20자로 적어 주세요.',pin:'숫자 4자리를 넣어 주세요.',taken:'이미 다른 분이 쓰는 닉네임이에요. 다른 닉네임으로 해 주세요.',
     nomatch:'닉네임이나 숫자가 맞지 않아요.',locked:'여러 번 틀려서 잠시 막혔어요. 1시간 뒤 다시 해 주세요.'};
   function openBackup(mode){
     var cur=backupName();mode=mode||(cur?'done':'make');
-    var form=function(btn){return '<form id="bkForm" autocomplete="off"><input id="bkName" class="pin" style="letter-spacing:0;font-size:1.05rem" maxlength="12" placeholder="닉네임 (예: 드니맘)" value="'+esc(mode==='make'?(cur||getDN()):'')+'">'+
+    var form=function(btn){return '<form id="bkForm" autocomplete="off"><input id="bkName" class="pin" style="letter-spacing:0;font-size:1.05rem" maxlength="20" placeholder="닉네임 (예: 드니맘)" value="'+esc(mode==='make'?(cur||getDN()):'')+'">'+
       '<input id="bkPin" class="pin" style="margin-top:8px" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="숫자 4자리"><p class="err" id="bkErr"></p><button type="submit" class="pri">'+btn+'</button></form>';};
     var html=mode==='done'?'<h3>기록이 백업돼 있어요</h3><p class="sub">닉네임 <b>'+esc(cur)+'</b>. 새 폰이나 앱을 다시 깔았을 때 <b>이어보기</b>에 닉네임과 숫자 4자리를 넣으면 기록·메모·인증 사진이 그대로 돌아와요.</p>'+
         '<button type="button" class="pri" data-sclose>확인</button><button type="button" class="subtle" data-bk="make">닉네임·숫자 바꾸기</button><button type="button" class="subtle" data-bk="restore">다른 백업 이어보기</button>'+fbBlock()
@@ -412,7 +412,7 @@
     f.onsubmit=function(e){
       e.preventDefault();
       var name=nm.value.trim(),pin=pn.value.trim();
-      if(name.length<2){er.textContent=BK_ERR.name;nm.focus();return;}
+      if(name.length<1){er.textContent=BK_ERR.name;nm.focus();return;}
       if(!/^[0-9]{4}$/.test(pin)){er.textContent=BK_ERR.pin;pn.focus();return;}
       go.disabled=true;var label=go.textContent;go.textContent='잠시만요…';
       var done=function(){go.disabled=false;go.textContent=label;};
@@ -427,6 +427,11 @@
       }else{
         rpc('restore_reader',{p_name:name,p_pin:pin,p_current:S.reader}).then(function(d){
           if(!d||!d.ok){done();er.textContent=BK_ERR[d&&d.error]||'이어보지 못했어요. 잠시 뒤 다시 해 주세요.';return;}
+          applyRestore(d,name);},function(){done();er.textContent='연결이 불안정해요. 잠시 뒤 다시 해 주세요.';});
+      }
+    };
+  }
+  function applyRestore(d,name){
           if(S.onEvent)S.onEvent('backup_restored',{});
           // 기기 ID를 백업 쪽으로 바꾸고 다시 열면 모든 달 기록을 서버에서 다시 받아옴(안 보낸 기록은 outbox에 남아 새 ID로 전송)
           try{var vo=localStorage.getItem('naite_voice');if(!vo||vo.length<16)localStorage.setItem('naite_voice',S.reader);}catch(e){} // 후기·재밌어요는 이 폰 사람 것 그대로(기록만 공유)
@@ -435,9 +440,49 @@
           S.rows=S.rows.filter(function(r){return S.outbox.some(function(o){return o.c===r.c;});});save();
           S.notes.q=Object.keys(S.notes.n);saveNotes();pqSet([]);try{localStorage.removeItem(PSYNC_KEY);}catch(e){} // 이 폰 메모·사진은 그대로 두고 새 ID(백업 쪽)로 다시 올림(다시 열면 전부 올리고 백업 쪽 것도 받아옴)
           location.reload();
-        },function(){done();er.textContent='연결이 불안정해요. 잠시 뒤 다시 해 주세요.';});
-      }
-    };
+  }
+  // 신청 창·숫자 권하는 창에서 쓰는 백업 만들기/이어보기(결과 {ok,error,name}). 이어보기는 성공하면 새로 고침
+  function makeBackup(name,pin,src){
+    return rpc('backup_reader',{p_reader:S.reader,p_name:name,p_pin:pin}).then(function(d){
+      if(!d||!d.ok)return {ok:false,error:(d&&d.error)||'fail'};
+      var nn=d.name||name,was=backupName();setBackupName(nn);
+      if(nn!==was&&window.NaiteNickSync){try{window.NaiteNickSync(nn);}catch(e){}}
+      paint();if(S.onEvent)S.onEvent('backup_made',{src:src||''});return {ok:true,name:nn};
+    },function(){return {ok:false,error:'net'};});
+  }
+  function restoreBackup(name,pin){
+    return rpc('restore_reader',{p_name:name,p_pin:pin,p_current:S.reader}).then(function(d){
+      if(!d||!d.ok)return {ok:false,error:(d&&d.error)||'fail'};
+      applyRestore(d,name);return {ok:true};
+    },function(){return {ok:false,error:'net'};});
+  }
+  var PN_ERR={name:'닉네임을 1~20자로 적어 주세요.',pin:'숫자 4자리를 넣어 주세요.',nomatch:'닉네임이나 숫자가 맞지 않습니다.',locked:'여러 번 틀려서 잠시 막혔습니다. 1시간 뒤 다시 해 주세요.',net:'연결이 불안정합니다. 잠시 뒤 다시 해 주세요.',fail:'저장하지 못했습니다. 잠시 뒤 다시 해 주세요.'};
+  function joinNick(){return String(window.NAITE_JOIN_NICK||'').trim();}
+  // 스터디는 신청했는데 백업(숫자)이 없는 엄마에게: 닉네임을 채워 두고 숫자만 받음(2026-12-17). at = 1|3|8번째 기록 직후 · cert 수료증 · top 맨 위 '숫자 정하기'
+  function pinNudge(at){
+    if(!S||backupName()||!joinNick()||location.hash==='#preview')return false;
+    if(sheetEl&&!sheetEl.hidden){S.pinPending=at;return true;}
+    var taken=false,nick=joinNick(),n=monthBooks();
+    var html='<div class="join-sheet"><h3>'+(at==='cert'?'🎓 수료증을 받았습니다':n?'📚 지금까지 '+n+'권을 기록했습니다':'📚 기록을 지켜 두세요')+'</h3><p class="sub">숫자 4자리만 정하면 폰을 바꾸거나 앱을 지워도<br>기록이 남습니다.</p>'+
+      '<form id="pnForm" autocomplete="off"><div class="two"><div><label class="q" for="pnNm">닉네임</label><input id="pnNm" class="nm" maxlength="20" value="'+esc(nick)+'"></div><div><label class="q" for="pnPin">숫자 4자리</label><input id="pnPin" class="nm pn4" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000"></div></div>'+
+      '<div class="same" id="pnSame" hidden>이미 쓰는 닉네임입니다.<br><b>내 닉네임이면</b> 정해 둔 숫자를 넣으세요.<u data-pnother>다른 닉네임으로 정하기 ›</u></div>'+
+      '<p class="err" id="pnErr"></p><button type="submit" class="pri">기록 지키기</button><button type="button" class="subtle" data-pnskip>다음에 하기</button></form></div>';
+    var sh=openSheet(html),f=sh.querySelector('#pnForm'),nm=sh.querySelector('#pnNm'),pn=sh.querySelector('#pnPin'),er=sh.querySelector('#pnErr'),sm=sh.querySelector('#pnSame'),go=f.querySelector('.pri');
+    if(S.onEvent)S.onEvent('pin_nudge_open',{at:at});
+    sh.querySelector('[data-pnskip]').onclick=function(){if(S.onEvent)S.onEvent('pin_nudge_skip',{at:at});closeSheet();};
+    sh.querySelector('[data-pnother]').onclick=function(){taken=false;sm.hidden=true;go.textContent='기록 지키기';nm.value='';nm.focus();};
+    nm.oninput=pn.oninput=function(){er.textContent='';};
+    f.onsubmit=function(e){e.preventDefault();
+      var name=nm.value.trim(),pin=pn.value.trim();
+      if(!name){er.textContent=PN_ERR.name;nm.focus();return;}
+      if(!/^[0-9]{4}$/.test(pin)){er.textContent=PN_ERR.pin;pn.focus();return;}
+      go.disabled=true;var label=go.textContent;go.textContent='잠시만요…';
+      var fin=function(res){go.disabled=false;go.textContent=label;
+        if(res&&res.ok){if(S.onEvent)S.onEvent('pin_nudge_done',{at:at,restored:taken?1:0});closeSheet();toast('기록을 지켰습니다 ✓');return;}
+        if(res&&res.error==='taken'){taken=true;sm.hidden=false;go.textContent='이어보기';if(S.onEvent)S.onEvent('pin_nick_taken',{src:'nudge'});return;}
+        er.textContent=PN_ERR[res&&res.error]||PN_ERR.fail;};
+      (taken?restoreBackup(name,pin):makeBackup(name,pin,'nudge')).then(fin);};
+    return true;
   }
 
   /* ── 홈 화면 설치 ──
@@ -474,6 +519,10 @@
   // 처음 기록한 사람 + 아직 백업 안 한 기존 사용자(다음 기록 때 한 번). 이 안내가 뜨면 설치 띠는 대신 안 띄움
   function firstNudge(){
     if(!S||backupName()||location.hash==='#preview')return false;
+    if(joinNick()){var rn=(S.rows||[]).length,pk='naite_pin_n'+rn;
+      if(rn!==1&&rn!==3&&rn!==8)return false;
+      try{if(localStorage.getItem(pk))return false;localStorage.setItem(pk,'1');}catch(e){return false;}
+      return pinNudge(rn);}
     try{if(localStorage.getItem('naite_bk_first'))return false;}catch(e){return false;}
     if(sheetEl&&!sheetEl.hidden){S.fnPending=1;return true;} // 기록 창이 열려 있으면 닫힌 뒤에
     try{localStorage.setItem('naite_bk_first',logicalToday());}catch(e){}
@@ -1828,6 +1877,7 @@
   function certName(){var n=backupName();if(n)return n;try{n=(window.NaiteNick&&window.NaiteNick())||'';}catch(e){}return n||getDN()||'';}
   function openCert(o){if(!S)return;var cur=certCur(o),mon=cur?(o.month||monthInfo().month):+o.ym.slice(5,7),key=cur?(S.home.key||''):o.key,gk='naite_cert_got_'+key,first=1;
     try{first=localStorage.getItem(gk)?0:1;localStorage.setItem(gk,'1');}catch(e){}
+    if(first&&!backupName()&&joinNick())S.pinPending='cert';
     shareSheet('🎓 '+mon+'월 스터디 수료증','수료를 축하해요! 저장해서 간직하거나 채팅방에 자랑해 주세요 :)',drawCert(o),'naite-certificate-'+key+'.jpg','cert',{theme_key:key,days:cur?recDays().month:monthDays(o.ym),first:first,past:cur?0:1});
     setTimeout(function(){if(S&&(S.tab==='shelf'||S.tab==='books'))paint();document.dispatchEvent(new Event('naite-cert'));},300);}
   // 읽기 인증 달력 아래 수료 카드의 작은 수료증 그림: 기록이 바뀌면 새로 그림(같은 내용이면 그린 걸 다시 씀)
@@ -1856,7 +1906,7 @@
       toast('완주하면 완주샷을 만들 수 있어요 · '+need.join(', ')+' 남았어요');if(S.onEvent)S.onEvent('chal_card_locked',{id:ch.id,read:I.read,wb:I.wb});return;}
     var meta={id:ch.id,done:I.done,read:I.read,wb:I.wb},fname='naite-'+ch.id+'.jpg';
     var sh=shareSheet(esc(ch.title)+' 완주샷','완주를 축하해요! 이미지를 저장해서 완주를 보고해 주세요.',drawChalCard(ch),fname,'chal_card',meta,
-      '<div class="ch-name"><input id="chName" maxlength="12" placeholder="완주샷에 넣을 이름 (예: 드니맘)" value="'+esc(getDN())+'"><button type="button" id="chNameGo">넣기</button>'+
+      '<div class="ch-name"><input id="chName" maxlength="20" placeholder="완주샷에 넣을 이름 (예: 드니맘)" value="'+esc(getDN())+'"><button type="button" id="chNameGo">넣기</button>'+
       '<p>밖에 공유될 수 있으니 아이 실명보다 닉네임을 권해요. 비워도 괜찮아요.</p></div>');
     var inp=sh.querySelector('#chName'),go=sh.querySelector('#chNameGo'),last=getDN();
     function apply(){var v=inp.value.trim().slice(0,12);if(v===last)return;last=v;setDN(v);
@@ -1989,8 +2039,9 @@
     return Promise.resolve(S.client.rpc('today_readers',{p_today:day})).then(function(r){
       if(st!==S||!r||r.error||!r.data||typeof r.data.today!=='number')return null;
       st.live={d:day,t:r.data.today,y:r.data.yesterday||0,sd:r.data.d};paintTop();return st.live;},function(){return null;});}
+  function rankBtn(){var L=S.live,ok=L&&L.d===logicalToday()&&L.sd===L.d;return S.rank?'<button type="button" class="at-rk" data-atrank>🏆 '+(ok&&L.t>=5?'오늘 읽은 엄마 <b>'+L.t+'명</b>':'이번 달 랭킹')+' ›</button>':'';} // 맨 위 윗줄, 닉네임 옆(2026-12-17)
   function liveHtml(){var L=S.live,ok=L&&L.d===logicalToday()&&L.sd===L.d;
-    if(S.rank)return ' · <button type="button" class="at-rk" data-atrank>🏆 '+(ok&&L.t>=5?'오늘 읽은 엄마 <b>'+L.t+'명</b>':'이번 달 랭킹')+' ›</button>';
+    if(S.rank)return '';
     if(!ok)return '';
     if(L.t>=5)return ' · <span class="at-lv"><i></i>오늘 읽은 엄마 <b>'+L.t+'명</b></span>';
     if(L.y>0)return ' · <span class="at-lv">어제 읽은 엄마 <b>'+L.y+'명</b></span>';return '';}
@@ -2049,12 +2100,12 @@
   }
   function paintTop(){if(!S)return;var el=$('apptop');
     if(!el){el=document.createElement('header');el.id='apptop';el.className='apptop';document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('has-top');
-      el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0});openBackup(backupName()?'done':'make');return;}
+      el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0,pin:(!backupName()&&joinNick())?1:0});if(!backupName()&&joinNick()){pinNudge('top');return;}openBackup(backupName()?'done':'make');return;}
         if(e.target.closest('[data-atrank]')){openRank();return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
-    var nm=backupName(),mo=+logicalToday().slice(5,7),n=monthBooks(),tot=monthReads(),dot=el.querySelector('#atNews.has')?' has':'';
-    var h='<div class="at-me">'+(nm?'<button type="button" class="at-nm" data-atnick>'+esc(nm)+'<small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+
-      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+(tot?' · 총 <b>'+tot+'번</b>':'')+liveHtml()+'</p></div>'+
+    var nm=backupName(),jn=nm?'':joinNick(),mo=+logicalToday().slice(5,7),n=monthBooks(),tot=monthReads(),dot=el.querySelector('#atNews.has')?' has':'';
+    var h='<div class="at-me"><div class="at-l1">'+(nm?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(nm)+'</span><small>님</small></button>':jn?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(jn)+'</span><small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+rankBtn()+'</div>'+
+      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+(tot?' · 총 <b>'+tot+'번</b>':'')+liveHtml()+(jn?' · <button type="button" class="at-ps" data-atnick>숫자 정하기</button>':'')+'</p></div>'+
       '<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
@@ -2471,7 +2522,7 @@
       if(!S.byId[id]){S.byId[id]={id:id,title:b.title,cover:b.cover,type:b.tier_label||'',tier:b.tier,k:b.theme||S.home.key};try{localStorage.setItem(META_KEY,JSON.stringify(S.byId));}catch(e){}}
       var n=S.rows.length;record(id,'card');return S.rows.length>n?S.rows[S.rows.length-1]:null;},
     getCode:getCode,setCode:setCode,openBackup:function(m){if(S)openBackup(m);},
-    repaint:function(){if(S)paint();},certName:function(){return S?certName():'';},backupName:backupName,openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
+    repaint:function(){if(S)paint();},certName:function(){return S?certName():'';},makeBackup:function(n,p,s){return S?makeBackup(n,p,s):Promise.resolve({ok:false,error:'net'});},restoreBackup:function(n,p){return S?restoreBackup(n,p):Promise.resolve({ok:false,error:'net'});},repaintTop:function(){if(S)paintTop();},backupName:backupName,openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
     mount:function(o){
       var code=getCode(),theme=o.theme||{};
       S={client:o.client,theme:theme,books:[],byId:loadMeta(),monthLabel:o.monthLabel||'',onEvent:o.onEvent||null,onRead:o.onRead||null,rvSlot:o.rvSlot||null,studyBadge:o.studyBadge||null,
