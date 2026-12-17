@@ -658,7 +658,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
       '<div class="shd" style="margin-top:14px"><b style="font-size:.9rem">추이</b><select class="t sm r" id="hall" style="width:auto"><option value="c">누적 사용자</option><option value="w">주별 앱 연 사람</option><option value="d">날짜별 앱 연 사람</option><option value="i">누적 설치</option></select></div><div id="hallchart"></div>'+
       '<p class="hint">누적 사용자 = 최근 30일 안에서 그날까지 스터디 앱을 한 번이라도 연 폰 수(설치 안 하고 링크로 연 사람도 포함). 같은 사람이 폰·브라우저를 바꾸면 따로 세요. 위 기간 버튼과 상관없이 최근 30일이에요.</p></div>';
     // 2026-11-26 운영자: 스터디 신청자도 한눈에서 보이게(나이테 스터디 탭에서 옮김)
-    body.innerHTML=top+'<div class="card" id="joincard"><h3>🙋 스터디 참여 신청</h3><p class="status">불러오는 중…</p></div>'+allCard+rangeNote(R);
+    body.innerHTML=top+'<div class="card" id="dayapp"><h3>📲 하루 앱 방문자 <span class="hint">스터디 앱을 연 사람 · 하루 1명으로 셈</span></h3><div class="kgrid" id="dayk"><div class="kpi"><div class="l">불러오는 중</div><div class="n">…</div></div></div><div id="daych"></div><p class="hint" id="dayh"></p></div>'+'<div class="card" id="joincard"><h3>🙋 스터디 참여 신청</h3><p class="status">불러오는 중…</p></div>'+allCard+rangeNote(R);
     homeSummary(X,R);joinCard();
     loadAppAll().then(allTrend).catch(function(e){var el=document.getElementById('hallk');if(el)el.innerHTML='<div class="warn">불러오지 못했어요: '+esc(e.message||e)+'</div>';});
     return;
@@ -717,6 +717,14 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
         '<div class="kpi"><div class="l">최근 30일 앱 쓴 사람</div><div class="n">'+total+'<small>명</small></div><div class="s">'+md(ds[0])+'부터</div></div>'+
         '<div class="kpi"><div class="l">최근 7일 앱 연 사람</div><div class="n">'+cnt(act7)+'<small>명</small></div><div class="s">30일 쓴 사람의 '+(total?Math.round(cnt(act7)/total*100):0)+'%</div></div>'+
         '<div class="kpi"><div class="l">최근 30일 홈 화면 설치</div><div class="n">'+ti+'<small>명</small></div><div class="s">설치 앱으로 처음 연 날 기준</div></div>';
+      (function(){ // 하루 앱 방문자(2026-12-17 운영자): 오늘·어제·최근 7일 평균 + 최근 30일 날짜별 막대
+        var dk=document.getElementById('dayk');if(!dk)return;
+        var N=30,dd=days.slice(-N),vv=dd.map(function(x){return cnt(AA.byDay[x]||{});}),n=vv.length,tod=vv[n-1]||0,yes=n>1?vv[n-2]:0,w7=vv.slice(-7),avg=Math.round(w7.reduce(function(a,b){return a+b;},0)/Math.max(1,w7.length)*10)/10;
+        dk.innerHTML='<div class="kpi"><div class="l">오늘</div><div class="n">'+tod+'<small>명</small></div><div class="s">진행 중 · 어제 '+yes+'명</div></div>'+
+          '<div class="kpi"><div class="l">최근 7일 하루 평균</div><div class="n">'+avg+'<small>명</small></div><div class="s">오늘 포함</div></div>';
+        document.getElementById('daych').innerHTML=barChart(dd,vv,'#6A4A8A','명');
+        var h=document.getElementById('dayh');if(h)h.textContent='막대 하나 = 하루(최근 '+dd.length+'일). 주황 막대는 오늘이고, 같은 폰은 하루에 1명으로 셉니다.';
+      })();
       function weeks(){var o=[],v=[];for(var i=0;i<days.length;i+=7){var w=days.slice(i,i+7),u={};w.forEach(function(x){Object.keys(AA.byDay[x]||{}).forEach(function(k){u[k]=1;});});o.push(w[0]);v.push(cnt(u));}return [o,v];}
       function drawAll(){var v=document.getElementById('hall').value,el=document.getElementById('hallchart');
         if(v==='c')el.innerHTML=lineChart(days,cum,'#245648','명');
