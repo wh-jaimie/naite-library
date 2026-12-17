@@ -180,8 +180,8 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     root.innerHTML='<div class="wrap"><div class="warn" style="margin-top:40px">⚙️ 먼저 <code>config.js</code> 설정이 필요해요.</div></div>';return;
   }
   var client=supabase.createClient(window.SUPA_URL, window.SUPA_ANON);
-  var TABS=[['home','한눈에'],['naite','🌱 나이테<span class="x"> (유입)</span>'],['record','📖 나이테 스터디<span class="x"> (앱)</span>'],['people','👤 사람별']];
-  var TABM={home:['📊','한눈에'],naite:['🌱','유입'],record:['📖','앱'],people:['👤','사람별']};
+  var TABS=[['home','한눈에'],['record','📖 나이테 스터디<span class="x"> (앱)</span>'],['people','👤 사람별']];
+  var TABM={home:['📊','한눈에'],record:['📖','앱'],people:['👤','사람별']};
   // 2026-11-26 운영자: 30일·이번 스터디 달은 불러오기가 느려서 뺌 — 오늘·최근 7일만
   var PERIODS=[['today','오늘'],['7','최근 7일']];
   var S={tab:'home',period:'7',themes:[],pubs:[],current:'',bookKey:'',cache:{},themeCache:{}};
@@ -364,8 +364,8 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     var lc=D.logs?D.logs.filter(function(l){return inRd(l.read_on,R.start,R.end);}):null,lp=D.logs?D.logs.filter(function(l){return inRd(l.read_on,R.pstart,R.lpend);}):null;
     var X={R:R,cur:cur,prv:prv,lc:lc,lp:lp,all:D.ev,logs:D.logs};
     body.classList.remove('fold');
-    if(S.tab==='naite')renderNaite(body,X);else if(S.tab==='record')renderRecord(body,X);else renderHome(body,X);
-    if(S.tab==='naite'||S.tab==='record')foldCards(body,S.tab);
+    if(S.tab==='record')renderRecord(body,X);else renderHome(body,X);
+    if(S.tab==='record')foldCards(body,S.tab);
   }
   // 2026-11-23 운영자: 데이터가 너무 많아서 → 위 2개 카드만 펼치고 나머지는 제목만(누르면 펼침, 이 기기에 기억)
   function foldCards(body,tab){body.classList.add('fold');var st={};try{st=JSON.parse(localStorage.getItem('naite_kpi_fold')||'{}');}catch(e){}
@@ -568,33 +568,6 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     Object.keys(EMBN).forEach(function(p){add('앱 탭 안 페이지 (버튼 누름 전체)',EMBN[p],function(e){return e.type==='ui_click'&&e.path===p;});});
     return out;
   }
-  function appDetailHTML(X){
-    var R=X.R,acts={},tabs={},stabs={},emb={},unk={};
-    X.cur.forEach(function(e){if(appOf(e)!=='record')return;var m=e.meta||{};
-      if(e.type==='tab_view')appBump(tabs,TABN[m.tab]||m.tab||'?',e,m.init);
-      else if(e.type==='study_tab')appBump(stabs,stabName(m),e);
-      else if(e.type==='ui_click'&&m.src==='record')appBump(emb,(EMBN[e.path]||m.page||e.path)+' · '+(m.label||'?'),e);
-      if(!EVN[e.type]&&!EV_RAW[e.type])unk[e.type]=(unk[e.type]||0)+1;
-      if(!EV_RAW[e.type])appBump(acts,EVN[e.type]||e.type,e);});
-    if(X.lc&&X.lc.length)acts['✅ 책 읽기 기록']={s:readersOf(X.lc),n:X.lc.length};
-    var ag={};X.cur.filter(isAgeGo).forEach(function(e){var m=e.meta||{};appBump(ag,(m.age?m.age+' · ':'')+(m.title||'?'),e);});
-    var pk=cnt(sessions(X.cur.filter(function(e){return e.type==='age_pick';})));
-    var h4=function(t){return '<h4 style="margin:18px 0 8px;font-size:.92rem">'+t+'</h4>';};
-    return '<div class="card"><div class="shd"><h3>📊 메뉴·행동 날짜별 추이</h3><span class="hint r">'+esc(R.label)+'</span></div>'+
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"><select class="t sm" id="atm" style="width:auto;max-width:100%"></select>'+
-        '<select class="t sm" id="atu" style="width:auto"><option value="p">사람</option><option value="n">횟수</option></select></div>'+
-        '<div id="atchart"></div><p class="hint" id="atsum"></p></div>'+
-      '<div class="card"><h3>📖 들어와서 주로 하는 것 <span class="hint">'+esc(R.label)+'</span></h3>'+
-        table(['한 일','사람','횟수'],appTop(acts,20).map(function(k){return [esc(k),cnt(acts[k].s),acts[k].n];}),1)+
-        '<p class="hint">사람 = 그 일을 한 번이라도 한 폰 수. 책 읽기 기록은 기록 데이터(폰별 익명 ID) 기준이라 세는 방식이 조금 달라요.</p>'+
-        h4('어느 메뉴를 보나요 · 아래 탭')+table(['탭','사람','열기','그중 앱 열 때 첫 화면'],appTop(tabs).map(function(k){return [esc(k),cnt(tabs[k].s),tabs[k].n,tabs[k].i];}),1)+
-        h4('📘 이번 달 책 안 메뉴')+table(['메뉴','사람','누름'],appTop(stabs).map(function(k){return [esc(k),cnt(stabs[k].s),stabs[k].n];}),1)+
-        h4('💛 나이별 추천(먼저 읽기) 책 누름')+table(['나이 · 책','사람','누름'],appTop(ag).map(function(k){return [esc(k),cnt(ag[k].s),ag[k].n];}),1)+
-        '<p class="hint">11/17부터는 💛 먼저 읽기가 붙은 표지를 누른 것(쿠팡으로 감), 그전은 옛 2권 카드 누름. 이 기간에 나이를 고른 사람 '+pk+'명.</p>'+
-        h4('앱 탭 안 페이지(로드맵·인기 책장·Pick)에서 누른 것')+table(['페이지 · 버튼','사람','누름'],appTop(emb,15).map(function(k){return [esc(k),cnt(emb[k].s),emb[k].n];}),1)+
-        '<p class="hint">‘그중 앱 열 때 첫 화면’은 11/16부터 세요. 이번 달 책 안 메뉴는 11/16부터 메뉴 ID로 남겨서 이름이 바뀌어도 이어져요.</p>'+
-        (Object.keys(unk).length?'<p class="warn" style="margin-top:10px">이름표 없는 이벤트: '+Object.keys(unk).map(function(k){return esc(k)+' '+unk[k]+'번';}).join(', ')+' → KPI_EVENTS.md와 KPI 이름표(EVN)에 추가해 주세요.</p>':'')+'</div>';
-  }
   function wireAppTrend(X){
     var sel=document.getElementById('atm'),un=document.getElementById('atu');if(!sel)return;
     var R=X.R,TODAY=S.period==='today',list=X.cur.filter(function(e){return appOf(e)==='record';}),items=appTrendItems(list),groups=[];
@@ -609,23 +582,6 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
       document.getElementById('atsum').innerHTML='<b>'+esc(it[1])+'</b> · 기간 전체 '+cnt(sessions(L))+'명 · '+L.length+'번'+(p?' (막대는 날마다 센 사람 수)':'');
       try{localStorage.setItem('naite_kpi_atm',it[0]+'|'+it[1]);localStorage.setItem('naite_kpi_atu',un.value);}catch(e){}}
     sel.onchange=draw;un.onchange=draw;draw();
-  }
-  // 메인에서 어디로(2026-11-17: 한눈에서 나이테 탭으로 옮김). cta_click = 주요 버튼, ui_click = 그 밖의 링크(cta 버튼은 ui_click에도 남으니 같은 분의 ui 쪽은 뺌)
-  function mainWhereHTML(X){
-    var mainV=sessions(X.cur.filter(function(e){return e.type==='page_view'&&pageOf(e)==='🏠 메인';})),clicks={},ctaSid={};
-    X.cur.forEach(function(e){if(pageOf(e)==='🏠 메인'&&e.type==='cta_click'&&e.session_id)ctaSid[e.session_id+'|'+String(e.created_at).slice(0,16)]=1;});
-    X.cur.forEach(function(e){if(pageOf(e)!=='🏠 메인')return;var k=null;
-      if(e.type==='cta_click'&&e.meta&&e.meta.cta)k=MAINCTA[e.meta.cta]||e.meta.cta;
-      else if(e.type==='ui_click'&&e.meta&&e.meta.label&&!ctaSid[(e.session_id||'')+'|'+String(e.created_at).slice(0,16)])k='· '+e.meta.label;
-      if(!k)return;var o=clicks[k]=clicks[k]||{s:{},n:0};o.n++;if(e.session_id)o.s[e.session_id]=1;});
-    var mv=cnt(mainV),ck=Object.keys(clicks).sort(function(x,y){return cnt(clicks[y].s)-cnt(clicks[x].s)||clicks[y].n-clicks[x].n;}).slice(0,12);
-    return '<div class="card"><h3>👉 메인에서 어디로 가요?</h3><p class="hint" style="margin:-4px 0 8px">메인을 본 사람 <b>'+mv+'명</b> 중 각 버튼을 누른 사람</p>'+
-      table(['누른 곳','사람','메인 본 사람 중','클릭'],ck.map(function(k){var n=cnt(clicks[k].s);return [esc(k),n,mv?Math.round(n/mv*100)+'%':'–',clicks[k].n];}),1)+
-      '<p class="hint">이름 앞에 · 이 붙은 건 주요 버튼 말고 메인의 그 밖의 링크·버튼(버튼 글자 그대로)이에요.</p></div>';
-  }
-  function rawEventsHTML(X){
-    var recent=X.all.slice(0,40).map(function(e){return [esc(new Date(e.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})),esc(e.type),esc(pageOf(e)),esc((e.meta&&(e.meta.title||e.meta.label||e.meta.cta||e.meta.tab||e.meta.from||e.meta.seconds))||'')];});
-    return '<div class="card"><details class="raw"><summary>원본 이벤트 (최근 40개)</summary><div style="margin-top:10px">'+table(['시각','유형','화면','비고'],recent,9)+'</div></details></div>';
   }
   function renderHome(body,X){
     var R=X.R,TODAY=S.period==='today';
@@ -752,98 +708,6 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
   // 가이드(2026-11-19): 사이트 가이드 목록의 글 클릭(meta.title)과 스터디 앱의 가이드 버튼(meta.from)을 나눠 셈
   var GUIDE_FROM={app_top:'앱 맨 위 📚 가이드',month_shelf:'이번 달 책 › 5권 활용법(가이드 12)',welcome:'처음 안내 › 엄마표영어 가이드'};
   // 사이트 가이드 글 클릭 = 가이드 목록(guide.html)의 글 링크 ui_click(track.js, href로 묶음). guide.html의 guide_click{title}은 11/19까지 안 나가서(insert에 .then 없음) 쓰지 않음
-  function guideArtKey(e){if(e.type!=='ui_click'||!/\/guide\.html$/.test(e.path||''))return '';var h=(e.meta&&e.meta.href)||'';return (/^guide\/\d+/.test(h)||/^https?:\/\//.test(h))?h:'';}
-  function isGuideArticle(e){return !!guideArtKey(e);}
-  function guideArtName(list){var o={};list.forEach(function(e){var k=guideArtKey(e);if(!k)return;var l=String((e.meta&&e.meta.label)||'').replace(/\s*[→›]\s*$/,'').trim(),m=k.match(/^guide\/(\d+)/);
-    if(!o[k]||e.created_at>o[k].t)o[k]={t:e.created_at,n:(m&&l.indexOf('#'+(+m[1]))<0?'#'+(+m[1])+' ':'')+(l||k)};});return function(k){return o[k]?o[k].n:k;};}
-  // 나이테 (유입)
-  function renderNaite(body,X){
-    var R=X.R;
-    function m(list){var pub=list.filter(isPublic),pv=pub.filter(function(e){return e.type==='page_view';}),vs=sessions(pv),js=sessions(list.filter(function(e){return e.type==='join_click';}));
-      function inV(t,f){var o={};list.forEach(function(e){if(e.type===t&&(!f||f(e))&&e.session_id&&vs[e.session_id])o[e.session_id]=1;});return cnt(o);}
-      return {pv:pv,visitors:cnt(vs),views:pv.length,appS:inV('page_view',function(e){return appOf(e)==='record';}),buyS:inV('buy_click'),join:list.filter(function(e){return e.type==='join_click';}).length,joinS:cnt(js),
-        guide:list.filter(isGuideArticle).length,install:list.filter(function(e){return e.type==='install_click';}).length};}
-    var a=m(X.cur),b=m(X.prv);
-    var rate=a.visitors?Math.round(a.joinS/a.visitors*1000)/10:0,prate=b.visitors?Math.round(b.joinS/b.visitors*1000)/10:0;
-    var h='<div class="kgrid">'+kpi('방문자',a.visitors,b.visitors,R)+kpi('페이지 방문',a.views,b.views,R)+kpi('스터디 참여 클릭',a.join,b.join,R)+
-      kpi('참여율',rate,prate,R,'%')+kpi('가이드 글 클릭',a.guide,b.guide,R)+kpi('앱 설치 클릭',a.install,b.install,R)+'</div>'+rangeNote(R);
-    // 어디까지 가나요 (방문자 기준, 사람 수)
-    function seen(name){return cnt(sessions(a.pv.filter(function(e){return pageOf(e)===name;})));}
-    h+=mainWhereHTML(X);
-    h+='<div class="card"><h3>🚶 어디까지 가나요 <span class="hint">방문자 중 각 화면을 본 사람</span></h3>'+
-      hbars([['방문',a.visitors],['🏠 메인',seen('🏠 메인')],['🛒 국내 인기 책장',seen('🛒 국내 인기 책장')],['🌳 나이테 120',seen('🌳 나이테 120')],['📚 가이드',seen('📚 엄마표영어 가이드')],
-        ['📖 스터디 앱 열기',a.appS],['🛒 쿠팡 누름',a.buyS],['💬 스터디방 참여 누름',a.joinS,1]],a.visitors||1)+
-      '<p class="hint">방문자(사이트를 본 기기) 중 각 화면을 보거나 버튼을 누른 사람 수예요. 스터디 앱·쿠팡은 앱 안에서 누른 것도 포함해요.</p></div>';
-    // 어떤 버튼을 누르나요 — ui_click(track.js, 2026-11-03부터)
-    var uc=X.cur.filter(function(e){return e.type==='ui_click';});
-    var ucp={};uc.forEach(function(e){var pg=pageOf(e);(ucp[pg]=ucp[pg]||[]).push(e);});
-    var upages=Object.keys(ucp).sort(function(x,y){return ucp[y].length-ucp[x].length;});
-    h+='<div class="card"><div class="shd"><h3>👆 어떤 버튼을 누르나요 <span class="hint">화면별 · 11/3부터 수집</span></h3>'+
-      (upages.length?'<select class="t sm r" id="ucp">'+upages.map(function(k){return '<option>'+esc(k)+'</option>';}).join('')+'</select>':'')+'</div><div id="ucbody">'+
-      (upages.length?'':'<p class="status">아직 모인 클릭이 없어요. 배포 뒤 사람들이 누르면 쌓여요.</p>')+'</div></div>';
-    // 방문자 출처: 사람(세션)마다 기간 안 첫 방문의 출처(meta.src, 2026-10-16부터 기록)
-    var first={};a.pv.slice().reverse().forEach(function(e){if(e.session_id&&!(e.session_id in first))first[e.session_id]=(e.meta&&e.meta.src)||null;});
-    var joined=sessions(X.cur.filter(function(e){return e.type==='join_click';}));
-    var bySrc={},noSrc=0;Object.keys(first).forEach(function(sid){var v=first[sid];if(!v){noSrc++;return;}var k=srcName(v);var o=bySrc[k]||(bySrc[k]={v:0,j:0});o.v++;if(joined[sid])o.j++;});
-    var srcRows=Object.keys(bySrc).sort(function(x,y){return bySrc[y].v-bySrc[x].v;}).map(function(k){var o=bySrc[k];return [esc(k),o.v,o.j,(o.v?Math.round(o.j/o.v*1000)/10:0)+'%'];});
-    h+='<div class="card"><h3>🧭 방문자 출처 <span class="hint">사람마다 처음 들어온 경로</span></h3>'+table(['출처','방문자','참여 버튼 누른 사람','참여율'],srcRows,1)+
-      '<p class="hint">출처는 링크의 <b>?from=</b> 꼬리표 → 없으면 넘어온 사이트 → 둘 다 없으면 직접이에요. 인스타 앱은 넘어온 사이트를 알려주지 않는 경우가 많아서, 인스타 링크에는 <b>?from=insta</b>, 블로그 링크에는 <b>?from=blog</b>를 붙여 주세요(어느 페이지 주소든 돼요).'+
-      (noSrc?' 출처 기록 전(2026-10-16 이전) 방문자 '+noSrc+'명은 표에서 빠져요.':'')+'</p></div>';
-    // 날짜별 출처: 그날 처음 본 페이지의 출처로 사람(세션)을 셈. 많은 출처 5개 + 기타, 기록 전(10/16 이전)은 회색
-    var dayFirst={};a.pv.slice().reverse().forEach(function(e){if(!e.session_id)return;var k=dstr(e.created_at)+'|'+e.session_id;if(!(k in dayFirst))dayFirst[k]=(e.meta&&e.meta.src)?srcName(e.meta.src):'출처 기록 전';});
-    var tot={};Object.keys(dayFirst).forEach(function(k){var v=dayFirst[k];if(v!=='출처 기록 전')tot[v]=(tot[v]||0)+1;});
-    var top=Object.keys(tot).sort(function(x,y){return tot[y]-tot[x];}).slice(0,5);
-    var PAL=['#2F6E58','#B87343','#4F9A72','#D1965C','#7A6BA8'],names=top.concat(Object.keys(tot).length>5?['🔸 기타']:[]).concat(Object.keys(dayFirst).some(function(k){return dayFirst[k]==='출처 기록 전';})?['출처 기록 전']:[]);
-    var grid={};R.days.forEach(function(d){grid[d]={};});
-    Object.keys(dayFirst).forEach(function(k){var d=k.split('|')[0];if(!grid[d])return;var v=dayFirst[k];var n=(v==='출처 기록 전'||top.indexOf(v)>=0)?v:'🔸 기타';grid[d][n]=(grid[d][n]||0)+1;});
-    var series=names.map(function(n,i){return {name:n,color:n==='출처 기록 전'?'#D9DCD2':(n==='🔸 기타'?'#A9B0A0':PAL[i]),vals:R.days.map(function(d){return grid[d][n]||0;})};});
-    var drows=R.days.slice().reverse().filter(function(d){return cnt(grid[d]);}).map(function(d){var sum=0;var cells=names.map(function(n){var v=grid[d][n]||0;sum+=v;return v||'·';});return [md(d)].concat(cells).concat(['<b>'+sum+'</b>']);});
-    h+='<div class="card"><h3>📅 날짜별 방문자 출처 <span class="hint">그날 처음 들어온 경로 · 사람 수</span></h3>'+(names.length?stackChart(R.days,series):'<p class="empty">아직 데이터가 없어요.</p>')+
-      '<details class="raw" style="margin-top:12px"><summary>날짜별 표로 보기</summary><div style="margin-top:10px">'+table(['날짜'].concat(names.map(esc)).concat(['합계']),drows,1)+'</div></details>'+
-      '<p class="hint">같은 사람이 다른 날 다시 오면 그날 출처로 또 세요(위 출처 표는 기간 전체에서 처음 들어온 경로로 한 번만 세요).</p></div>';
-    var srcs=countBy(X.cur.filter(function(e){return e.type==='join_click';}),function(e){return srcName((e.meta&&e.meta.from)||(e.meta&&e.meta.page)||'기타');});
-    var pages={},pageV={};a.pv.forEach(function(e){var p=pageOf(e);pages[p]=(pages[p]||0)+1;(pageV[p]=pageV[p]||{})[e.session_id]=1;});
-    // 어느 화면에서 눌렀나(meta.page): 참여 안내 화면 / 나이테 120 — 출처와 별개
-    var where=countBy(X.cur.filter(function(e){return e.type==='join_click';}),function(e){var pg=(e.meta&&e.meta.page)||'';return pg==='나이테 120'?'🌳 나이테 120 페이지':(pg==='스터디 참여'?'🙋 참여 안내 화면':(pg||'기타'));});
-    h+='<div class="two"><div class="card"><h3>🙋 참여 클릭 출처 <span class="hint">어디서 온 사람이 눌렀나</span></h3>'+table(['출처','클릭'],sortedRows(srcs),1)+'</div>'+
-      '<div class="card"><h3>🖱 참여 클릭 화면 <span class="hint">어느 화면에서 눌렀나</span></h3>'+table(['화면','클릭'],sortedRows(where),1)+'<p class="hint">메인의 ‘스터디 참여하기’는 참여 안내 화면으로 넘어가요.</p></div></div>';
-    // 🌳 나이테 120 · 🛒 국내 인기 책장: 방문·공유(그 페이지의 📤 공유 + 메인 카드의 공유하기)·쿠팡·제목 복사·참여
-    function bookPage(name,file,pg){
-      var pv=a.pv.filter(function(e){return pageOf(e)===name;});
-      var sh=X.cur.filter(function(e){return e.type==='share_click'&&((e.meta&&e.meta.page)===pg||(e.meta&&e.meta.target)===file);});
-      var onPage=sh.filter(function(e){return (e.meta&&e.meta.page)===pg;}),fromMain=sh.length-onPage.length;
-      var how=countBy(onPage,function(e){return (e.meta&&e.meta.how)||'link';});
-      var on=X.cur.filter(function(e){return pageOf(e)===name;});
-      function n(t){return on.filter(function(e){return e.type===t;}).length;}
-      return {name:name,visitors:cnt(sessions(pv)),views:pv.length,share:sh.length,shareS:cnt(sessions(sh)),onPage:onPage.length,fromMain:fromMain,how:how,buy:n('buy_click'),copy:n('title_copy'),join:n('join_click')};}
-    var BP=[bookPage('🌳 나이테 120','challenge.html','나이테 120'),bookPage('🛒 국내 인기 책장','domestic.html','국내 인기 책장')];
-    var HOW={link:'링크',link_about:'소개 탭 링크',image:'진행 이미지',image_save:'이미지 저장'};
-    h+='<div class="card"><h3>📚 나이테 120 · 국내 인기 책장 <span class="hint">많이 보고, 많이 퍼지는지</span></h3>'+
-      table(['페이지','방문자','페이지 방문','공유','공유한 사람','쿠팡 클릭','제목 복사','참여 클릭'],BP.map(function(o){
-        var det=Object.keys(o.how).map(function(k){return (HOW[k]||k)+' '+o.how[k];});if(o.fromMain)det.push('메인 카드 '+o.fromMain);
-        return [esc(o.name),o.visitors,o.views,'<b>'+o.share+'</b>'+(det.length?'<small>'+esc(det.join(' · '))+'</small>':''),o.shareS,o.buy,o.copy,o.join];}),1)+
-      '<p class="hint">공유 = 그 페이지의 📤 공유 버튼 + 메인 ‘책 고르기가 고민이라면’ 카드의 공유하기를 누른 횟수예요(2026-10-31부터 기록). 공유 창을 연 뒤 실제로 보냈는지는 알 수 없어요. 나이테 120의 쿠팡·제목 복사는 아직 따로 세지 않아요.</p></div>';
-    var gArt=X.cur.filter(isGuideArticle),gName=guideArtName(X.all||X.cur),gApp=X.cur.filter(function(e){return e.type==='guide_click'&&!(e.meta&&e.meta.title);});
-    h+='<div class="card"><h3>📚 많이 누른 가이드 글 <span class="hint">사이트 가이드 목록에서 글 클릭</span></h3>'+(gArt.length?table(['글','클릭'],sortedRows(countBy(gArt,function(e){return gName(guideArtKey(e));})),1):'<p class="status">이 기간엔 글 클릭이 없어요.</p>')+
-      '<h4 style="margin:16px 0 8px;font-size:.92rem">📲 스터디 앱에서 가이드로 가는 버튼</h4>'+(gApp.length?table(['어디서','클릭'],sortedRows(countBy(gApp,function(e){var f=e.meta&&e.meta.from;return GUIDE_FROM[f]||f||'(어디서인지 모름)';})),1):'<p class="status">이 기간엔 없어요.</p>')+
-      '<p class="hint">위 ‘가이드 글 클릭’ 숫자는 사이트의 글 클릭만 세요(앱 버튼은 아래 표).</p></div>';
-    h+='<div class="card"><h3>📄 화면별 방문</h3>'+table(['화면','방문','방문자'],Object.keys(pages).sort(function(x,y){return pages[y]-pages[x];}).map(function(p){return [esc(p),pages[p],cnt(pageV[p])];}),1)+'</div>';
-    h+='<div class="card"><div class="shd"><h3>📈 날짜별 방문자 · 참여 클릭</h3><select class="t sm r" id="nm"><option value="v">방문자</option><option value="j">참여 클릭</option></select></div><div id="nchart"></div></div>';
-    body.innerHTML=h;
-    var us=document.getElementById('ucp');
-    function drawUc(){if(!us)return;var list=ucp[us.value]||[],o={};
-      list.forEach(function(e){var l=(e.meta&&e.meta.label)||'?',x=o[l]=o[l]||{n:0,s:{}};x.n++;if(e.session_id)x.s[e.session_id]=1;});
-      var ks=Object.keys(o).sort(function(x,y){return o[y].n-o[x].n;});
-      document.getElementById('ucbody').innerHTML=table(['버튼','클릭','누른 사람'],ks.slice(0,40).map(function(l){return [esc(l),o[l].n,cnt(o[l].s)];}),1)+
-        (ks.length>40?'<p class="hint">상위 40개만 보여요.</p>':'');}
-    if(us){us.onchange=drawUc;drawUc();}
-    var sel=document.getElementById('nm');function draw(){var v=sel.value==='j'?perDay(X.cur.filter(function(e){return e.type==='join_click';}),R,function(e){return dstr(e.created_at);}):perDayUniq(a.pv,R,function(e){return dstr(e.created_at);},function(e){return e.session_id;});
-      document.getElementById('nchart').innerHTML=barChart(R.days,v,sel.value==='j'?'#B87343':'#2F6E58');}
-    sel.onchange=draw;draw();
-  }
-
-  // 나이테 스터디 (회원)
-  // 2026-11-26 운영자: 앱에서 어느 메뉴를 많이 들어가는지 + 기록·이번 달 자료 날짜별 흐름을 한 화면에
   function appMenuCard(X){
     var R=X.R,rec=X.cur.filter(function(e){return appOf(e)==='record';}),dk=function(e){return dstr(e.created_at);},sid=function(e){return e.session_id;};
     var studyOpen=rec.filter(function(e){return (e.type==='tab_view'&&(e.meta||{}).tab==='study')||e.type==='study_tab';});
@@ -881,21 +745,6 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     h+='<h3 style="margin:22px 2px 0;font-size:1.05rem">🗓 기간별 이용 <span class="hint">'+esc(R.label)+'</span></h3>';
     h+='<div class="kgrid" style="margin-top:10px">'+kpi('기록한 폰',a.readers,b.readers,R)+kpi('읽기 기록',a.reads,b.reads,R)+kpi('폰당 평균 읽기',a.avg,b.avg,R,'번')+
       kpi('기록앱 연 폰',a.open,b.open,R)+kpi('영상 재생',a.ra,b.ra,R)+kpi('워크지 열기',a.wb,b.wb,R)+kpi('쿠팡 클릭',a.buy,b.buy,R)+'</div>'+rangeNote(R);
-    h+=appDetailHTML(X);
-    h+='<div class="card"><div class="shd"><h3>📈 날짜별 읽기</h3><select class="t sm r" id="rm"><option value="n">읽기 기록</option><option value="r">기록한 폰</option><option value="o">앱 연 폰</option></select></div><div id="rchart"></div></div>';
-    // 꾸준함: 기간 중 며칠 기록했나
-    var dayBy={};X.lc.forEach(function(l){(dayBy[l.reader]=dayBy[l.reader]||{})[l.read_on]=1;});
-    var buckets=[['1일',0],['2~3일',0],['4~7일',0],['8일 이상',0]];
-    Object.keys(dayBy).forEach(function(r){var n=cnt(dayBy[r]);buckets[n<=1?0:n<=3?1:n<=7?2:3][1]++;});
-    // 같은 폰이 앱을 며칠·몇 번 열었나(스터디 앱 page_view, 폰별 익명 session_id)
-    var opv=X.cur.filter(function(e){return appOf(e)==='record'&&e.type==='page_view'&&e.session_id;}),oDay={},oCnt={};
-    opv.forEach(function(e){(oDay[e.session_id]=oDay[e.session_id]||{})[dstr(e.created_at)]=1;oCnt[e.session_id]=(oCnt[e.session_id]||0)+1;});
-    var oIds=Object.keys(oDay),ob=[['1일',0],['2~3일',0],['4~7일',0],['8일 이상',0]],oDays=0;
-    oIds.forEach(function(k){var n=cnt(oDay[k]);oDays+=n;ob[n<=1?0:n<=3?1:n<=7?2:3][1]++;});
-    var oAvgD=oIds.length?Math.round(oDays/oIds.length*10)/10:0,oAvgN=oIds.length?Math.round(opv.length/oIds.length*10)/10:0,oMulti=oIds.length-ob[0][1];
-    h+='<div class="card"><h3>📱 며칠이나 앱을 열었나요 <span class="hint">폰 수</span></h3>'+(oIds.length?hbars(ob)+
-      '<p class="hint">앱을 연 '+oIds.length+'대 중 <b>'+oMulti+'대('+Math.round(oMulti/oIds.length*100)+'%)가 이틀 이상</b> 열었어요. 폰당 평균 <b>'+oAvgD+'일, '+oAvgN+'번</b>. 같은 날 여러 번 연 것도 횟수에 들어가요.</p>'
-      :'<p class="empty">이 기간에 스터디 앱을 연 기록이 없어요.</p>')+'</div>';
     // 인증: 인증샷 찍은 폰(stamp_photo_open = 카메라·앨범 사진이 달력에 저장된 순간) / 하루 카드·사진 내보낸 폰 / 달력 이미지
     // 2026-11-27: 예전 카드(share_card_*)는 '읽은 책 카드' 버튼이 없어져(10/30~11/10) 이벤트가 안 남아 늘 0이었음 → 지금 인증 흐름으로 바꿈
     function cardM(list){var rec=list.filter(function(e){return appOf(e)==='record';});
@@ -916,31 +765,9 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
       '<div id="cchart" style="margin-top:12px">'+barChart(R.days,perDayUniq(ca.shot,R,function(e){return dstr(e.created_at);},function(e){return e.session_id;}),'#4F7FA0','대')+'</div>'+
       '<p class="hint">날짜별 인증샷 찍은 폰 수예요. 인증샷 '+ca.shots+'장(카메라 열기 '+ca.cam+'번 · 앨범 사진 '+ca.alb+'번) · 인증샷·하루 카드 저장 '+ca.save+'번 · 공유 '+ca.share+'번 · 달력 이미지 저장·공유 '+ca.mOut+'대 · 5주 이미지 저장·공유 '+ca.wOut+'대. '+
       '‘인증샷’은 사진이 달력에 저장된 것만 세요. ‘저장·공유’는 앱 안 버튼을 누른 것만 세요(이미지를 길게 눌러 저장·화면 캡처는 안 잡혀요).</p></div>';
-    // 스터디 앱 오른쪽 아래 '오늘 기록' 떠 있는 버튼(2026-11-04~): 누른 폰 / 인증샷·책 기록·공유로 이어진 폰
-    function fabM(list){var rec=list.filter(function(e){return appOf(e)==='record';});
-      function of(t){return rec.filter(function(e){return e.type===t;});}
-      var f=of('today_fab'),c=of('today_cam'),b=of('today_book'),s=of('today_share');
-      return {fp:cnt(sessions(f)),fn:f.length,cp:cnt(sessions(c)),cn:c.length,bp:cnt(sessions(b)),bn:b.length,sp:cnt(sessions(s)),sn:s.length,f:f};}
-    var fa=fabM(X.cur),fb=fabM(X.prv);
-    h+='<div class="card"><h3>✏️ 오늘 기록 버튼 <span class="hint">'+esc(R.label)+'</span></h3><div class="kgrid">'+
-      kpi('버튼 누른 폰',fa.fp,fb.fp,R,'대')+kpi('→ 인증샷',fa.cp,fb.cp,R,'대')+kpi('→ 읽은 책 기록',fa.bp,fb.bp,R,'대')+kpi('→ 공유',fa.sp,fb.sp,R,'대')+'</div>'+
-      '<div style="margin-top:12px">'+barChart(R.days,perDayUniq(fa.f,R,function(e){return dstr(e.created_at);},function(e){return e.session_id;}),'#B87343','대')+'</div>'+
-      '<p class="hint">이번 달 자료 화면 오른쪽 아래 버튼이에요(11월 4일부터). 날짜별 버튼 누른 폰 수 · 버튼 '+fa.fn+'번 · 인증샷 '+fa.cn+'번 · 책 기록 '+fa.bn+'번 · 공유 '+fa.sn+'번.</p></div>';
-    h+='<div class="two"><div class="card"><h3>🔁 며칠이나 기록했나요 <span class="hint">폰 수</span></h3>'+hbars(buckets)+'<p class="hint">기간 안에서 기록한 날짜 수예요. 꾸준히 기록하는 폰이 늘면 좋아요.</p></div>'+
-      '<div class="card"><h3>📘 주제별 읽기</h3>'+table(['주제','읽기','폰'],(function(){var o={},rr={};X.lc.forEach(function(l){var k=l.book_id==null?'_other':(l.theme_key||'?');o[k]=(o[k]||0)+1;(rr[k]=rr[k]||{})[l.reader]=1;});
-        return Object.keys(o).sort(function(x,y){return o[y]-o[x];}).map(function(k){return [k==='_other'?'📚 다른 책(스터디 외)':esc(themeLabel(themeBy(k))||k),o[k],cnt(rr[k])];});})(),1)+
-      (function(){var ot=X.lc.filter(function(l){return l.book_id==null;}),otp=X.lp?X.lp.filter(function(l){return l.book_id==null;}):null;
-        return '<p class="hint">📚 다른 책 기록: <b>'+ot.length+'번 · '+cnt(countBy(ot,function(l){return l.reader;}))+'대</b>'+(otp?' (이전 기간 '+otp.length+'번 · '+cnt(countBy(otp,function(l){return l.reader;}))+'대)':'')+'. 책별·주제별 반응 통계에는 넣지 않아요.</p>';})()+'</div></div>';
-    h+=rawEventsHTML(X);
-    // 2026-11-25: '한눈에'에서 옮겨 옴 — 스터디 참여 신청·공동구매 관심(다른 탭에 없던 것)
-    h+='<div class="card" id="gbcard"><h3>🛍 공동구매 관심</h3><p class="status">불러오는 중…</p></div>'; // 스터디 참여 신청은 한눈에로(2026-11-26)
-    body.innerHTML=h;wireAppTrend(X);groupbuyCard();
+    body.innerHTML=h;wireAppTrend(X);
     var rsel=document.getElementById('rk');if(rsel)rsel.onchange=function(){S.repKey=rsel.value;monthReport(rsel.value);};
     if(rk)monthReport(rk);else document.getElementById('sbody').innerHTML='<p class="empty">공개된 스터디 달이 없어요.</p>';
-    var sel=document.getElementById('rm');function draw(){var o=sel.value==='o',v=o?perDayUniq(X.cur.filter(function(e){return appOf(e)==='record'&&e.type==='page_view';}),R,function(e){return dstr(e.created_at);},function(e){return e.session_id;})
-        :sel.value==='r'?perDayUniq(X.lc,R,function(l){return l.read_on;},function(l){return l.reader;}):perDay(X.lc,R,function(l){return l.read_on;});
-      document.getElementById('rchart').innerHTML=barChart(R.days,v,o?'#6A4A8A':sel.value==='r'?'#4F9A72':'#245648',sel.value==='n'?'번':'대');}
-    sel.onchange=draw;draw();
   }
 
   // 책별 메모: 적게 읽힌 책(읽은 폰 수)과 많이 반복한 책(읽은 폰당 횟수)이 겹치지 않게.
