@@ -2007,15 +2007,24 @@
     if(R.study&&me.joined){var d=Math.max(0,8-(+me.days||0)),v=Math.max(0,3-(+me.reviews||0));
       h+='<br>'+(d||v?'수료까지 '+[d?'기록 <b>'+d+'번</b>':'',v?'후기 <b>'+v+'건</b>':''].filter(Boolean).join(', ')+' 남았습니다.':'이번 달 수료했습니다 🎓');}
     h+='</div>';
+    function bars(L,u,empty){var mx=L.length?(+L[0].n||+L[0].books||1):1;
+      return L.length?L.map(function(x,i){var v=+x.n||+x.books||0;return '<div class="nrk-dd"><em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em><b>'+nm(x.name)+'</b><u><s style="width:'+Math.round(v*100/mx)+'%"></s></u><span>'+v+u+'</span></div>';}).join(''):'<p class="nrk-em">'+empty+'</p>';}
+    h+='<div class="nrk-gp f">영어책을 꾸준히 읽어 준 엄마</div>';
     if(R.study){var G=R.grads||[];
       h+='<h4>🎓 수료 선착순 10'+(G.length&&G.length<10?' <small>'+(10-G.length)+'자리 남았습니다</small>':!G.length?' <small>첫 번째 자리가 비어 있습니다</small>':'')+'</h4><div class="nrk-10">';
       for(var i=0;i<10;i++)h+=G[i]?'<div class="on"><i>'+(i+1)+'</i><b>'+nm(G[i].name)+'</b><small>'+(+G[i].day)+'일</small></div>':'<div><i>'+(i+1)+'</i><small>비어 있음</small></div>';
       h+='</div>';}
-    var T=R.readers||[],mx=T.length?T[0].books:1;
-    h+='<h4>📚 이달의 다독맘 <small>'+(T.length?'이번 달 읽은 영어책':'첫 번째 자리가 비어 있습니다')+'</small></h4>'+
-      T.map(function(x,i){return '<div class="nrk-dd"><em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em><b>'+nm(x.name)+'</b><u><s style="width:'+Math.round(x.books*100/mx)+'%"></s></u><span>'+(+x.books)+'권</span></div>';}).join('');
+    var TR=R.top_reads||null;
+    h+='<h4>📚 이달의 다독맘 <small>'+(TR?'모든 영어책을 읽어 준 횟수':'이번 달 읽은 영어책')+'</small></h4>'+(TR?bars(TR,'번','첫 번째 자리가 비어 있습니다'):bars((R.readers||[]).map(function(x){return {name:x.name,n:x.books};}),'권','첫 번째 자리가 비어 있습니다'));
+    if(TR)h+='<h4>🌈 골고루 읽은 상 <small>서로 다른 영어책을 읽은 권수</small></h4>'+bars((R.readers||[]).slice(0,3).map(function(x){return {name:x.name,n:x.books};}),'권','첫 번째 자리가 비어 있습니다');
+    if(R.top_study||R.top_active){
+      h+='<div class="nrk-gp">나이테 스터디를 열심히 따라온 엄마</div>';
+      if(R.study&&R.top_study){var D5=R.done5||[];
+        h+='<h4>📗 스터디 책 열독상 <small>이번 달 스터디 책을 읽어 준 횟수</small></h4>'+bars(R.top_study,'번','첫 번째 자리가 비어 있습니다')+
+          (D5.length?'<div class="nrk-all5"><b>📗 5권 완독한 엄마 '+D5.length+'명</b><br>'+D5.map(function(x){return nm(x.name);}).join(' · ')+'</div>':'');}
+      if(R.top_active)h+='<h4>🌟 적극 참여상 <small>후기·인증 사진·워크북 인증</small></h4>'+bars(R.top_active,'번','첫 번째 자리가 비어 있습니다');}
     var A=R.again||[];
-    if(A.length)h+='<h4>🔁 또 읽어줘 상 <small>한 집에서 가장 여러 번 읽은 책</small></h4><div class="nrk-ag">'+A.map(function(x){var c=catCover(x.title);
+    if(A.length)h+='<div class="nrk-gp">아이들이 또 찾은 책</div><h4>🔁 또 읽어줘 상 <small>한 집에서 가장 여러 번 읽은 책</small></h4><div class="nrk-ag">'+A.map(function(x){var c=catCover(x.title);
       return '<div><span>'+(c?'<img src="'+esc(c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><b>'+(+x.n)+'번</b>'+esc(x.title)+'</div>';}).join('')+'</div>';
     return h+'<button type="button" class="nrk-nk" role="switch" aria-checked="'+(!!me.show)+'" data-rknick><span>내 닉네임 올리기<small>끄면 \'나이테맘\'으로 보입니다.</small></span><i></i></button></div>';}
   function openRank(){
