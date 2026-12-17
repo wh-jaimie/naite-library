@@ -85,7 +85,7 @@ function open(o){o=o||{};FROM=o.from||'';SEL=o.book||SEL||BOOKS[0].id;SV=null;
 // 이번 달 책 첫 화면 칸(app.html #sdScr)
 function cardHtml(){var fan='<span class="fan">'+FAN.map(function(n){return '<img alt="" src="'+pimg(n)+'">';}).join('')+'</span>';
   return got()?'<button type="button" class="skc got" data-sk-card>✏️<span class="tx">끄적북 무료 샘플</span><i>다시 받기</i></button>'
-    :'<button type="button" class="skc" data-sk-card>'+fan+'<span class="tx"><b>끄적북 무료 샘플</b><small>읽은 그림책으로 끄적끄적</small></span><i>받기</i></button>';}
+    :'<button type="button" class="skc" data-sk-card>'+fan+'<span class="tx"><b>끄적북 무료 샘플</b><small>원서기반 활동북</small></span><i>받기</i></button>';}
 var AVAIL=false; // 이번 달 책 중 끄적북이 있는 책이 있을 때만 첫 화면 칸을 보임
 function paintCards(){[].forEach.call(document.querySelectorAll('[data-sk-slot]'),function(el){if(!AVAIL){el.innerHTML='';return;}css(document);el.innerHTML=cardHtml();});}
 document.addEventListener('click',function(x){var c=x.target.closest('[data-sk-card]');if(c){open({from:'home'});}},false);
