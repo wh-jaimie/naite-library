@@ -1979,6 +1979,7 @@
   function paint(anim){paintCards();paintTabs(anim);paintShelf();paintTop();try{document.dispatchEvent(new Event('naite-rows'));}catch(e){}} // naite-rows: 이번 달 책 표지 줄의 ✓ 갱신(app.html)
   /* ── 맨 위 바(2026-12-01 운영자) ── 모든 메뉴 맨 위: 닉네임 + 이번 달 몇 권 + 🔍 모든 책 검색 + 📢 공지
    * 닉네임 = 기록 백업 닉네임. 없으면 '닉네임 정하기' → 기록 백업 만들기(닉네임과 백업이 한 번에). 권수 = 이번 달 읽은 책(같은 책은 한 권) */
+  function monthReads(){var mo=logicalToday().slice(0,7),n=0;(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)===mo)n++;});return n;}
   function monthBooks(en){var mo=logicalToday().slice(0,7),seen={};(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)!==mo)return;
       var b=r.k==='_other'?null:S.byId[r.b],t=r.k==='_other'?String(r.o||'').trim():(b&&b.title);var k=bkey(t);if(k&&(!en||/[a-z]/.test(k)))seen[k]=1;});
     return Object.keys(seen).length;}
@@ -2042,9 +2043,9 @@
       el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0});openBackup(backupName()?'done':'make');return;}
         if(e.target.closest('[data-atrank]')){openRank();return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
-    var nm=backupName(),mo=+logicalToday().slice(5,7),n=monthBooks(),dot=el.querySelector('#atNews.has')?' has':'';
+    var nm=backupName(),mo=+logicalToday().slice(5,7),n=monthBooks(),tot=monthReads(),dot=el.querySelector('#atNews.has')?' has':'';
     var h='<div class="at-me">'+(nm?'<button type="button" class="at-nm" data-atnick>'+esc(nm)+'<small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+
-      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+liveHtml()+'</p></div>'+
+      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+(tot?' · 총 <b>'+tot+'번</b>':'')+liveHtml()+'</p></div>'+
       '<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
@@ -2461,7 +2462,7 @@
       if(!S.byId[id]){S.byId[id]={id:id,title:b.title,cover:b.cover,type:b.tier_label||'',tier:b.tier,k:b.theme||S.home.key};try{localStorage.setItem(META_KEY,JSON.stringify(S.byId));}catch(e){}}
       var n=S.rows.length;record(id,'card');return S.rows.length>n?S.rows[S.rows.length-1]:null;},
     getCode:getCode,setCode:setCode,openBackup:function(m){if(S)openBackup(m);},
-    repaint:function(){if(S)paint();},certName:function(){return S?certName():'';},openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
+    repaint:function(){if(S)paint();},certName:function(){return S?certName():'';},backupName:backupName,openCert:function(o){openCert(o||{});},install:install,installBar:installBar,isStandalone:isStandalone,inAppName:inAppName,externalHref:externalHref,toast:toast,
     mount:function(o){
       var code=getCode(),theme=o.theme||{};
       S={client:o.client,theme:theme,books:[],byId:loadMeta(),monthLabel:o.monthLabel||'',onEvent:o.onEvent||null,onRead:o.onRead||null,rvSlot:o.rvSlot||null,studyBadge:o.studyBadge||null,
