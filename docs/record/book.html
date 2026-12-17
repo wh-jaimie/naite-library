@@ -190,7 +190,11 @@ function scrHtml(b){var m=scrOf(b);if(!m)return '';
 function scrOpen(b){var m=scrOf(b);if(!m)return;var o=document.getElementById('scsheet');if(o)o.remove();
   o=document.createElement('div');o.id='scsheet';o.className='scs';
   o.innerHTML='<div class="scs-bg" data-scr-close></div><div class="scs-box" role="dialog" aria-modal="true"><button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button>'+scrBody(m)+'</div>';
-  document.body.appendChild(o);document.body.style.overflow='hidden';ev('scribble_open',{book:m.id});scrVote();}
+  document.body.appendChild(o);document.body.style.overflow='hidden';scrPlace();ev('scribble_open',{book:m.id});scrVote();}
+// 앱 안에서는 책 화면이 내용 길이만큼 길어진 액자(iframe)라서, 창을 맨 아래에 두면 폰 화면 밖으로 밀림 → 앱 화면에 보이는 부분에 맞춰 놓음(같은 주소라 앱 화면 크기를 읽을 수 있음)
+function scrPlace(){var o=document.getElementById('scsheet');if(!o||!INL)return;try{var f=window.frameElement;if(!f)return;var r=f.getBoundingClientRect(),H=window.parent.innerHeight,top=Math.max(0,-r.top),vis=H-96-r.top-top;
+  o.style.position='absolute';o.style.inset='auto';o.style.left='0';o.style.right='0';o.style.top=top+'px';o.style.height=Math.max(260,vis)+'px';}catch(x){}}
+try{if(INL&&window.parent!==window)window.parent.addEventListener('scroll',scrPlace,true);}catch(x){}
 function scrClose(){var o=document.getElementById('scsheet');if(o)o.remove();document.body.style.overflow='';}
 function scrReader(){try{var r=localStorage.getItem('naite_reader');return r&&r.length>=16?r:'';}catch(x){return '';}}
 var SCV=null;
