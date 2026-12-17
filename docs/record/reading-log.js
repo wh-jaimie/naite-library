@@ -76,6 +76,7 @@
   function recDays(){
     var t=logicalToday(),pre=t.slice(0,8),d=dateOf(t),wk=addDays(t,-((d.getDay()+6)%7)),m={},w={};
     S.rows.forEach(function(r){if(r.d.indexOf(pre)===0)m[r.d]=1;if(r.d>=wk&&r.d<=t)w[r.d]=1;});
+    Object.keys(S.photoList||{}).forEach(function(d){if(!(S.photoList[d]||[]).length)return;if(d.indexOf(pre)===0&&d<=t)m[d]=1;if(d>=wk&&d<=t)w[d]=1;}); // 인증 사진만 올린 날도 기록한 날(2026-12-17)
     return {month:Object.keys(m).length,week:Object.keys(w).length};
   }
   // 스터디 책을 '만났다' = 그 책 읽기 기록이 날짜와 상관없이 하나라도 있음. 달이 시작되기 전에 미리 읽은 기록도 포함하고,
@@ -1745,7 +1746,7 @@
     try{var im=g.getImageData(0,0,s,s),d=im.data;for(var i=0;i<d.length;i+=4){var y=d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=y;}g.putImageData(im,0,0);}catch(e){}
     return cv;}
   // 수료증 내용(2026-12-12): 이번 달이면 이번 달 주제·책, 지난 달(o.ym='2026-11'·o.key)이면 그 달 주제·책·기록한 날. 책은 그 달 전부
-  function monthDays(ym){var m={};S.rows.forEach(function(r){if(r.d.indexOf(ym+'-')===0)m[r.d]=1;});return Object.keys(m).length;}
+  function monthDays(ym){var m={};S.rows.forEach(function(r){if(r.d.indexOf(ym+'-')===0)m[r.d]=1;});Object.keys(S.photoList||{}).forEach(function(d){if(d.indexOf(ym+'-')===0&&(S.photoList[d]||[]).length)m[d]=1;});return Object.keys(m).length;}
   function waitBooks(key,n){var b=shelfBooks(key);if(b)return Promise.resolve(b);if(n<=0)return Promise.resolve([]);
     return new Promise(function(r){setTimeout(r,300);}).then(function(){return waitBooks(key,n-1);});}
   function certCur(o){var mi=monthInfo();return !o.ym||o.ym===mi.year+'-'+pad(mi.month);}
