@@ -92,6 +92,7 @@
 | today_fab / today_cam / today_book / today_share | ✏️ 오늘 기록 버튼과 그다음 행동 | |
 | cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
 | cal_mode | 읽기 인증 달력 보기 바꾸기(2026-11-19) | mode: month / 5w |
+| scribble_sample_open / scribble_vote / scribble_buy_click | ✏️ 끄적북(아이용 활동북, 2026-12-17). 책 자료 화면(book.html)의 '끄적북 무료 샘플' 단계 버튼(meta {book, stage 1~3}) · 구매 의향 투표(meta {choice 1 살 것 같아요 · 2 샘플 써 보고 정할래요 · 3 안 살 것 같아요, changed}) · 1월부터 판매 버튼(meta {book}). 숫자는 KPI 한눈에 '끄적북 샘플·투표'(scribble_votes, 폰마다 한 표) |
 | study_page_enter | 이번 달 책 목록 카드의 '이 책 자료 보기'를 눌러 책 자료 화면을 엶(2026-12-12). 책 정보 화면의 '읽어주는 법·영상·영어표현'은 book_page_material 뒤 study_page_open(from=book_page) | key, from(month) |
 | (최근 기록 지우기) | 읽기 인증 맨 밑 '최근 기록' 목록을 2026-12-12에 없앰 → record_delete의 from=recent는 더 이상 안 남음(날짜 창 from=day만) | |
 | (study_page_enter) | 이번 달 책 목록의 '이 책 자료 보기'(data-bkmat)를 2026-12-12에 없앰(이번 달 책은 열면 바로 자료) → 더 이상 안 남음. 대신 study_page_click what=cover·next·read, study_page_open auto=1(저절로 열린 책)/0(눌러서 연 책). what=next·read는 같은 날 아래 고정 버튼을 빼면서 더 이상 안 남음(cover만 남음, 기록은 '오늘 기록' 버튼) | |
