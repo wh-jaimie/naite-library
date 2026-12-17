@@ -138,6 +138,9 @@
 | family_open / family_share | 아빠와 같이 쓰기 열기 / 아빠에게 링크 보내기 | |
 | file_backup / file_restore | 메모·사진 파일 저장 / 불러오기 | n, p(개수만) |
 | backup_first_nudge / backup_nudge | 첫 기록 뒤 / 달 바뀔 때 백업 안내가 뜸 | |
+| pin_nudge_open / pin_nudge_done / pin_nudge_skip | 스터디만 신청하고 백업(숫자)이 없는 엄마에게 닉네임을 채운 숫자 정하기 창: 뜸 / 정함(백업 만듦) / 다음에 하기 | at = 1·3·8(몇 번째 기록) · cert(수료증) · top(맨 위 '숫자 정하기'), done은 restored(이어보기로 합침) |
+| pin_nick_taken | 신청 창·숫자 정하기 창에서 '이미 쓰는 닉네임' 안내가 뜸 | src = join·nudge |
+| backup_made | 기록 백업을 만듦 | src = join(스터디 신청 창에서 한 번에)·nudge(숫자 정하기 창), 없으면 백업 창 |
 | install_offer / install_click / install_bar_close | 설치 안내 뜸 / 설치 버튼 / 안내 닫기 | |
 
 ## 4. 사이트 이벤트
