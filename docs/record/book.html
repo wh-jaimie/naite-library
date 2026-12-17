@@ -120,6 +120,10 @@ details.sec[open] summary{margin-bottom:8px}
 .scd{margin:0 0 10px}.scd summary{font-size:14px;font-weight:800;color:var(--pine);cursor:pointer;min-height:36px;display:flex;align-items:center}
 .scr3{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px;display:flex;flex-direction:column;gap:2px}.scr3 b{font-size:14px}.scn{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}.scn b{color:var(--ink)}
 .scv .ok{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}
+.scb.one{grid-template-columns:1fr}
+.scs{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.scs-bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.scs-box{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:12px 12px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
+.scs-box h3{font-family:var(--serif);font-size:17px;margin:0 36px 8px 0}.scs-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:24px;color:var(--ink-soft);cursor:pointer}
 </style>
 </head>
 <body>
@@ -173,13 +177,21 @@ function scrDesc(){return '<p>끄적북은 그림책 한 권마다 새싹·줄�
   '<p class="scn"><b>부담 줄이기.</b> 점수와 나이·레벨 표시가 없고, 말하기 쪽도 없습니다. 글쓰기는 나무에서만 짧게 합니다.</p></details>';}
 var SCR_VOTE=[[1,'살 것 같아요'],[2,'샘플 써 보고 정할래요'],[3,'안 살 것 같아요']];
 function scrOf(b){var k=bkey(b&&b.title),i;for(i in SCR)if(k.indexOf(i)===0)return SCR[i];return null;}
-function scrHtml(b){var m=scrOf(b);if(!m)return '';
-  return '<section class="sec scr" id="scr"><h2>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h2>'+scrDesc()+
+function scrBody(m){
+  return '<h3>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h3>'+scrDesc()+
     '<p class="sub">'+(m.sale?'':'세 단계를 모두 받아 보실 수 있습니다. ')+'단계마다 15쪽입니다.</p><div class="scb">'+
     SCR_STAGE.map(function(t){return '<a href="scribble/'+m.id+'_'+t[0]+'.pdf" target="_blank" rel="noopener" data-scr="'+m.id+':'+t[0]+'">'+t[1]+' '+t[2]+'</a>';}).join('')+
     (m.sale?'<a style="grid-column:1/-1" href="'+e(m.sale.url)+'" target="_blank" rel="noopener" data-scr-buy="'+m.id+'">끄적북 구매하기</a>':'')+'</div>'+
     '<div class="scv" id="scv" hidden><p class="q">1월 책 끄적북이 단계별 1,000원이면?</p><div class="opt">'+
-    SCR_VOTE.map(function(o){return '<button type="button" data-scv="'+o[0]+'">'+e(o[1])+'</button>';}).join('')+'</div><p class="ok" id="scvok"></p></div></section>';}
+    SCR_VOTE.map(function(o){return '<button type="button" data-scv="'+o[0]+'">'+e(o[1])+'</button>';}).join('')+'</div><p class="ok" id="scvok"></p></div>';}
+function scrHtml(b){var m=scrOf(b);if(!m)return '';
+  return '<section class="sec scr" id="scr"><h2>✏️ 끄적북 '+(m.sale?'':'무료 샘플')+'</h2><p class="sub">아이가 직접 해 보는 활동북입니다. 단계마다 15쪽입니다.</p>'+
+    '<div class="scb one"><button type="button" data-scr-open="'+m.id+'">'+(m.sale?'끄적북 보기':'샘플 받기')+'</button></div></section>';}
+function scrOpen(b){var m=scrOf(b);if(!m)return;var o=document.getElementById('scsheet');if(o)o.remove();
+  o=document.createElement('div');o.id='scsheet';o.className='scs';
+  o.innerHTML='<div class="scs-bg" data-scr-close></div><div class="scs-box" role="dialog" aria-modal="true"><button type="button" class="scs-x" data-scr-close aria-label="닫기">×</button>'+scrBody(m)+'</div>';
+  document.body.appendChild(o);document.body.style.overflow='hidden';ev('scribble_open',{book:m.id});scrVote();}
+function scrClose(){var o=document.getElementById('scsheet');if(o)o.remove();document.body.style.overflow='';}
 function scrReader(){try{var r=localStorage.getItem('naite_reader');return r&&r.length>=16?r:'';}catch(x){return '';}}
 var SCV=null;
 function scrPaint(){var v=document.getElementById('scv');if(!v)return;v.hidden=false;
@@ -187,7 +199,10 @@ function scrPaint(){var v=document.getElementById('scv');if(!v)return;v.hidden=f
   var o=document.getElementById('scvok');if(o)o.textContent=SCV?'답해 주셔서 감사합니다. 누르면 바꿀 수 있습니다.':'';}
 function scrVote(){if(!document.getElementById('scv'))return;var r=scrReader();if(!r)return;
   rpc('my_scribble',{p_reader:r}).then(function(d){SCV=d&&d.choice?+d.choice:null;scrPaint();},function(){});} // 서버에 함수가 없으면 투표 칸은 숨김
+document.addEventListener('keydown',function(x){if(x.key==='Escape')scrClose();});
 document.addEventListener('click',function(x){
+  if(x.target.closest('[data-scr-close]')){scrClose();return;}
+  var op=x.target.closest('[data-scr-open]');if(op){scrOpen(B);return;}
   var a=x.target.closest('[data-scr]');
   if(a){var p=a.dataset.scr.split(':'),r=scrReader();a.classList.add('on');ev('scribble_sample_open',{book:p[0],stage:+p[1]});if(r)rpc('scribble_sample',{p_reader:r,p_sample:a.dataset.scr}).then(function(){if(SCV==null)scrVote();},function(){});return;}
   var bu=x.target.closest('[data-scr-buy]');if(bu){ev('scribble_buy_click',{book:bu.dataset.scrBuy});return;}
