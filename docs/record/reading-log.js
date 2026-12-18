@@ -380,6 +380,7 @@
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl&&!sheetEl.hidden)closeSheet();});}
     sheetReturn=document.activeElement;sheetEl.classList.remove('rs-page');
     sheetEl.firstChild.innerHTML='<div class="grab" aria-hidden="true"></div>'+html;sheetEl.hidden=false;
+    var pn=document.getElementById('pn');sheetEl.style.zIndex=pn&&!pn.hidden?'85':''; // 위 창(처음 오셨나요?·공지)에서 연 창은 그 위에(같은 높이면 뒤에 가려졌음)
     document.documentElement.classList.add('rl-lock');hideToast();
     return sheetEl.firstChild;
   }

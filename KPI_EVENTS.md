@@ -85,7 +85,7 @@
 | book_cover_del | 내가 올린 표지 지움(12/15~) | key, title |
 | shelf_add_open | 내 책장 '+ 책 추가' 창 열기 | status(have/want) |
 | book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
-| news_open / welcome_open | 공지 / 처음 오셨나요 열기 | |
+| news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18) |
 | push_on / push_off / push_denied | 알림 켜기 / 끄기 / 거절 | |
 | record_sheet_open | 읽은 책 기록 창 열기 | |
 | other_read | 다른 책 기록 | titled |
