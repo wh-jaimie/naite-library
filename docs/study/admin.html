@@ -176,7 +176,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
 <div id="pdfout"></div>
 <script src="config.js"></script>
 <script src="../road-data.js?v=20261120b"></script>
-<script src="admin-cal.js?v=20261216a"></script>
+<script src="admin-cal.js?v=20261218a"></script>
 <script src="admin-money.js?v=20261216a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -473,7 +473,8 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
         (isNew?'<label style="font-size:.78rem">회차 id<input class="t" data-f="id" placeholder="2027-01" value="'+esc(v.id||'')+'" style="width:110px"></label>':'')+
         '<label style="font-size:.78rem;flex:1;min-width:160px">앱에 보일 이름<input class="t" data-f="title" value="'+esc(v.title||'')+'" placeholder="1월 술술 스터디"></label>'+
         d('start_date','스터디 시작')+d('end_date','스터디 끝')+d('apply_from','신청 시작')+d('apply_to','신청 마감(이날까지)')+
-        '<label style="font-size:.78rem">참가비(원)<input class="t" type="number" min="0" data-f="price" value="'+(v.price==null?20000:v.price)+'" style="width:110px"></label>'+
+        '<label style="font-size:.78rem">참가비(원)<input class="t" type="number" min="0" data-f="price" value="'+(v.price==null?25000:v.price)+'" style="width:110px"></label>'+
+        '<label style="font-size:.78rem">수료 쉐도잉 인증(회)<input class="t" type="number" min="1" data-f="goal" value="'+(v.goal==null?15:v.goal)+'" style="width:90px"></label>'+
         '<label style="font-size:.78rem;width:100%">입금 계좌 <span class="hint">(신청한 사람에게만 보여요)</span><input class="t" data-f="account" value="'+esc(v.account||'')+'" placeholder="은행 계좌번호 예금주"></label>'+
         '<label style="font-size:.78rem;width:100%">환불 안내 <span class="hint">(신청 창에 보여요 · 비워도 돼요)</span><input class="t" data-f="refund" value="'+esc(v.refund||'')+'"></label>'+
         '<label style="display:inline-flex;gap:4px;align-items:center;font-size:.85rem"><input type="checkbox" data-f="active"'+(v.active===false?'':' checked')+'> 앱에 보이기</label><button class="btn cor" data-sulsave>'+(isNew?'만들기':'저장')+'</button><span class="status" data-sulst style="font-size:.8rem"></span></div>';}
@@ -483,13 +484,13 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
           L.map(function(q){return '<tr style="border-top:1px solid #E2E5DA"><td style="padding:5px 4px;font-weight:800">'+esc(q.nickname)+'</td><td>'+esc(q.depositor)+'</td><td>'+esc(q.email)+'</td><td>'+new Date(q.created_at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+'</td><td><input type="checkbox" data-sulck="paid_at" data-aid="'+q.id+'"'+(q.paid_at?' checked':'')+' aria-label="입금 확인"></td><td><input type="checkbox" data-sulck="sent_at" data-aid="'+q.id+'"'+(q.sent_at?' checked':'')+' aria-label="술술북 발송"></td><td><button class="btn" data-suldel="'+q.id+'" style="padding:2px 8px;font-size:.76rem">지우기</button></td></tr>';}).join('')+'</table></div>'+
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-sulmail="'+esc(x.id)+'"'+(wait.length?'':' disabled')+'>📋 입금 확인·발송 전 메일 '+wait.length+'개 복사</button><button class="btn" data-sulcsv="'+esc(x.id)+'">⬇️ CSV</button></div>':'');}
     box.innerHTML=(R.length?R.map(function(x,i){return '<details'+((openId?openId===x.id:i===0)?' open':'')+' style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">'+esc(x.title)+' <span class="hint">신청 '+esc(x.apply_from)+' ~ '+esc(x.apply_to)+(x.active?'':' · 꺼짐')+'</span></summary>'+tbl(x)+'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:.85rem">기간·계좌 고치기</summary>'+fm(x,false)+'</details></details>';}).join(''):'<p class="hint" style="margin:0">아직 만든 회차가 없어요.</p>')+
-      '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800;font-size:.88rem">＋ 새 회차 만들기</summary>'+fm(R.length?{}:{id:'2027-01',title:'1월 술술 스터디',start_date:'2027-01-04',end_date:'2027-01-31',apply_from:'2026-12-25',apply_to:'2027-01-03'},true)+'</details>';
+      '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800;font-size:.88rem">＋ 새 회차 만들기</summary>'+fm(R.length?{}:{id:'2027-01',title:'1월 술술 스터디',start_date:'2027-01-04',end_date:'2027-01-31',apply_from:'2026-12-28',apply_to:'2027-01-03'},true)+'</details>';
     box.querySelectorAll('[data-sulsave]').forEach(function(b){b.onclick=async function(){var el=b.closest('.sulf'),st=el.querySelector('[data-sulst]'),v={};
       el.querySelectorAll('[data-f]').forEach(function(i){v[i.dataset.f]=i.type==='checkbox'?i.checked:i.value.trim();});v.id=el.dataset.rid||v.id;
       if(!/^[a-z0-9_-]{2,20}$/i.test(v.id||'')){st.textContent='회차 id는 2027-01처럼 넣어 주세요.';return;}
       if(!el.dataset.rid&&R.some(function(q){return q.id===v.id;})){st.textContent='이미 있는 회차 id예요.';return;}
       if(!v.title||!v.start_date||!v.end_date||!v.apply_from||!v.apply_to||v.end_date<v.start_date||v.apply_to<v.apply_from){st.textContent='이름과 날짜를 확인해 주세요.';return;}
-      v.price=+v.price||0;v.updated_at=new Date().toISOString();st.textContent='저장 중…';
+      v.price=+v.price||0;v.goal=+v.goal||15;v.updated_at=new Date().toISOString();st.textContent='저장 중…';
       var q=await client.from('sulsul_rounds').upsert(v);if(q.error){st.textContent='실패: '+q.error.message;return;}wireSul(v.id);};});
     box.querySelectorAll('[data-sulck]').forEach(function(ch){ch.onchange=async function(){var o={updated_at:new Date().toISOString()};o[ch.dataset.sulck]=ch.checked?new Date().toISOString():null;ch.disabled=true;
       var q=await client.from('sulsul_applies').update(o).eq('id',+ch.dataset.aid);if(q.error){ch.checked=!ch.checked;ch.disabled=false;alert('저장하지 못했어요: '+q.error.message);return;}

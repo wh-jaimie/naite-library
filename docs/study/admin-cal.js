@@ -161,7 +161,7 @@
     }
     if(mode!=='free')has('sulsul').forEach(function(e){
       var run=(e.key==='run'||e.key==='pilot')&&e.start_date;
-      L.push(['sulsul',run?e.title.replace(/\s*\(.*\)$/,'').replace(/ 4주$/,''):e.title,run?md(e.start_date)+'~'+md(e.end_date||e.start_date)+(e.key==='run'?' · 쉐도잉 인증 20회 → 커피쿠폰':''):whenOf(e)+(e.certainty==='미정'&&!e.start_date?' (날짜 미정)':'')]);
+      L.push(['sulsul',run?e.title.replace(/\s*\(.*\)$/,'').replace(/ 4주$/,''):e.title,run?md(e.start_date)+'~'+md(e.end_date||e.start_date)+(e.key==='run'?' · 쉐도잉 인증 15회 → 커피쿠폰':''):whenOf(e)+(e.certainty==='미정'&&!e.start_date?' (날짜 미정)':'')]);
     });
     if(mode!=='sulsul'){
       var b=has('buy');
