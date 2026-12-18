@@ -150,7 +150,14 @@
 - `ui_click` `{page, label, href, src}`: 버튼 이름은 `data-ev` → 글자(40자) → aria-label 순서로 정해요.
 - `cta_click` `{cta}`: 메인 주요 버튼이에요. 이름표는 KPI `MAINCTA`에 있어요.
 - `groupbuy_interest`, `join_click` `{from}`
-- `join_inapp_open` `{app}` (12/14~): 카카오톡 안에서 연 신청 창의 '외부 브라우저로 열기' 누름
+- `join_inapp_open` `{app}` (12/14~): 카카오톡 안에서 연 신청 창의 '외부 브라우저로 열기' 누름 · 12/18부터 인스타·당근 등 모든 앱 안 브라우저, `kind` 추가(아래 inapp.js)
+- **앱 안 브라우저(`docs/inapp.js`, 2026-12-18~)**: 스터디 앱·랜딩·shop에서 씀. meta에 늘 `page`·`kind`·`os`(ios·android·etc)·`src`(있으면)
+  - kind: `instagram`·`threads`·`daangn`·`kakao`·`naver`·`band`·`facebook`·`line` / `wv`(안드로이드 이름 모르는 앱) / `ios_app`(아이폰 이름 모르는 앱) / `browser`
+  - `browser_kind` `{pwa, ua}`: 탭(세션)마다 1번. ua(300자)로 당근 등 UA 글자 확인
+  - `inapp_bar_show` `{has}`: 스터디 앱 맨 위 '○○ 안에서 열려 있습니다' 바 뜸. has = backup(이 창에 백업 닉네임 있음)·rows(기록만 있음)·''
+  - `inapp_open_try` `{how}`: 기본 브라우저로 열기 시도. how = auto(열자마자, 카톡·라인·안드로이드 인스타·쓰레드·페이스북만, 이 창에 기록 없을 때) · bar(바 버튼) · join(신청 창 버튼) · shop_join(shop 신청 버튼)
+  - `inapp_copy` / `inapp_stay`: 바의 주소 복사 / 여기서 계속(하루 동안 바·자동 열기 안 함)
+- `join_done`·`join_again`·`join_edit`에 `br`(위 kind, 12/18~): 어느 브라우저에서 신청했는지
 - `study_join_link` `{page}` (12/14~): 받기 페이지(worksheet·study_pdf)의 '무료 스터디 상시모집 신청' 누름
 - shop 페이지(2026-12-14): 맨 위 '무료 스터디 상시모집 신청' 버튼 = `ui_click` label `shop_join`. 누르면 앱 신청 창이 바로 열려 `join_open`이 남음
 - 나이테 120(독서 로드맵) 탭(2026-11-16): `ui_click` label로 남아요 — `로드맵 탭: 120권 목록` / `로드맵 탭: 나이테 120 소개`, 소개 탭 안 `소개: 0~3세`·`소개: 4~6세`·`소개: 7~9세`·`소개: 책 없음`·`소개: 전집 한 질`·`소개: 이미 많아요`·`소개: 목록 보러 가기`, 목록 탭 `로드맵: 지금 스터디 달로`. 처음 연 기기는 소개 탭부터(`naite_c120_about_seen`), `?tab=about|list`로 지정. 고른 답은 `naite_age`(1~3, 앱 '이번 달 책' 나이와 공유)·`naite_use120`(앱 '처음 오셨나요?'와 공유).
