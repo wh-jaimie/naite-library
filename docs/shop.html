@@ -123,6 +123,26 @@ document.addEventListener('click',function(e){var g=e.target.closest('a.gbc');if
   fetch(U+'/rest/v1/events',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:'buy_click',session_id:sid,path:location.pathname,meta:{title:a.dataset.t,page:'인스타 상품',from:a.dataset.from}}),keepalive:true}).catch(function(){});}catch(x){}});
 })();
 </script>
+<script>
+// 인스타·쓰레드 같은 앱 안 브라우저에선 신청 버튼을 기본 브라우저로 엶(2026-12-18 운영자). 안 열리면 지금처럼 그 자리에서 열림
+(function(){
+  var a=document.querySelector('a.join');if(!a)return;
+  var u=navigator.userAgent,ios=/iP(hone|ad|od)/.test(u),and=/Android/i.test(u);
+  var inApp=/Instagram|Barcelona|KAKAOTALK|NAVER\(inapp|FBAN|FBAV| Line\/|Daangn|Karrot|TOWNET/i.test(u)||(and&&/; wv\)/.test(u))||(ios&&!/Safari\//.test(u)&&!navigator.standalone);
+  if(!inApp||!(ios||and))return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var url=a.href,rest=url.replace(/^https?:\/\//,'');
+    var go=/KAKAOTALK/i.test(u)?'kakaotalk://web/openExternal?url='+encodeURIComponent(url)
+      :ios?'x-safari-https://'+rest
+      :'intent://'+rest+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+    var t=setTimeout(function(){if(document.visibilityState==='visible')location.href=url;},1500);
+    function off(){if(document.visibilityState==='hidden'){clearTimeout(t);document.removeEventListener('visibilitychange',off);}}
+    document.addEventListener('visibilitychange',off);
+    location.href=go;
+  });
+})();
+</script>
 <script src="track.js" data-page="인스타 상품"></script>
 </body>
 </html>
