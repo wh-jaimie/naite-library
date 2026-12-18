@@ -494,8 +494,8 @@
   window.addEventListener('appinstalled',function(){deferredPrompt=null;document.querySelectorAll('[data-rinstall]').forEach(function(el){el.hidden=true;});var b=document.getElementById('rlInstBar');if(b)b.remove();});
   function isStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}}
   function isiOS(){var u=navigator.userAgent;return /iphone|ipad|ipod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);}
-  function inAppName(){var u=navigator.userAgent;if(/KAKAOTALK/i.test(u))return '카카오톡';if(/NAVER\(inapp/i.test(u))return '네이버';if(/Instagram/i.test(u))return '인스타그램';if(/FBAN|FBAV/i.test(u))return '페이스북';if(/\bLine\//i.test(u))return '라인';return '';}
-  function externalHref(){return /KAKAOTALK/i.test(navigator.userAgent)?'kakaotalk://web/openExternal?url='+encodeURIComponent(location.href):'';}
+  function inAppName(){if(window.NaiteInApp)return NaiteInApp.name||'';var u=navigator.userAgent;if(/KAKAOTALK/i.test(u))return '카카오톡';if(/NAVER\(inapp/i.test(u))return '네이버';if(/Instagram/i.test(u))return '인스타그램';if(/FBAN|FBAV/i.test(u))return '페이스북';if(/\bLine\//i.test(u))return '라인';return '';}
+  function externalHref(){if(window.NaiteInApp&&NaiteInApp.kind)return NaiteInApp.externalUrl(location.href);return /KAKAOTALK/i.test(navigator.userAgent)?'kakaotalk://web/openExternal?url='+encodeURIComponent(location.href):'';}
   function inAppHtml(name){
     var ext=externalHref();
     return '<p class="sub"><b>'+name+' 안에서 열려 있어요.</b> 여기서는 홈 화면에 추가할 수 없고, 기록도 이 창 안에만 따로 저장돼요. '+(isiOS()?'사파리':'크롬')+'에서 열어 주세요.</p>'+
@@ -561,6 +561,7 @@
       if(!ok)return; // 설치를 지원하지 않는 브라우저(데스크톱 등)는 조용히 넘어감
       if(sheetEl&&!sheetEl.hidden)return;
       if(window.NaiteJoinLink||document.querySelector('.join-sheet'))return; // 스터디 신청 창을 덮지 않게(2026-12-14)
+      if(document.getElementById('inappBar'))return; // 앱 안 브라우저 안내 바가 떠 있으면 같은 말이라 안 띄움(2026-12-18)
       // '처음 오셨나요?' 안내(#pn)가 열려 있으면 띄우지 않음 — 안내의 시작하기 1번이 이미 앱 설치(다음에 열 때 다시 제안)
       var pn=document.getElementById('pn');if(pn&&!pn.hidden)return;
       try{localStorage.setItem(INSTALL_KEY,String(Date.now()));}catch(e){}
