@@ -1183,7 +1183,8 @@
     if(S.onEvent)S.onEvent('cal_day_open',{day:day,photo:!!ph,photos:pl.length});
   }
   // 날짜 기록창: 그 날짜를 고른 뒤 읽은 책을 표지로 누르기 + 다른 책 + 날짜 스탬프 사진
-  function openRecordSheet(day){
+  function openRecordSheet(day,onAdded){
+    S.onFirst=onAdded||null; // 첫 기록 창(app.html)에서 '다른 책'으로 온 경우: 한 권 기록하면 창을 닫고 알려 줌
     // 2026-11-20 운영자 요청: 기록하기 = 따로 한 페이지. 표지는 아주 작게 한 줄 목록, 검색,
     // 이 달 스터디 책 · 내가 적은 다른 책 · 나이테 120권 · 다른 엄마들이 적은 책(2명 이상)까지 한 번에 찾기
     var dt0=monthTheme(mkMonth(+day.slice(0,4),+day.slice(5,7)));
@@ -1241,7 +1242,8 @@
       var rq=box.querySelector('[data-rvq]');if(rq)try{S.rvSlot(rq,+rq.getAttribute('data-rvq'),day);}catch(e){}
       if(stampKey!=null){var se=box.querySelector(stampKey==='o'?'[data-sot="'+(last&&last.o||'').replace(/"/g,'\\"')+'"]':'[data-sb="'+stampKey+'"]');if(se)stampOn(se,day);}
     }
-    function added(row,label,id){if(!row)return;last={c:row.c,t:label,o:row.o};
+    function added(row,label,id){if(!row)return;
+      if(S.onFirst){var f1=S.onFirst;S.onFirst=null;closeSheet();f1(row);return;}last={c:row.c,t:label,o:row.o};
       var mk=row.k==='_other'?'o:'+(row.o||''):'b:'+row.b;if(!memo||memo.key!==mk){var mi1=box.querySelector('#rsMemo');if(mi1&&memo){clearTimeout(memoT);noteSet(memo.key,day,mi1.value);}memo={key:mk,title:noteBook(mk).title};}
       render(id);try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
       try{box.scrollTop=0;}catch(e){}}
@@ -2516,6 +2518,14 @@
       loadCat().then(function(){bpFill(el,title,from,o);},function(){bpFill(el,title,from,o);});return true;}};
 
   window.NaiteReading={
+    // 신청 직후 첫 기록(app.html, 2026-12-18)
+    hasRecords:function(){return !S||S.rows.length>0||Object.keys(S.photoList||{}).some(function(d){return (S.photoList[d]||[]).length;});},
+    today:function(){return logicalToday();},shift:function(d,n){return addDays(d,n);},
+    monthCount:function(){return S?recDays().month:0;},
+    addFirst:function(bid,title,day){if(!S)return null;return bid&&S.byId[bid]?addRead(+bid,day):addOtherRead(title,day);},
+    recordSheet:function(day,onAdded){if(S)openRecordSheet(day,onAdded);},
+    titleOf:function(bid){return (S&&S.byId[bid]||{}).title||'';},
+    coverOf:function(row){if(!S||!row)return '';return row.b?(S.byId[row.b]||{}).cover||'':catCover(row.o)||'';},
     // 책 id별로 읽은 횟수(이번 달 책 표지 줄 ✓ 표시, 처음 열 책 고르기에 씀. 2026-12-12)
     readCounts:function(){var m={};if(S){(S.rows||[]).forEach(function(r){if(r&&r.k!=='_other'&&r.b)m[r.b]=(m[r.b]||0)+1;});(S.books||[]).forEach(function(b){var n=bookReads(b);if(n)m[b.id]=n;});}return m;},
     // 책 한 권 스터디 자료(book.html, QR) '오늘 이 책 읽었어요' — 이번 달 자료 '읽었어요'와 같은 기록(2026-12-03)
