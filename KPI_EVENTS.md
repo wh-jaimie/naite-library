@@ -155,7 +155,7 @@
   - kind: `instagram`·`threads`·`daangn`·`kakao`·`naver`·`band`·`facebook`·`line` / `wv`(안드로이드 이름 모르는 앱) / `ios_app`(아이폰 이름 모르는 앱) / `browser`
   - `browser_kind` `{pwa, ua}`: 탭(세션)마다 1번. ua(300자)로 당근 등 UA 글자 확인
   - `inapp_bar_show` `{has}`: 스터디 앱 맨 위 '○○ 안에서 열려 있습니다' 바 뜸. has = backup(이 창에 백업 닉네임 있음)·rows(기록만 있음)·''
-  - `inapp_open_try` `{how}`: 기본 브라우저로 열기 시도. how = auto(열자마자, 카톡·라인·안드로이드 인스타·쓰레드·페이스북만, 이 창에 기록 없을 때) · bar(바 버튼) · join(신청 창 버튼) · shop_join(shop 신청 버튼)
+  - `inapp_open_try` `{how}`: 기본 브라우저로 열기 시도. how = auto(열자마자, 카톡·라인·안드로이드 인스타·쓰레드·페이스북만, 이 창에 기록 없을 때. 12/18 밤부터 안드로이드 당근·이름 모르는 앱(wv)도) · bar(바 버튼) · join(신청 창 버튼) · shop_join(shop 신청 버튼)
   - `inapp_copy` / `inapp_stay`: 바의 주소 복사 / 여기서 계속(하루 동안 바·자동 열기 안 함)
 - `join_done`·`join_again`·`join_edit`에 `br`(위 kind, 12/18~): 어느 브라우저에서 신청했는지
 - `study_join_link` `{page}` (12/14~): 받기 페이지(worksheet·study_pdf)의 '무료 스터디 상시모집 신청' 누름
