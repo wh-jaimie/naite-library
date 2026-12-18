@@ -60,9 +60,10 @@
   // 이 창에 이미 기록이 있으면 자동으로 옮기지 않음(옮기면 빈 화면) → 안내 바에 이어보기 방법
   var bk=lsGet('naite_backup_name').trim(),rows=0;try{var j=JSON.parse(lsGet('naite_reads_v2')||'null');rows=j&&j.rows?j.rows.length:0;}catch(e){}
   var tried=false;try{tried=!!sessionStorage.getItem(TRY);}catch(e){}
-  // 열자마자 옮기기는 외부 열기가 되는 게 알려진 앱만(카톡·라인 = 전용 주소, 인스타·쓰레드·페이스북 안드로이드 = intent).
-  // 당근·그 밖의 앱은 intent를 막으면 오류 화면이 뜰 수 있어서 안내 바의 버튼으로만(폰에서 확인되면 AUTO에 추가)
-  var AUTO=kind==='kakao'||kind==='line'||(and&&/^(instagram|threads|facebook)$/.test(kind));
+  // 열자마자 옮기기는 외부 열기가 되는 게 알려진 앱만(카톡·라인 = 전용 주소, 안드로이드 인스타·쓰레드·페이스북·당근 = intent).
+  // 당근은 2026-12-18 운영자 폰에서 '브라우저로 열기'가 잘 열림 확인 → 자동에 넣음. 당근 UA 글자를 아직 몰라서 이름 모르는 안드로이드 앱(wv)도 같이 자동
+  // (막는 앱이면 오류 화면이 뜰 수 있음 → browser_kind ua로 당근 이름 확인되면 wv는 빼기)
+  var AUTO=kind==='kakao'||kind==='line'||(and&&/^(instagram|threads|facebook|daangn|wv)$/.test(kind));
   if(AUTO&&!stayed()&&!tried&&!bk&&!rows){
     try{sessionStorage.setItem(TRY,'1');}catch(e){}
     open(location.href,'auto');
