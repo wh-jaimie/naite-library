@@ -110,7 +110,6 @@ details.sec[open] summary{margin-bottom:8px}
 .pg .play{margin:0;padding-left:6mm}.pg .play li{margin-bottom:3mm}.pg .need{display:block;font-size:10pt;color:#888}
 .pg .pfoot{margin-top:6mm;font-size:9pt;color:#999;text-align:center}
 @media print{@page{size:A4;margin:14mm 14mm 12mm}}
-.scr .sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}.scb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .scb a,.scb button,.scv button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 8px;border-radius:999px;border:1px solid var(--pine);background:var(--surface);color:var(--pine);font:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}
 .scb a.on{background:var(--pine-soft)}.scb a small{font-size:11px;font-weight:600;color:var(--ink-soft)}
 .scb.one{grid-template-columns:1fr}
@@ -118,7 +117,7 @@ details.sec[open] summary{margin-bottom:8px}
 </head>
 <body>
 <div class="wrap" id="app"><p class="msg">불러오는 중…</p></div>
-<script src="study-extras.js?v=20261212p"></script><script src="scribble.js?v=20261218a"></script>
+<script src="study-extras.js?v=20261212p"></script>
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
@@ -151,14 +150,6 @@ var B=null,TH=null,DATA=null,RVC={};
 // 🔊 듣기 버튼(study-extras.js). 2026-12-12: 이번 달 책이 이 화면으로 바뀌면서 빠졌던 것
 function say(t,small){return window.NaiteExtras&&NaiteExtras.ttsBtns&&t?NaiteExtras.ttsBtns(t,small):'';}
 function common(l){return !/\[[^\]]+\]/.test(l);}
-// ✏️ 끄적북(아이용 활동북, 2026-12-17): 책 화면엔 샘플 버튼만 두고, 누르면 scribble.js 의 창(앱 안에선 앱의 아래에서 올라오는 창)이 그 책을 고른 채로 열림
-var SCR={'pipandposy':{id:'pipposy'},'oliviahelps':{id:'olivia'}};
-function scrOf(b){var k=bkey(b&&b.title),i;for(i in SCR)if(k.indexOf(i)===0)return SCR[i];return null;}
-function scrHtml(b){var m=scrOf(b);if(!m)return '';
-  return '<section class="sec scr" id="scr"><h2>✏️ 끄적북 무료 샘플</h2><p class="sub">색칠하고 선 긋는 활동북</p>'+
-    '<div class="scb one"><button type="button" data-scr-open="'+m.id+'">샘플 받기</button></div></section>';}
-function scrApp(){try{if(window.parent!==window&&window.parent.NaiteScr)return window.parent.NaiteScr;}catch(x){}return window.NaiteScr;}
-document.addEventListener('click',function(x){var op=x.target.closest('[data-scr-open]');if(op){var S=scrApp();if(S)S.open({book:op.dataset.scrOpen,from:'book'});}},false);
 function revSec(){return '<section class="sec" id="rv"><h2>💬 엄마들 후기</h2><p class="msg" style="padding:8px 0">불러오는 중…</p></section>';}
 function revFill(){var el=document.getElementById('rv');if(!el)return;var k=KEY;
   function show(d){if(k!==KEY)return;var n=0,cnt={},bodies=[];(d||[]).forEach(function(r){if(!r||!(r.body||(r.reactions||[]).length))return;n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
@@ -198,7 +189,6 @@ function paint(th,c,b){
   h+='<div class="head"><section class="hero'+(b.buy_url?' hasbuy':'')+'">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><h1>'+e(b.title)+(PR?'':'<button type="button" class="cpy" data-cp aria-label="제목 복사" title="제목 복사">📋</button>')+'</h1><div class="au">'+e(b.author||'')+'</div>'+
     '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매</a>':'')+(b.workbook?'<a class="buy wb" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
-  h+=scrHtml(b);
   var S='';
   // 첫 탭 '읽어주기' = 영상 + 유튜브 링크 + 읽어주는 팁 (탭 ID tip은 KPI 때문에 그대로)
   var VID=(id&&!PR)?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&enablejsapi=1" title="'+e(b.title)+' 읽어주기 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="yt" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video_yt">영상이 안 나오면 유튜브에서 보기 ›</a>':'';
