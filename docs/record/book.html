@@ -44,6 +44,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR
 .jump button.on{background:var(--pine);color:#fff}.jump button.on b{font-weight:800}
 .hero{gap:12px;position:relative}.hero .cv{width:64px}.hero h1{font-size:17px;margin:0}.hero .why{margin-top:3px;font-size:12.5px;line-height:1.45}.hero .tags{margin-top:3px}
 .hero.hasbuy h1,.hero.hasbuy .au{padding-right:84px}
+.hero.hasbuy{cursor:pointer}
 .xs-tts button{min-height:36px;min-width:36px;justify-content:center}.w .xs-tts.sm{margin:0 8px 0 4px}
 .tabsec[hidden]{display:none}
 .sec{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
@@ -224,6 +225,11 @@ function app(){try{return EMB&&parent!==window&&parent.NaiteReading?parent:null;
 document.addEventListener('click',function(x){var y=x.target.closest('[data-say]');if(y)ev('study_page_click',{what:y.closest('#words')?'tts_word':y.getAttribute('data-slow')?'tts_expr_slow':'tts_expr'});},true);
 document.addEventListener('click',function(x){var c=x.target.closest('[data-cp]');if(c&&B){var ok=function(){c.textContent='✓';setTimeout(function(){c.textContent='📋';},1500);};try{navigator.clipboard.writeText(B.title).then(ok,function(){});}catch(y){}ev('title_copy',{title:B.title,from:'book'});return;}
   var w=x.target.closest('[data-rvw]');if(w&&B){var p=app();if(p&&p.NaiteReview){var k=KEY;p.NaiteReview.write(B.id,function(){delete RVC[k];revFill();});}}},false);
+// 2026-12-19 운영자: 책 자료 화면 맨 위(표지·책 칸의 빈 곳)를 누르면 쿠팡으로 — 자료 구조는 그대로.
+// 버튼·링크(🛒 구매·워크지·제목 복사)는 원래대로. KPI 쿠팡 클릭에 잡히게 buy_click(at=cover·blank)으로 남김
+document.addEventListener('click',function(x){if(PR||!B||!B.buy_url)return;var h=x.target.closest('.hero');if(!h||x.target.closest('a,button,[data-cp],[data-say]'))return;
+  x.preventDefault();var at=x.target.closest('.cv')?'cover':'blank';var a=document.createElement('a');a.href=B.buy_url;a.target='_blank';a.rel='noopener sponsored nofollow';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  ev('buy_click',{title:B.title,at:at,via:'study_page'});},false);
 document.addEventListener('click',function(x){var bk=x.target.closest('[data-back]');if(bk){var p0=app();if(p0&&p0.NaiteReading.closeStudy)p0.NaiteReading.closeStudy();else history.back();ev('study_page_click',{what:'back'});return;}
   var sw=x.target.closest('[data-sw]');if(sw&&DATA){var nb=DATA.books.filter(function(y){return bkey(y.title)===sw.dataset.sw;})[0];if(nb){KEY=sw.dataset.sw;paint(DATA.th,DATA.c,nb);window.scrollTo(0,0);ev('study_page_click',{what:'switch'});}return;}
   var t=x.target.closest('[data-tab]');if(t){var id=t.dataset.tab,nav=t.parentNode;
