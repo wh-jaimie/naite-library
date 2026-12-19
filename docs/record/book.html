@@ -81,6 +81,7 @@ details.sec[open] summary{margin-bottom:8px}
 .rvl small{display:block;font-size:11px;color:var(--muted)}.rvx{display:flex;flex-wrap:wrap;gap:3px 12px;margin-bottom:8px;font-size:12.5px;color:var(--ink-soft)}
 .sub{margin:14px 0 4px;font-size:12.5px;font-weight:800;color:var(--muted)}
 .prep{margin-top:12px}.prep h2{font-size:14px}
+.pr2 .r{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr2 .prod{margin:0;gap:8px;padding:8px;min-width:0}.pr2 .prod img{width:44px;height:52px;object-fit:contain}.pr2 .prod span{min-width:0}.pr2 .prod b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.pr2 .prod i{display:block;margin-top:2px}.pr2 .disc{margin-top:8px}
 .inl body{background:transparent}.inl .wrap{padding:0 0 12px;max-width:none}
 .inl .bar,.inl .tb,.inl .bsw,.inl .top,.inl .foot{display:none}
 .inl .jump{position:static}
@@ -208,13 +209,15 @@ function paint(th,c,b){
   var PREP=pitems.length?'<section class="sec prep" id="prep"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2>'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span>'+e(it.name)+'<small>'+it.sm+' · 쿠팡</small></span><i>보기 ›</i></a>';}).join('')+'<p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>':'';
   // 2026-12-03 운영자: 바로가기는 스크롤 이동이 아니라 탭(누르면 그 칸만 보임, 옆으로 밀어도 넘어감)
   if(J.length)h+='<nav class="jump" role="tablist">'+J.map(function(j,i){return '<button type="button" role="tab" data-tab="'+j[0]+'"'+(i?'':' class="on"')+'><span aria-hidden="true">'+j[2]+'</span><b>'+j[1]+'</b></button>';}).join('')+'</nav>';
+  // 2026-12-19 운영자: 읽어주기 탭에서는 준비물을 영상 바로 아래('이렇게 읽어 주세요' 위) 두 칸으로. 다른 탭은 그대로 끝에
+  if(pitems.length&&!PR&&S.indexOf('<div id="tip">')===0){var at='<div id="tip">'+VID;S=at+'<section class="sec prep pr2" id="prep2"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2><div class="r">'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span><b>'+e(it.name)+'</b><i>구매하기 ›</i></span></a>';}).join('')+'</div><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>'+S.slice(at.length);}
   h+='<div class="cols">'+S+PREP+'</div>';
 
   h+='<p class="foot">🌳 나이테 영어책육아 메이트 · @naite_library · 무단 전재·배포 금지, 공유할 때는 출처(나이테)를 밝혀 주세요.</p>';
   h+='<div class="bar"><div class="in"><button type="button" class="rd" id="rd" data-ev="read">✏️ 오늘 이 책 읽었어요</button><a class="ot" href="app.html" id="ot" data-ev="other">'+(DATA&&DATA.books.length>1?'다음 책 ›':'이번 달 다른 책 ›')+'</a></div></div>';
   document.getElementById('app').innerHTML=h;
   J.forEach(function(j,i){var el=document.getElementById(j[0]);if(el){el.classList.add('tabsec');el.hidden=i>0;}});
-  var pp=document.getElementById('prep');if(pp&&J.length&&J[0][0]==='play')pp.hidden=true;
+  var pp=document.getElementById('prep');if(pp&&J.length&&(J[0][0]==='play'||(J[0][0]==='tip'&&document.getElementById('prep2'))))pp.hidden=true;
   revFill();
   var nv=document.querySelector('.jump');if(nv)window.NAVY=nv.getBoundingClientRect().top+window.scrollY;
   ev('study_page_open',{title:b.title,theme:th.key,auto:AUTO?1:0,inline:INL?1:0});AUTO=false;
@@ -235,7 +238,7 @@ document.addEventListener('click',function(x){var bk=x.target.closest('[data-bac
   var t=x.target.closest('[data-tab]');if(t){var id=t.dataset.tab,nav=t.parentNode;
     [].forEach.call(nav.children,function(c){c.classList.toggle('on',c===t);c.setAttribute('aria-selected',c===t?'true':'false');});
     [].forEach.call(document.querySelectorAll('.tabsec'),function(s){s.hidden=s.id!==id;});
-    var pp=document.getElementById('prep');if(pp)pp.hidden=id==='play';
+    var pp=document.getElementById('prep');if(pp)pp.hidden=id==='play'||(id==='tip'&&!!document.getElementById('prep2'));
     var yf=id!=='tip'&&document.querySelector('.vid iframe');if(yf)try{yf.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');}catch(x){}
     if(window.NAVY!=null&&window.scrollY>window.NAVY)window.scrollTo(0,window.NAVY); // 탭이 위에 붙은 채로 바꾸면 새 칸 맨 위부터(그 밖엔 화면 그대로)
     ev('study_page_click',{what:'tab_'+id});return;}

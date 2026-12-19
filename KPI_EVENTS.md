@@ -67,6 +67,7 @@
 | use120_pick | '집에 영어책이 얼마나 있나요?' 답 | |
 | review_open / review_save / review_delete | 💬 이번 달 책 후기 창 열기 / 올리기 / 지우기 (2026-11-17) | book_id, title, write(창을 연 버튼이 '후기 남기기'면 1) · n(반응 수), body(한 줄 있음 1), edit(고침 1) · quick(기록할 때 반응 칩으로 바로 올림 1), from(card=자료 탭 '읽었어요' 뒤 / sheet=기록창) |
 | review_prompt | 💬 기록할 때 후기 유도 칩이 보임 (2026-11-17, 이번 달 책·후기 없을 때) | book_id, from(card / sheet) |
+| next_book_show | 📚 기록 창에서 아이 반응(웃었어요·또 읽어 달래요·따라 말했어요) 뒤 '다음 책' 칸이 보임 (2026-12-19). 칸의 '구매하기' = buy_click(from=after_read), '읽고 싶어요' = book_shelf_set(from=after_read) | title, after, kind(series/author) |
 | book_like | 👍 추천 켜기/끄기 — 2026-12-01부터 하트 '재밌어요'를 엄지 '추천'으로 이름만 바꿈(같은 표·같은 이벤트) (2026-11-17, 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책, likes.js) | title, key(책 칸), on(켜기 1·끄기 0), page(나이테 120 / 국내 인기 책장 / 나이테 Pick), src(record = 앱 안에서 연 페이지) |
 | book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정 표지에서, 인기 책장 단행본·Pick 대박책은 카드 아래 꺽쇠 '책 정보 ⌄'(그 줄 밑에 펼침), 세트·Pick 시기별 추천템은 '책 정보' 버튼(앱 안에서만)(2026-11-30 밤부터 — 그 전엔 표지를 누르면 열렸음, 이제 표지·카드는 쿠팡) | key(책 키), title, from(shelf / c120 / shop / pick / myshelf = 내 책장), study(스터디 책이면 1) |
 | book_related_open | 책 화면 아래 '같은 시리즈 · ○○' / '○○의 다른 책' 표지 누름(2026-12-01) → 같은 칸에 그 책 화면. 구매는 그 다음 buy_click(from=book_page, via=처음 연 곳) | key, title, to, kind(series/author), from |
