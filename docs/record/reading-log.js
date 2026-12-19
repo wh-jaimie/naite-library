@@ -2090,8 +2090,11 @@
       return L.length?L.map(function(x,i){var v=+x.n||+x.books||0;return '<div class="nrk-dd"><em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em><b>'+nm(x.name)+'</b><u><s style="width:'+Math.round(v*100/mx)+'%"></s></u><span>'+v+u+'</span></div>';}).join(''):'<p class="nrk-em">'+empty+'</p>';}
     h+='<div class="nrk-gp f">영어책을 꾸준히 읽어 준 엄마</div>';
     if(R.study){var G=R.grads||[];
-      h+='<h4>🎓 수료 선착순 10'+(G.length&&G.length<10?' <small>'+(10-G.length)+'자리 남았습니다</small>':!G.length?' <small>첫 번째 자리가 비어 있습니다</small>':'')+'</h4><div class="nrk-10">';
-      for(var i=0;i<10;i++)h+=G[i]?'<div class="on"><i>'+(i+1)+'</i><b>'+nm(G[i].name)+'</b><small>'+(+G[i].day)+'일</small></div>':'<div><i>'+(i+1)+'</i><small>비어 있음</small></div>';
+      h+='<h4>🎓 수료 선착순 10'+(G.length&&G.length<10?' <small>'+(10-G.length)+'자리 남았습니다</small>':!G.length?' <small>첫 번째 자리가 비어 있습니다</small>':G.length>10?' <small>옆으로 밀면 전체 '+G.length+'명 ›</small>':'')+'</h4><div class="nrk-sw">';
+      // 2026-12-19 운영자: 오른쪽으로 밀면 수료자 전원(10명씩 한 장)
+      for(var p=0;p<Math.max(1,Math.ceil(G.length/10));p++){h+='<div class="nrk-10">';
+        for(var i=p*10;i<p*10+10;i++)if(G[i])h+='<div class="on"><i>'+(i+1)+'</i><b>'+nm(G[i].name)+'</b><small>'+(+G[i].day)+'일</small></div>';else if(!p)h+='<div><i>'+(i+1)+'</i><small>비어 있음</small></div>';
+        h+='</div>';}
       h+='</div>';}
     var TR=R.top_reads||null;
     h+='<h4>📚 이달의 다독맘 <small>'+(TR?'모든 영어책을 읽어 준 횟수':'이번 달 읽은 영어책')+'</small></h4>'+(TR?bars(TR,'번','첫 번째 자리가 비어 있습니다'):bars((R.readers||[]).map(function(x){return {name:x.name,n:x.books};}),'권','첫 번째 자리가 비어 있습니다'));
