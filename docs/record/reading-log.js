@@ -1236,14 +1236,36 @@
           '<p class="ok" aria-live="polite">'+(noteGet(memo.key,day)?'✓ 메모를 남겼어요':'')+'</p>'+
           (rvMonth(memo.key)?'<button type="button" class="rs-m2r" data-sm2r'+(noteGet(memo.key,day)?'':' hidden')+'>💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small></button>':
             (rvxOk(memo.key)?((rvxMine(memo.key)||{}).body&&rvxMine(memo.key).body===noteGet(memo.key,day).trim()?'<button type="button" class="rs-m2r" disabled>✓ 후기로 올렸어요</button>':'<button type="button" class="rs-m2r" data-sm2rx'+(noteGet(memo.key,day)?'':' hidden')+'>💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small></button>'):''))+'</div>'+
-          (rvMonth(memo.key)&&S.rvSlot?'<div class="rs-rvq rs-inl" data-rvq="'+esc(memo.key.slice(2))+'"></div>':(rvxOk(memo.key)?'<div class="rs-rvq rs-inl rvx">'+rvxHTML(memo.key)+'</div>':'')):'')+
+          (rvMonth(memo.key)&&S.rvSlot?'<div class="rs-rvq rs-inl" data-rvq="'+esc(memo.key.slice(2))+'"></div>':(rvxOk(memo.key)?'<div class="rs-rvq rs-inl rvx">'+rvxHTML(memo.key)+'</div>':''))+'<div data-nxb></div>':'')+
         (qraw&&!exact?'<button type="button" class="rp-new" data-sonew>📚 <b>'+esc(qraw)+'</b> 그대로 기록하기<small>목록에 없는 책이면 이렇게 적어 두세요</small></button>':'')+
         secs.map(function(x){return x[1].length||((!qq||x[3])&&x[2]&&(!x[3]||qq))?'<h4 class="rp-h">'+esc(x[0])+(x[1].length&&x[0]!==secs[0][0]?' <span>'+x[1].length+'</span>':'')+'</h4>'+(x[1].join('')||x[2]||''):'';}).join('')+
         (qq&&!secs.some(function(x){return x[1].length;})?'<p class="rv-empty">찾는 책이 목록에 없어요. 위 버튼으로 제목 그대로 기록하세요.</p>':'')+
         ((S.photoList[day]||[]).length>=PMAX?'<p class="cd-max">사진은 하루 '+PMAX+'장까지예요. 더 찍으면 가장 먼저 찍은 사진이 지워져요.</p>':'');
       var rq=box.querySelector('[data-rvq]');if(rq)try{S.rvSlot(rq,+rq.getAttribute('data-rvq'),day);}catch(e){}
+      nextFill();
       if(stampKey!=null){var se=box.querySelector(stampKey==='o'?'[data-sot="'+(last&&last.o||'').replace(/"/g,'\\"')+'"]':'[data-sb="'+stampKey+'"]');if(se)stampOn(se,day);}
     }
+    /* 2026-12-19 운영자: 아이가 좋아한 책(반응 웃었어요·또 읽어 달래요·따라 말했어요)이면 바로 아래에 같은 시리즈(없으면 같은 작가)의 다음 책 한 권.
+     * 쿠팡 링크 있는 책만, 이미 기록한 책·집에 있어요 책은 뺌 */
+    var nxShown={};
+    function nextFill(){
+      var el=box.querySelector('[data-nxb]');if(!el||!memo)return;var mk=memo.key,m=null;
+      if(rvMonth(mk)){var rq=box.querySelector('[data-rvq]');if(rq&&!rq.hidden&&NaiteRv.mine)m=NaiteRv.mine(+mk.slice(2));}else if(rvxOk(mk))m=rvxMine(mk);
+      if(!((m&&m.reactions)||[]).some(function(x){return x==='laugh'||x==='again'||x==='talk';})){el.innerHTML='';return;}
+      Promise.all([loadCat(),bpLinks(),bpShelf()]).then(function(a){
+        if(!el.isConnected||!memo||memo.key!==mk)return;
+        var links=a[1],sh2=a[2],title=mk.indexOf('o:')===0?mk.slice(2):((S.byId[+mk.slice(2)]||{}).title||''),k=bkey(title),c=CATK[k],hit=null,au=false;
+        [c&&c.sr,c&&c.ag].forEach(function(gid){var g=gid&&CATG[gid];if(hit||!g)return;
+          g.k.some(function(x){if(x===k||!CATK[x]||!links[x]||bpMine(x).n||(sh2&&sh2.have[x]))return false;hit=x;au=!!g.au;return true;});});
+        if(!hit){el.innerHTML='';return;}
+        var b=CATK[hit],want=!!(sh2&&sh2.want[hit]);
+        el.innerHTML='<section class="nxb"><h4>아이가 좋아했다면, '+(au?'같은 작가의':'같은 시리즈의')+' 다음 책</h4><div class="r">'+cvHtml(b.c,b.t)+'<div class="t"><b>'+esc(b.t)+'</b>'+(b.a?'<small>'+esc(b.a)+'</small>':'')+
+          '<div class="a"><a class="buy" href="'+esc(links[hit])+'" target="_blank" rel="noopener sponsored nofollow" data-nxbuy="'+esc(b.t)+'">구매하기 ›</a>'+(sh2?'<button type="button" data-nxwant="'+esc(hit)+'" data-nxt="'+esc(b.t)+'" aria-pressed="'+want+'">'+(want?'♥':'♡')+' 읽고 싶어요</button>':'')+'</div></div></div>'+
+          '<p class="d">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p></section>';
+        if(!nxShown[mk+hit]){nxShown[mk+hit]=1;if(S.onEvent)S.onEvent('next_book_show',{title:b.t,after:title,kind:au?'author':'series'});}
+      },function(){});
+    }
+    S.recSheet.next=nextFill;
     function added(row,label,id){if(!row)return;
       if(S.onFirst){var f1=S.onFirst;S.onFirst=null;closeSheet();f1(row);return;}last={c:row.c,t:label,o:row.o};
       var mk=row.k==='_other'?'o:'+(row.o||''):'b:'+row.b;if(!memo||memo.key!==mk){var mi1=box.querySelector('#rsMemo');if(mi1&&memo){clearTimeout(memoT);noteSet(memo.key,day,mi1.value);}memo={key:mk,title:noteBook(mk).title};}
@@ -1251,6 +1273,8 @@
       try{box.scrollTop=0;}catch(e){}}
     root.onclick=function(e){
       var t;
+      if((t=e.target.closest('[data-nxbuy]'))){if(S.onEvent)S.onEvent('buy_click',{title:t.getAttribute('data-nxbuy'),from:'after_read'});return;}
+      if((t=e.target.closest('[data-nxwant]'))){var on=t.getAttribute('aria-pressed')!=='true';shelfSet(t.getAttribute('data-nxwant'),t.getAttribute('data-nxt'),'want',on,'after_read',nextFill);nextFill();return;}
       if((t=e.target.closest('[data-sb]'))){var bid=+t.getAttribute('data-sb');added(addRead(bid,day),shortTitle((S.byId[bid]||{}).title||''),bid);return;}
       if((t=e.target.closest('[data-sot]'))){var o=t.getAttribute('data-sot');added(addOtherRead(o,day),'📚 '+shortTitle(o),'o');return;}
       if((t=e.target.closest('[data-sonew]'))){var v=String(q||'').trim().slice(0,80);if(!v)return;q='';root.querySelector('#rpQ').value='';added(addOtherRead(v,day),'📚 '+shortTitle(v),'o');if(S.onEvent)S.onEvent('record_new_title',{});
@@ -2519,7 +2543,7 @@
     fill:function(el,title,from,o){if(!S||!el||!bkey(title))return false;try{bpCss(el.ownerDocument);}catch(e){}
       loadCat().then(function(){bpFill(el,title,from,o);},function(){bpFill(el,title,from,o);});return true;}};
 
-  window.NaiteReading={
+  window.NaiteReading={nextBook:function(){if(S&&S.recSheet&&S.recSheet.next)S.recSheet.next();},
     // 신청 직후 첫 기록(app.html, 2026-12-18)
     hasRecords:function(){return !S||S.rows.length>0||Object.keys(S.photoList||{}).some(function(d){return (S.photoList[d]||[]).length;});},
     today:function(){return logicalToday();},shift:function(d,n){return addDays(d,n);},
