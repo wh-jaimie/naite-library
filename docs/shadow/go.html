@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>나이테 쉐도잉</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="나이테 쉐도잉"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#63395C">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E4E7DD}img{width:96px}</style></head>
+<body><img src="favicon.svg" alt="나이테 쉐도잉"><noscript><a href="./">열기</a></noscript>
+<script>
+(async () => {
+  const k = new Date(Date.now() + 9 * 36e5); let y = k.getUTCFullYear(), m = k.getUTCMonth() + 1;  // 한국 날짜
+  while (y * 100 + m >= 202701) {
+    const d = y + '-' + String(m).padStart(2, '0') + '/';
+    let ok = true; try { const r = await fetch(d + 'index.html', { method: 'HEAD', cache: 'no-cache' }); ok = r.status !== 404; } catch (e) {}
+    if (ok) return location.replace(d);
+    if (--m < 1) { m = 12; y--; }
+  }
+  location.replace('./');
+})();
+</script></body></html>

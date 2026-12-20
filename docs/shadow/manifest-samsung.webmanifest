@@ -3,12 +3,12 @@
   "short_name": "나이테 쉐도잉",
   "id": "/naite-library/shadow/",
   "lang": "ko",
-  "start_url": "/naite-library/shadow/",
+  "start_url": "/naite-library/shadow/go.html",
   "scope": "/naite-library/shadow/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#9A5430",
-  "theme_color": "#9A5430",
+  "background_color": "#63395C",
+  "theme_color": "#63395C",
   "icons": [
     {
       "src": "/naite-library/shadow/icon-192.png",
