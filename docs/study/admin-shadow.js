@@ -14,7 +14,7 @@ window.wireShadow=async function(client,esc,pick,msg){
   function li(q){return '<div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="flex:1">'+KN[q.kind]+(q.book?' · '+esc(q.book):'')+(q.stage?' · '+esc(q.stage):'')+' <small class="hint">'+kb(q.size||0)+'</small></span><button class="btn" data-shdel="'+q.id+'" style="padding:2px 10px;font-size:.78rem">지우기</button></div>';}
   x.innerHTML='<select class="t" data-shm style="width:auto">'+ms.map(function(m){return '<option'+(m===mo?' selected':'')+'>'+m+'</option>';}).join('')+'</select> <b>'+(!pw?'비밀번호를 정해 주세요':shut?'🔒 닫힘':'🟢 열림')+'</b>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px"><label>닫는 날 <input class="t" type="date" data-shc value="'+esc((M&&M.close_on)||'')+'" style="width:150px"></label><button class="btn" data-shs>저장</button><button class="btn" data-shx>'+(M&&M.closed?'다시 열기':'지금 닫기')+'</button></div>'+
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><input class="t" data-shp placeholder="새 비밀번호(6자 이상)" autocomplete="off" style="flex:1;min-width:160px"><button class="btn" data-shpb>비밀번호 '+(pw?'바꾸기':'정하기')+'</button></div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><input class="t" data-shp placeholder="새 비밀번호(6자 이상)" autocomplete="off" style="flex:1;min-width:160px"><button class="btn" data-shr>🎲 랜덤</button><button class="btn" data-shpb>비밀번호 '+(pw?'바꾸기':'정하기')+'</button></div>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><input type="file" data-shf multiple accept=".pdf,.json,.bin" style="font-size:.8rem;max-width:100%"><button class="btn cor" data-shu>올리기</button></div>'+
     '<div class="status" data-sht style="margin-top:8px">'+esc(msg||'')+'</div><div style="margin-top:8px">'+(C.length?'<div>문장·음성 '+C.length+'개</div>':'')+P.map(li).join('')+(F.length?'':'<div class="hint">올린 파일이 없어요</div>')+'</div>';
   var $=function(s){return x.querySelector('[data-'+s+']');},say=function(t){$('sht').textContent=t;},re=function(t){window.wireShadow(client,esc,mo,t);},bk=client.storage.from('shadow-files');
@@ -22,7 +22,14 @@ window.wireShadow=async function(client,esc,pick,msg){
   $('shm').onchange=function(){window.wireShadow(client,esc,this.value);};
   $('shs').onclick=async function(){var q=await put({close_on:$('shc').value||null});q.error?say('실패: '+q.error.message):re('저장했어요');};
   $('shx').onclick=async function(){var q=await put({closed:!(M&&M.closed)});q.error?say('실패: '+q.error.message):re();};
-  $('shpb').onclick=async function(){var q=await client.rpc('shadow_set_pw',{p_month:mo,p_pw:$('shp').value});if(q.error||!q.data.ok){say(q.error?'실패: '+q.error.message:q.data.error==='length'?'6자 이상으로 정해 주세요.':'관리자로 다시 로그인해 주세요.');return;}re('비밀번호를 저장했어요');};
+  // 랜덤: 쉬운 영어 단어 2개 + 숫자 4개. 칸에 채우기만 하고, 저장은 옆 버튼을 눌러야 됨
+  $('shr').onclick=function(){
+    var W='apple bread candy cloud daisy eagle fairy grape green happy honey jelly juice koala lemon light lucky mango maple melon merry moon mouse olive onion panda peach pearl piano plant puppy river robin smile snow sunny tiger tulip water zebra'.split(' ');
+    function rnd(n){var a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n;}
+    $('shp').value=W[rnd(W.length)]+W[rnd(W.length)]+(1000+rnd(9000));say('아직 저장 전이에요. 비밀번호 '+(pw?'바꾸기':'정하기')+'를 눌러 주세요.');};
+  $('shpb').onclick=async function(){var np=$('shp').value.trim();var q=await client.rpc('shadow_set_pw',{p_month:mo,p_pw:$('shp').value});if(q.error||!q.data.ok){say(q.error?'실패: '+q.error.message:q.data.error==='length'?'6자 이상으로 정해 주세요.':'관리자로 다시 로그인해 주세요.');return;}await window.wireShadow(client,esc,mo,'비밀번호를 저장했어요: '+np+' ');
+    var st=x.querySelector('[data-sht]'),cb=document.createElement('button');cb.className='btn';cb.textContent='복사';cb.style.cssText='padding:2px 10px;font-size:.78rem';
+    cb.onclick=function(){navigator.clipboard.writeText(np).then(function(){cb.textContent='복사했어요';},function(){cb.textContent='복사하지 못했어요';});};st.appendChild(cb);};
   x.querySelectorAll('[data-shdel]').forEach(function(b){b.onclick=async function(){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더';return;}
     var q=F.filter(function(z){return String(z.id)===b.dataset.shdel;})[0],d=await client.from('shadow_files').delete().eq('id',q.id);if(d.error){say('실패: '+d.error.message);return;}await bk.remove([q.path]);re('지웠어요');};});
   function what(n){n=n.normalize('NFC');var m;
