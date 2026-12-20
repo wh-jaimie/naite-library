@@ -121,6 +121,9 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 <script>
 {
 let D = null;
+// 문장 파일이 아직 없을 때 쓰는 이번 달 책 이름(자료 받기 카드용)
+const BOOKS = { months: [{ label: '1월', theme: '음식', books: [['ketchup', 'Ketchup on Your Cornflakes?'], ['jamberry', 'Jamberry'], ['monday', 'Today Is Monday'], ['watermelonseed', 'The Watermelon Seed'], ['tomato', 'I Will Not Ever Never Eat a Tomato']].map(([key, title]) => ({ key, title })) }], books: {} };
+const has = k => !!(D.books[k] && LINKS[D.books[k].pack]);  // 문장과 음성이 둘 다 올라온 책
 const LOCK = { month: '2027-01' };
 const app = document.getElementById('app');
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,9 +145,9 @@ const why = e => WHY[e && e.message] || '연결이 안 돼요. 다시 눌러 주
 const ask = async o => { const r = await fetch(SB + '/functions/v1/shadow', { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ month: LOCK.month, pw: PASS, ...o }) }); const j = await r.json(); if (!j.ok) throw new Error(j.error); return j; };
 async function unlock(pw) {
   PASS = pw.trim().normalize('NFC'); const j = await ask({ a: 'open' });
-  if (!j.content['content.json']) throw new Error('none');
   LINKS = j.content; FILES = j.files; CLOSE = j.close_on;
-  if (!D) { const r = await fetch(LINKS['content.json']); if (!r.ok) throw new Error('net'); D = await r.json(); }
+  if (!LINKS['content.json']) D = BOOKS;
+  else if (!D || D === BOOKS) { const r = await fetch(LINKS['content.json']); if (!r.ok) throw new Error('net'); D = await r.json(); }
 }
 const logEv = (type, meta) => { try { if (localStorage.getItem('naite_notrack') === '1') return; let s = localStorage.getItem('joy_sid'); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('joy_sid', s); }
   fetch(SB + '/rest/v1/events', { method: 'POST', keepalive: true, headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ type, session_id: s, path: location.pathname, meta }) }).catch(() => {}); } catch (e) {} };
@@ -195,12 +198,10 @@ app.addEventListener('click', async e => {
 function home() {
   app.innerHTML = `<div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
   <h1>읽어 주기 전에, 엄마 먼저 따라 말해요</h1>
-  <p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>
-  ${D.months.map(m => `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
-    ${m.books.map(b => { const bk = D.books[b.key]; return bk
-      ? `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${bk.lines.length}개 ›</span></a>`
-      : `<div class="book wait" aria-disabled="true"><span class="t">${esc(b.title)}</span><span class="n">준비 중</span></div>`; }).join('')}
-  </section>`).join('')}
+  ${D.months.some(m => m.books.some(b => has(b.key))) ? '<p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>' : ''}
+  ${D.months.map(m => { const L = m.books.filter(b => has(b.key)); return L.length || FILES.length ? `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
+    ${L.map(b => `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${D.books[b.key].lines.length}개 ›</span></a>`).join('')}
+  </section>` : '<p class="lead">아직 올라온 자료가 없어요.</p>'; }).join('')}
   ${files()}
   <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
 }
@@ -328,7 +329,7 @@ function route() {
   if (!D) return gate();
   if (stopRef) { stopRef(); stopRef = null; }
   const k = location.hash.slice(1);
-  D.books[k] ? book(k) : home();
+  has(k) ? book(k) : home();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
