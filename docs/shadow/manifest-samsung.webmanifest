@@ -7,8 +7,8 @@
   "scope": "/naite-library/shadow/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#63395C",
-  "theme_color": "#63395C",
+  "background_color": "#2E7593",
+  "theme_color": "#2E7593",
   "icons": [
     {
       "src": "/naite-library/shadow/icon-192.png",
