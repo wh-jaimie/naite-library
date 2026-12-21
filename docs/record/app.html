@@ -1329,7 +1329,7 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .sd-sul b{display:block;font-size:14px}.sd-sul small{display:block;font-size:12.5px;color:#545C4B}
 .sul-sheet .sul-acc{margin:12px 0;padding:14px;border-radius:12px;background:#F3E7DA;color:#7A4520;text-align:center}.sul-sheet .sul-acc b{display:block;font-size:20px}.sul-sheet .sul-acc span{display:block;font-size:14px;margin:4px 0 8px;overflow-wrap:anywhere}
 .sul-sheet .sul-acc button{border:1px solid #B87343;background:#fff;color:#7A4520;font:inherit;font-size:14px;font-weight:700;border-radius:999px;min-height:36px;padding:0 16px;cursor:pointer}
-.sul-sheet a.pri.sul-cafe{display:block;box-sizing:border-box;text-align:center;text-decoration:none}.sul-sub{display:flex;justify-content:space-between;margin-top:8px}.sul-sub button{border:0;background:none;min-height:36px;font:inherit;font-size:12.5px;color:#8A917E;cursor:pointer}
+.sul-sheet .sul-what{display:block;margin:10px 0 0;padding:11px;border:1px solid #C9DACE;border-radius:12px;background:#fff;color:#245648;font-weight:800;font-size:14px;text-align:center;text-decoration:none}.sul-sheet a.pri.sul-cafe{display:block;box-sizing:border-box;text-align:center;text-decoration:none}.sul-sub{display:flex;justify-content:space-between;margin-top:8px}.sul-sub button{border:0;background:none;min-height:36px;font:inherit;font-size:12.5px;color:#8A917E;cursor:pointer}
 .next-sheet p.njoin{margin:16px 0 4px;text-align:center;background:#EEF3EE;border-color:#C9DACE;color:var(--tealD)}
 .czA,.czD{font-family:inherit;border:0;width:100%;text-align:left;cursor:pointer;box-sizing:border-box;display:block;position:relative;color:#4A2E14;margin:14px 0 4px}
 .czA{height:132px;border-radius:18px;background:#FBF1DF;border:1.5px solid #E6C79C;padding:16px 14px 0 136px;overflow:hidden}
@@ -2702,7 +2702,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     b.firstChild.onclick=function(){openSul('line');};}
   function openSul(from){
     var ov=document.createElement('div');ov.className='rl-scrim join-sheet sul-sheet';
-    function info(){return '<div class="rule"><b>기간</b>: '+sulD(SUL.start)+' ~ '+sulD(SUL.end)+'<br><b>책</b>: '+(+String(SUL.start).slice(5,7))+'월 스터디 책 '+SUL.books+'권<br><b>참가비</b>: '+Number(SUL.price).toLocaleString('ko-KR')+'원<br><b>제공 자료</b>: 쉐도잉 도구(책 대사 + 일상 표현) · 술술북 '+SUL.books+'권 · 끄적북 '+SUL.books*3+'권 · 만들기 도안 1종<br><b>수료 조건</b>: 쉐도잉 인증 '+SUL.goal+'회 이상<br><b>수료 보상</b>: 커피 한 잔 ☕ + 다음 달 5,000원 할인</div>';}
+    function info(){return '<div class="rule"><b>기간</b>: '+sulD(SUL.start)+' ~ '+sulD(SUL.end)+'<br><b>책</b>: '+(+String(SUL.start).slice(5,7))+'월 스터디 책 '+SUL.books+'권<br><b>참가비</b>: '+Number(SUL.price).toLocaleString('ko-KR')+'원<br><b>제공 자료</b>: 쉐도잉 도구(책 대사 + 일상 표현) · 술술북 '+SUL.books+'권 · 끄적북 '+SUL.books*3+'권 · 만들기 도안 1종<br><b>수료 조건</b>: 쉐도잉 인증 '+SUL.goal+'회 이상<br><b>수료 보상</b>: 커피 한 잔 ☕ + 다음 달 5,000원 할인</div>'+
+      (/^https:\/\//.test(SUL.blog||'')?'<a class="sul-what" href="'+esc(SUL.blog)+'" target="_blank" rel="noopener" data-sulblog>술술(쉐도잉) 스터디란?</a>':'');}
     function payHTML(){return '<div class="grab" aria-hidden="true"></div><h3>입금 안내</h3><p class="sub">아래 계좌로 입금하신 뒤 카페에 가입 신청하시면 됩니다.</p>'+
       '<div class="sul-acc"><b>'+Number(SUL.price).toLocaleString('ko-KR')+'원</b>'+(SUL.account?'<span>'+esc(SUL.account)+'</span><button type="button" data-sulcopy>계좌 복사</button>':'<span>입금 계좌는 곧 안내합니다.</span>')+'</div>'+
       '<p class="nt">처음이시면 카페 가입 신청 때, 이미 회원이시면 이번 달 신청 글 댓글에 입금자명을 적어 주세요. 자료 비밀번호는 카페에서 안내합니다.</p>'+
@@ -2722,6 +2723,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       if(e.target===ov||e.target.closest('[data-sulx]')){close();return;}
       if(e.target.closest('[data-sultoday]')){lsSet('naite_sul_'+SUL.id,svDay());logEvent('sulsul_today',{id:SUL.id});close();return;}
       if(e.target.closest('[data-sulcopy]')){try{await navigator.clipboard.writeText(SUL.account);if(window.NaiteReading&&NaiteReading.toast)NaiteReading.toast('계좌를 복사했습니다');}catch(x){}logEvent('sulsul_account_copy',{id:SUL.id});return;}
+      if(e.target.closest('[data-sulblog]')){logEvent('sulsul_blog_click',{id:SUL.id,from:from});return;} // 블로그 글은 새 창으로
       if(e.target.closest('[data-sulcafe]')){logEvent('sulsul_cafe_click',{id:SUL.id,from:from});return;} // 링크는 그대로 새 창으로 열림
       if(!e.target.closest('[data-sulgo]'))return;
       lsSet('naite_sulgo_'+SUL.id,'1');logEvent('sulsul_apply',{id:SUL.id,from:from});paintSul();draw(false);
