@@ -2070,7 +2070,7 @@
     return Promise.resolve(S.client.rpc('today_readers',{p_today:day})).then(function(r){
       if(st!==S||!r||r.error||!r.data||typeof r.data.today!=='number')return null;
       st.live={d:day,t:r.data.today,y:r.data.yesterday||0,sd:r.data.d};paintTop();return st.live;},function(){return null;});}
-  function rankBtn(short){var L=S.live,ok=L&&L.d===logicalToday()&&L.sd===L.d;return S.rank?'<button type="button" class="at-rk" data-atrank>🏆 '+(ok&&L.t>=5?'<span class="k">랭킹</span> · 오늘 '+(short?'':'읽은 엄마 ')+'<b>'+L.t+'명</b>':'이번 달 <span class="k">랭킹</span>')+' ›</button>':'';} // 맨 위 윗줄, 닉네임 옆(2026-12-17)
+  function rankBtn(){var L=S.live,ok=L&&L.d===logicalToday()&&L.sd===L.d,n=ok&&L.t>=5?L.t:0;return S.rank?'<button type="button" class="at-ib at-rkb" data-atrank aria-label="이번 달 랭킹'+(n?', 오늘 읽은 엄마 '+n+'명':'')+'"><span class="at-em" aria-hidden="true">🏆</span>'+(n?'<b class="at-bd" aria-hidden="true">'+n+'</b>':'')+'</button>':'';} // 2026-12-21 운영자 안 2: 랭킹은 오른쪽 동그라미 버튼(검색·공지 옆), 오늘 5명 이상이면 인원 배지. 닉네임 줄은 닉네임만
   function liveHtml(){var L=S.live,ok=L&&L.d===logicalToday()&&L.sd===L.d;
     if(S.rank)return '';
     if(!ok)return '';
@@ -2138,9 +2138,9 @@
         if(e.target.closest('[data-atrank]')){openRank();return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
     var nm=backupName(),jn=nm?'':joinNick(),mo=+logicalToday().slice(5,7),n=monthBooks(),tot=monthReads(),dot=el.querySelector('#atNews.has')?' has':'';
-    var h='<div class="at-me"><div class="at-l1">'+(nm?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(nm)+'</span><small>님</small></button>':jn?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(jn)+'</span><small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+rankBtn(!nm&&!jn)+'</div>'+
+    var h='<div class="at-me"><div class="at-l1">'+(nm?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(nm)+'</span><small>님</small></button>':jn?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(jn)+'</span><small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+'</div>'+
       '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+(tot?' · 총 <b>'+tot+'번</b>':'')+liveHtml()+(jn?' · <button type="button" class="at-ps" data-atnick>숫자 정하기</button>':'')+'</p></div>'+
-      '<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
+      rankBtn()+'<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
   // 🔍 모든 책 검색: 나이테 책 목록 + 엄마들이 등록한 책(loadCat). 결과를 누르면 책 정보 창
