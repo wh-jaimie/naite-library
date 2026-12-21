@@ -2705,7 +2705,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     function info(){return '<div class="rule"><b>기간</b>: '+sulD(SUL.start)+' ~ '+sulD(SUL.end)+'<br><b>책</b>: '+(+String(SUL.start).slice(5,7))+'월 스터디 책 '+SUL.books+'권<br><b>참가비</b>: '+Number(SUL.price).toLocaleString('ko-KR')+'원<br><b>제공 자료</b>: 쉐도잉 도구(책 대사 + 일상 표현) · 술술북 '+SUL.books+'권 · 끄적북 '+SUL.books*3+'권 · 만들기 도안 1종<br><b>수료 조건</b>: 쉐도잉 인증 '+SUL.goal+'회</div>';}
     function payHTML(){return '<div class="grab" aria-hidden="true"></div><h3>입금 안내</h3><p class="sub">아래 계좌로 입금하신 뒤 카페에 가입 신청하시면 됩니다.</p>'+
       '<div class="sul-acc"><b>'+Number(SUL.price).toLocaleString('ko-KR')+'원</b>'+(SUL.account?'<span>'+esc(SUL.account)+'</span><button type="button" data-sulcopy>계좌 복사</button>':'<span>입금 계좌는 곧 안내합니다.</span>')+'</div>'+
-      '<p class="nt">카페 가입 신청할 때 입금자명을 적어 주세요. 자료 비밀번호는 카페에서 안내합니다.</p>'+
+      '<p class="nt">처음이시면 카페 가입 신청 때, 이미 회원이시면 이번 달 신청 글 댓글에 입금자명을 적어 주세요. 자료 비밀번호는 카페에서 안내합니다.</p>'+
       (SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+
       (/^https:\/\//.test(SUL.cafe||'')?'<a class="pri sul-cafe" href="'+esc(SUL.cafe)+'" target="_blank" rel="noopener" data-sulcafe>카페 가입 신청하기</a>':'<p class="nt">카페 주소는 곧 안내합니다.</p>')+
       '<button type="button" class="subtle" data-sulx>닫기</button>';}
