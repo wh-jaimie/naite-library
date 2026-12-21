@@ -157,7 +157,7 @@
     if(mode!=='sulsul'){
       var fr=has('free');
       if(fr.length){var open=fr.filter(function(e){return e.key==='free'&&e.ym===ym;})[0];
-        L.push(['free','무료 스터디',(open?'1일 자료 오픈 · ':'')+'기록 8번 + 후기 3건 → '+(ym<'2027-01'?'수료증':'키트 + 수료증')]);}
+        L.push(['free','무료 스터디',(open?'1일 자료 오픈 · ':'')+'기록 8번 + 후기 3건 → '+'수료증']);}
     }
     if(mode!=='free')has('sulsul').forEach(function(e){
       var run=(e.key==='run'||e.key==='pilot')&&e.start_date;

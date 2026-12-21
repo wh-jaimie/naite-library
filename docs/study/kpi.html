@@ -448,10 +448,10 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
       if(j.error)throw j.error;
       var T=['join_lock_click','join_open','join_done','join_again','study_file_click'];
       var ev=await pageAll(function(){return client.from('events').select('type,session_id,theme_key,meta,created_at').in('type',T).order('created_at',{ascending:false});});
-      var o={};function row(k){return o[k]=o[k]||{n:0,gb:0,nw:0,rd:[0,0,0,0],wb:{},kit:{},s:{join_lock_click:{},join_open:{}},last:''};}
+      var o={};function row(k){return o[k]=o[k]||{n:0,gb:0,nw:0,rd:[0,0,0,0],wb:{},s:{join_lock_click:{},join_open:{}},last:''};}
       var since=dstr(addDays(new Date(),-1));
       (j.data||[]).forEach(function(x){var r=row(x.theme_key);r.n++;if(x.gb_interest)r.gb++;if(x.books_ready)r.rd[x.books_ready]++;if(dstr(x.created_at)>=since)r.nw++;if(x.created_at>r.last)r.last=x.created_at;});
-      ev.forEach(function(e){var k=(e.meta&&e.meta.theme_key)||e.theme_key||'';if(k&&e.type==='study_file_click'){row(k)[e.meta&&e.meta.kind==='kit'?'kit':'wb'][e.session_id||Math.random()]=1;return;}if(!k||!r0(e.type))return;row(k).s[e.type][e.session_id||Math.random()]=1;});
+      ev.forEach(function(e){var k=(e.meta&&e.meta.theme_key)||e.theme_key||'';if(k&&e.type==='study_file_click'){row(k).wb[e.session_id||Math.random()]=1;return;}if(!k||!r0(e.type))return;row(k).s[e.type][e.session_id||Math.random()]=1;});
       function r0(t){return t==='join_lock_click'||t==='join_open';}
       var FR={kakao:'카톡',daangn:'당근',insta:'인스타',threads:'쓰레드',blog:'블로그',friend:'지인',etc:'기타'},fr={};
       (j.data||[]).forEach(function(x){var f=FR[x.came_from]||'안 고름';fr[f]=(fr[f]||0)+1;});
@@ -460,7 +460,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
         (keys.length?keys.map(function(k){var t=themeBy(k),r=o[k],lk=cnt(r.s.join_lock_click),op=cnt(r.s.join_open);
             return '<div style="padding:10px 0;border-top:1px solid #E2E5DA"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>'+esc(t?themeLabel(t):k)+'</b><span><b style="font-size:1.25rem">'+r.n+'</b>명 신청</span></div>'+
               '<div class="hint" style="margin-top:3px">'+(r.nw?'어제·오늘 +'+r.nw+' · ':'')+(r.rd[1]+r.rd[2]+r.rd[3]?'책 준비: 다 있음 '+r.rd[1]+' · 일부 '+r.rd[2]+' · 아직 '+r.rd[3]:'공구 관심 '+r.gb+'명')+'</div>'+
-              '<div class="hint" style="margin-top:3px">'+[lk?'잠긴 자료에서 누름 '+lk:'',op?'신청 창 '+op:''].filter(Boolean).concat(['신청 '+r.n]).join(' → ')+'</div>'+(cnt(r.wb)+cnt(r.kit)?'<div class="hint" style="margin-top:3px">워크지 받은 기기 '+cnt(r.wb)+' · 키트 받은 기기 '+cnt(r.kit)+'</div>':'')+'</div>';}).join('')+
+              '<div class="hint" style="margin-top:3px">'+[lk?'잠긴 자료에서 누름 '+lk:'',op?'신청 창 '+op:''].filter(Boolean).concat(['신청 '+r.n]).join(' → ')+'</div>'+(cnt(r.wb)?'<div class="hint" style="margin-top:3px">워크지 받은 기기 '+cnt(r.wb)+'</div>':'')+'</div>';}).join('')+
           ((j.data||[]).length?'<p class="hint">알게 된 곳: '+Object.keys(fr).sort(function(a,b){return fr[b]-fr[a];}).map(function(f){return esc(f)+' '+fr[f];}).join(' · ')+'</p>':'')+
           '<p class="hint">‘신청한 사람’ = 실제 신청(같은 폰은 1명). 잠긴 자료의 [참여하기]를 누른 기기 수와 비교하면 어디서 멈추는지 보여요. 닉네임 명단·수료 현황은 <a href="admin.html">관리 › 🌳 운영</a>에 있어요.</p>'
         :'<p class="status">아직 신청이 없어요.</p>');
