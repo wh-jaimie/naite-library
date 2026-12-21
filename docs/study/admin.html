@@ -176,7 +176,7 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
 <div id="pdfout"></div>
 <script src="config.js"></script>
 <script src="../road-data.js?v=20261120b"></script>
-<script src="admin-cal.js?v=20261218a"></script>
+<script src="admin-cal.js?v=20261220a"></script>
 <script src="admin-money.js?v=20261216a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -438,22 +438,22 @@ th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.0
     }
     draw();
   }
-  // 달별 워크지·만들기 키트 올리기(2026-12-12, migrate_study_files.sql): 신청하면 워크지, 수료하면 키트. 1월 주제부터 앱에 보임
+  // 달별 워크지 올리기(2026-12-12, migrate_study_files.sql): 신청하면 워크지. 1월 주제부터 앱에 보임
   async function studyFiles(x,cur,pick){
     if(!x)return;var r=await client.from('study_files').select('*').order('kind').order('sort').order('id');
-    if(r.error){x.innerHTML='⚙️ 워크지·키트를 올리려면 Supabase에서 <b>supabase/migrate_study_files.sql</b>을 먼저 실행해 주세요.';return;}
+    if(r.error){x.innerHTML='⚙️ 워크지를 올리려면 Supabase에서 <b>supabase/migrate_study_files.sql</b>을 먼저 실행해 주세요.';return;}
     var T=(STATE.themes||[]),i=T.findIndex(function(t){return t.key===cur;}),key=pick||(cur==='christmas'&&T[i+1]?T[i+1].key:cur)||(T[0]&&T[0].key),F=(r.data||[]).filter(function(f){return f.theme_key===key;});
     function fl(k){var L=F.filter(function(f){return f.kind===k;});return L.length?L.map(function(f){return '<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><a href="'+esc(f.url)+'" target="_blank" rel="noopener" style="flex:1">📄 '+esc(f.label)+'</a><button class="btn" data-sfdel="'+f.id+'" style="padding:2px 10px;font-size:.78rem">지우기</button></div>';}).join(''):'<div class="hint" style="margin:4px 0 0">아직 없어요</div>';}
-    x.innerHTML='<b>📄 워크지 · 🎁 만들기 키트</b> <span class="hint">(1월 주제부터 앱에 보여요)</span> <select class="t" data-sft style="width:auto;margin-left:6px">'+T.slice(Math.max(0,i)).map(function(t){return '<option value="'+esc(t.key)+'"'+(t.key===key?' selected':'')+'>'+esc((t.emoji||'')+' '+(t.ko||t.key))+'</option>';}).join('')+'</select>'+
-      '<div style="margin-top:8px"><b>워크지</b> <span class="hint">(신청하면 받음)</span>'+fl('wb')+'</div><div style="margin-top:8px"><b>만들기 키트</b> <span class="hint">(수료하면 받음)</span>'+fl('kit')+'</div>'+
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><select class="t" data-sfk style="width:auto"><option value="wb">워크지</option><option value="kit">만들기 키트</option></select><input class="t" data-sfl placeholder="앱에 보일 이름(예: 아이 워크지)" style="flex:1;min-width:160px"><input type="file" data-sff accept="application/pdf,image/*" style="font-size:.8rem;max-width:100%"><button class="btn cor" data-sfup>올리기</button></div><div class="status" data-sfst style="font-size:.8rem;margin-top:4px"></div>';
+    x.innerHTML='<b>📄 워크지</b> <span class="hint">(1월 주제부터 앱에 보여요)</span> <select class="t" data-sft style="width:auto;margin-left:6px">'+T.slice(Math.max(0,i)).map(function(t){return '<option value="'+esc(t.key)+'"'+(t.key===key?' selected':'')+'>'+esc((t.emoji||'')+' '+(t.ko||t.key))+'</option>';}).join('')+'</select>'+
+      '<div style="margin-top:8px"><span class="hint">신청하면 받음</span>'+fl('wb')+'</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px"><input class="t" data-sfl placeholder="앱에 보일 이름(예: 아이 워크지)" style="flex:1;min-width:160px"><input type="file" data-sff accept="application/pdf,image/*" style="font-size:.8rem;max-width:100%"><button class="btn cor" data-sfup>올리기</button></div><div class="status" data-sfst style="font-size:.8rem;margin-top:4px"></div>';
     var st=x.querySelector('[data-sfst]'),bk=client.storage.from('challenge-files');
     x.querySelector('[data-sft]').onchange=function(){studyFiles(x,cur,this.value);};
     x.querySelectorAll('[data-sfdel]').forEach(function(b){b.onclick=async function(){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더';return;}
       var f=F.filter(function(q){return String(q.id)===b.dataset.sfdel;})[0];if(!f)return;if(f.path)await bk.remove([f.path]);
       var d=await client.from('study_files').delete().eq('id',f.id);if(d.error){st.textContent='실패: '+d.error.message;return;}studyFiles(x,cur,key);};});
     x.querySelector('[data-sfup]').onclick=async function(){
-      var file=x.querySelector('[data-sff]').files[0],label=x.querySelector('[data-sfl]').value.trim(),kind=x.querySelector('[data-sfk]').value;
+      var file=x.querySelector('[data-sff]').files[0],label=x.querySelector('[data-sfl]').value.trim(),kind='wb';
       if(!file){st.textContent='파일을 골라 주세요.';return;}if(!label){st.textContent='앱에 보일 이름을 넣어 주세요.';return;}
       var ext=((/\.([a-z0-9]{2,5})$/i.exec(file.name)||[])[1]||'pdf').toLowerCase(),rnd=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
       var path='study/'+key+'/'+kind+'-'+rnd+'.'+ext;this.disabled=true;st.textContent='올리는 중…';
