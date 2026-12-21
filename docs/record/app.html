@@ -1329,7 +1329,7 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .sd-sul b{display:block;font-size:14px}.sd-sul small{display:block;font-size:12.5px;color:#545C4B}
 .sul-sheet .sul-acc{margin:12px 0;padding:14px;border-radius:12px;background:#F3E7DA;color:#7A4520;text-align:center}.sul-sheet .sul-acc b{display:block;font-size:20px}.sul-sheet .sul-acc span{display:block;font-size:14px;margin:4px 0 8px;overflow-wrap:anywhere}
 .sul-sheet .sul-acc button{border:1px solid #B87343;background:#fff;color:#7A4520;font:inherit;font-size:14px;font-weight:700;border-radius:999px;min-height:36px;padding:0 16px;cursor:pointer}
-.sul-sheet .gbck small{display:block;margin-top:2px}.sul-sub{display:flex;justify-content:space-between;margin-top:8px}.sul-sub button{border:0;background:none;min-height:36px;font:inherit;font-size:12.5px;color:#8A917E;cursor:pointer}
+.sul-sheet a.pri.sul-cafe{display:block;box-sizing:border-box;text-align:center;text-decoration:none}.sul-sub{display:flex;justify-content:space-between;margin-top:8px}.sul-sub button{border:0;background:none;min-height:36px;font:inherit;font-size:12.5px;color:#8A917E;cursor:pointer}
 .next-sheet p.njoin{margin:16px 0 4px;text-align:center;background:#EEF3EE;border-color:#C9DACE;color:var(--tealD)}
 .czA,.czD{font-family:inherit;border:0;width:100%;text-align:left;cursor:pointer;box-sizing:border-box;display:block;position:relative;color:#4A2E14;margin:14px 0 4px}
 .czA{height:132px;border-radius:18px;background:#FBF1DF;border:1.5px solid #E6C79C;padding:16px 14px 0 136px;overflow:hidden}
@@ -2684,58 +2684,49 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       logEvent('survey_pop_open',{id:SV.id});
     })();
   }
-  /* 🌿 술술 스터디(유료) 신청(2026-12-12 운영자): 관리자가 정한 신청 기간에만 팝업 + 이번 달 책 위 한 줄. 이메일·입금자명은 서버에만 저장(관리자만 봄), KPI엔 안 남김 */
+  /* 🌿 술술 스터디(유료) 신청(2026-12-12 운영자 → 2026-12-21 바꿈): 관리자가 정한 신청 기간에만 팝업 + 이번 달 책 위 한 줄.
+     앱에서는 아무것도 입력받지 않음(자료는 쉐도잉 페이지 비밀번호, 입금자명은 카페 가입 신청 때 받음).
+     [신청하기] → 바로 참가비·계좌 + [카페 가입 신청하기]. 누른 폰은 localStorage에 남겨 팝업을 다시 안 띄움(migrate_sulsul_cafe.sql) */
   var SUL=null,sulPop=false;
   function sulD(d){return (+String(d).slice(5,7))+'/'+(+String(d).slice(8,10));}
+  function sulDone(){return !!SUL&&(SUL.applied||lsGet('naite_sulgo_'+SUL.id)==='1');}
   async function loadSul(){
     if(PREVIEW||curParam())return;
     try{var r=await client.rpc('sulsul_state',{p_reader:rvReader(false)||''});if(r.error||!r.data)return;SUL=r.data;}catch(e){return;}
     paintSul();
-    if(SUL.applied||STUDY.k||sulPop||/[?&]chal=/.test(location.search)||lsGet('naite_sul_'+SUL.id)===svDay())return;sulPop=true;
-    (function wait(){if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])')){setTimeout(wait,700);return;}if(!SUL.applied)openSul('popup');})();
+    if(sulDone()||!SUL.open||STUDY.k||sulPop||/[?&]chal=/.test(location.search)||lsGet('naite_sul_'+SUL.id)===svDay())return;sulPop=true;
+    (function wait(){if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])')){setTimeout(wait,700);return;}if(!sulDone())openSul('popup');})();
   }
   function paintSul(){var b=document.getElementById('sdSul');if(!b||!SUL)return;
-    b.innerHTML='<button type="button" class="sd-sul"><span><b>🌿 '+esc(SUL.title)+'</b><small>'+(SUL.applied?(SUL.paid?'입금 확인됨 · 자료는 메일로 보내 드립니다':'신청 완료 · 입금 안내 보기'):sulD(SUL.to)+'까지 신청받습니다')+'</small></span>'+ic('right',16)+'</button>';
+    b.innerHTML='<button type="button" class="sd-sul"><span><b>🌿 '+esc(SUL.title)+'</b><small>'+(sulDone()?'입금 계좌 · 카페 가입 다시 보기':sulD(SUL.to)+'까지 신청받습니다')+'</small></span>'+ic('right',16)+'</button>';
     b.firstChild.onclick=function(){openSul('line');};}
   function openSul(from){
     var ov=document.createElement('div');ov.className='rl-scrim join-sheet sul-sheet';
-    function info(){return '<div class="rule"><b>기간</b>: '+sulD(SUL.start)+' ~ '+sulD(SUL.end)+'<br><b>책</b>: '+(+String(SUL.start).slice(5,7))+'월 스터디 책 '+SUL.books+'권<br><b>참가비</b>: '+Number(SUL.price).toLocaleString('ko-KR')+'원<br><b>제공 자료</b>: 쉐도잉 웹페이지(책 대사 + 일상 표현) · 술술북 '+SUL.books+'권 · 끄적북 '+SUL.books*3+'권 · 만들기 도안 1종<br><b>수료 조건</b>: 쉐도잉 인증 '+SUL.goal+'회</div>';}
-    function doneHTML(){return '<div class="grab" aria-hidden="true"></div><h3>신청되었습니다</h3>'+(SUL.paid?'<p class="sub">입금이 확인되었습니다. 자료는 적어 주신 메일로 보내 드립니다.</p>'
-      :'<p class="sub">아래 계좌로 입금하시면 확인 후 자료를 메일로 보내 드립니다.</p><div class="sul-acc"><b>'+Number(SUL.price).toLocaleString('ko-KR')+'원</b>'+(SUL.account?'<span>'+esc(SUL.account)+'</span><button type="button" data-sulcopy>계좌 복사</button>':'<span>입금 계좌는 곧 안내해 드립니다.</span>')+'</div>')
-      +(SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+(SUL.paid||!SUL.open?'':'<button type="button" class="subtle" data-suledit>신청 정보 다시 적기</button>')+'<button type="button" class="pri" data-sulx>확인</button>';}
-    function formHTML(){return '<div class="grab" aria-hidden="true"></div><h3>🌿 '+esc(SUL.title)+'</h3><p class="sub">신청은 '+sulD(SUL.to)+'까지 받습니다.</p>'+info()+
-      '<label class="q" for="sulNm">닉네임</label><input id="sulNm" class="nm" maxlength="20" value="'+esc((JS_.st&&JS_.st.nickname)||'')+'">'+
-      '<label class="q" for="sulEm">이메일 <small>자료를 받을 주소</small></label><input id="sulEm" class="nm" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@example.com">'+
-      '<label class="q" for="sulDp">입금자명 <small>통장에 찍히는 이름</small></label><input id="sulDp" class="nm" maxlength="30">'+
+    function info(){return '<div class="rule"><b>기간</b>: '+sulD(SUL.start)+' ~ '+sulD(SUL.end)+'<br><b>책</b>: '+(+String(SUL.start).slice(5,7))+'월 스터디 책 '+SUL.books+'권<br><b>참가비</b>: '+Number(SUL.price).toLocaleString('ko-KR')+'원<br><b>제공 자료</b>: 쉐도잉 도구(책 대사 + 일상 표현) · 술술북 '+SUL.books+'권 · 끄적북 '+SUL.books*3+'권 · 만들기 도안 1종<br><b>수료 조건</b>: 쉐도잉 인증 '+SUL.goal+'회</div>';}
+    function payHTML(){return '<div class="grab" aria-hidden="true"></div><h3>입금 안내</h3><p class="sub">아래 계좌로 입금하신 뒤 카페에 가입 신청하시면 됩니다.</p>'+
+      '<div class="sul-acc"><b>'+Number(SUL.price).toLocaleString('ko-KR')+'원</b>'+(SUL.account?'<span>'+esc(SUL.account)+'</span><button type="button" data-sulcopy>계좌 복사</button>':'<span>입금 계좌는 곧 안내합니다.</span>')+'</div>'+
+      '<p class="nt">카페 가입 신청할 때 입금자명을 적어 주세요. 자료 비밀번호는 카페에서 안내합니다.</p>'+
       (SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+
-      '<label class="gbck"><input type="checkbox" id="sulOk"> <span>개인정보 수집에 동의합니다<small>닉네임·이메일·입금자명을 입금 확인과 자료 발송에만 씁니다. 동의하지 않으면 신청할 수 없습니다.</small></span></label>'+
-      '<p class="err" id="sulErr" hidden></p><button type="button" class="pri" data-sulgo>신청하기</button>'+
+      (/^https:\/\//.test(SUL.cafe||'')?'<a class="pri sul-cafe" href="'+esc(SUL.cafe)+'" target="_blank" rel="noopener" data-sulcafe>카페 가입 신청하기</a>':'<p class="nt">카페 주소는 곧 안내합니다.</p>')+
+      '<button type="button" class="subtle" data-sulx>닫기</button>';}
+    function formHTML(){return '<div class="grab" aria-hidden="true"></div><h3>🌿 '+esc(SUL.title)+'</h3><p class="sub">신청은 '+sulD(SUL.to)+'까지 받습니다.</p>'+info()+
+      (SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+
+      '<button type="button" class="pri" data-sulgo>신청하기</button>'+
       '<div class="sul-sub">'+(from==='popup'?'<button type="button" data-sultoday>오늘 하루 보지 않기</button>':'<i></i>')+'<button type="button" data-sulx>닫기</button></div>';}
     ov.innerHTML='<div class="rl-sheet" role="dialog" aria-modal="true" aria-label="술술 스터디 신청"></div>';
     var sh=ov.firstChild;document.body.appendChild(ov);document.documentElement.classList.add('rl-lock');
     function close(){ov.remove();if(!document.querySelector('.rl-scrim:not([hidden])'))document.documentElement.classList.remove('rl-lock');}
-    function draw(form){sh.innerHTML=form?formHTML():doneHTML();sh.scrollTop=0;}
-    draw(!SUL.applied);
+    function draw(form){sh.innerHTML=form?formHTML():payHTML();sh.scrollTop=0;}
+    draw(!sulDone()&&SUL.open);
     ov.addEventListener('click',async function(e){
       if(e.target===ov||e.target.closest('[data-sulx]')){close();return;}
       if(e.target.closest('[data-sultoday]')){lsSet('naite_sul_'+SUL.id,svDay());logEvent('sulsul_today',{id:SUL.id});close();return;}
-      if(e.target.closest('[data-suledit]')){draw(true);return;}
       if(e.target.closest('[data-sulcopy]')){try{await navigator.clipboard.writeText(SUL.account);if(window.NaiteReading&&NaiteReading.toast)NaiteReading.toast('계좌를 복사했습니다');}catch(x){}logEvent('sulsul_account_copy',{id:SUL.id});return;}
-      var go=e.target.closest('[data-sulgo]');if(!go)return;
-      var g=function(i){return sh.querySelector('#'+i);},er=g('sulErr'),nm=g('sulNm').value.trim(),em=g('sulEm').value.trim(),dp=g('sulDp').value.trim();
-      function bad(t,el){er.textContent=t;er.hidden=false;if(el)el.focus();}
-      if(!nm)return bad('닉네임을 적어 주세요.',g('sulNm'));
-      if(!/^[^@\s,;<>"]+@[^@\s,;<>"]+\.[a-z]{2,}$/i.test(em))return bad('이메일 주소를 확인해 주세요.',g('sulEm'));
-      if(!dp)return bad('입금자명을 적어 주세요.',g('sulDp'));
-      if(!g('sulOk').checked)return bad('개인정보 수집에 동의해 주세요.');
-      go.disabled=true;er.hidden=true;
-      try{var r=await client.rpc('sulsul_apply',{p_round:SUL.id,p_reader:rvReader(true),p_nickname:nm,p_email:em,p_depositor:dp,p_agree:true}),d=r&&r.data;
-        if(r.error||!d)throw 0;
-        if(!d.ok){go.disabled=false;return bad(d.error==='closed'?'신청 기간이 끝났습니다.':d.error==='paid'?'입금이 확인된 신청은 고칠 수 없습니다. 운영자에게 문의해 주세요.':d.error==='email'?'이메일 주소를 확인해 주세요.':'신청하지 못했습니다. 잠시 뒤 다시 해 주세요.');}
-        SUL=d.state;logEvent('sulsul_apply',{id:SUL.id,from:from});paintSul();draw(false);
-      }catch(x){go.disabled=false;bad('신청하지 못했습니다. 잠시 뒤 다시 해 주세요.');}
+      if(e.target.closest('[data-sulcafe]')){logEvent('sulsul_cafe_click',{id:SUL.id,from:from});return;} // 링크는 그대로 새 창으로 열림
+      if(!e.target.closest('[data-sulgo]'))return;
+      lsSet('naite_sulgo_'+SUL.id,'1');logEvent('sulsul_apply',{id:SUL.id,from:from});paintSul();draw(false);
     });
-    logEvent('sulsul_open',{id:SUL.id,from:from,applied:SUL.applied?1:0});
+    logEvent('sulsul_open',{id:SUL.id,from:from,applied:sulDone()?1:0});
   }
   var panelsWired=false;
   function initPanels(){
