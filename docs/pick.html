@@ -31,9 +31,9 @@ h1{font-family:'Gowun Batang',serif;font-size:20px;font-weight:700;margin:0;colo
 .pk.rk{flex:none;flex-direction:row;align-items:center;gap:12px}
 .rk .rn{flex:none;width:22px;text-align:center;font-size:15.5px;font-weight:800;color:var(--clay-ink)}
 .rk .cv{flex:none;width:48px}
-.rk .bt{flex:1;min-height:0;font-size:14px;font-weight:700;-webkit-line-clamp:2}
-.rk .bt small{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--pine-soft);color:var(--pine);font-size:11px;font-weight:700;vertical-align:1px}
-.rk .bf{flex:none;flex-direction:column;align-items:flex-end;gap:4px;min-height:0}
+.rk .bt{flex:1;display:block;overflow:visible;min-height:0;font-size:14px;font-weight:700}.rk .bt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+.rk .bt small{display:table;margin-top:2px;padding:1px 7px;border-radius:999px;background:var(--pine-soft);color:var(--pine);font-size:11px;font-weight:700;vertical-align:1px}
+.rk .bf{flex:none;align-items:center;gap:10px;min-height:0;flex-wrap:nowrap}
 .rk .bf .n{font-size:14px;color:var(--ink)}
 .more{flex:none;border:0;background:none;color:var(--pine);font:inherit;font-size:12.5px;font-weight:800;padding:8px 0 2px 8px;cursor:pointer;white-space:nowrap;text-decoration:none}
 .sc{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -59,6 +59,8 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
 .mos{display:grid;grid-template-columns:1fr 1fr;gap:2px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--pine-soft);box-shadow:0 1px 2px rgba(35,41,31,.1),0 4px 10px rgba(35,41,31,.14)}
 .mos img{width:100%;height:100%;object-fit:cover;display:block}
 .rkview #age{display:none}.rkback{display:inline-flex;align-items:center;min-height:36px;color:var(--pine);font-size:14px;font-weight:800;text-decoration:none}.rkview .row{margin-top:6px}.rkview .more{display:none}
+.pbuy{flex:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:15.5px;text-decoration:none;-webkit-tap-highlight-color:transparent}.pbuy:active{transform:translateY(1px)}
+.mo{white-space:nowrap}
 .empty{font-size:12.5px;color:var(--muted);padding:6px 0}
 .disc{margin:28px 0 0;font-size:11px;color:var(--muted);text-align:center}
 </style>
@@ -90,7 +92,11 @@ function srch(t){return 'https://www.coupang.com/np/search?q='+encodeURIComponen
 // 표지(쿠팡). cls: cv = '책 정보' 버튼 붙는 책, cv2 = 영상·세트·준비물
 function cover(t,c,row,cls,buy){var L=buy||link(t),u=L||srch(t);
   return '<a class="'+(cls||'cv')+'" href="'+e(u)+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+e(t)+'" data-row="'+row+'" data-k="'+(L?'cp':'find')+'" aria-label="'+e(t)+'"><span class="ph">'+e(t)+'</span>'+img(c)+'</a>';}
-function card(t,c,row,foot,cls,buy){return '<div class="pk">'+cover(t,c,row,cls,buy)+'<span class="bt">'+e(t)+'</span><div class="bf">'+(foot||'')+'</div></div>';}
+// 스터디 앱 탭 안(2026-12-22 운영자): 표지 = 책 정보 창, 🛒 = 쿠팡(링크 없으면 쿠팡 검색). 앱 밖에선 지금처럼 표지 = 쿠팡
+var APP=(function(){try{return /[?&]embed=record/.test(location.search)&&window.parent!==window&&!!window.parent.NaiteBook;}catch(x){return false;}})();
+function cart(t,row,buy){if(!APP)return '';var L=buy||link(t);
+  return '<a class="pbuy" href="'+e(L||srch(t))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+e(t)+'" data-row="'+row+'" data-k="'+(L?'cp':'find')+'" aria-label="구매하기">🛒</a>';}
+function card(t,c,row,foot,cls,buy){return '<div class="pk">'+cover(t,c,row,cls,buy)+'<span class="bt">'+e(t)+'</span><div class="bf">'+(foot||'')+cart(t,row,buy)+'</div></div>';}
 function row(id,title,sub,body,more){
   var g=OPEN[id];
   return '<section class="row" data-rowid="'+id+'"><div class="rh"><div><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+
@@ -108,7 +114,7 @@ function paint(){
     if(D.rf==='nostudy')L=L.filter(function(x){return !x.st;});
     var rk=0,prev=-1;L.forEach(function(x,i){if(x.n!==prev){rk=i+1;prev=x.n;}x.r=rk;});
     h+=row('recent','🏆 최근 한 달 많이 읽은 책','나이테 엄마들이 읽은 집 수 · 최근 30일',L.slice(0,VIEW?L.length:5).map(function(x){
-      return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,'recent')+'<span class="bt">'+e(x.t)+(D.rf==='all'&&x.st?'<small>스터디</small>':'')+'</span><div class="bf"><span class="n">'+x.n+'명</span></div></div>';}).join(''),VIEW?'':'pick.html?embed='+encodeURIComponent(EMB||'record')+'&view=rank')
+      return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,'recent')+'<span class="bt"><b>'+e(x.t)+'</b>'+(D.rf==='all'&&x.st?'<small>스터디</small>':'')+'</span><div class="bf"><span class="n">'+x.n+'명</span>'+cart(x.t,'recent')+'</div></div>';}).join(''),VIEW?'':'pick.html?embed='+encodeURIComponent(EMB||'record')+'&view=rank')
       .replace('<div class="sc','<div class="rkchips"><button type="button" data-rf="all"'+(D.rf==='all'?' class="on"':'')+'>전체</button><button type="button" data-rf="nostudy"'+(D.rf==='nostudy'?' class="on"':'')+'>스터디 책 말고</button></div><div class="sc rklist');}
   // '더 보기'로 연 랭킹 전체 화면(pick.html?view=rank): 랭킹만
   if(VIEW){document.getElementById('rows').innerHTML='<a class="rkback" href="pick.html?embed='+encodeURIComponent(EMB||'record')+'">← 책 추천</a>'+(h||'<p class="empty">불러오는 중…</p>');return;}
@@ -148,6 +154,8 @@ document.addEventListener('click',function(x){var t=x.target,b;
   if((b=t.closest('[data-tier]'))){D.tier=+b.dataset.tier;paint();ev('pick_type',{tier:b.textContent,row:'type'});return;}
   if((b=t.closest('[data-more]'))){var id=b.dataset.more;ev('pick_more',{row:id});if(b.tagName==='BUTTON'){OPEN[id]=!OPEN[id];paint();}return;}
   if((b=t.closest('a.mosa'))){ev('shop_set_open',{set:b.dataset.set,row:'sets'});return;}
+  if((b=t.closest('a.pbuy'))){ev(b.dataset.k==='cp'?'buy_click':'shop_search_click',{title:b.dataset.t,row:b.dataset.row,at:'cart'});return;}
+  if(APP&&(b=t.closest('a.cv'))){x.preventDefault();window.parent.NaiteBook.open(b.dataset.t,'pick');return;}
   if((b=t.closest('a.cv,a.cv2'))){ev(b.dataset.k==='cp'?'buy_click':'shop_search_click',{title:b.dataset.t,row:b.dataset.row});}
 },true);
 function rpc(fn,body){return fetch(U+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.ok?r.json():Promise.reject(r.status);});}
@@ -169,7 +177,6 @@ Promise.all([rpc('list_buy_urls',{}).catch(function(){return [];}),get('shop_lin
 })();
 </script>
 <script src="likes.js?v=20261201b" data-page="나이테 Pick"></script>
-<script src="book-link.js?v=20261211a" data-sel="a.cv" data-box=".pk" data-in=".bf" data-from="pick"></script>
 <script src="track.js" defer></script>
 </body>
 </html>
