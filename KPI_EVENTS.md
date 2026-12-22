@@ -132,6 +132,7 @@
 | study_file_click | 📄 신청하면 받는 워크지(kind=wb) 누름(2027-01 스터디부터). 수료 키트(kind=kit)는 2026-12-20에 없앰 | kind, theme_key, label |
 | sulsul_open / sulsul_apply | 🌿 술술 스터디 신청 창 열기 / [신청하기] 눌러 계좌를 봄(2026-12-21부터 입력 없음. 12/12~12/20엔 닉네임·이메일·입금자명 내고 신청 완료)(from=popup 팝업 · line 이번 달 책 위 한 줄. **2026-12-22부터 소개 페이지 docs/sulsul.html에서도 같은 이름으로 남김: meta.src='page', from=유입 출처(blog·insta 등, ?from= 꼬리표)**) | id, from, applied |
 | sulsul_today / sulsul_account_copy | 🌿 술술 팝업 '오늘 하루 보지 않기' / 입금 계좌 복사 | id |
+| sulsul_about_click | 🌿 술술 신청 창의 '술술 스터디란?' 버튼(2026-12-22~). 블로그 소개 글로 이동 | id, from |
 | sulsul_cafe_click | 🌿 술술 입금 안내 아래 '카페 가입 신청하기' 버튼(2026-12-21~). 주소는 관리 › 운영 › 술술 회차의 카페 가입 주소 | id, from |
 | shadow_file_get | 🎧 쉐도잉 페이지(shadow/YYYY-MM/) 자료 받기 버튼. kind=sulsul 술술북 · scribble 끄적북 · kit 만들기 도안 | month, kind, book, stage |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
