@@ -26,7 +26,7 @@ self.addEventListener('push', function(e){
 });
 self.addEventListener('notificationclick', function(e){
   e.notification.close();
-  var url=new URL((e.notification.data&&e.notification.data.url)||'/naite-library/record/app.html',self.location.origin).href;
+  var u0=new URL((e.notification.data&&e.notification.data.url)||'/naite-library/record/app.html',self.location.origin);if(!u0.searchParams.has('src'))u0.searchParams.set('src','push');var url=u0.href; // 알림으로 들어온 방문을 page_view에서 구분(2026-12-22)
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
     for(var i=0;i<cs.length;i++){var c=cs[i];if(c.url.indexOf('/naite-library/record/')>=0&&'focus' in c){return c.navigate(url).then(function(w){return (w||c).focus();}).catch(function(){return c.focus();});}}
     return self.clients.openWindow(url);
