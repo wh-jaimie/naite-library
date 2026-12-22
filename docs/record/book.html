@@ -241,7 +241,7 @@ document.addEventListener('click',function(x){var bk=x.target.closest('[data-bac
     var pp=document.getElementById('prep');if(pp)pp.hidden=id==='play'||(id==='tip'&&!!document.getElementById('prep2'));
     var yf=id!=='tip'&&document.querySelector('.vid iframe');if(yf)try{yf.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');}catch(x){}
     if(window.NAVY!=null&&window.scrollY>window.NAVY)window.scrollTo(0,window.NAVY); // 탭이 위에 붙은 채로 바꾸면 새 칸 맨 위부터(그 밖엔 화면 그대로)
-    ev('study_page_click',{what:'tab_'+id});return;}
+    if(!NOEV)ev('study_page_click',{what:'tab_'+id});return;}
   var a=x.target.closest('[data-ev]');if(!a)return;var w=a.dataset.ev;
   if(w==='read'){var p=app();
     if(p&&B&&p.NaiteReading.readBook){var r=p.NaiteReading.readBook({id:B.id,title:B.title,cover:B.cover,tier_label:B.tier_label,tier:B.tier,theme:TH&&TH.key});
@@ -253,15 +253,17 @@ document.addEventListener('click',function(x){var bk=x.target.closest('[data-bac
   ev('study_page_click',{what:w});});
 function sendH(){if(!INL||parent===window)return;try{var h=Math.ceil(document.getElementById('app').getBoundingClientRect().height)+12;parent.postMessage({naite:'h',h:h},location.origin);}catch(x){}}
 if(INL){try{new ResizeObserver(sendH).observe(document.getElementById('app'));}catch(x){}window.addEventListener('load',sendH);
-  window.addEventListener('message',function(m){var d=m.data;if(m.origin!==location.origin||!d||d.naite!=='select')return;PEND=String(d.k||'');AUTO=!!d.auto;selPend();});}
-var PEND='';
-function selPend(){if(!PEND||!DATA)return;var nb=DATA.books.filter(function(y){return bkey(y.title)===PEND;})[0];if(!nb)return;KEY=PEND;PEND='';paint(DATA.th,DATA.c,nb);}
+  window.addEventListener('message',function(m){var d=m.data;if(m.origin!==location.origin||!d||d.naite!=='select')return;PEND=String(d.k||'');AUTO=!!d.auto;PTAB=String(d.tab||'');selPend();});}
+var PEND='',PTAB=q.get('tab')||'',NOEV=false;
+// 첫 화면 '오늘의 한마디'에서 들어오면 그 탭(영어표현)을 바로 열기(누름 집계는 안 함)
+function openTab(){if(!PTAB)return;var t=document.querySelector('[data-tab="'+PTAB.replace(/[^a-z]/g,'')+'"]');PTAB='';if(t){NOEV=true;t.click();NOEV=false;}}
+function selPend(){if(!PEND||!DATA)return;var nb=DATA.books.filter(function(y){return bkey(y.title)===PEND;})[0];if(!nb)return;KEY=PEND;PEND='';paint(DATA.th,DATA.c,nb);openTab();}
 function fail(m){document.getElementById('app').innerHTML='<p class="msg">'+e(m)+'</p>';}
 if(!KEY)return fail('책을 찾지 못했습니다.');
 rpc('list_published').then(function(ths){ths=(ths||[]).slice().reverse();var i=0;
   (function next(){if(i>=ths.length)return fail('이 책의 스터디 자료가 아직 없습니다.');var th=ths[i++];
     rpc('get_study_member',{p_key:th.key,p_code:''}).then(function(d){var b=(d&&d.books||[]).filter(function(x){return bkey(x.title)===KEY;})[0];
-      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[]};paint(DATA.th,DATA.c,b);selPend();}else next();},next);})();
+      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[]};paint(DATA.th,DATA.c,b);openTab();selPend();}else next();},next);})();
 },function(){fail('불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');});
 })();
 </script>
