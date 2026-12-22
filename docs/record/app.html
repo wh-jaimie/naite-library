@@ -202,6 +202,7 @@ body:has(#pn:not([hidden])) .rl-toast{z-index:90} /* 책 한 권 자료(덮인 �
 .rl-toast .tx{flex:1;min-width:0;line-height:1.4}
 .rl-toast button{border:0;border-radius:9px;background:#D1965C;color:#1f1a14;font:inherit;font-weight:800;font-size:.78rem;padding:7px 11px;cursor:pointer;flex:0 0 auto}
 html.rl-lock,html.rl-lock body{overflow:hidden}
+.exit-pop{position:fixed;inset:0;z-index:95;background:rgba(20,26,18,.5);display:flex;align-items:flex-end;justify-content:center}.exit-pop .bx{width:100%;max-width:480px;box-sizing:border-box;background:var(--surface);border-radius:12px 12px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}.exit-pop iframe{display:block;width:100%;height:140px;border:0}.exit-pop small{display:block;margin-top:4px;font-size:11px;color:#6A6C60}.exit-pop h3{margin:24px 0 4px;font-size:17px;font-family:'Gowun Batang',serif}.exit-pop p{margin:0 0 12px;font-size:12.5px;color:#565E4E}.exit-pop button{width:100%;min-height:44px;border:0;border-radius:999px;background:#245648;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .rl-scrim{position:fixed;inset:0;z-index:80;background:rgba(20,26,18,.5);display:flex;align-items:flex-end;justify-content:center}
 .rl-sheet{width:100%;max-width:480px;background:var(--surface);border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow-y:auto;animation:rlUp .3s ease}
 .rl-sheet .grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
@@ -1985,6 +1986,35 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     el.innerHTML=frNeed()?'<button type="button" class="f1st" data-first>✏️ 아직 첫 기록이 없습니다<i>기록하기</i></button>':'';}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-first]'))openFirst('line');});
   document.addEventListener('naite-rows',paintFirstLine);
+  // ---------- 안드로이드 홈 화면 앱: 첫 화면에서 뒤로가기 → 종료 안내 창 + 쿠팡 배너(2026-12-22 운영자) ----------
+  // 웹앱은 코드로 앱을 끌 수 없어서 '한 번 더 누르면 종료' 방식. 종료할 때마다. 아이폰·브라우저에서는 안 뜸
+  (function(){
+    var R=window.NaiteReading,armed=false;
+    if(!R||!R.isStandalone()||!/Android/i.test(navigator.userAgent))return;
+    function arm(){
+      if(armed||(history.state&&history.state.naiteBack))return;
+      try{history.replaceState({naiteBase:1},'',location.href);history.pushState({naiteGuard:1},'',location.href);armed=true;}catch(e){}
+    }
+    document.addEventListener('click',arm); // 누른 적 없이 쌓은 기록은 크롬이 건너뜀
+    function close(){var el=document.getElementById('exitPop');if(el)el.remove();}
+    function show(){
+      var el=document.createElement('div');el.id='exitPop';el.className='exit-pop';
+      var w=Math.min(innerWidth,480)-32;
+      el.innerHTML='<div class="bx" role="dialog" aria-modal="true" aria-label="종료 안내">'+
+        '<iframe title="쿠팡 광고" src="https://ads-partners.coupang.com/widgets.html?id=1070885&amp;template=carousel&amp;trackingCode=AF9026604&amp;subId=&amp;width='+w+'&amp;height=140&amp;tsource=" width="'+w+'" height="140" scrolling="no"></iframe>'+
+        '<small>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small>'+
+        '<h3>종료하시겠습니까?</h3><p>뒤로가기를 한 번 더 누르면 종료됩니다.</p><button type="button" data-exstay>계속 보기</button></div>';
+      document.body.appendChild(el);logEvent('exit_pop_show',{});
+      el.addEventListener('click',function(e){if(e.target===el||e.target.closest('[data-exstay]')){logEvent('exit_pop_stay',{});close();setTimeout(arm,0);}});
+    }
+    window.addEventListener('popstate',function(e){
+      if(armed&&e.state&&e.state.naiteBase){armed=false;show();return;}
+      if(e.state&&e.state.naiteGuard)close(); // 앞으로 가기
+    });
+    // 광고 액자를 누르면 창이 초점을 잃음 → 배너 누름으로 셈(액자 안 클릭은 직접 알 수 없음)
+    window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME'&&a.closest('#exitPop'))logEvent('exit_ad_click',{});},0);});
+  })();
+
   // 신청하고 나면 '처음 오셨나요?'를 팝업으로(2026-12-18 운영자). 첫 신청은 본 적 있어도 띄움. 첫 기록 창·기록 창이 모두 닫힌 뒤에
   function frAfter(force){
     if(!force&&lsGet(WELCOME_KEY))return;var t=setInterval(function(){if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))return;clearInterval(t);welPop();},600);}
