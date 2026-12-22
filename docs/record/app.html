@@ -233,6 +233,7 @@ body.hm #v-study .sd-wrap>:not(#sdHome):not(#newsLatest):not(#sdJoin):not(#sdSul
 body.hm #newsLatest{margin-bottom:0}#sdHome .hms{margin-top:8px;padding:12px 12px 12px}#sdHome .hms p{margin:2px 0 8px}#sdHome .hm-top{margin-top:8px;padding:10px 12px}#sdHome .hm-s,#sdHome .hm-gb{margin-top:16px}#sdHome .hm-h{margin-bottom:8px;padding-bottom:2px}#sdHome .hm-faq{margin-top:8px;min-height:48px}#sdHome .hm-g{padding:10px 12px}#sdHome .hm-d{margin-top:12px}
 /* 2026-12-23 운영자: 스터디 책 표지 작게 */
 #sdHome .hms-g{max-width:268px;margin:0 auto}#sdHome .hms-c{flex:0 0 calc((100% - 16px)/3);height:96px}
+#sdHome #hmGb .hm-gb{margin-top:8px}
 .rl-scrim{position:fixed;inset:0;z-index:80;background:rgba(20,26,18,.5);display:flex;align-items:flex-end;justify-content:center}
 .rl-sheet{width:100%;max-width:480px;background:var(--surface);border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow-y:auto;animation:rlUp .3s ease}
 .rl-sheet .grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
@@ -2329,8 +2330,8 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var td=todayHTML(books,exprs);
     el.innerHTML='<section class="hms"><div class="hms-h"><h2>'+(theme.emoji?esc(theme.emoji)+' ':'')+(+theme.mon||new Date().getMonth()+1)+'월 스터디 책</h2><span id="hmCnt"></span></div><p>책을 누르면 그 책 자료가 열립니다.</p><div class="hms-g" id="hmCv"></div>'+
       '</section>'+
-      (td?'<div class="hm-top">'+td+'</div>':'')+
       (gbOn?'<div id="hmGb"></div>':'')+
+      (td?'<div class="hm-top">'+td+'</div>':'')+
       '<div id="hmWk"></div>'+
       sec('📖 이번 주 엄마표영어 글','<button type="button" data-hmguide="">전체 글 ›</button>','<button type="button" class="hm-g" data-hmguide="'+g[0]+'"><i aria-hidden="true">'+g[1]+'</i><b>'+esc(g[2])+'</b><span aria-hidden="true">›</span></button>')+
       '<button type="button" class="hm-g hm-faq" data-hmguide="faq"><b>❓ 자주 묻는 질문</b><span aria-hidden="true">›</span></button>'+
