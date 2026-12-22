@@ -111,7 +111,7 @@ function paint(){
       return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,'recent')+'<span class="bt">'+e(x.t)+(D.rf==='all'&&x.st?'<small>스터디</small>':'')+'</span><div class="bf"><span class="n">'+x.n+'명</span></div></div>';}).join(''),VIEW?'':'pick.html?embed='+encodeURIComponent(EMB||'record')+'&view=rank')
       .replace('<div class="sc','<div class="rkchips"><button type="button" data-rf="all"'+(D.rf==='all'?' class="on"':'')+'>전체</button><button type="button" data-rf="nostudy"'+(D.rf==='nostudy'?' class="on"':'')+'>스터디 책 말고</button></div><div class="sc rklist');}
   // '더 보기'로 연 랭킹 전체 화면(pick.html?view=rank): 랭킹만
-  if(VIEW){document.getElementById('rows').innerHTML='<a class="rkback" href="pick.html?embed='+encodeURIComponent(EMB||'record')+'">← 나이테 Pick</a>'+(h||'<p class="empty">불러오는 중…</p>');return;}
+  if(VIEW){document.getElementById('rows').innerHTML='<a class="rkback" href="pick.html?embed='+encodeURIComponent(EMB||'record')+'">← 책 추천</a>'+(h||'<p class="empty">불러오는 중…</p>');return;}
   // 🧰 엄마표 준비물(2026-12-12 운영자: Pick 두 번째: 한 달 랭킹 아래)
   if(typeof GEAR!=='undefined'&&GEAR.length)h+=row('gear','🧰 엄마표 준비물','엄마표영어 할 때 필요한 준비물',GEAR.map(function(i){
     return '<div class="pk">'+cover(i.n,i.photo,'gear','cv2 sq',i.buy)+'<span class="bt">'+e(i.n)+'</span></div>';}).join(''),sub('road.html','&tab=gearSec'));

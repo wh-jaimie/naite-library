@@ -2290,7 +2290,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     logEvent('week_top_open',{});
     if(!window.NaiteSheet)return;
     var sh=NaiteSheet.open('<div class="wks"><h3>📚 이번 주 많이 읽은 책<button type="button" data-wkx aria-label="닫기">✕</button></h3><p class="s">최근 7일 기록 순서 · 이번 달 책 제외</p><div class="l"><p class="s">불러오는 중…</p></div>'+
-      '<button type="button" class="m" data-wkpick>나이테 Pick에서 더 보기 ›</button><p class="d">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p></div>');
+      '<button type="button" class="m" data-wkpick>책 추천에서 더 보기 ›</button><p class="d">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p></div>');
     sh.querySelector('[data-wkx]').onclick=function(){NaiteSheet.close();};
     sh.querySelector('[data-wkpick]').onclick=function(){logEvent('week_top_pick',{});NaiteSheet.close();var t=document.querySelector('.rtab[data-rtab="pick"]');if(t)t.click();};
     var box=sh.querySelector('.l');

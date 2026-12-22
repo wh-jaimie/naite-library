@@ -138,7 +138,7 @@
 | pwa_first_open | 이 기기에서 홈 화면 앱을 처음 열 때 한 번 | restored(기록이 이미 있으면 1) |
 | exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
-| week_top_open / week_top_pick | 📚 '많이 읽은 책' 창 열기 / 창의 'Pick에서 더 보기'. 창의 구매하기는 buy_click from=week_top | — |
+| week_top_open / week_top_pick | 📚 '많이 읽은 책' 창 열기 / 창의 '책 추천에서 더 보기'. 창의 구매하기는 buy_click from=week_top | — |
 | exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |
 | sulsul_cafe_click | 🌿 술술 입금 안내 아래 '카페 가입 신청하기' 버튼(2026-12-21~). 주소는 관리 › 운영 › 술술 회차의 카페 가입 주소 | id, from |
 | shadow_file_get | 🎧 쉐도잉 페이지(shadow/YYYY-MM/) 자료 받기 버튼. kind=sulsul 술술북 · scribble 끄적북 · kit 만들기 도안 | month, kind, book, stage |
@@ -193,3 +193,5 @@
 | title_copy (나이테 120) | 자세히 안 제목 복사 아이콘(2026-11-20부터 사이트 이벤트로 남김) | title, page:'나이테 120', src |
 | past_month_back | 지난 달 자료 페이지 맨 위 '‹ 이번 달 자료'로 돌아감(2026-11-20) | theme_key |
 | (참고) age_pick·join_done 의 meta.age | 2026-11-20부터 개월 표기 바로잡음: ~24개월→~47개월(0~3세), 25~48개월→48~83개월(4~6세), 49개월~→84개월~(7~9세). 같은 나이대로 묶어서 볼 것 |
+
+> 2026-12-22: 앱 아래 메뉴 '나이테 Pick' → '책 추천'으로 이름만 변경. 탭 ID `pick`, meta.page='나이테 Pick'은 그대로.
