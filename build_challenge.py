@@ -70,7 +70,7 @@ CURRICULUM = [
 ]),
 ("🔢","Numbers","숫자",[
  (1,"There Were Ten in the Bed","Annie Kubler","구멍(다이컷)으로 하나씩 떨어지는 카운팅 싱어롱 조작북"),
- (2,"Ten Fat Sausages","전래동요 (Traditional)","소시지가 하나씩 터지는 카운팅 노래"),
+ (2,"Ten Fat Sausages","Michelle Robinson","터지기 싫은 소시지들이 프라이팬을 탈출하는 라임 그림책"),
  (3,"Ten Black Dots","Donald Crews","점 개수로 사물을 만드는 반복 카운팅"),
  (4,"Ten Apples Up on Top!","Dr. Seuss","머리에 사과를 쌓는 좌충우돌 라임"),
  (5,"The Doorbell Rang","Pat Hutchins","손님이 올 때마다 쿠키를 나누는 수 세기 이야기"),
@@ -297,6 +297,9 @@ try:
 except Exception:
     _prev={}
 _next=max(_prev.values(),default=0)
+# 제목은 같지만 국내 인기·노부영으로 잡힌 책과 다른 판인 것(2026-12-22 Ten Fat Sausages: Michelle Robinson 판)
+OTHER_EDITION={'tenfatsausages'}
+COVER_OVERRIDE['tenfatsausages']='https://image.aladin.co.kr/product/16914/69/cover500/1783447516_2.jpg'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
@@ -311,7 +314,7 @@ for emoji,en,ko,books in CURRICULUM:
         tb.append({"gid":gid,"tier":tier,"tier_label":TIER_LABELS[tier],"title":title,"author":author,
                    "reason":reason,"cover":cover,"isbn":isbn,"year":year,"id":"c"+str(gid),
                    "pop_rank":(1 if n in WORLD_SET_C else 0),"lib_loans":LIB.get(n,0),"award":award(title),
-                   "kr_popular":(n in KR_SET),"series":series(title),
+                   "kr_popular":(n in KR_SET and n not in OTHER_EDITION),"series":([] if n in OTHER_EDITION else series(title)),
                    "format":(ar_data.FORMAT.get(n) if tier==1 else None),
                    "ar":(None if tier==1 else ar_data.AR.get(n))})
         time.sleep(DELAY)
