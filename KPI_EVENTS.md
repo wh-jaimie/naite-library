@@ -195,3 +195,4 @@
 | (참고) age_pick·join_done 의 meta.age | 2026-11-20부터 개월 표기 바로잡음: ~24개월→~47개월(0~3세), 25~48개월→48~83개월(4~6세), 49개월~→84개월~(7~9세). 같은 나이대로 묶어서 볼 것 |
 
 > 2026-12-22: 앱 아래 메뉴 '나이테 Pick' → '책 추천'으로 이름만 변경. 탭 ID `pick`, meta.page='나이테 Pick'은 그대로.
+> 2026-12-22: 책 추천(pick.html) 앱 안에서는 표지 = 책 정보(book_page_open from=pick), 🛒 = buy_click meta.at='cart'(링크 없으면 shop_search_click). 이번 달 책 맨 위 표지는 눌러도 안 움직임 → buy_click at='cover'는 더 이상 안 남음.
