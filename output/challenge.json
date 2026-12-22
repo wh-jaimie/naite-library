@@ -567,21 +567,19 @@
      "tier": 2,
      "tier_label": "라임·운율",
      "title": "Ten Fat Sausages",
-     "author": "전래동요 (Traditional)",
-     "reason": "소시지가 하나씩 터지는 카운팅 노래",
-     "cover": "https://covers.openlibrary.org/b/id/9884815-L.jpg",
-     "isbn": "9781904550594",
-     "year": 2005,
+     "author": "Michelle Robinson",
+     "reason": "터지기 싫은 소시지들이 프라이팬을 탈출하는 라임 그림책",
+     "cover": "https://image.aladin.co.kr/product/16914/69/cover500/1783447516_2.jpg",
+     "isbn": "9781783447510",
+     "year": 2018,
      "id": "c22",
      "pop_rank": 0,
      "lib_loans": 0,
      "award": "",
-     "kr_popular": true,
+     "kr_popular": false,
      "format": null,
-     "ar": 1.0,
-     "series": [
-      "노부영"
-     ]
+     "ar": null,
+     "series": []
     },
     {
      "gid": 23,

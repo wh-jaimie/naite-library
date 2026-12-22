@@ -42,7 +42,7 @@ _AR = {
  "I Will Not Ever Never Eat a Tomato": 2.6,
  "Mouse Paint": 1.8, "Where Is the Green Sheep?": 1.2,
  "The Day the Crayons Quit": 3.8, "Pete the Cat: I Love My White Shoes": 1.5,
- "Ten Fat Sausages": 1.0, "Ten Black Dots": 2.0, "Ten Apples Up on Top!": 1.5,
+ "Ten Black Dots": 2.0, "Ten Apples Up on Top!": 1.5,
  "The Doorbell Rang": 2.5,
  "Is Your Mama a Llama?": 2.4, "Are You My Mother?": 1.6, "My Mum": 2.5,
  "Guess How Much I Love You": 3.0,
