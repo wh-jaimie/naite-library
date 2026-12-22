@@ -2311,7 +2311,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var g=HM_GUIDE[Math.floor((Math.floor(Date.parse(hmToday())/864e5)+3)/7)%HM_GUIDE.length],today=hmToday();
     var gbOn=gbLive(HM_GB.theme);
     el.innerHTML='<div class="hm-top">'+todayHTML(books,exprs)+'<button type="button" class="hm-rec" id="hmRec" data-hmrec></button></div>'+
-      sec((theme.emoji?esc(theme.emoji)+' ':'')+'이번 달 스터디 책 <small>'+esc(theme.ko)+'</small>','<button type="button" data-hmmore>자료 보기 ›</button>','<div class="hm-row" id="hmCv"></div>')+
+      sec((theme.emoji?esc(theme.emoji)+' ':'')+(+theme.mon||new Date().getMonth()+1)+'월 스터디 책 <small>'+esc(theme.ko)+'</small>','<button type="button" data-hmmore>자료 보기 ›</button>','<div class="hm-row" id="hmCv"></div>')+
       (gbOn?'<div id="hmGb"></div>':'')+
       '<div id="hmWk"></div>'+
       sec('📖 이번 주 엄마표영어 글','<button type="button" data-hmguide="">전체 글 ›</button>','<button type="button" class="hm-g" data-hmguide="'+g[0]+'"><i aria-hidden="true">'+g[1]+'</i><b>'+esc(g[2])+'</b><span aria-hidden="true">›</span></button>')+
@@ -2616,7 +2616,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     (function(){var v=document.getElementById('v-study');if(!v)return;
       v.querySelectorAll('section[id^="s-"]').forEach(function(s){s.hidden=s.id!=='s-books'&&s.id!=='s-how';}); // 책 자료는 책별 화면 안에, 공통 읽어주는 방법만 맨 아래
     })();
-    mbInit(books,theme);if(!PREVIEW&&!curParam())hmInit(books,theme,c.expressions);
+    mbInit(books,theme);if(!PREVIEW&&!curParam())hmInit(books,{key:theme.key,ko:theme.ko,emoji:theme.emoji,mon:+mlYm(c.month_label).slice(5,7)},c.expressions);
     paintAge(books);
     loadReviews(books);
     var gg=app.querySelector('[data-guidego]');if(gg)gg.addEventListener('click',function(){logEvent('guide_click',{from:'app_top'});});
@@ -2630,7 +2630,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     if(!PREVIEW&&curParam()){
       document.documentElement.classList.add('pastv');
       var pbox=document.getElementById('sdBack');
-      if(pbox){pbox.innerHTML='<div class="sd-back pastbar"><a href="app.html'+(FROM_C120?'#c120':'')+'" data-sdback>'+ic('left',15)+(FROM_C120?'스터디 과정':'이번 달 스터디 책')+'</a><span><b>'+esc(theme.emoji||'')+' '+esc(theme.ko)+'</b> 자료</span></div>';
+      if(pbox){pbox.innerHTML='<div class="sd-back pastbar"><a href="app.html'+(FROM_C120?'#c120':'')+'" data-sdback>'+ic('left',15)+(FROM_C120?'스터디 과정':(new Date().getMonth()+1)+'월 스터디 책')+'</a><span><b>'+esc(theme.emoji||'')+' '+esc(theme.ko)+'</b> 자료</span></div>';
         pbox.querySelector('[data-sdback]').addEventListener('click',function(){try{localStorage.setItem('naite_last_tab',FROM_C120?'c120':'study');if(FROM_C120)localStorage.setItem('naite_c120_at',theme.key);}catch(e){}logEvent('past_month_back',{theme_key:theme.key});});}
       client.from('settings').select('current_theme').eq('id',1).maybeSingle().then(function(r){
         var cur=r&&r.data&&r.data.current_theme;
