@@ -136,6 +136,8 @@
 | stay_offer | 🏠 첫 기록 직후 '내일도 바로 열기' 칸·아래 띠가 보일 때(2026-12-22~). 폰 상태에 따라 하나만 | at(first_done·later), env(inapp·ios_web·android_web·app), show(install·push·open_out) |
 | stay_click | 위 칸·띠의 버튼 누름 | at, what(install·push·open_out·backup·how), env |
 | pwa_first_open | 이 기기에서 홈 화면 앱을 처음 열 때 한 번 | restored(기록이 이미 있으면 1) |
+| exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
+| exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |
 | sulsul_cafe_click | 🌿 술술 입금 안내 아래 '카페 가입 신청하기' 버튼(2026-12-21~). 주소는 관리 › 운영 › 술술 회차의 카페 가입 주소 | id, from |
 | shadow_file_get | 🎧 쉐도잉 페이지(shadow/YYYY-MM/) 자료 받기 버튼. kind=sulsul 술술북 · scribble 끄적북 · kit 만들기 도안 | month, kind, book, stage |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
