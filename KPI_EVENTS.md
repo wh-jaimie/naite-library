@@ -77,7 +77,8 @@
 | worksheet_open / worksheet_download | 📄 챌린지 워크지 페이지(worksheet.html?from=insta, 2026-12-11~) 열기 / [PDF 받기] 누름 | title, from, page='worksheet', set(몇 번째), name |
 | study_pdf_open / study_pdf_download | 📄 한 달 스터디 자료 PDF 받기 페이지(study-pdf.html?m=theme&from=insta, 2026-12-03~, 인스타 DM 링크) 열기 / [PDF 받기] 누름 | m, from, page='study_pdf' |
 | study_page_open / study_page_click | 📘 책 한 권 스터디 자료(2026-12-03~). 책에 붙인 QR → app.html?study=책키&from=qr → 앱 위 덮인 화면(record/book.html). meta.page='study_page', key, from(qr·app·web). 클릭 what: read(오늘 이 책 읽었어요 — 기록은 이번 달 자료 '읽었어요'와 같은 길) · other(이번 달 다른 책) · buy(놀이 준비물 쿠팡) · video_yt(유튜브에서 보기) · tab_tip/words/expr/play/plot(탭, 12/3부터 — 그 전 jump_*는 바로가기 스크롤) | key, title, theme, from, what, page |
-| pick_rank_filter | 나이테 Pick '🏆 최근 한 달 많이 읽은 책' 줄의 [전체]/[스터디 책 말고] 버튼. meta: filter, row=recent (12/12~) |
+| (pick_rank_filter) | **더 이상 안 남음**(2026-12-22 책 추천 개편: '최근 한 달 많이 읽은 책'·노부영 세트 줄을 뺌. row=recent·sets도 안 남음) | |
+| pick_rank_tab | 책 추천 '순위로 보기'의 [엄마들 추천 순]/[서점 인기 순] 바꾸기. meta: mode=best·shop, row | mode |
 | pick_more / pick_age / pick_type | 나이테 Pick 발견형 화면(pick.html, 앱 안 2026-12-02~): 줄 '더 보기 ›' / 맨 위 나이 버튼(naite_age) / 유형 색 버튼. 같은 화면의 표지 클릭은 buy_click(쿠팡 링크)·shop_search_click(검색), 세트 칸은 shop_set_open — 모두 meta.row(best·recent·age·type·shop·sets·gear)로 어느 줄에서 눌렀는지 | row, age, tier, title, set, page, src |
 | my_shelf_open | 📚 내 책장 열기·칸 바꾸기(2026-11-30, 12/2부터 아래 탭 '내 책장'(tab_view tab=books)을 열 때도 남음. 그 전엔 읽기 인증 안 위 탭) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1) |
 | shop_view_switch | 인기 책장 맨 위 '단행본·세트' 탭 바꾸기(2026-11-30) | v(top/sets), page, src |
@@ -138,8 +139,9 @@
 | pwa_first_open | 이 기기에서 홈 화면 앱을 처음 열 때 한 번 | restored(기록이 이미 있으면 1) |
 | exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
 | home_open | 🏠 홈 화면 열림(2026-12-22~). 첫 탭 ID study는 그대로라 tab_view study는 이때부터 '홈' | from=init·tab·back·button |
-| month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·more·phrase |
-| home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=record·cover·more·week_book·week_pick·guide·guide_all |
+| month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
+| home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=record·cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문) |
+| home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 누르면 안 읽은 첫 책의 그 탭(month_open from=quick) | |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
 | (week_top_open / week_top_pick) | 2026-12-22 홈으로 옮기며 창을 없앰 → 더 이상 안 남음. 창의 buy_click from=week_top도 안 남고 홈은 from=home_week | |
 | exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |

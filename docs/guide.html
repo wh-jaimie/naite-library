@@ -57,7 +57,7 @@ a.brand{text-decoration:none;color:inherit}
     <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="나이테 로고"><circle cx="32" cy="32" r="28" stroke="#245648" stroke-width="3.6"/><circle cx="32" cy="32" r="19" stroke="#245648" stroke-width="3.6" opacity=".72"/><circle cx="32" cy="32" r="10" stroke="#245648" stroke-width="3.6" opacity=".5"/><circle cx="32" cy="32" r="3.6" fill="#D1965C"/></svg>
     <b>나이테</b><span>영어책육아 메이트</span>
   </a>
-  <nav class="header-actions" aria-label="바로가기"><a class="month-link" href="record/app.html?tab=month">스터디 자료 보기</a></nav>
+  <nav class="header-actions" aria-label="바로가기"><a class="month-link" href="record/app.html?tab=month"><span data-mon>이번 달</span> 스터디 책 보기</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -67,7 +67,7 @@ a.brand{text-decoration:none;color:inherit}
   </section>
   <div class="list">
     <a class="g" href="guide/faq.html">
-      <div class="tx"><div class="tt">❓ 자주 묻는 질문 — 채팅방에서 많이 나온 질문 모음</div><div class="sub">스터디 참여 · 책 구하기 · 읽어주는 법 · ORT · 흘려듣기</div></div>
+      <div class="tx"><div class="tt">❓ 자주 묻는 질문</div><div class="sub">스터디 참여 · 책 구하기 · 읽어주는 법 · ORT · 흘려듣기</div></div>
       <span class="arr">→</span>
     </a>
     <a class="g internal" href="guide/01-start.html">
@@ -109,5 +109,5 @@ a.brand{text-decoration:none;color:inherit}
 <!-- 2026-12-02 운영자: DB 가이드 목록(비어 있으면 "곧 추가될 예정") 칸 삭제 -->
 <script src="track.js" data-page="가이드"></script>
 <script src="share.js" defer></script>
-</body>
+<script>document.querySelectorAll('[data-mon]').forEach(function(e){e.textContent=(new Date().getMonth()+1)+'월'});</script></body>
 </html>
