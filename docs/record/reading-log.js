@@ -541,7 +541,7 @@
     if(S.onEvent)S.onEvent('backup_first_nudge',{st:st?1:0});
     return true;
   }
-  function offerBarOnce(){setTimeout(function(){if(firstNudge()){try{localStorage.setItem('naite_instbar_shown','1');}catch(e){}return;}try{if(localStorage.getItem('naite_instbar_shown'))return;localStorage.setItem('naite_instbar_shown','1');}catch(e){return;}installBar();},4500);}
+  function offerBarOnce(){setTimeout(function(){try{if(localStorage.getItem('naite_stay_day')===logicalToday())return;}catch(e){}if(firstNudge()){try{localStorage.setItem('naite_instbar_shown','1');}catch(e){}return;}try{if(localStorage.getItem('naite_instbar_shown'))return;localStorage.setItem('naite_instbar_shown','1');}catch(e){return;}installBar();},4500);}
   function installBar(){
     if(isStandalone()||document.getElementById('rlInstBar'))return;
     try{var u=+localStorage.getItem(BAR_KEY)||0;if(u>Date.now())return;}catch(e){}
