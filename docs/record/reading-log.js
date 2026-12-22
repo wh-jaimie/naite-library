@@ -1599,12 +1599,13 @@
     c120:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
     shop:'<path d="M12 4l2.3 4.7 5.2.8-3.7 3.6.9 5.1L12 15.8 7.3 18.3l.9-5.1L4.5 9.5l5.2-.8z"/>',
     pick:'<path d="M12 20.5s-7.2-4.5-9.1-9A5 5 0 0 1 12 6.8a5 5 0 0 1 9.1 4.7c-1.9 4.5-9.1 9-9.1 9z"/>',
+    home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
     books:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2 15.5-3.5 1z"/>'
   };
   var RING='<svg class="rk-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="#245648" stroke-width="2.4"/><circle cx="24" cy="24" r="13.5" stroke="#245648" stroke-width="2.4" opacity=".75"/><circle cx="24" cy="24" r="7" stroke="#245648" stroke-width="2.4" opacity=".5"/><circle cx="24" cy="5" r="2.6" fill="#B87343"/></svg>';
   function paintTabs(anim){
     var el=$('rtabs');if(!el)return;
-    var T={study:[svg(22,IC.study,1.9),'이번 달 책'],shelf:[svg(22,IC.stats,1.9),'읽기 인증'],c120:[svg(22,IC.c120,1.9),'스터디 과정'],books:[svg(22,IC.books,1.9),'내 책장'],pick:[svg(22,IC.pick,1.9),'책 추천']};
+    var T={study:[svg(22,IC.home,1.9),'홈'],shelf:[svg(22,IC.stats,1.9),'읽기 인증'],c120:[svg(22,IC.c120,1.9),'스터디 과정'],books:[svg(22,IC.books,1.9),'내 책장'],pick:[svg(22,IC.pick,1.9),'책 추천']};
     el.innerHTML='<div class="in" role="tablist">'+TAB_IDS.map(function(id){
       return '<button type="button" role="tab" class="rtab'+(EMBED[id]?' go':'')+'" data-rtab="'+id+'" aria-selected="'+(S.tab===id)+'"><span class="ic" aria-hidden="true">'+T[id][0]+'</span>'+T[id][1]+'</button>';}).join('')+'</div>';
     if(anim){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');}
@@ -2215,6 +2216,7 @@
     paint();hideToast();
     if(!EMBED[id])window.scrollTo(0,id==='study'?studyY:0);
     if(S.onEvent)S.onEvent('tab_view',init?{tab:id,init:1}:{tab:id});
+    document.dispatchEvent(new CustomEvent('naite-tab',{detail:{id:id,init:init?1:0}}));
     if(id==='books'&&!init&&S.onEvent)S.onEvent('my_shelf_open',{filter:S.msf||'read'});
   }
 
@@ -2232,14 +2234,14 @@
     var pn=document.getElementById('pn');if(pn&&!pn.hidden)return true;
     return false;
   }
-  function backWant(){return (S&&S.tab&&S.tab!=='study'?1:0)+(overOpen()?1:0)+(overOpen()&&window.NaitePanelDepth||0);} // + 공지 위에 연 화면(처음 오셨나요?·가이드) 수
+  function backWant(){return (S&&S.tab&&(S.tab!=='study'||(window.NaiteHome&&NaiteHome.deep()))?1:0)+(overOpen()?1:0)+(overOpen()&&window.NaitePanelDepth||0);} // + 공지 위에 연 화면(처음 오셨나요?·가이드) 수
   function closeTop(){
     var cams=document.querySelectorAll('.rl-cam');
     if(cams.length){var c=cams[cams.length-1],x=c.querySelector('[data-camx],[data-ax]');if(x)x.click();else{c.remove();document.documentElement.classList.remove('rl-lock');}return;}
     if(sheetEl&&!sheetEl.hidden){closeSheet();return;}
     var f=$('tdFab');if(f&&f.classList.contains('open')){fabToggle(false);return;}
     var pn=document.getElementById('pn');if(pn&&!pn.hidden){var pc=pn.querySelector('[data-pnclose]');if(pc)pc.click();else pn.hidden=true;return;}
-    if(S&&S.tab!=='study')showTab('study');
+    if(S&&S.tab!=='study')showTab('study');else if(window.NaiteHome&&NaiteHome.deep())NaiteHome.show();
   }
   function syncBack(){
     if(BG.skip)return; // 되돌리는 중
