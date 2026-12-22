@@ -473,9 +473,9 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     var r=await client.from('sulsul_rounds').select('id,title').order('start_date',{ascending:false}),a=await client.from('sulsul_applies').select('round_id,paid_at,sent_at');if(r.error||!(r.data||[]).length)return;
     var T=['sulsul_open','sulsul_apply','sulsul_account_copy','sulsul_cafe_click'];
     var ev=await pageAll(function(){return client.from('events').select('type,session_id,meta,created_at').in('type',T).order('created_at',{ascending:false});});
-    el.insertAdjacentHTML('beforeend','<h3 style="margin-top:18px">🌿 술술 스터디 신청 <span class="hint">기기 수</span></h3>'+r.data.map(function(x){var L=((a&&a.data)||[]).filter(function(q){return q.round_id===x.id;}),s={};T.forEach(function(t){s[t]={};});
-      ev.forEach(function(e){if(e.meta&&e.meta.id===x.id&&s[e.type])s[e.type][e.session_id]=1;});
-      return '<div style="padding:8px 0;border-top:1px solid #E2E5DA"><b>'+esc(x.title)+'</b><div class="hint">신청 창 '+cnt(s.sulsul_open)+' → 신청하기(계좌 봄) '+cnt(s.sulsul_apply)+' → 계좌 복사 '+cnt(s.sulsul_account_copy)+' → 카페 가입 버튼 '+cnt(s.sulsul_cafe_click)+'</div>'+
+    el.insertAdjacentHTML('beforeend','<h3 style="margin-top:18px">🌿 술술 스터디 신청 <span class="hint">기기 수</span></h3>'+r.data.map(function(x){var L=((a&&a.data)||[]).filter(function(q){return q.round_id===x.id;}),s={},pg={};T.forEach(function(t){s[t]={};pg[t]={};});
+      ev.forEach(function(e){if(e.meta&&e.meta.id===x.id&&s[e.type]){s[e.type][e.session_id]=1;if(e.meta.src==='page')pg[e.type][e.session_id]=1;}});
+      return '<div style="padding:8px 0;border-top:1px solid #E2E5DA"><b>'+esc(x.title)+'</b><div class="hint">신청 창 '+cnt(s.sulsul_open)+' → 신청하기(계좌 봄) '+cnt(s.sulsul_apply)+' → 계좌 복사 '+cnt(s.sulsul_account_copy)+' → 카페 가입 버튼 '+cnt(s.sulsul_cafe_click)+'</div>'+(cnt(pg.sulsul_open)?'<div class="hint">소개 페이지(sulsul.html)에서: 열기 '+cnt(pg.sulsul_open)+' → 신청하기 '+cnt(pg.sulsul_apply)+' → 계좌 복사 '+cnt(pg.sulsul_account_copy)+' → 카페 가입 버튼 '+cnt(pg.sulsul_cafe_click)+'</div>':'')+
         (L.length?'<div class="hint">예전 방식 신청 '+L.length+' → 입금 '+L.filter(function(q){return q.paid_at;}).length+' → 발송 '+L.filter(function(q){return q.sent_at;}).length+'</div>':'')+'</div>';}).join(''));
   }
   // 공동구매 관심(events.groupbuy_interest, meta.theme_key) — 주제별 관심 기기 수, 전체 기간
