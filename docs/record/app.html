@@ -204,11 +204,11 @@ body:has(#pn:not([hidden])) .rl-toast{z-index:90} /* 책 한 권 자료(덮인 �
 html.rl-lock,html.rl-lock body{overflow:hidden}
 .exit-pop{position:fixed;inset:0;z-index:95;background:rgba(20,26,18,.5);display:flex;align-items:flex-end;justify-content:center}.exit-pop .bx{width:100%;max-width:480px;box-sizing:border-box;background:var(--surface);border-radius:12px 12px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}.exit-pop iframe{display:block;width:100%;height:140px;border:0}.exit-pop small{display:block;margin-top:4px;font-size:11px;color:#6A6C60}.exit-pop h3{margin:24px 0 4px;font-size:17px;font-family:'Gowun Batang',serif}.exit-pop p{margin:0 0 12px;font-size:12.5px;color:#565E4E}.exit-pop button{width:100%;min-height:44px;border:0;border-radius:999px;background:#245648;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .td{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0 0;cursor:pointer}.td img{width:36px;height:46px;object-fit:cover;border-radius:4px;flex:none}.td .tx{flex:1;min-width:0}.td small{display:block;font-size:12.5px;font-weight:800;color:var(--pine)}.td b{display:block;font-size:15.5px;line-height:1.3}.td p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.4}.td .tds{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--pine-soft);font-size:17px;cursor:pointer}.td .tds.on{outline:2px solid var(--pine)}.td .xs-novoice{flex-basis:100%}
-#sdHome,.hm-back{display:none}body:not(.hm) #v-study .hm-back{display:inline-flex}body.hm #sdHome{display:block}body.hm #tdFab{display:none}
+#sdHome,.hm-back{display:none}body:not(.hm) #v-study .hm-back{display:inline-flex}body.hm #sdHome{display:block}
 body.hm #v-study .sd-wrap>:not(#sdHome):not(#newsLatest):not(#sdJoin):not(#sdSul):not(#sdNextTop):not(.sd-foot){display:none!important}
 .hm-back{align-items:center;min-height:36px;margin-right:4px;padding:0 4px 0 0;border:0;background:none;font:inherit;font-size:14px;font-weight:800;color:var(--pine);cursor:pointer}
 .hm-top{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}.hm-top .td{border:0;padding:0;margin:0}
-.hm-rec{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:14px;background:var(--clay);color:#fff;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+
 .hms{margin-top:12px;background:var(--pine);border-radius:20px;padding:16px 12px 12px;color:#fff}.hms-h{display:flex;align-items:center;justify-content:space-between;gap:8px}#sdHome .hms h2{margin:0;font-family:inherit;font-size:20px;font-weight:800;color:#fff}.hms-h span{font-size:12.5px;font-weight:700;color:var(--pine-soft);white-space:nowrap}.hms p{margin:4px 0 12px;font-size:12.5px;color:var(--pine-soft)}
 .hms-g{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.hms-c{position:relative;flex:0 0 calc((100% - 16px)/3);height:122px;padding:0;border:0;border-radius:4px 10px 10px 4px;overflow:hidden;background:var(--pine-soft);cursor:pointer;font:inherit;font-size:11px;color:var(--pine)}.hms-c img{width:100%;height:100%;object-fit:cover;display:block}.hms-c i{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--pine);font-style:normal;font-weight:800;font-size:14px;line-height:24px}
 
@@ -225,12 +225,12 @@ body.hm #v-study .sd-wrap>:not(#sdHome):not(#newsLatest):not(#sdJoin):not(#sdSul
 #sdHome .hms h2,#sdHome .hm-h h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}#sdHome .hm-h h2{font-size:20px;color:var(--pine)}#sdHome .hm-h h2 small{font-family:var(--sans,'Noto Sans KR'),sans-serif}
 #sdHome .hm-top .td{background:none;box-shadow:none}
 #sdHome .hms-c{box-shadow:0 6px 14px rgba(0,0,0,.28)}
-#sdHome .hm-rec{border-radius:16px;min-height:56px;box-shadow:0 8px 20px rgba(184,115,67,.34)}
+
 #sdHome .hm-top{border-radius:18px;background:linear-gradient(160deg,var(--pine-soft),var(--surface) 70%);border-color:#C9DBD0;box-shadow:0 1px 2px rgba(35,41,31,.04),0 10px 26px rgba(35,41,31,.10)}
 #sdHome .hm-g,#sdHome .hm-gb{border-radius:18px;box-shadow:0 1px 2px rgba(35,41,31,.04),0 10px 26px rgba(35,41,31,.10)}#sdHome .hm-g b{font-family:var(--serif);font-weight:700;font-size:15.5px}
 #sdHome .hm-s{margin-top:28px}#sdHome .hm-h{padding-bottom:8px;border-bottom:1px solid var(--line-2);margin-bottom:12px}
 /* 여백 줄이기 */
-body.hm #newsLatest{margin-bottom:0}#sdHome .hms{margin-top:8px;padding:12px 12px 12px}#sdHome .hms p{margin:2px 0 8px}#sdHome .hm-rec{margin-top:8px;min-height:48px}#sdHome .hm-top{margin-top:8px;padding:10px 12px}#sdHome .hm-s,#sdHome .hm-gb{margin-top:16px}#sdHome .hm-h{margin-bottom:8px;padding-bottom:2px}#sdHome .hm-faq{margin-top:8px;min-height:48px}#sdHome .hm-g{padding:10px 12px}#sdHome .hm-d{margin-top:12px}
+body.hm #newsLatest{margin-bottom:0}#sdHome .hms{margin-top:8px;padding:12px 12px 12px}#sdHome .hms p{margin:2px 0 8px}#sdHome .hm-top{margin-top:8px;padding:10px 12px}#sdHome .hm-s,#sdHome .hm-gb{margin-top:16px}#sdHome .hm-h{margin-bottom:8px;padding-bottom:2px}#sdHome .hm-faq{margin-top:8px;min-height:48px}#sdHome .hm-g{padding:10px 12px}#sdHome .hm-d{margin-top:12px}
 /* 2026-12-23 운영자: 스터디 책 표지 작게 */
 #sdHome .hms-g{max-width:268px;margin:0 auto}#sdHome .hms-c{flex:0 0 calc((100% - 16px)/3);height:96px}
 .rl-scrim{position:fixed;inset:0;z-index:80;background:rgba(20,26,18,.5);display:flex;align-items:flex-end;justify-content:center}
@@ -2320,7 +2320,6 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function hmCovers(){var el=document.getElementById('hmCv');if(!el)return;var c=mbCounts(),n=MB.books.filter(function(b){return c[b.id];}).length;
     el.innerHTML=MB.books.map(function(b){return '<button type="button" class="hms-c" data-hmk="'+esc(mbKey(b.title))+'" aria-label="'+esc(b.title)+(c[b.id]?' (읽음)':'')+'">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="">':'<span>'+esc(b.title)+'</span>')+(c[b.id]?'<i aria-hidden="true">✓</i>':'')+'</button>';}).join('');
     var p=document.getElementById('hmCnt');if(p)p.textContent=n+' / '+MB.books.length+'권 읽음';}
-  function hmBtn(){var el=document.getElementById('hmRec');if(el)el.innerHTML='✏️ 오늘 읽은 책 기록하기';}
   function sec(title,more,body){return '<section class="hm-s"><div class="hm-h"><h2>'+title+'</h2>'+(more||'')+'</div>'+body+'</section>';}
   function hmInit(books,theme,exprs){
     var el=document.getElementById('sdHome');if(!el||!books.length){HM.ready=false;return;}
@@ -2330,13 +2329,13 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var td=todayHTML(books,exprs);
     el.innerHTML='<section class="hms"><div class="hms-h"><h2>'+(theme.emoji?esc(theme.emoji)+' ':'')+(+theme.mon||new Date().getMonth()+1)+'월 스터디 책</h2><span id="hmCnt"></span></div><p>책을 누르면 그 책 자료가 열립니다.</p><div class="hms-g" id="hmCv"></div>'+
       '</section>'+
-      '<button type="button" class="hm-rec" id="hmRec" data-hmrec></button>'+(td?'<div class="hm-top">'+td+'</div>':'')+
+      (td?'<div class="hm-top">'+td+'</div>':'')+
       (gbOn?'<div id="hmGb"></div>':'')+
       '<div id="hmWk"></div>'+
       sec('📖 이번 주 엄마표영어 글','<button type="button" data-hmguide="">전체 글 ›</button>','<button type="button" class="hm-g" data-hmguide="'+g[0]+'"><i aria-hidden="true">'+g[1]+'</i><b>'+esc(g[2])+'</b><span aria-hidden="true">›</span></button>')+
       '<button type="button" class="hm-g hm-faq" data-hmguide="faq"><b>❓ 자주 묻는 질문</b><span aria-hidden="true">›</span></button>'+
       '<p class="hm-d">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p>';
-    hmBtn();hmCovers();hmPaintClass();
+    hmCovers();hmPaintClass();
     if(gbOn)hmGongu();
     weekLoad().then(function(L){var w=document.getElementById('hmWk');if(!w||!L.length)return;
       w.innerHTML=sec('📚 이번 주 많이 읽은 책','<button type="button" data-hmpick>책 추천 ›</button>','<div class="hm-row">'+L.map(function(x){
@@ -2352,8 +2351,6 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       '<a href="'+esc(gbUrl(HM_GB.theme))+'" target="_blank" rel="noopener" data-gbapply="home" data-gbtheme="'+esc(HM_GB.theme)+'">공구 구매하기 ›</a></section>';}).catch(function(){});}
   document.addEventListener('click',function(e){
     var t,at=function(s){return e.target.closest&&e.target.closest(s);};
-    if(at('[data-hmrec]')){logEvent('home_click',{what:'record'});
-      if(frNeed())openFirst('line');else if(window.NaiteReading)NaiteReading.recordSheet(NaiteReading.today());return;}
     if((t=at('[data-hmk]'))){logEvent('home_click',{what:'cover',key:t.dataset.hmk});hmMaterial('cover',t.dataset.hmk);return;}
     if(at('[data-hmback]')){hmShow('button');return;}
     if((t=at('#sdHome .td'))){if(!at('.tds')){logEvent('phrase_open',{key:t.dataset.tdk});hmMaterial('phrase',t.dataset.tdk,'expr');}return;}

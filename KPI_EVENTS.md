@@ -140,7 +140,7 @@
 | exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
 | home_open | 🏠 홈 화면 열림(2026-12-22~). 첫 탭 ID study는 그대로라 tab_view study는 이때부터 '홈' | from=init·tab·back·button |
 | month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
-| home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=record·cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문) |
+| home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). **더 이상 안 남음**(2026-12-23 버튼 줄 뺌) | |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
 | (week_top_open / week_top_pick) | 2026-12-22 홈으로 옮기며 창을 없앰 → 더 이상 안 남음. 창의 buy_click from=week_top도 안 남고 홈은 from=home_week | |
