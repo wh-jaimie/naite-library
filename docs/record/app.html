@@ -1720,7 +1720,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261222j"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261222k"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261212p"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -2250,7 +2250,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function mbBook(){return MB.books.filter(function(b){return mbKey(b.title)===MB.sel;})[0];}
   function mbSelect(k,how,tab){var f=document.getElementById('mbFrame');if(!f)return;var first=!MB.sel;MB.sel=k;mbPaint();
     var from=curParam()?'past':'month';
-    if(first||!f.dataset.ld){f.src='book.html?embed=record&inline=1&from='+from+'&auto='+(how==='auto'?1:0)+'&k='+encodeURIComponent(k)+(tab?'&tab='+tab:'')+'&v=20261222j';}
+    if(first||!f.dataset.ld){f.src='book.html?embed=record&inline=1&from='+from+'&auto='+(how==='auto'?1:0)+'&k='+encodeURIComponent(k)+(tab?'&tab='+tab:'')+'&v=20261222k';}
     else{try{f.contentWindow.postMessage({naite:'select',k:k,auto:how==='auto'?1:0,tab:tab||''},location.origin);}catch(e){}}
     var cb=document.querySelector('#mbCovers .mbc.on'),nav=document.getElementById('mbCovers');
     if(cb&&nav&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cb.offsetLeft-16,behavior:'smooth'});
@@ -2311,7 +2311,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var g=HM_GUIDE[Math.floor((Math.floor(Date.parse(hmToday())/864e5)+3)/7)%HM_GUIDE.length],today=hmToday();
     var gbOn=gbLive(HM_GB.theme);
     el.innerHTML='<div class="hm-top">'+todayHTML(books,exprs)+'<button type="button" class="hm-rec" id="hmRec" data-hmrec></button></div>'+
-      sec((theme.emoji?esc(theme.emoji)+' ':'')+'스터디 자료 <small>'+esc(theme.ko)+'</small>','<button type="button" data-hmmore>자료 보기 ›</button>','<div class="hm-row" id="hmCv"></div>')+
+      sec((theme.emoji?esc(theme.emoji)+' ':'')+'이번 달 스터디 책 <small>'+esc(theme.ko)+'</small>','<button type="button" data-hmmore>자료 보기 ›</button>','<div class="hm-row" id="hmCv"></div>')+
       (gbOn?'<div id="hmGb"></div>':'')+
       '<div id="hmWk"></div>'+
       sec('📖 이번 주 엄마표영어 글','<button type="button" data-hmguide="">전체 글 ›</button>','<button type="button" class="hm-g" data-hmguide="'+g[0]+'"><i aria-hidden="true">'+g[1]+'</i><b>'+esc(g[2])+'</b><span aria-hidden="true">›</span></button>')+
@@ -2630,7 +2630,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     if(!PREVIEW&&curParam()){
       document.documentElement.classList.add('pastv');
       var pbox=document.getElementById('sdBack');
-      if(pbox){pbox.innerHTML='<div class="sd-back pastbar"><a href="app.html'+(FROM_C120?'#c120':'')+'" data-sdback>'+ic('left',15)+(FROM_C120?'스터디 과정':'스터디 자료')+'</a><span><b>'+esc(theme.emoji||'')+' '+esc(theme.ko)+'</b> 자료</span></div>';
+      if(pbox){pbox.innerHTML='<div class="sd-back pastbar"><a href="app.html'+(FROM_C120?'#c120':'')+'" data-sdback>'+ic('left',15)+(FROM_C120?'스터디 과정':'이번 달 스터디 책')+'</a><span><b>'+esc(theme.emoji||'')+' '+esc(theme.ko)+'</b> 자료</span></div>';
         pbox.querySelector('[data-sdback]').addEventListener('click',function(){try{localStorage.setItem('naite_last_tab',FROM_C120?'c120':'study');if(FROM_C120)localStorage.setItem('naite_c120_at',theme.key);}catch(e){}logEvent('past_month_back',{theme_key:theme.key});});}
       client.from('settings').select('current_theme').eq('id',1).maybeSingle().then(function(r){
         var cur=r&&r.data&&r.data.current_theme;
