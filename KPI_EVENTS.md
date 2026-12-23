@@ -140,10 +140,10 @@
 | exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
 | home_open | 🏠 홈 화면 열림(2026-12-22~). 첫 탭 ID study는 그대로라 tab_view study는 이때부터 '홈' | from=init·tab·back·button |
 | month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
-| home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
+| home_click | 🏠 홈 칸 누름. 홈 인기 책의 쿠팡 버튼(buy_click from=home_week)은 2026-12-23 프로토타입에서 뺌(표지 → 책 정보 → 구매하기), 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
 | home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰 | mode |
-| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), have |
+| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), resume(1 = 지난번에 이어서), have |
 | own_quiz_set | 시리즈·노부영 세트 묶음에 답함 | set, n(있어요 권수), want(읽고 싶어요 권수), of(보여 준 권수) |
 | own_quiz_done | 그만하기 또는 끝까지 봄. 앱을 그냥 닫으면 안 남음 | n(있어요 권수), want(읽고 싶어요 권수), seen(답한 화면 수), how(stop/all) |
 | own_quiz_rec | 마친 화면에서 '오늘 읽은 책 기록하기' | n |

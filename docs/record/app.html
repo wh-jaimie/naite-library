@@ -1728,7 +1728,8 @@ html .sd-classic .sh h2{font-size:16.5px}
 .oq-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.oq-g button,.oq-g>span{position:relative;display:block;aspect-ratio:3/4;padding:0;border:0;border-radius:3px 8px 8px 3px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);font:inherit;font-size:11px;color:var(--ink);cursor:pointer}.oq-g button span{position:absolute;inset:0;display:grid;place-items:center;padding:4px}.oq-g button img{position:relative}
 .oq-g button[aria-pressed="true"]{outline:3px solid var(--pine);outline-offset:1px}.oq-g button[aria-pressed="true"]::after{content:"✓";position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:var(--pine);color:#fff;font-size:14px;font-weight:800;line-height:24px}
 .oq-g button[data-m]::before{content:attr(data-m);position:absolute;z-index:1;left:0;right:0;bottom:0;padding:4px 0;background:var(--pine);color:#fff;font-size:11px;font-weight:800}.oq-g button[data-m="읽고 싶어요"]::before{background:var(--clay-ink)}
-.oq-e h4.w{margin-top:24px}.oq-e{text-align:center}.oq-e h4 b{color:var(--clay-ink)}
+.oq-bd .oq-re{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:var(--pine-soft);font-size:12.5px;color:var(--pine);text-align:center}.oq-re+.oq-c{min-height:calc(100% - 48px)}
+.ms-own[data-msfirst]{min-height:48px;margin:12px 0;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-size:14px}.oq-e h4.w{margin-top:24px}.oq-e{text-align:center}.oq-e h4 b{color:var(--clay-ink)}
 .oq-ft{flex:none;padding:12px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}.oq-ft .r{display:flex;gap:8px}.oq-ft .r button{flex:1;min-width:0;min-height:52px;padding:0 4px;white-space:nowrap;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}.oq-ft .r .w{border-color:var(--clay);background:var(--clay-soft);color:var(--clay-ink)}.oq-ft .r .on{border-color:var(--pine);background:var(--pine);color:#fff}
 .oq-ft .l{display:flex;justify-content:space-between;margin-top:4px}.oq-ft .l button{min-height:40px;padding:0 8px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--pine);cursor:pointer}
 .hmh{text-align:center}#sdHome .hmh .cvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 12px}.hmh .cvs img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px 8px 8px 3px;box-shadow:var(--shadow)}
@@ -1784,7 +1785,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261223q2"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261223q3"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261212p"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -2386,9 +2387,8 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     hmCovers();hmPaintClass();hmTop(1);
     if(gbOn)hmGongu();
     weekLoad().then(function(L){var w=document.getElementById('hmWk');if(!w||!L.length)return;
-      w.innerHTML=sec('이번 주 많이 읽은 책','<button type="button" data-hmpick>책 추천 ›</button>','<div class="hm-row">'+L.slice(0,5).map(function(x){
-        return '<div class="hm-w"><button type="button" class="hm-c" data-hmbook="'+esc(x.t)+'" aria-label="'+esc(x.t)+' 책 정보">'+(x.c?'<img loading="lazy" src="'+esc(x.c)+'" alt="">':'<span>'+esc(x.t)+'</span>')+'</button><small>'+x.n+'집</small>'+
-          '<a href="'+esc(x.u)+'" target="_blank" rel="noopener sponsored nofollow" data-hmbuy="'+esc(x.t)+'" aria-label="'+esc(x.t)+' 구매하기">🛒</a></div>';}).join('')+'</div>');});
+      w.innerHTML=sec('이번 주 인기 책','<button type="button" data-hmpick>책 추천 ›</button>','<div class="hm-row">'+L.slice(0,5).map(function(x){
+        return '<div class="hm-w"><button type="button" class="hm-c" data-hmbook="'+esc(x.t)+'" aria-label="'+esc(x.t)+' 책 정보">'+(x.c?'<img loading="lazy" src="'+esc(x.c)+'" alt="">':'<span>'+esc(x.t)+'</span>')+'</button></div>';}).join('')+'</div>');});
     if(HM.on&&HM.tab==='study')logEvent('home_open',{from:'init'});
   }
   function hmGongu(){fetch('../c120_data.json?v='+hmToday()).then(function(r){return r.json();}).then(function(d){
@@ -2404,7 +2404,6 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     if(at('[data-hmback]')){hmShow('button');return;}
     if((t=at('#sdHome .td'))){if(!at('.tds')){logEvent('phrase_open',{key:t.dataset.tdk});hmMaterial('phrase',t.dataset.tdk,'expr');}return;}
     if((t=at('[data-hmbook]'))){logEvent('home_click',{what:'week_book'});if(window.NaiteBook)NaiteBook.open(t.dataset.hmbook,'home');return;}
-    if((t=at('[data-hmbuy]'))){logEvent('buy_click',{title:t.dataset.hmbuy,from:'home_week'});return;}
     if(at('[data-hmpick]')){logEvent('home_click',{what:'week_pick'});var b=document.querySelector('.rtab[data-rtab="pick"]');if(b)b.click();return;}
     if((t=at('[data-hmguide]'))){var g=t.getAttribute('data-hmguide');logEvent('home_click',{what:g==='faq'?'faq':g?'guide':'guide_all',key:g});GUIDE_PAGE=g?'../guide/'+g+'.html':'';openPanel('guide');return;}
   });
@@ -2436,11 +2435,11 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     if(!NaiteReading.ownPicks)return;var no=H1.on=(H1.on||0)+1;
     NaiteReading.ownPicks().then(function(r){var el=document.getElementById('hmOwn');if(!el||no!==H1.on)return;
       if(H1.mode==='new'&&!(r&&r.have)){hmHave(el);return;}
-      var L=r&&r.list||[],x=L.length?L[(H1.oi||0)%L.length]:null,add='<button type="button" data-hm1="own_add">집에 있는 책 고르기</button>';
+      var L=r&&r.list||[],x=L.length?L[(H1.oi||0)%L.length]:null,rs=NaiteReading.ownResume(),add='<button type="button" data-hm1="own_add">'+(rs?'이어서 넣기':r&&r.have?'책 더 넣기':'집에 있는 책 고르기')+'</button>';
       H1.ob=x;
       H1.own=!r?'':x?'<section class="hmo"><button type="button" class="cv" data-hm1="own_open" aria-label="'+esc(x.t)+' 책 정보">'+(x.c?'<img src="'+esc(x.c)+'" alt="">':'<span>'+esc(x.t)+'</span>')+'</button><div><small>'+(r.today?'다음에는 이 책 어떠세요?':'오늘은 이 책 어떠세요?')+'</small><b>'+esc(x.t)+'</b><p>'+esc(x.why)+'</p>'+
-          '<div class="bt"><button type="button" class="on" data-hm1="own_read">오늘 읽었어요</button>'+(L.length>1?'<button type="button" data-hm1="own_more">다른 책 보기</button>':'')+(r.have>=10?'':r.have?add.replace('집에 있는 책 고르기','책 더 넣기'):add)+'</div></div></section>'
-        :r.have>=10?'':'<section class="hmo e"><div><small>오늘 읽을 책을 골라 드립니다</small><p>집에 있는 영어책을 골라 두면, 아직 안 읽은 책부터 한 권씩 보여 드립니다.</p><div class="bt">'+add.replace('type="button"','type="button" class="on"')+'</div></div></section>';
+          '<div class="bt"><button type="button" class="on" data-hm1="own_read">오늘 읽었어요</button>'+(L.length>1?'<button type="button" data-hm1="own_more">다른 책 보기</button>':'')+(r.have>=10&&!rs?'':add)+'</div></div></section>'
+        :r.have>=10&&!rs?'':'<section class="hmo e"><div><small>오늘 읽을 책을 골라 드립니다</small><p>집에 있는 영어책을 골라 두면, 아직 안 읽은 책부터 한 권씩 보여 드립니다.</p><div class="bt">'+add.replace('type="button"','type="button" class="on"')+'</div></div></section>';
       if(el.innerHTML!==H1.own)el.innerHTML=H1.own;
       var kd=!r?'':x?x.kind:r.have>=10?'':'empty';if(kd&&!H1.os){H1.os=1;logEvent('home_own_show',{kind:kd,n:L.length,have:r.have});}
     },function(){});}
@@ -2448,7 +2447,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   // 처음 온 엄마: 기록할 게 없어도 집에 있는 책부터 넣어 볼 수 있게(2026-12-23 운영자)
   function hmHave(el){
     NaiteReading.ownSeeds().then(function(L){if(!document.body.contains(el)||H1.mode!=='new'||!L.length||el.querySelector('.hmo'))return;
-      H1.own='<section class="hmn hmh"><h2>집에 이 책 있나요?</h2><p>표지를 넘기며 있는 책을 골라 보세요.<br>없는 책은 읽고 싶어요에 담아 둘 수 있습니다.</p><div class="cvs">'+L.slice(0,5).map(function(b){return '<img src="'+esc(b.c)+'" alt="'+esc(b.t)+'">';}).join('')+'</div><button type="button" class="go" style="margin-top:0" data-hm1="own_add">집에 있는 책 넣기</button></section>';
+      H1.own='<section class="hmn hmh"><h2>집에 이 책 있나요?</h2><p>표지를 넘기며 있는 책을 골라 보세요.<br>없는 책은 읽고 싶어요에 담아 둘 수 있습니다.</p><div class="cvs">'+L.slice(0,5).map(function(b){return '<img src="'+esc(b.c)+'" alt="'+esc(b.t)+'">';}).join('')+'</div><button type="button" class="go" style="margin-top:0" data-hm1="own_add">'+(NaiteReading.ownResume()?'이어서 넣기':'집에 있는 책 넣기')+'</button></section>';
       if(el.innerHTML!==H1.own)el.innerHTML=H1.own;
       if(!H1.os){H1.os=1;logEvent('home_own_show',{kind:'new',n:0,have:0});}},function(){});}
   function hm120(T){
