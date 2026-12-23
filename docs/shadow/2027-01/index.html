@@ -114,6 +114,10 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .dr button{flex:1;min-height:44px;border:1px solid var(--leaf);border-radius:10px;background:var(--card);color:var(--leaf);font:700 14px var(--ko);cursor:pointer}
 .dr button.f{background:var(--leaf);color:var(--on-leaf)}
 .dr button:disabled{opacity:.6}
+.paper{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.paper p{margin:0;font-size:14px;color:var(--ink)}
+.paper .buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--sun);color:#fff;font:700 14px var(--ko);text-decoration:none}
+.paper .disc{font-size:12px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -175,6 +179,7 @@ function gate(msg) {
 }
 
 // 자료 받기: 올린 것만 버튼이 보인다
+const PAPER = 'https://link.coupang.com/a/jHHuQmpLdQ';  // 만들기 도안 출력 종이(2026-12-23 운영자)
 function files() {
   if (!FILES.length) return '';
   const bt = (f, t, main) => `<button type="button" class="${main ? 'f' : ''}" data-dl="${f.id}">${t}</button>`;
@@ -184,9 +189,10 @@ function files() {
   const cards = D.months[0].books.map(b => { const a = row('술술북', of('sulsul', b.key).map(f => bt(f, '받기', 1)).join('')) + row('끄적북', of('scribble', b.key).sort((p, q) => order.indexOf(p.stage) - order.indexOf(q.stage)).map(f => bt(f, esc(f.stage))).join(''));
     return a && `<div class="dc"><b>${esc(b.title)}</b>${a}</div>`; }).join('');
   const kit = of('kit', '').map(f => bt(f, '받기', 1)).join('');
-  return `<section class="dl" id="dl"><h2>자료 받기</h2>${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}</div>` : ''}<p class="err" role="alert"></p></section>`;
+  return `<section class="dl" id="dl"><h2>자료 받기</h2>${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}<div class="paper"><p>이 종이로 출력해서 사용해요.</p><a class="buy" href="${PAPER}" target="_blank" rel="noopener" data-paper>구매하기</a><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>` : ''}<p class="err" role="alert"></p></section>`;
 }
 app.addEventListener('click', async e => {
+  if (e.target.closest('[data-paper]')) { logEv('buy_click', { from: 'shadow', title: '만들기 도안 출력 종이', month: LOCK.month }); return; }
   const b = e.target.closest('[data-dl]'); if (!b || b.disabled) return;
   const f = FILES.find(x => String(x.id) === b.dataset.dl), err = document.querySelector('#dl .err'), t = b.textContent;
   b.disabled = true; b.textContent = '여는 중'; err.textContent = '';
