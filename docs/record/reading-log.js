@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223zl',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223zm',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -380,7 +380,7 @@
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl&&!sheetEl.hidden)closeSheet();});}
     sheetReturn=document.activeElement;sheetEl.classList.remove('rs-page');
     sheetEl.firstChild.innerHTML='<div class="grab" aria-hidden="true"></div>'+html;sheetEl.hidden=false;
-    var pn=document.getElementById('pn');sheetEl.style.zIndex=pn&&!pn.hidden?'85':''; // 위 창(처음 오셨나요?·공지)에서 연 창은 그 위에(같은 높이면 뒤에 가려졌음)
+    var pn=document.getElementById('pn');sheetEl.style.zIndex=(pn&&!pn.hidden)||document.querySelector('.next-sheet')?'85':''; // 위 창(처음 오셨나요?·공지)에서 연 창은 그 위에(같은 높이면 뒤에 가려졌음)
     document.documentElement.classList.add('rl-lock');hideToast();
     return sheetEl.firstChild;
   }
@@ -2409,7 +2409,7 @@
       var cv=B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'';
       var cnt={},n=0,bodies=[];(D.rv||[]).forEach(function(r){n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
-      var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'||from==='home'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
+      var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'||from==='home'||from==='next_preview'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
         (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
         (B.d&&!o.noDesc?'<p class="bp-d">'+esc(B.d)+'</p>':'');
