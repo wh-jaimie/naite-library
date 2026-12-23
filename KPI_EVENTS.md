@@ -147,6 +147,7 @@
 | exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |
 | sulsul_cafe_click | 🌿 술술 입금 안내 아래 '카페 가입 신청하기' 버튼(2026-12-21~). 주소는 관리 › 운영 › 술술 회차의 카페 가입 주소 | id, from |
 | shadow_file_get | 🎧 쉐도잉 페이지(shadow/YYYY-MM/) 자료 받기 버튼. kind=sulsul 술술북 · scribble 끄적북 · kit 만들기 도안 | month, kind, book, stage |
+| shadow_tab | 🎧 쉐도잉 페이지 첫 화면 탭 바꿈(2026-12-23). 문장과 자료가 둘 다 있을 때만 탭이 보임. 처음엔 쉐도잉 | month, tab(ln=쉐도잉 · dl=자료 받기) |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
 | contact_click | 💬 운영자에게 문의하기(운영자 카톡 오픈프로필로 이동): 처음 오셨나요? 운영자 칸(welcome_owner), 11/21~ | from |
 | room_click | '처음 오셨나요?'의 💬 오픈채팅방 참여하기(오픈채팅방으로 바로, 11/19~) | at |
