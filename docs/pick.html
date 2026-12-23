@@ -82,6 +82,7 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
+if(/[?&]embed=/.test(location.search))document.write('<style>html .wrap{max-width:560px}</style>');
 var EMB=(new URLSearchParams(location.search)).get('embed')||'';
 // 2026-12-23 운영자: 앱 안에서는 홈과 같은 카드·제목(이모지·밑줄 없음). 웹에서 바로 연 화면은 그대로
 if(EMB)document.head.insertAdjacentHTML('beforeend','<style>.row,.row.box{margin-top:8px}.row:not(.box){margin-top:8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow,0 1px 2px rgba(35,41,31,.05),0 8px 22px rgba(35,41,31,.08))}.row:not(.box) .rh{padding-bottom:0;border-bottom:0}.row:not(.box) .rh p{font-size:12.5px}.row:not(.box) .sc{margin:0 -12px;padding-inline:12px;scroll-padding-inline:12px}</style>');
