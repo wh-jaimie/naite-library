@@ -47,5 +47,12 @@ function draw(c,k,x,y,s,mode){if(!I[k])return false;var p=path(k);c.save();c.tra
   c.restore();return true;}
 var U={};
 function url(k,mode){var u=k+(mode||'');if(U[u])return U[u];var v=document.createElement('canvas');v.width=v.height=132;if(!draw(v.getContext('2d'),k,66,66,126,mode))return '';return U[u]=v.toDataURL();}
-window.NaiteIcon={draw:draw,url:url,has:function(k){return !!I[k];},keys:Object.keys(I)};
+// 주제 이모지 → 새 그림(앱 여러 곳에서 같이 씀). 모르는 이모지는 그대로
+var EM={'🐻':'animals','🚗':'vehicles','🎄':'christmas','🍎':'food','🌈':'colors','🔢':'numbers','👨‍👩‍👧':'family','🌙':'bedtime','😊':'feelings','👣':'body','🐛':'bugs','🦖':'dinosaurs','🌱':'nature','🌦':'weather-seasons','🐶':'pets','🚜':'farm','🌊':'ocean','👻':'monsters','🎃':'halloween','🎶':'songs-rhymes','🏫':'school-friends','🛁':'daily-routine','🔀':'opposites-concepts','🎨':'imagination'};
+function key(em){return EM[String(em||'').replace(/\uFE0F/g,'').trim()]||'';}
+function tag(em){var k=key(em),u=k&&url(k);return u?'<img src="'+u+'" alt="" style="width:1.3em;height:1.3em;vertical-align:-.28em;display:inline-block">':String(em||'').replace(/[&<>"]/g,'');}
+// 그림(canvas) 글줄: 앞글 + 주제 그림 + 뒷글을 한 줄로(왼쪽·가운데 맞춤 그대로)
+function text(c,pre,em,post,x,y,fs,disc){var k=key(em);if(!k){c.fillText(pre+(em||'')+post,x,y);return;}
+  var a=c.measureText(pre).width,s=fs*1.25,w=a+s+c.measureText(post).width,al=c.textAlign;if(al==='center')x-=w/2;c.textAlign='left';c.fillText(pre,x,y);if(disc){c.save();c.fillStyle='#FFFDF6';c.beginPath();c.arc(x+a+s/2,y-fs*.36,s*.62,0,7);c.fill();c.restore();}draw(c,k,x+a+s/2,y-fs*.36,disc?s*.88:s);c.fillText(post,x+a+s,y);c.textAlign=al;}
+window.NaiteIcon={key:key,tag:tag,text:text,draw:draw,url:url,has:function(k){return !!I[k];},keys:Object.keys(I)};
 })();

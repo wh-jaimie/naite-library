@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223w',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223x',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -606,7 +606,7 @@
         c.fillStyle='rgba(20,30,25,.62)';rrect(c,40,40,tw+48,62,31);c.fill();c.fillStyle='#F6F4EC';c.fillText(dateTxt,64,82);
         c.fillStyle='rgba(246,244,236,.16)';c.fillRect(60,H-130,W-120,2);
         c.fillStyle='#F6F4EC';c.font='700 32px "Noto Sans KR",sans-serif';
-        c.fillText((S.home.emoji||'')+' '+(mi?mi.month+'월 ':'')+(S.home.ko||'')+' · '+together,60,H-74);
+        NaiteIcon.text(c,'',S.home.emoji,'  '+(mi?mi.month+'월 ':'')+(S.home.ko||'')+' · '+together,68,H-74,32,1);
         c.font='700 28px "Gowun Batang",Georgia,serif';c.textAlign='right';c.globalAlpha=.85;c.fillText('@naite_library · 나이테',W-60,H-30);c.globalAlpha=1;c.textAlign='left';
         return new Promise(function(r3){try{cv.toBlob(function(bl){r3(bl);},'image/png');}catch(e){r3(null);}});
       }
@@ -635,7 +635,7 @@
       // 아래 줄
       c.fillStyle='rgba(246,244,236,.16)';c.fillRect(80,H-170,W-160,2);
       c.fillStyle='#F6F4EC';c.font='700 36px "Noto Sans KR",sans-serif';
-      c.fillText((S.home.emoji||'')+' '+(mi?mi.month+'월 ':'')+(S.home.ko||'')+' · '+together,80,H-100);
+      NaiteIcon.text(c,'',S.home.emoji,'  '+(mi?mi.month+'월 ':'')+(S.home.ko||'')+' · '+together,86,H-100,36,1);
       c.font='700 30px "Gowun Batang",Georgia,serif';c.textAlign='right';c.globalAlpha=.85;c.fillText('@naite_library · 나이테',W-80,H-50);c.globalAlpha=1;c.textAlign='left';
       return new Promise(function(res){try{cv.toBlob(function(bl){res(bl);},'image/png');}catch(e){res(null);}});
     });
@@ -1868,7 +1868,7 @@
       var nm=name?name+' 님':'우리 집 엄마 님',fs=60;c.font='700 '+fs+'px '+serif;while(fs>40&&c.measureText(nm).width>760){fs-=4;c.font='700 '+fs+'px '+serif;}
       c.fillStyle=INK;c.fillText(nm,cx,412);var nw=c.measureText(nm).width;c.strokeStyle=HONEY;c.lineWidth=4;c.beginPath();c.moveTo(cx-nw/2-20,438);c.lineTo(cx+nw/2+20,438);c.stroke();
       c.fillStyle='#4A4538';c.font='700 34px '+serif;
-      [mon+'월 '+X.emoji+' '+X.ko+' 스터디에서','엄마 목소리로 영어 그림책을 '+rec.month+'번 읽어 주었어요.'].forEach(function(t,i){c.fillText(t,cx,505+i*52);});
+      NaiteIcon.text(c,mon+'월 ',X.emoji,' '+X.ko+' 스터디에서',cx,505,34);c.fillText('엄마 목소리로 영어 그림책을 '+rec.month+'번 읽어 주었어요.',cx,557);
       // 나이테 120 링 그림: 바깥 12 + 안쪽 12, 수료한 주제는 컬러 + 수료한 달
       if(TH&&TH.length){
         var done={},M=372,ry=752,cell=M*.12,nd=0,badges=[];
@@ -1882,9 +1882,11 @@
           if(dm)nd++;
           if(now)dot(x,y,cell/2+5,'rgba(209,150,92,.55)');
           c.save();c.shadowColor='rgba(0,0,0,'+(dm?.14:.06)+')';c.shadowBlur=dm?8:3;c.shadowOffsetY=dm?3:1;
-          dot(x,y,cell/2,now?PINE:dm?'#FFFDF8':'#F1EEE7');c.restore();
+          dot(x,y,cell/2,dm?'#FFFDF8':'#F1EEE7');c.restore();
           if(dm&&!now){c.strokeStyle='rgba(36,86,72,.55)';c.lineWidth=3;c.beginPath();c.arc(x,y,cell/2+1.5,0,Math.PI*2);c.stroke();}
-          if(dm){c.save();c.textBaseline='middle';c.font='24px sans-serif';c.fillText(t.emoji,x,y+1);c.restore();}
+          var ik=NaiteIcon.key(t.emoji);
+          if(ik){c.save();if(!dm)c.globalAlpha=.5;NaiteIcon.draw(c,ik,x,y,30,dm?'':'wood');c.restore();}
+          else if(dm){c.save();c.textBaseline='middle';c.font='24px sans-serif';c.fillText(t.emoji,x,y+1);c.restore();}
           else{var gi=grayEmoji(t.emoji,24);c.save();c.globalAlpha=.35;c.drawImage(gi,x-gi.width/2,y-gi.height/2);c.restore();}
           if(dm&&done[t.key])badges.push([x,y+cell/2,done[t.key]+'월',now]);});
         badges.forEach(function(b){c.font='800 12px '+sans;var bw=c.measureText(b[2]).width+14;c.fillStyle=b[3]?CORAL:PINE;rrect(c,b[0]-bw/2,b[1]-8,bw,18,9);c.fill();

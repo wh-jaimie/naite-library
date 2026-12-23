@@ -78,7 +78,7 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
   <div id="rows"></div>
   <p class="disc">※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
-<script src="road-data.js?v=20261223a"></script>
+<script src="c120-icons.js?v=20261223x"></script><script src="road-data.js?v=20261223a"></script>
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
@@ -117,10 +117,10 @@ var TIERS=[[1,'📖','조작북','조작북','열고 당기고 만지면서 보�
 function paint(){
   var h='';
   // ① 유형으로 찾기(나이테 120)
-  if(D.c120){var tb=[],seen={};D.c120.themes.forEach(function(th){(th.books||[]).forEach(function(b){if(b.tier===D.tier&&!seen[bkey(b.title)]){seen[bkey(b.title)]=1;tb.push({b:b,th:(th.emoji||'')+' '+(th.ko||'')});}});});
+  if(D.c120){var tb=[],seen={};D.c120.themes.forEach(function(th){(th.books||[]).forEach(function(b){if(b.tier===D.tier&&!seen[bkey(b.title)]){seen[bkey(b.title)]=1;tb.push({b:b,em:th.emoji,th:th.ko||''});}});});
     var T=TIERS.filter(function(t){return t[0]===D.tier;})[0];
     h+='<section class="row box" data-rowid="type"><h2>어떤 책을 찾으세요?</h2><p>유형을 고르면 그 유형의 책만 보입니다.</p><div class="tys">'+TIERS.map(function(t){return '<button type="button" data-tier="'+t[0]+'" data-nm="'+t[3]+'"'+(t[0]===D.tier?' class="on" aria-pressed="true"':'')+'><i aria-hidden="true">'+t[1]+'</i>'+t[2]+'</button>';}).join('')+'</div>'+
-      '<div class="tyd">'+T[1]+' '+T[4]+'</div><div class="tyg">'+tb.slice(0,OPEN.type?tb.length:6).map(function(x){return card(x.b.title,x.b.cover,'type','<span class="th">'+e(x.th)+'</span>');}).join('')+'</div>'+
+      '<div class="tyd">'+T[1]+' '+T[4]+'</div><div class="tyg">'+tb.slice(0,OPEN.type?tb.length:6).map(function(x){return card(x.b.title,x.b.cover,'type','<span class="th">'+NaiteIcon.tag(x.em)+' '+e(x.th)+'</span>');}).join('')+'</div>'+
       '<button type="button" class="all" data-more="type">'+(OPEN.type?'접기':T[2]+' '+tb.length+'권 모두 보기 ›')+'</button></section>';}
   // ② 🧰 엄마표 준비물
   if(typeof GEAR!=='undefined'&&GEAR.length)h+=row('gear','🧰 엄마표 준비물','엄마표영어 할 때 필요한 준비물',GEAR.map(function(i){
