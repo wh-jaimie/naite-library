@@ -675,7 +675,7 @@ renderBody();updateProgress();
   x.addEventListener('click',function(){q.value='';run();q.focus();});
   new MutationObserver(function(){if(q.value.trim())run();}).observe(document.getElementById('course-body'),{childList:true});
 })();</script>
-<script src="track.js?v=20261223zo" data-page="나이테 120"></script>
+<script src="track.js?v=20261224a" data-page="나이테 120"></script>
 <style>
 /* 2026-12-23 프로토타입: 앱 안 맨 위 나이테 지도 — 24주제를 나이테 위에, 테두리 5조각 = 책 유형 5가지. 수료증과 같은 배치 */
 .c1i{margin:12px 2px 0}.c1i b{font:700 17px "Gowun Batang",serif;color:var(--teal-deep)}.c1i p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:keep-all}.c1i em{font-style:normal;font-weight:700;color:var(--coral)}
@@ -694,7 +694,7 @@ renderBody();updateProgress();
 .step.rd .cover::after{content:'✓';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.step .cover{position:relative}
 .emb1 #uNow,.emb1 #prThumb,.emb1 .hero .eyebrow,.emb1 .hero h1{display:none!important}
 </style>
-<script src="c120-icons.js?v=20261223zo"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
+<script src="c120-icons.js?v=20261224a"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
 <script>(function(){
 var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.classList.add('emb1');var lt=document.querySelector('.pvtabs [data-pv=list]');if(lt)lt.textContent='🗺️ 나이테 책지도';
   // 2026-12-23: 앱 안에서는 위 줄(120·공유)을 빼고 진행 칸의 '공유' 하나로. 링크 공유는 그 창 안으로
@@ -704,7 +704,7 @@ var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.clas
   if(h2)h2.textContent='이미지로 저장하거나, 나이테 120 링크를 보낼 수 있습니다.';}
 function readMark(){document.querySelectorAll('#course-body .step').forEach(function(s){s.classList.toggle('rd',seen.has(s.dataset.id)&&!altSeen[s.dataset.id]);});}
 var TC={1:'#D9793F',2:'#8A5BB5',3:'#3F7FB5',4:'#B98A1E',5:'#3E8E5A'}; // 유형 색(조작북 주황·반복 파랑·라임 보라·유머 겨자·스토리 초록)
-var TN={1:'조작북',2:'라임',3:'반복',4:'유머',5:'스토리'},TP={1:'#F6CDB4',2:'#DCC8EC',3:'#BFD7EC',4:'#F0DCA4',5:'#BEDFC8'},TY=0; // 유형 이름·아직 안 읽은 칸의 옅은 색·지금 고른 유형
+var TN={1:'조작북',2:'라임',3:'반복',4:'유머',5:'스토리'},TP={1:'#F6CDB4',2:'#DCC8EC',3:'#BFD7EC',4:'#F0DCA4',5:'#BEDFC8'},TY=0,OFF='#E4D8C0'; // 유형 이름·옅은 색(유형 단추)·지금 고른 유형·안 읽은 칸(2026-12-24 운영자: 옅은 유형 색이면 읽은 것처럼 보여 색 없이)
 function typeN(d){return themes.filter(function(t){return t.books.some(function(b){return b.tier===d&&seen.has(b.id);});}).length;}
 var MW=374,MH=388,CX=187,CY=194,SEL=null;
 function pos(i){var o=i<12,a=(i%12)/12*2*Math.PI-Math.PI/2+(o?0:Math.PI/12),r=o?142:93;return [CX+r*Math.cos(a),CY+r*Math.sin(a),18];}
@@ -776,8 +776,8 @@ function paint0(c,k,share){
       g=c.createRadialGradient(x-r*.3,y-r*.4,2,x,y,r);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,full?'#FFE9AE':'#FBF0DA');c.fillStyle=g;c.beginPath();c.arc(x,y,r-.5,0,7);c.fill();
     }else{ // 아직 안 읽은 주제: 나무에 새긴 자리
       g=c.createLinearGradient(x,y-R,x,y+R);g.addColorStop(0,'#D9A867');g.addColorStop(.35,'#EBC68E');g.addColorStop(1,'#F6DDB0');c.fillStyle='rgba(255,247,226,.85)';c.beginPath();c.arc(x,y+1.200,R+1.800,0,7);c.fill();c.fillStyle='#C58F50';c.beginPath();c.arc(x,y,R+1.500,0,7);c.fill();c.fillStyle=g;c.beginPath();c.arc(x,y+.7,R+.6,0,7);c.fill();}
-    c.save();c.lineCap='butt';if(TY){var rd=H[DORD.indexOf(TY)];c.lineWidth=rd?6:3;c.strokeStyle=rd?TC[TY]:TP[TY];c.beginPath();c.arc(x,y,R,0,7);c.stroke();} // 유형 하나만 볼 때: 읽은 주제는 테두리 전체를 그 색으로
-    else H.forEach(function(h,n){var s=U+n*2*Math.PI/5+.06;c.lineWidth=any||now?5.400:3.200;c.globalAlpha=any||now?1:.28;c.strokeStyle=h||!(any||now)?col[n]:TP[DORD[n]];c.beginPath();c.arc(x,y,any||now?R-.4:R+.4,s,s+2*Math.PI/5-.12);c.stroke();});c.restore();
+    c.save();c.lineCap='butt';if(TY){var rd=H[DORD.indexOf(TY)];c.lineWidth=rd?6:3;c.strokeStyle=rd?TC[TY]:OFF;c.beginPath();c.arc(x,y,R,0,7);c.stroke();} // 유형 하나만 볼 때: 읽은 주제는 테두리 전체를 그 색으로
+    else H.forEach(function(h,n){var s=U+n*2*Math.PI/5+.06;c.lineWidth=any||now?5.400:3.200;c.globalAlpha=any||now?1:.28;c.strokeStyle=h?col[n]:any||now?OFF:'#8A5A2B';c.beginPath();c.arc(x,y,any||now?R-.4:R+.4,s,s+2*Math.PI/5-.12);c.stroke();});c.restore();
     if(TY&&!H[DORD.indexOf(TY)])c.globalAlpha=.45;ico(c,t,x,y,r*(any||now?1.1:1.12),!(any||now));c.globalAlpha=1;
     if(now)last=[x,y,R,t.ko];else if(GR[t.key])tag(c,x,y+R,'수료','#245648',10);
   });
