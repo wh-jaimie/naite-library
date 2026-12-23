@@ -134,8 +134,8 @@ function paint(){
   var all=[];ROAD.forEach(function(y){y[1].forEach(function(i){all.push(i);});});
   all.forEach(function(i){i._m=age(i.w);});all.sort(function(a,b){return a._m-b._m;});
   var A=AGES[AGE],items=A?all.filter(function(i){return i._m>=A[0]&&i._m<=A[1];}):all;
-  if(A&&!items.length){items=all.filter(function(i){return i._m>=48;});A=AGES[2];}
-  h+=row('age','🧒 나이로 보기',A?'나이테가 '+A[2]+'에 읽힌 책·영상입니다.':'아이 나이를 고르면 그 나이 것만 보입니다.',items.slice(0,OPEN.age?items.length:16).map(function(i){
+  var alt=!!A&&!items.length;if(alt)items=all.filter(function(i){return i._m>=48;}); // 아직 그 나이 기록이 없으면 가장 가까운 나이
+  h+=row('age','🧒 나이로 보기',alt?A[2]+' 기록은 아직 없어, 4~6세에 읽힌 책·영상을 보여 드립니다.':A?'나이테가 '+A[2]+'에 읽힌 책·영상입니다.':'아이 나이를 고르면 그 나이 것만 보입니다.',items.slice(0,OPEN.age?items.length:16).map(function(i){
     var L=link(i.n)||i.buy||'';return card(i.n,i.photo||i.c||'','age','<span class="mo">'+i._m+'개월</span>','cv2',L);}).join(''),sub('road.html','&tab=list'))
     .replace('<div class="sc','<div class="age" id="age"><span>우리 아이</span>'+[1,2,3].map(function(v){return '<button type="button" data-age="'+v+'"'+(v===AGE?' class="on"':'')+'>'+AGES[v][2]+'</button>';}).join('')+'</div><div class="sc');
   document.getElementById('rows').innerHTML=h;

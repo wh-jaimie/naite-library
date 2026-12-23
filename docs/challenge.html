@@ -391,10 +391,10 @@ var q=(location.search.match(/[?&]tab=(about|list)/)||[])[1];
 // 2026-11-20 운영자 요청: 소개는 처음 들어온 사람에게만 먼저, 그다음부터는 목록이 먼저(이 기기 기준)
 var INTRO_KEY='naite_c120_intro_seen';
 function introSeen(){try{return localStorage.getItem(INTRO_KEY)==='1';}catch(e){return false;}}
-var first=q||(introSeen()?'list':'about');show(first,false);
+var first=q||(introSeen()||/[?&]embed=/.test(location.search)?'list':'about');show(first,false);
 if(first==='about'){try{localStorage.setItem(INTRO_KEY,'1');}catch(e){}}
 // 스터디 앱이 메뉴를 누를 때 부르는 함수: 소개를 이미 봤으면 목록부터
-window.pvShow=function(v,top){if(v==='about'&&introSeen()&&!q)v='list';show(v,top);};
+window.pvShow=function(v,top){if(v==='about'&&!q)v='list';show(v,top);try{seen=logSeen();updateProgress();c120Draw();}catch(e){}};
 // 소개 2번의 표지 = 지금 스터디 중인 달 5권(못 불러오면 1개월차)
 var CUR=null;
 function fillEx(k){if(typeof themes==='undefined')return;var t=themes.filter(function(x){return x.key===k;})[0]||themes[0];
@@ -406,9 +406,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var A='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
 fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/settings?select=current_theme&id=eq.1',{headers:{apikey:A,Authorization:'Bearer '+A},cache:'no-store'})
  .then(function(x){return x.ok?x.json():[];}).then(function(rows){var k=rows&&rows[0]&&rows[0].current_theme;if(!k)return;
-  var el=document.querySelector('.theme[data-key="'+k+'"]');if(!el)return;CUR=k;fillEx(k);window.C120_NOW=k;if(window.markNow)markNow();
+  var el=document.querySelector('.theme[data-key="'+k+'"]');if(!el)return;CUR=k;fillEx(k);window.C120_NOW=k;if(window.markNow)markNow();if(window.c120Draw)c120Draw();
   var m=el.closest('.month'),mh=m&&m.querySelector('.mh'),t=themes.filter(function(x){return x.key===k;})[0];
-  var lab=(mh?mh.textContent+' ':'')+(t?t.emoji+' '+t.ko:'');
+  var lab=(mh?mh.firstChild.textContent+' ':'')+(t?t.emoji+' '+t.ko:'');
   var a=document.getElementById('uNow');a.textContent='👉 지금 스터디는 '+lab+' · 여기서 시작 ↓';a.hidden=false;a.setAttribute('data-ev','로드맵: 지금 스터디 달로');
   a.onclick=function(e){e.preventDefault();goCur();};
   document.getElementById('goList').textContent='📚 목록 보기 · '+lab+'부터';
@@ -513,7 +513,7 @@ function renderBody(){
 }
 // 지금 스터디 중인 개월차 표시(2026-11-20) — settings.current_theme 를 받으면 window.C120_NOW 에 넣고 다시 그림
 function markNow(){var k=window.C120_NOW;if(!k)return;var el=document.querySelector('#course-body .theme[data-key="'+k+'"]');if(!el)return;
-  el.classList.add('now');var m=el.closest('.month');if(m){m.classList.add('now');var mh=m.querySelector('.mh');if(mh&&!mh.querySelector('.nowb'))mh.insertAdjacentHTML('beforeend','<span class="nowb">진행 중</span>');}}
+  el.classList.add('now');var m=el.closest('.month');if(m){m.classList.add('now');var mh=m.querySelector('.mh');if(mh&&!mh.querySelector('.nowb'))mh.insertAdjacentHTML('beforeend',' <span class="nowb">진행 중</span>');}}
 let thumbT=null;
 function paintThumb(){clearTimeout(thumbT);thumbT=setTimeout(()=>{makeShareCanvas(seen.size,total,isDark()).then(cv=>{const im=document.getElementById('prImg');if(im)im.src=cv.toDataURL('image/jpeg',.85);});},250);}
 function updateProgress(){
@@ -671,6 +671,31 @@ renderBody();updateProgress();
   new MutationObserver(function(){if(q.value.trim())run();}).observe(document.getElementById('course-body'),{childList:true});
 })();</script>
 <script src="track.js" data-page="나이테 120"></script>
+<style>
+/* 2026-12-23 프로토타입: 앱 안 맨 위 120권 판 — 24주제 × 5칸, 읽어 준 책은 표지로 채워짐 */
+.c1b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.c1b button{min-width:0;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.c1b button.nw{border:2px solid var(--coral)}.c1b b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c1b span{display:flex;justify-content:center;gap:2px;margin-top:4px}.c1b i{width:13px;height:18px;border-radius:2px;background:var(--surface-2);border:1px dashed var(--line);overflow:hidden}.c1b i.r{border:0;box-shadow:0 1px 2px rgba(0,0,0,.25)}.c1b i img{width:100%;height:100%;object-fit:cover;display:block}
+.emb1 .month{scroll-margin-top:72px}.c1h{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--ink-soft)}.c1h b{color:var(--ink)}
+.step.rd .cover::after{content:'✓';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.step .cover{position:relative}
+.emb1 #uNow,.emb1 #prThumb,.emb1 .hero .eyebrow,.emb1 .hero h1{display:none!important}
+</style>
+<script>(function(){
+var EMB=/[?&]embed=/.test(location.search);if(EMB)document.documentElement.classList.add('emb1');
+function draw(){
+  document.querySelectorAll('#course-body .step').forEach(function(s){s.classList.toggle('rd',seen.has(s.dataset.id));});
+  if(!EMB)return;var p=document.querySelector('#pvList .panel'),el=document.getElementById('c1b');if(!p)return;
+  if(!el){el=document.createElement('div');el.id='c1b';p.parentNode.insertBefore(el,p);
+    el.addEventListener('click',function(e){var b=e.target.closest('[data-c1]');if(!b)return;var t=document.querySelector('.theme[data-key="'+b.dataset.c1+'"]');if(!t)return;
+      (t.closest('.month')||t).scrollIntoView({block:'start',behavior:'smooth'});});}
+  el.innerHTML='<p class="c1h"><b>매달 5권, 24달이면 120권입니다.</b><br>읽어 준 책을 기록하면 칸이 채워집니다.</p><div class="c1b">'+themes.map(function(t){
+    return '<button type="button" data-c1="'+esc(t.key)+'" data-ev="120권 판: 주제"'+(t.key===window.C120_NOW?' class="nw"':'')+'><b>'+t.emoji+' '+esc(t.ko)+'</b><span>'+DORD.map(function(d){var L=t.books.filter(function(b){return b.tier===d;}),b=L.filter(function(x){return seen.has(x.id);})[0];
+      return b?'<i class="r">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="">':'✓')+'</i>':'<i></i>';}).join('')+'</span></button>';}).join('')+'</div>';
+}
+window.c120Draw=draw;draw();
+window.addEventListener('storage',function(){setTimeout(draw,0);});
+})();</script>
 <script src="likes.js?v=20261201b" data-page="나이테 120"></script>
 <script src="swipe-tabs.js?v=20261202a" data-tabs=".pvtabs" data-on='[aria-selected="true"]'></script>
 <script src="reviews.js?v=20261120b" data-page="나이테 120"></script>

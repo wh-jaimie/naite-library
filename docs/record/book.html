@@ -43,7 +43,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR
 .jump button:last-child{border-right:0}.jump button span{display:block;font-size:20px;line-height:1.25}.jump button b{font-weight:700}
 .jump button.on{background:var(--pine);color:#fff}.jump button.on b{font-weight:800}
 .hero{gap:12px;position:relative}.hero .cv{width:64px}.hero h1{font-size:17px;margin:0}.hero .why{margin-top:3px;font-size:12.5px;line-height:1.45}.hero .tags{margin-top:3px}
-.hero.hasbuy h1,.hero.hasbuy .au{padding-right:84px}
+.hero.hasbuy h1,.hero.hasbuy .au{padding-right:112px}
 .hero.hasbuy{cursor:pointer}.hero.hasbuy .cv{cursor:default}
 .xs-tts button{min-height:36px;min-width:36px;justify-content:center}.w .xs-tts.sm{margin:0 8px 0 4px}
 .tabsec[hidden]{display:none}
@@ -76,7 +76,7 @@ details.sec[open] summary{margin-bottom:8px}
 .bsw{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scrollbar-width:none}.bsw::-webkit-scrollbar{display:none}
 .bsw button{flex:none;width:44px;aspect-ratio:3/4;border:2px solid transparent;border-radius:6px;padding:0;background:var(--pine-soft);overflow:hidden;cursor:pointer;opacity:.7}
 .bsw button.on{border-color:var(--pine);opacity:1}.bsw img{width:100%;height:100%;object-fit:cover;display:block}
-.hero .buy{position:absolute;right:0;top:0;display:inline-flex;align-items:center;border:1px solid var(--clay);color:var(--clay-ink);background:var(--surface);border-radius:999px;padding:0 14px;min-height:36px;font-size:12.5px;font-weight:800;text-decoration:none}
+.hero .buy{position:absolute;right:0;top:0;display:inline-flex;align-items:center;border:1px solid var(--clay);color:#fff;background:var(--clay);border-radius:999px;padding:0 16px;min-height:40px;font-size:14px;font-weight:800;text-decoration:none}
 .rvl{list-style:none;margin:0;padding:0}.rvl li{padding:8px 0;border-bottom:1px dashed var(--line)}.rvl li:last-child{border:0}
 .rvl small{display:block;font-size:11px;color:var(--muted)}.rvx{display:flex;flex-wrap:wrap;gap:3px 12px;margin-bottom:8px;font-size:12.5px;color:var(--ink-soft)}
 .sub{margin:14px 0 4px;font-size:12.5px;font-weight:800;color:var(--muted)}
@@ -85,7 +85,7 @@ details.sec[open] summary{margin-bottom:8px}
 .inl body{background:transparent}.inl .wrap{padding:0 0 12px;max-width:none}
 .inl .bar,.inl .tb,.inl .bsw,.inl .top,.inl .foot{display:none}
 .inl .jump{position:static}
-.hero .buy+.buy{margin-left:6px}.hero .buy.wb{position:static;margin:8px 0 0}
+.hero .buy+.buy{margin-left:6px}.hero .buy.wb{color:var(--clay-ink);background:var(--surface);font-size:12.5px;position:static;margin:8px 0 0}
 .hero .cpy{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:28px;height:28px;margin-left:6px;vertical-align:middle;font-size:12.5px;padding:0;cursor:pointer}
 .rvw{display:block;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--pine,#245648);background:var(--surface);color:var(--pine,#245648);border-radius:999px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .msg{padding:40px 0;text-align:center;color:var(--ink-soft)}
@@ -191,7 +191,7 @@ function paint(th,c,b){
   if(EMB)h+='<div class="tb"><button type="button" data-back>'+BACK+'</button><span>'+e(mon)+' '+e(th.ko||'')+(bi>=0?' · '+(bi+1)+'/'+BL.length:'')+'</span></div>';
   if(EMB&&BL.length>1)h+='<nav class="bsw" aria-label="이 달 책">'+BL.map(function(x){return '<button type="button" data-sw="'+e(bkey(x.title))+'"'+(x===b?' class="on"':'')+' aria-label="'+e(x.title)+'">'+(x.cover?'<img src="'+e(x.cover)+'" alt="">':'')+'</button>';}).join('')+'</nav>';
   h+='<div class="head"><section class="hero'+(b.buy_url?' hasbuy':'')+'">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><h1>'+e(b.title)+(PR?'':'<button type="button" class="cpy" data-cp aria-label="제목 복사" title="제목 복사">📋</button>')+'</h1><div class="au">'+e(b.author||'')+'</div>'+
-    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매</a>':'')+(b.workbook?'<a class="buy wb" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
+    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매하기</a>':'')+(b.workbook?'<a class="buy wb" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
   var S='';
   // 첫 탭 '읽어주기' = 영상 + 유튜브 링크 + 읽어주는 팁 (탭 ID tip은 KPI 때문에 그대로)

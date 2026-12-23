@@ -23,7 +23,7 @@
 |---|---|---|
 | study | 📘 이번 달 책 | |
 | shelf | 📖 읽기 인증 | 옛 `stats`(읽기 통계)도 여기로 합침(11/7). 11/19 메뉴 이름 읽기 기록 → 읽기 인증 |
-| c120 | 🌳 스터디 과정 | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
+| c120 | 🌳 나이테 120 (옛 스터디 과정) | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
 | books | 📚 내 책장 | 12/2부터 아래 탭(그 전엔 읽기 인증 안 '읽기 기록 \| 내 책장' 위 탭) |
 | shop | 🛒 인기 책장 | 안은 `domestic.html` iframe. **12/2부터 아래 탭에서 빠짐**(나이테 Pick 안 '서점 인기 100'·'노부영 세트' 줄 → 더 보기로 domestic.html) |
 | pick | 💛 나이테 Pick | 안은 12/2부터 `pick.html`(발견형 줄), 그 전 `road.html`. 더 보기 → road.html·domestic.html(back=pick) |
@@ -142,6 +142,9 @@
 | month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
 | home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). **더 이상 안 남음**(2026-12-23 버튼 줄 뺌) | |
+| home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰 | mode |
+| home_click (추가) | 새 홈에서 누름(프로토타입). what: log(전체 기록)·c120·next(다음 달 책)·age·pick(먼저 읽을 책)·join(신청) | what, key |
+| after_rec_show / after_rec_click | 🗓️ 기록 직후 창 뜸(하루 한 번) / 누름(프로토타입). 구매는 buy_click from=after_rec | next, kind(month·next), have / what |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
 | (week_top_open / week_top_pick) | 2026-12-22 홈으로 옮기며 창을 없앰 → 더 이상 안 남음. 창의 buy_click from=week_top도 안 남고 홈은 from=home_week | |
 | exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |
