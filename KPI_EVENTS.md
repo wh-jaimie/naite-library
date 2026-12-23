@@ -54,7 +54,7 @@
 | read_aloud_click | 읽어주기 영상 | title |
 | workbook_click | 워크지 | title |
 | extra_click | 부가자료 열기 | title |
-| buy_click | 쿠팡 클릭. **2026-12-19부터 책 자료 화면(record/book.html, 이번 달 책·QR) 맨 위 표지(at:'cover')·책 칸 빈 곳(at:'blank')을 누르면 쿠팡 → buy_click(meta.page='study_page', via='study_page', from=month·qr·app·web)** (그 화면의 🛒 구매 버튼·놀이 준비물은 예전처럼 study_page_click what=buy_head·buy_prep) | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터). 2026-11-30부터 책 화면의 구매하기 버튼은 `from:'book_page'`, via=책 화면을 연 곳. 이번 달 5권 표지는 2026-11-30 저녁~밤 몇 시간만 쿠팡이 아니었고(#149·#150, 그동안 at:'info' = 소개 칸 큰 구매하기), 운영자 결정으로 다시 표지 = 쿠팡(at:'cover')·🛒 구매(at:'btn') 다음 달 미리 보기(`from:'next_preview'`)는 2026-12-01부터 have=그 5권 중 집에 있어요 권수. |
+| buy_click | 쿠팡 클릭. **2026-12-19부터 책 자료 화면(record/book.html, 이번 달 책·QR) 맨 위 표지(at:'cover')·책 칸 빈 곳(at:'blank')을 누르면 쿠팡 → buy_click(meta.page='study_page', via='study_page', from=month·qr·app·web)** (그 화면의 🛒 구매 버튼·놀이 준비물은 예전처럼 study_page_click what=buy_head·buy_prep) | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터). 2026-12-23부터 쉐도잉 1월 페이지 만들기 도안 칸의 출력 종이 구매하기 = `from:'shadow'`(month). 2026-11-30부터 책 화면의 구매하기 버튼은 `from:'book_page'`, via=책 화면을 연 곳. 이번 달 5권 표지는 2026-11-30 저녁~밤 몇 시간만 쿠팡이 아니었고(#149·#150, 그동안 at:'info' = 소개 칸 큰 구매하기), 운영자 결정으로 다시 표지 = 쿠팡(at:'cover')·🛒 구매(at:'btn') 다음 달 미리 보기(`from:'next_preview'`)는 2026-12-01부터 have=그 5권 중 집에 있어요 권수. |
 | title_copy | 책 제목 복사(다른 데서 사려는 행동). from: study(이번 달 책) · next(다음 달 미리보기 한 권씩, 2026-11-22부터 — 그 전 next_all = 5권 한 번에) | title, from |
 | book_info_go / guide_click / blog_click / insta_click | 책 정보·가이드·블로그·인스타 | from 등 |
 | guide_click (상세) | 사이트 guide.html 글 클릭 = `{title}`(11/19 전엔 insert에 .then이 없어 한 번도 안 남음 → KPI ‘가이드 글 클릭’·많이 누른 글은 guide.html의 글 링크 **ui_click**(href = guide/NN-… 또는 블로그 주소)으로 셈) / 스터디 앱 버튼 = `{from}`: app_top(맨 위 📚 가이드)·month_shelf(이번 달 책 5권 활용법, guide:12)·welcome(처음 안내) → KPI 나이테 탭 ‘앱에서 가이드로 가는 버튼’ 표(2026-11-19 분리) | title 또는 from |
@@ -147,6 +147,7 @@
 | exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |
 | sulsul_cafe_click | 🌿 술술 입금 안내 아래 '카페 가입 신청하기' 버튼(2026-12-21~). 주소는 관리 › 운영 › 술술 회차의 카페 가입 주소 | id, from |
 | shadow_file_get | 🎧 쉐도잉 페이지(shadow/YYYY-MM/) 자료 받기 버튼. kind=sulsul 술술북 · scribble 끄적북 · kit 만들기 도안 | month, kind, book, stage |
+| shadow_tab | 🎧 쉐도잉 페이지 첫 화면 탭 바꿈(2026-12-23). 문장과 자료가 둘 다 있을 때만 탭이 보임. 처음엔 쉐도잉 | month, tab(ln=쉐도잉 · dl=자료 받기) |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
 | contact_click | 💬 운영자에게 문의하기(운영자 카톡 오픈프로필로 이동): 처음 오셨나요? 운영자 칸(welcome_owner), 11/21~ | from |
 | room_click | '처음 오셨나요?'의 💬 오픈채팅방 참여하기(오픈채팅방으로 바로, 11/19~) | at |

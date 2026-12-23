@@ -80,7 +80,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .gate input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .gate .err{margin:0;min-height:24px;font-size:14px;color:var(--sun);font-weight:700}
 /* 읽어주기 영상 탭(2026-12-20): 문장 따라 하기 / 읽어주기 영상 */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs{margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
 .tabs button{border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;min-height:44px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--leaf);color:var(--on-leaf)}
 .pane{display:flex;flex-direction:column;gap:18px}
@@ -114,6 +114,12 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .dr button{flex:1;min-height:44px;border:1px solid var(--leaf);border-radius:10px;background:var(--card);color:var(--leaf);font:700 14px var(--ko);cursor:pointer}
 .dr button.f{background:var(--leaf);color:var(--on-leaf)}
 .dr button:disabled{opacity:.6}
+.paper{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.paper p{margin:0;font-size:14px;color:var(--ink)}
+.paper .pi{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
+.paper .pi img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);flex:none}
+.paper .buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--sun);color:#fff;font:700 14px var(--ko);text-decoration:none}
+.paper .disc{font-size:12px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -175,7 +181,8 @@ function gate(msg) {
 }
 
 // 자료 받기: 올린 것만 버튼이 보인다
-function files() {
+const PAPER = 'https://link.coupang.com/a/jHHuQmpLdQ', PAPER_IMG = 'https://thumbnail.coupangcdn.com/thumbnails/remote/320x320ex/image/retail/images/969407322910948-7188c8af-f68a-4d03-9790-6375fd0b0eaf.jpg';  // 만들기 도안 출력 종이(2026-12-23 운영자)
+function files(tabbed) {
   if (!FILES.length) return '';
   const bt = (f, t, main) => `<button type="button" class="${main ? 'f' : ''}" data-dl="${f.id}">${t}</button>`;
   const row = (lab, x) => x ? `<div class="dr"><span>${lab}</span><div>${x}</div></div>` : '';
@@ -184,9 +191,10 @@ function files() {
   const cards = D.months[0].books.map(b => { const a = row('술술북', of('sulsul', b.key).map(f => bt(f, '받기', 1)).join('')) + row('끄적북', of('scribble', b.key).sort((p, q) => order.indexOf(p.stage) - order.indexOf(q.stage)).map(f => bt(f, esc(f.stage))).join(''));
     return a && `<div class="dc"><b>${esc(b.title)}</b>${a}</div>`; }).join('');
   const kit = of('kit', '').map(f => bt(f, '받기', 1)).join('');
-  return `<section class="dl" id="dl"><h2>자료 받기</h2>${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}</div>` : ''}<p class="err" role="alert"></p></section>`;
+  return `<section class="dl" id="dl">${tabbed ? '' : '<h2>자료 받기</h2>'}${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}<div class="paper"><p>이 종이로 출력해서 사용해요.</p><a class="pi" href="${PAPER}" target="_blank" rel="noopener" data-paper><img src="${PAPER_IMG}" alt="" loading="lazy"><span>탐사 스케치북 도화지<br>130g A4 250매</span></a><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>` : ''}<p class="err" role="alert"></p></section>`;
 }
 app.addEventListener('click', async e => {
+  if (e.target.closest('[data-paper]')) { logEv('buy_click', { from: 'shadow', title: '만들기 도안 출력 종이', month: LOCK.month }); return; }
   const b = e.target.closest('[data-dl]'); if (!b || b.disabled) return;
   const f = FILES.find(x => String(x.id) === b.dataset.dl), err = document.querySelector('#dl .err'), t = b.textContent;
   b.disabled = true; b.textContent = '여는 중'; err.textContent = '';
@@ -195,15 +203,21 @@ app.addEventListener('click', async e => {
   b.disabled = false; b.textContent = t;
 });
 
+// 첫 화면 탭: 쉐도잉 | 자료 받기 (2026-12-23). 책 화면에 갔다 와도 고른 탭 그대로
+let TAB = (() => { try { return sessionStorage.getItem('naite_shadow_tab') || 'ln'; } catch (e) { return 'ln'; } })();
 function home() {
+  const L = D.months[0].books.filter(b => has(b.key)), two = L.length && FILES.length;
+  if (!two) TAB = L.length ? 'ln' : 'dl';
+  const ln = `${L.length ? '<p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>' : ''}
+  ${D.months.map(m => `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
+    ${L.map(b => `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${D.books[b.key].lines.length}개 ›</span></a>`).join('')}
+  </section>`).join('')}
+  <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
   app.innerHTML = `<div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
   <h1>읽어 주기 전에, 엄마 먼저 따라 말해요</h1>
-  ${D.months.some(m => m.books.some(b => has(b.key))) ? '<p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>' : ''}
-  ${D.months.map(m => { const L = m.books.filter(b => has(b.key)); return L.length || FILES.length ? `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
-    ${L.map(b => `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${D.books[b.key].lines.length}개 ›</span></a>`).join('')}
-  </section>` : '<p class="lead">아직 올라온 자료가 없어요.</p>'; }).join('')}
-  ${files()}
-  <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
+  ${two ? `<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="ln" aria-selected="${TAB === 'ln'}">쉐도잉</button><button type="button" role="tab" data-tab="dl" aria-selected="${TAB === 'dl'}">자료 받기</button></div>` : ''}
+  ${!L.length && !FILES.length ? '<p class="lead">아직 올라온 자료가 없어요.</p>' : TAB === 'ln' ? ln : files(two)}`;
+  app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { if (TAB === b.dataset.tab) return; TAB = b.dataset.tab; try { sessionStorage.setItem('naite_shadow_tab', TAB); } catch (e) {} logEv('shadow_tab', { month: LOCK.month, tab: TAB }); home(); });
 }
 
 const ytThumb = id => `<img loading="lazy" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.remove()"><button type="button" class="pl" aria-label="읽어주기 영상 보기"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span></button>`;
