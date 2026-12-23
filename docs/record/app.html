@@ -1712,6 +1712,7 @@ html .sd-classic .sh h2{font-size:16.5px}
 .ms-x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(35,41,31,.78);color:#fff;font-size:15px;font-weight:800;line-height:22px;text-align:center}
 .ms-ed img{opacity:.72}
 .ms-bar{grid-column:1/-1;height:9px;margin:0 -6px 16px;border-radius:2px;background:linear-gradient(#FFFFFF,#ECE8DF);box-shadow:0 1px 0 #D9D3C6,0 7px 10px -3px rgba(60,50,30,.28)}
+.ms-first{margin:16px 0;padding:20px 16px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow);text-align:center}.ms-first p{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--ink-soft)}.ms-first button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--pine);color:#fff;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
 .ms-empty{margin:12px 0;font-size:13px;color:var(--muted);line-height:1.55}
 .ms-q{padding:4px 16px 6px}.ms-q input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .ms-lb{margin:6px 0 2px;font-size:12px;font-weight:700;color:var(--muted)}
@@ -1759,7 +1760,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261223p3"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261223p4"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261212p"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1769,7 +1770,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function notice(msg){app.innerHTML='<div class="wrap"><div class="notice">'+msg+'</div></div>';}
 
   if(!window.SUPA_ANON||window.SUPA_ANON.indexOf('PASTE')===0){
-    notice('⚙️ 아직 연결 전이에요. <code>docs/study/config.js</code> 에 Supabase <b>anon key</b> 를 넣고, DB(schema.sql·seed.sql)를 실행하면 이 페이지가 채워집니다.');
+    notice('⚙️ 아직 연결 전입니다. <code>docs/study/config.js</code> 에 Supabase <b>anon key</b> 를 넣고, DB(schema.sql·seed.sql)를 실행하면 이 페이지가 채워집니다.');
     return;
   }
   var client=supabase.createClient(window.SUPA_URL, window.SUPA_ANON);
@@ -1842,7 +1843,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     L.forEach(function(x){(x.reactions||[]).forEach(function(k){cnt[k]=(cnt[k]||0)+1;});});
     var sum=RX.filter(function(x){return cnt[x[0]];}).map(function(x){return '<span class="rc">'+x[1]+' '+x[2]+' '+cnt[x[0]]+'</span>';}).join('');
     var q=L.filter(function(x){return x.body;})[0];
-    box.innerHTML=(RV.fresh[bid]?rvqHTML(bid):'')+'<p class="rv-h">엄마들 반응</p>'+(L.length?'<div class="rv-sum">'+sum+'</div>'+(q?'<p class="rq">“'+esc(q.body)+'” <small>· '+(AGE[q.age]?AGE[q.age][1]+' ':'')+'엄마</small></p>':''):'<span class="none">아직 후기가 없어요. 아이 반응을 처음으로 남겨 주세요!</span>')+
+    box.innerHTML=(RV.fresh[bid]?rvqHTML(bid):'')+'<p class="rv-h">엄마들 반응</p>'+(L.length?'<div class="rv-sum">'+sum+'</div>'+(q?'<p class="rq">“'+esc(q.body)+'” <small>· '+(AGE[q.age]?AGE[q.age][1]+' ':'')+'엄마</small></p>':''):'<span class="none">아직 후기가 없습니다. 아이 반응을 처음으로 남겨 주세요!</span>')+
       '<div class="rbtns">'+(L.length?'<button type="button" data-rvopen>💬 후기 '+L.length+'개 보기</button>':'')+
       '<button type="button" class="w" data-rvwrite>✍️ '+(mine?'우리 집 후기 고치기':(L.length?'후기 남기기':'첫 후기 남기기'))+'</button></div>';
   }
@@ -1854,7 +1855,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function rvqHTML(bid){var m=rvMine(bid),on={};(m&&m.reactions||[]).forEach(function(k){on[k]=1;});
     return '<div class="rvq" data-rvqb="'+bid+'"><p class="rvq-h">💬 이 책 후기를 남겨 주세요! <span>아이 반응은 어땠어요? (여러 개 골라도 돼요)</span></p><div class="rvq-x">'+
       RX.map(function(x){return '<button type="button" data-rvqx="'+x[0]+'" aria-pressed="'+(!!on[x[0]])+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>'+
-      (m?'<p class="rvq-ok">✓ 반응을 남겼어요. 고마워요! <button type="button" data-rvqw>✍️ 한 줄도 남기기</button></p>':'')+'</div>';}
+      (m?'<p class="rvq-ok">✓ 반응을 남겼습니다. 고맙습니다! <button type="button" data-rvqw>✍️ 한 줄도 남기기</button></p>':'')+'</div>';}
   function rvOnRead(bid,src){if(src!=='card'||!rvIsMonth(bid)||rvMine(bid))return;RV.fresh[bid]=src;paintRv(bid);
     logEvent('review_prompt',{book_id:bid,from:'card'});}
   // 메모 → 후기(2026-11-17): 기록 창의 한 줄 메모를 이 책 후기 한 줄로도 올림(반응은 있던 그대로, 이름 없이 공개)
@@ -1876,9 +1877,9 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var re=RX.map(function(x){return x[0];}).filter(function(x){return on[x];}),body=m&&m.body||'',b=RV.books.filter(function(x){return +x.id===+bid;})[0]||{};
     rvqBusy=1;
     try{var r=await client.rpc('save_review',{p_reader:rvVoice(true),p_book_id:bid,p_age:getAge()||(m&&m.age)||null,p_reactions:re,p_body:body});
-      var d=r&&r.data;if(r.error||!d||!d.ok){rvqBusy=0;if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없어요.':'반응을 올리지 못했어요. 잠시 뒤 다시 해 주세요.');return;}
+      var d=r&&r.data;if(r.error||!d||!d.ok){rvqBusy=0;if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'반응을 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');return;}
       logEvent(d.deleted?'review_delete':'review_save',{book_id:bid,title:b.title,n:re.length,body:body?1:0,edit:m?1:0,quick:1,from:from});
-    }catch(x){rvqBusy=0;if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast('반응을 올리지 못했어요. 인터넷 연결을 확인해 주세요.');return;}
+    }catch(x){rvqBusy=0;if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast('반응을 올리지 못했습니다. 인터넷 연결을 확인해 주세요.');return;}
     rvqBusy=0;await loadReviews(RV.books);
     document.querySelectorAll('.rs-rvq[data-rvq="'+bid+'"]').forEach(function(el){el.innerHTML=rvqHTML(bid);});
     if(window.NaiteReading&&window.NaiteReading.nextBook)window.NaiteReading.nextBook();
@@ -1897,15 +1898,15 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var el=document.createElement('div');el.className='rl-cam rvs';el.setAttribute('role','dialog');
     var others=L.filter(function(x){return x.reactions.length||x.body;});
     el.innerHTML='<div class="bx"><div class="hd"><b>💬 '+esc(b.title)+'</b><button type="button" class="x" data-camx>닫기</button></div>'+
-      '<div class="me"><p class="q">우리 아이 반응은? <span style="font-weight:500;color:#8A917E">(여러 개 골라도 돼요)</span></p><div class="rx">'+
+      '<div class="me"><p class="q">우리 아이 반응은? <span style="font-weight:500;color:#8A917E">(여러 개 골라도 됩니다)</span></p><div class="rx">'+
         RX.map(function(x){return '<button type="button" data-rx="'+x[0]+'" aria-pressed="'+(!!sel[x[0]])+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>'+
         // 2026-11-17 운영자 결정: 아이 나이는 '처음 오셨나요?'·나이 창에서 이미 고르니 후기 창에선 묻지 않음(저장된 나이 naite_age 사용)
         '<p class="q">한 줄 후기 <span style="font-weight:500;color:#8A917E">(선택)</span></p><input id="rvBody" maxlength="100" placeholder="예: 다 읽자마자 또 읽어 달래요" value="'+esc(mine&&mine.body||'')+'">'+
-        '<p class="nt">후기는 이름 없이 아이 나이대와 함께 모두에게 바로 보여요. 아이 이름·얼굴·연락처는 적지 말아 주세요.</p>'+
+        '<p class="nt">후기는 이름 없이 아이 나이대와 함께 모두에게 바로 보입니다. 아이 이름·얼굴·연락처는 적지 말아 주세요.</p>'+
         '<div class="act">'+(mine?'<button type="button" class="dl" data-rvdel>지우기</button>':'')+'<button type="button" class="sv" data-rvsave>'+(mine?'고친 후기 올리기':'후기 올리기')+'</button></div><p class="er" id="rvErr" hidden></p></div>'+
       '<div class="ls"><h4>엄마들 후기 '+others.length+'개</h4>'+(others.length?others.map(function(x){
         return '<div class="it"><span class="m">'+(x.mine?'<span class="mine">우리 집 후기</span> · ':'')+(AGE[x.age]?AGE[x.age][1]+' 엄마 · ':'')+rvDate(x.created_at)+'</span>'+
-          (x.reactions||[]).map(function(k){return RXM[k]?RXM[k][1]+' '+RXM[k][2]:'';}).filter(Boolean).join(' · ')+(x.body?'<br>“'+esc(x.body)+'”':'')+'</div>';}).join(''):'<p class="empty">아직 후기가 없어요.</p>')+'</div></div>';
+          (x.reactions||[]).map(function(k){return RXM[k]?RXM[k][1]+' '+RXM[k][2]:'';}).filter(Boolean).join(' · ')+(x.body?'<br>“'+esc(x.body)+'”':'')+'</div>';}).join(''):'<p class="empty">아직 후기가 없습니다.</p>')+'</div></div>';
     document.body.appendChild(el);document.documentElement.classList.add('rl-lock');
     function close(){el.remove();if(!document.querySelector('.rl-cam'))document.documentElement.classList.remove('rl-lock');}
     el.addEventListener('click',function(ev){if(ev.target===el)close();});
@@ -1918,12 +1919,12 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       var sv=el.querySelector('[data-rvsave]');sv.disabled=true;
       if(age){try{localStorage.setItem('naite_age',String(age));}catch(x){}}
       try{var r=await client.rpc('save_review',{p_reader:rvVoice(true),p_book_id:bid,p_age:age||null,p_reactions:re,p_body:body});
-        var d=r&&r.data;if(r.error||!d||!d.ok){er.textContent=d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없어요. 내일 다시 남겨 주세요.':'올리지 못했어요. 잠시 뒤 다시 해 주세요.';er.hidden=false;sv.disabled=false;return;}
-      }catch(x){er.textContent='올리지 못했어요. 인터넷 연결을 확인해 주세요.';er.hidden=false;sv.disabled=false;return;}
+        var d=r&&r.data;if(r.error||!d||!d.ok){er.textContent=d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다. 내일 다시 남겨 주세요.':'올리지 못했습니다. 잠시 뒤 다시 해 주세요.';er.hidden=false;sv.disabled=false;return;}
+      }catch(x){er.textContent='올리지 못했습니다. 인터넷 연결을 확인해 주세요.';er.hidden=false;sv.disabled=false;return;}
       logEvent(del?'review_delete':'review_save',{book_id:bid,title:b.title,n:re.length,body:body?1:0,edit:mine?1:0});
       close();await loadReviews(RV.books);if(rvDone){rvDone();}
       document.querySelectorAll('.rs-rvq[data-rvq="'+bid+'"]').forEach(function(el){el.innerHTML=rvqHTML(bid);});
-      if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(del?'후기를 지웠어요':'💬 후기를 올렸어요. 고마워요!');
+      if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(del?'후기를 지웠습니다':'💬 후기를 올렸습니다. 고맙습니다!');
     }
     el.querySelector('[data-rvsave]').onclick=function(){send(false);};
     var dl=el.querySelector('[data-rvdel]');if(dl)dl.onclick=function(){if(confirm('이 책에 남긴 후기를 지울까요?'))send(true);};
@@ -1958,7 +1959,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function openAgeAsk(books,from){
     var g=getAge(),ov=document.createElement('div');ov.className='rl-scrim age-ask';
     ov.innerHTML='<div class="rl-sheet" role="dialog" aria-modal="true" aria-label="우리 아이 나이"><div class="grab" aria-hidden="true"></div>'+
-      '<h3>우리 아이는 몇 살인가요?</h3><p class="sub">한 번만 고르면 이번 달 책 중 먼저 읽으면 좋은 책에 💛 표시를 해 드려요.</p>'+
+      '<h3>우리 아이는 몇 살인가요?</h3><p class="sub">한 번만 고르면 이번 달 책 중 먼저 읽으면 좋은 책에 💛 표시를 해 드립니다.</p>'+
       '<div class="age-ch">'+[1,2,3].map(function(k){return '<button type="button" data-agek="'+k+'"'+(k===g?' class="on"':'')+'>'+AGE[k][1]+'</button>';}).join('')+'</div>'+
       '<button type="button" class="subtle" data-agex>'+(from==='first'?'나중에 할게요':'닫기')+'</button></div>';
     document.body.appendChild(ov);document.documentElement.classList.add('rl-lock');
@@ -2129,7 +2130,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     if(what==='open_out'){var h=R.externalHref&&R.externalHref();if(h)location.href=h;else R.install();return;}
     if(what==='backup'){NaiteSheet.close();R.openBackup('make');return;}
     if(what==='how'||what==='install'){R.install();return;}
-    if(what==='push'){try{await pushOn(at);if(R.toast)R.toast('🔔 알림을 켰어요');paintPush();}catch(err){var m=String(err&&err.message||err);if(R.toast)R.toast(m==='denied'?'알림이 막혀 있어요. 폰 설정 › 알림에서 허용해 주세요.':m==='dismissed'?'알림 허용을 누르면 받을 수 있어요.':'알림을 켜지 못했어요');}}
+    if(what==='push'){try{await pushOn(at);if(R.toast)R.toast('🔔 알림을 켰습니다');paintPush();}catch(err){var m=String(err&&err.message||err);if(R.toast)R.toast(m==='denied'?'알림이 막혀 있습니다. 폰 설정 › 알림에서 허용해 주세요.':m==='dismissed'?'알림 허용을 누르면 받을 수 있습니다.':'알림을 켜지 못했습니다');}}
   }
   // 완료 창 안에 칸을 끼움(비동기: 폰 상태를 본 뒤). 보였으면 오늘은 설치 띠·'처음 오셨나요?'의 설치·알림 칸을 접음
   function stayInto(sh){
@@ -2168,7 +2169,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   }
   function paintJoin(){
     var box=document.getElementById('sdJoin'),st=JS_.st,th=JS_.theme;if(!box||!st||!th||st.cur!==th.key)return;
-    var nm=(th.emoji?th.emoji+' ':'')+esc(th.ko),cnt=+st.count||0,cl=cnt>=5?'지금 '+cnt+'명 같이 하고 있어요':'';
+    var nm=(th.emoji?th.emoji+' ':'')+esc(th.ko),cnt=+st.count||0,cl=cnt>=5?'지금 '+cnt+'명 같이 하고 있습니다':'';
     // 2026-12-01 운영자: '✓ ○○님, 이번 달 … 스터디 참여 중 · 고치기' 줄도 없앰 — 닉네임은 맨 위 바에서 바꿈
     // 2026-11-18 운영자 결정: 맨 위 참여 카드는 없앰 — 신청은 잠긴 스터디 자료의 [참여하기]에서만(12월 자료부터)
     box.innerHTML='';
@@ -2211,14 +2212,14 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       var r=await client.rpc('join_study',q);if(r.error&&q.p_ready){delete q.p_ready;r=await client.rpc('join_study',q);}d=r&&r.data; // SQL 전 서버면 책 준비 빼고 다시
 
       if(r.error||!d||!d.ok)throw 0;
-    }catch(e){if(er){er.textContent='참여하지 못했어요. 잠시 뒤 다시 해 주세요.';er.hidden=false;}else if(window.NaiteReading&&NaiteReading.toast)NaiteReading.toast('참여하지 못했어요. 잠시 뒤 다시 해 주세요.');if(btn)btn.disabled=false;return false;}
+    }catch(e){if(er){er.textContent='참여하지 못했습니다. 잠시 뒤 다시 해 주세요.';er.hidden=false;}else if(window.NaiteReading&&NaiteReading.toast)NaiteReading.toast('참여하지 못했습니다. 잠시 뒤 다시 해 주세요.');if(btn)btn.disabled=false;return false;}
     if(v.age){try{localStorage.setItem('naite_age',String(v.age));localStorage.setItem('naite_age_ask','1');}catch(e){}}
     if(v.gb===true){var gkey=tkey||JS_.theme.key;if(!gbHas(gkey))logEvent('groupbuy_interest',{theme_key:gkey,page:'스터디 신청'});try{localStorage.setItem('naite_gb_'+gkey,'1');}catch(e){}
-      if(gkey===JS_.theme.key){var gbb=document.getElementById('sdGbBtn');if(gbb&&!gbb.classList.contains('on')){gbb.classList.add('on');gbb.textContent='✓ 관심 표시함';var gs=gbb.previousElementSibling;if(gs)gs.innerHTML='진행되면 알려드릴게요 🙌';}}}
+      if(gkey===JS_.theme.key){var gbb=document.getElementById('sdGbBtn');if(gbb&&!gbb.classList.contains('on')){gbb.classList.add('on');gbb.textContent='✓ 관심 표시함';var gs=gbb.previousElementSibling;if(gs)gs.innerHTML='진행되면 알려드리겠습니다 🙌';}}}
     logEvent(how==='edit'?'join_edit':how==='again'?'join_again':'join_done',{theme_key:tkey||JS_.theme.key,age:v.age?AGE[v.age][0]:'',from:v.from||'',ready:v.ready||0,br:window.NaiteInApp?(NaiteInApp.kind||'browser'):''});
     JS_.st.joined=true;JS_.st.nickname=v.nick;JS_.st.kid_age=v.age;JS_.st.came_from=v.from;if(d.count)JS_.st.count=d.count;
     paintJoin();paintLock();if(window.NaiteReading&&NaiteReading.repaint)NaiteReading.repaint();if(v.age&&lastAgeBooks)paintAge(lastAgeBooks);
-    if(window.NaiteReading&&NaiteReading.toast)NaiteReading.toast(how==='edit'?'고쳤어요 ✓':'🌱 이번 달 스터디 같이 해요!');
+    if(window.NaiteReading&&NaiteReading.toast)NaiteReading.toast(how==='edit'?'고쳤습니다 ✓':'🌱 이번 달 스터디 같이 해요!');
     loadFiles();
     if(v.ready){try{localStorage.setItem('naite_ready_'+(tkey||JS_.theme.key),String(v.ready));}catch(e){}}
     paintFirstLine();
@@ -2238,7 +2239,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var tp=document.getElementById('sdNextTop');
     // 2026-11-23 운영자: 맨 위 띠에 '미리 보기'와 함께 공구 구매하기 버튼(공구 받는 달만)
     if(tp){var gb=gbLive(NEXT.key);
-      tp.innerHTML='<div class="sd-nexttop'+(gb?' has-gb':'')+'"><button type="button" class="tx" data-nxtop><b>📅 '+esc(NEXT.mon)+' '+esc(NEXT.emoji)+' '+esc(NEXT.ko)+' '+(NEXT.n||5)+'권이 나왔어요</b><small>미리 보고 책을 준비해 두세요</small></button>'+
+      tp.innerHTML='<div class="sd-nexttop'+(gb?' has-gb':'')+'"><button type="button" class="tx" data-nxtop><b>📅 '+esc(NEXT.mon)+' '+esc(NEXT.emoji)+' '+esc(NEXT.ko)+' '+(NEXT.n||5)+'권이 나왔습니다</b><small>미리 보고 책을 준비해 두세요</small></button>'+
         '<span class="acts"><button type="button" class="go" data-nxtop>미리 보기</button>'+(gb?'<a class="go gb" href="'+gbUrl(NEXT.key)+'" target="_blank" rel="noopener" data-gbapply="next_top" data-gbtheme="'+esc(NEXT.key)+'">🛒 공구 구매하기</a>':'')+'</span></div>'+(gb?gbNote(NEXT.key):'');
       tp.querySelectorAll('[data-nxtop]').forEach(function(b){b.onclick=function(){openNext('top');};});}
     var hm=document.getElementById('sdNextM');
@@ -2513,7 +2514,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       sec.classList.add('jlock');if(box)return;
       box=document.createElement('div');box.className='sd-lock';
       var ag=!!(st.before&&st.nickname);
-      box.innerHTML='<div class="ic">🔒</div><b class="t">스터디 자료는 신청하면 열려요</b><p>'+(ag?esc(st.nickname)+'님, 이번 달도 버튼 한 번이면 열려요. 참여는 <b>무료</b>예요.':'읽어주기 방법·영상·놀이·영어표현,<br>참여는 <b>무료</b>예요. 누르면 바로 열려요.')+'</p><button type="button">'+(ag?'이번 달도 무료 참여':'무료로 참여하기')+'</button>';
+      box.innerHTML='<div class="ic">🔒</div><b class="t">스터디 자료는 신청하면 열립니다</b><p>'+(ag?esc(st.nickname)+'님, 이번 달도 버튼 한 번이면 열립니다. 참여는 <b>무료</b>입니다.':'읽어주기 방법·영상·놀이·영어표현,<br>참여는 <b>무료</b>입니다. 누르면 바로 열립니다.')+'</p><button type="button">'+(ag?'이번 달도 무료 참여':'무료로 참여하기')+'</button>';
       box.querySelector('button').onclick=function(){logEvent('join_lock_click',{sec:id});if(st.before&&st.nickname){if(janRule())openJoin('again');else sendJoin({nick:st.nickname,age:st.kid_age,from:st.came_from},'again');}else openJoin('new');};
       sec.insertBefore(box,sec.firstChild);});
   }
@@ -2530,11 +2531,11 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       var bar='';for(var i=0;i<GRAD_DAYS;i++)bar+='<i'+(i<md?' class="on"':'')+'></i>';
       return '<div class="sj-badge"><span class="ic">🌱</span><span style="flex:1;min-width:0"><b class="t">'+mon+'월 '+nm+' 스터디 참여 중</b><span class="bar">'+bar+'</span>기록한 날 <b>'+Math.min(md,GRAD_DAYS)+'/8번</b>'+(md>=GRAD_DAYS?' ✓':'')+
         (hasRv?' · 책 후기 <b>'+Math.min(rv,GRAD_RV)+'/3건</b>'+(rv>=GRAD_RV?' ✓':'')+'<span class="wk">둘 다 채우면 수료증 🎓'+' · 후기는 어떤 책이든 됩니다</span>':' · 8번이면 수료증 🎓')+
-        '<span class="wk">이번 주 '+wd+'번 기록했어요'+(wd>=2?' ✓':' · <b>주 2번</b>이 목표예요')+'</span></span></div>';
+        '<span class="wk">이번 주 '+wd+'번 기록했습니다'+(wd>=2?' ✓':' · <b>주 2번</b>이 목표입니다')+'</span></span></div>';
     }
     if(m>=n){try{var k='naite_sj_done_'+th.key;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');logEvent('study_complete',{theme_key:th.key});}}catch(e){}
-      return '<div class="sj-badge done"><span class="ic">🎉</span><span><b class="t">'+mon+'월 '+nm+' 스터디 완주!</b>'+(certNick()?esc(certNick())+'님, ':'')+'이번 달 '+n+'권 다 만났어요</span></div>';}
-    return '<div class="sj-badge"><span class="ic">🌱</span><span><b class="t">'+mon+'월 '+nm+' 스터디 참여 중</b>'+n+'권 중 '+m+'권 만났어요 · '+n+'권 다 만나면 완주예요</span></div>';
+      return '<div class="sj-badge done"><span class="ic">🎉</span><span><b class="t">'+mon+'월 '+nm+' 스터디 완주!</b>'+(certNick()?esc(certNick())+'님, ':'')+'이번 달 '+n+'권 다 만났습니다</span></div>';}
+    return '<div class="sj-badge"><span class="ic">🌱</span><span><b class="t">'+mon+'월 '+nm+' 스터디 참여 중</b>'+n+'권 중 '+m+'권 만났습니다 · '+n+'권 다 만나면 완주입니다</span></div>';
   }
   function gbHas(k){try{return localStorage.getItem('naite_gb_'+k)==='1';}catch(e){return false;}}
   function openJoin(how,after){
@@ -2547,7 +2548,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       (jan?'<label class="q">이번 달 책은 준비하셨나요?</label><div class="opts" data-g="ready">'+READY.map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div>':'')+
       (jan&&how==='again'?'':'<label class="q">어디서 알게 되셨나요? <small>(선택)</small></label><div class="opts" data-g="from">'+JOIN_FROM.map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]===from)+'">'+x[1]+'</button>';}).join('')+'</div>')+
       (jan?'':gbApply(st.month)?(!gbLive(th.key)?'':'<div class="sd-gbline gbapply only"><a class="gbgo" href="'+gbUrl(th.key)+'" target="_blank" rel="noopener" data-gbapply="join" data-gbtheme="'+esc(th.key)+'">🛒 공구 구매하기</a></div>'+gbNote(th.key)):'<label class="gbck"><input type="checkbox" data-gbck'+(gbHas(th.key)?' checked':'')+'> 🙋 이 5권 <b>공동구매</b> 관심 있어요 <small>(선택)</small></label>')+
-      '<div class="rule"><b>수료 조건</b>: 한 달에 <b>8번</b> 읽기 인증'+(rvRule(st.month)?' + 책 후기 <b>3건</b>':'')+'<br><b>수료 보상</b>: 귀여운 수료증을 드려요 🎓</div>'+
+      '<div class="rule"><b>수료 조건</b>: 한 달에 <b>8번</b> 읽기 인증'+(rvRule(st.month)?' + 책 후기 <b>3건</b>':'')+'<br><b>수료 보상</b>: 귀여운 수료증을 드립니다 🎓</div>'+
       '<p class="err" id="joinErr" hidden></p>'+
       '<button type="button" class="pri" data-joinsave>'+(how==='edit'?'고치기':'신청하기')+'</button><button type="button" class="subtle" data-joinx>닫기</button></div>';
     document.body.appendChild(ov);document.documentElement.classList.add('rl-lock');
@@ -2638,9 +2639,9 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var acts=parseList(c.activities),exprs=parseExpr(c.expressions),extras=parseExtras(c.extras),how=parseList(c.read_method).map(function(t){return t.replace(/^[•·\-*]\s*/,'');});
     var tips=books.filter(function(b){return b.tip;});
     // 매달 공통으로 보여 줄 읽어주기 가이드(1개월차 '읽어주는 방법'의 공통 문장) + 그 달에만 있는 문장
-    var COMMON_HOW=['하루 1~2권, 같은 책을 여러 번 반복해도 좋아요. 반복이 아이에겐 최고의 학습이에요.',
-      '뜻을 일일이 한국어로 통역하지 마세요. 그림을 가리키며 영어 단어만 반복해도 충분해요.',
-      "아이가 지루해하면 바로 덮어도 괜찮아요. '즐거운 기억'이 다음 책으로 이어집니다."];
+    var COMMON_HOW=['하루 1~2권, 같은 책을 여러 번 반복해도 좋습니다. 반복이 아이에겐 최고의 학습입니다.',
+      '뜻을 일일이 한국어로 통역하지 마세요. 그림을 가리키며 영어 단어만 반복해도 충분합니다.',
+      "아이가 지루해하면 바로 덮어도 괜찮습니다. '즐거운 기억'이 다음 책으로 이어집니다."];
     how=COMMON_HOW;tips=[]; // 2026-12-12: 읽어주기 전에 3가지만(책별 팁은 책 자료 '팁' 탭에)
     var exhtml=extras.map(function(x){var id=ytid(x.url);
       if(id)return '<a class="sd-extra" href="'+esc(x.url)+'" target="_blank" rel="noopener" data-title="'+esc(x.title||'부가자료')+'"><span class="th"><img loading="lazy" src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg" alt="" onerror="this.remove()"><span class="play"><span>'+ic('play',14)+'</span></span></span><span><b>'+esc(x.title||'부가 영상')+'</b><small>영상 · YouTube</small></span></a>';
@@ -2679,12 +2680,12 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
        hero+'<div id="sd1st"></div>'+mbHTML+
        // 2026-11-17 시안 B: 나이 표시·활용법·공동구매를 한 상자에 세 줄로(표지 아래를 얇게), 5권 소개 보기는 그 아래
        '<div class="sd-mid"><div id="sdAge"></div>'+(PREVIEW?'':useLineHTML())+
-       (gbApply(mlYm(c.month_label))?(!gbLive(theme.key)?'':'<div class="sd-gbline gbapply only"><a class="gbgo" href="'+gbUrl(theme.key)+'" target="_blank" rel="noopener" data-gbapply="month" data-gbtheme="'+esc(theme.key)+'">🛒 공구 구매하기</a></div>'+gbNote(theme.key)):'<div class="sd-gbline" id="sdGb"><span>🙋 이 5권 <b>공동구매</b> 준비 중이에요</span><button type="button" id="sdGbBtn">관심 있어요</button></div>')+'</div>'+
-       (exhtml?'<div id="s-extra"><h3 class="binfo-h">부가자료</h3><p class="note">이번 달 주제와 관련된 추가 영상·자료예요.</p><div class="card extras">'+exhtml+'</div></div>':'')+
-       '<details class="guide"><summary><span><b>글밥 적은 책부터</b> · 다 못 읽어도 괜찮아요</span>'+ic('chev',14)+'</summary>'+
-         '<p>3~4살은 새싹 2권만 읽어도 충분해요. 5살 이상이라면 '+NB+'권 모두 함께 읽어 봐도 좋아요. <b>핵심은 재미</b>예요.</p>'+
+       (gbApply(mlYm(c.month_label))?(!gbLive(theme.key)?'':'<div class="sd-gbline gbapply only"><a class="gbgo" href="'+gbUrl(theme.key)+'" target="_blank" rel="noopener" data-gbapply="month" data-gbtheme="'+esc(theme.key)+'">🛒 공구 구매하기</a></div>'+gbNote(theme.key)):'<div class="sd-gbline" id="sdGb"><span>🙋 이 5권 <b>공동구매</b> 준비 중입니다</span><button type="button" id="sdGbBtn">관심 있어요</button></div>')+'</div>'+
+       (exhtml?'<div id="s-extra"><h3 class="binfo-h">부가자료</h3><p class="note">이번 달 주제와 관련된 추가 영상·자료입니다.</p><div class="card extras">'+exhtml+'</div></div>':'')+
+       '<details class="guide"><summary><span><b>글밥 적은 책부터</b> · 다 못 읽어도 괜찮습니다</span>'+ic('chev',14)+'</summary>'+
+         '<p>3~4살은 새싹 2권만 읽어도 충분합니다. 5살 이상이라면 '+NB+'권 모두 함께 읽어 봐도 좋습니다. <b>핵심은 재미</b>입니다.</p>'+
          '<div class="legend"><span class="lv l1">'+ic('seed',13)+'글밥 적음</span><span class="lv l2">'+ic('leaf',13)+'글밥 보통</span><span class="lv l3">'+ic('tree',13)+'글밥 많음</span></div>'+
-         '<p>각 책의 <b>워크지</b>는 출판사·작가 공식 무료 활동지로 연결돼요. <b>책을 누르면</b> 책정보(구매처)를 볼 수 있어요. 도서관·다른 서점에서 찾을 땐 <b>제목 복사</b> 후 검색창에 붙여넣으세요. '+
+         '<p>각 책의 <b>워크지</b>는 출판사·작가 공식 무료 활동지로 연결됩니다. <b>책을 누르면</b> 책정보(구매처)를 볼 수 있습니다. 도서관·다른 서점에서 찾을 땐 <b>제목 복사</b> 후 검색창에 붙여넣으세요. '+
          '<a href="../types.html">조작북·반복·라임·유머·스토리, 5가지 유형이 궁금하다면 →</a></p></details>'+
        (hasBuy?'<p class="disc">이 페이지에서 책을 누르면 열리는 책정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'')+'</section>';
     if(window.NaiteExtras&&NaiteExtras.hasWords(books))h+='<section id="s-words"></section>'; // 단어·줄거리(study-extras.js가 채움)
@@ -2714,8 +2715,8 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     app.innerHTML=h;
     if(window.NaiteExtras)NaiteExtras.after({app:app,books:books}); // 영어표현 🔊 듣기 · 단어·줄거리(모두 공개)
     if(PREVIEW){ // 관리자 미리보기: 기록 기능 없이 화면만(읽었어요 줄은 모양만)
-      app.querySelectorAll('[data-rrow]').forEach(function(el){el.innerHTML='<span class="st">아직 안 읽었어요</span><button type="button" class="rbtn" disabled>읽었어요</button>';});
-      var pg=app.querySelector('[data-rprog]');if(pg)pg.innerHTML='<div class="dots">'+books.map(function(){return '<i></i>';}).join('')+'</div><span class="pt">'+books.length+'권 중 <b>0권</b> 만났어요</span>';
+      app.querySelectorAll('[data-rrow]').forEach(function(el){el.innerHTML='<span class="st">아직 안 읽었습니다</span><button type="button" class="rbtn" disabled>읽었어요</button>';});
+      var pg=app.querySelector('[data-rprog]');if(pg)pg.innerHTML='<div class="dots">'+books.map(function(){return '<i></i>';}).join('')+'</div><span class="pt">'+books.length+'권 중 <b>0권</b> 만났습니다</span>';
     }else window.NaiteReading.mount({client:client,theme:theme,books:books,monthLabel:c.month_label,
       onEvent:function(t,m){logEvent(t,m);},onRead:rvOnRead,rvSlot:rvSlot,studyBadge:studyBadge});
     if(!PREVIEW)fillArchive(theme.key);
@@ -2749,7 +2750,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var ig=document.getElementById('sdInfoGo');if(ig)ig.addEventListener('click',function(){var t=document.getElementById('sdInfo'),nav=document.getElementById('sdChips');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-8,behavior:'smooth'});logEvent('book_info_go',{});});
     // 공동구매 관심(메인 페이지와 같은 기록 · 기기당 주제별 한 번)
     (function(){var b=document.getElementById('sdGbBtn');if(!b)return;var k='naite_gb_'+theme.key;
-      function done(){b.classList.add('on');b.textContent='✓ 관심 표시함';var s=b.previousElementSibling;if(s)s.innerHTML='진행되면 알려드릴게요 🙌';}
+      function done(){b.classList.add('on');b.textContent='✓ 관심 표시함';var s=b.previousElementSibling;if(s)s.innerHTML='진행되면 알려드리겠습니다 🙌';}
       try{if(localStorage.getItem(k)==='1')done();}catch(e){}
       b.addEventListener('click',function(){if(b.classList.contains('on')||PREVIEW)return;logEvent('groupbuy_interest',{theme_key:theme.key,page:'스터디 앱'});try{localStorage.setItem(k,'1');}catch(e){}done();});})();
     // 지난 달(?m=키) 자료 = 따로 보는 자료 페이지(2026-11-20 운영자): 맨 위 '‹ 이번 달 자료' 줄만 두고 앱 메뉴·오늘 기록·공지·신청·공동구매는 숨김
@@ -2776,8 +2777,8 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){return copyOld(t);});return copyOld(t);}
   document.addEventListener('click',function(ev){var b=ev.target.closest('[data-copy]');if(!b)return;ev.preventDefault();ev.stopPropagation();
     var t=b.dataset.copy,many=t.indexOf('\n')>=0,say=function(h){if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(h);};
-    copyText(t).then(function(){say(many?'📋 5권 제목을 복사했어요. 메모나 검색창에 붙여넣으세요':'📋 제목을 복사했어요. 서점·도서관 검색창에 붙여넣으세요');},
-      function(){say('복사가 안 되는 화면이에요. 제목을 길게 눌러 복사해 주세요');});
+    copyText(t).then(function(){say(many?'📋 5권 제목을 복사했습니다. 메모나 검색창에 붙여넣으세요':'📋 제목을 복사했습니다. 서점·도서관 검색창에 붙여넣으세요');},
+      function(){say('복사가 안 되는 화면입니다. 제목을 길게 눌러 복사해 주세요');});
     logEvent('title_copy',{title:many?'(5권 전체)':t,from:b.dataset.cpfrom||''});},true);
   var RING='<svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#245648" stroke-width="3.2"/><circle cx="32" cy="32" r="18" stroke="#245648" stroke-width="3.2" opacity=".7"/><circle cx="32" cy="32" r="9" stroke="#245648" stroke-width="3.2" opacity=".5"/><circle cx="32" cy="32" r="3.2" fill="#D1965C"/></svg>';
   // 나이테 라인 아이콘(이번 달 자료)
@@ -2852,7 +2853,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   async function pushOn(at){
     var perm=await Notification.requestPermission();
     if(perm!=='granted'){logEvent('push_denied',{});throw new Error(perm==='denied'?'denied':'dismissed');}
-    var pk=await pushKey();if(!pk)throw new Error('준비 중이에요');var k={publicKey:pk};
+    var pk=await pushKey();if(!pk)throw new Error('준비 중입니다');var k={publicKey:pk};
     var reg=await navigator.serviceWorker.register('sw.js',{scope:'/naite-library/record/',updateViaCache:'none'});await navigator.serviceWorker.ready;
     var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});
     var j=sub.toJSON(),rd='';try{rd=localStorage.getItem('naite_reader')||'';}catch(e){}
@@ -2868,35 +2869,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     // 알림 함수(send-push)가 아직 없으면 알림 칸을 통째로 숨김
     if(!(await pushKey())){document.querySelectorAll('[data-pushli],[data-pushbox]').forEach(function(x){x.hidden=true;});return;}
     var html;
-    if(!pushOK())html='<span class="pb-t">🔔 새 자료·공지 알림</span><span class="pb-s">'+(isIOS()?'아이폰은 <b>홈 화면에 추가한 앱</b>에서 알림을 켤 수 있어요.':'이 브라우저는 알림을 지원하지 않아요.')+'</span>';
+    if(!pushOK())html='<span class="pb-t">🔔 새 자료·공지 알림</span><span class="pb-s">'+(isIOS()?'아이폰은 <b>홈 화면에 추가한 앱</b>에서 알림을 켤 수 있습니다.':'이 브라우저는 알림을 지원하지 않습니다.')+'</span>';
     // 2026-11-10: 홈 화면 앱(삼성 인터넷·크롬 WebAPK)은 브라우저와 알림 권한을 따로 보고함 → 브라우저에서 켠 알림이 실제로 오는데도
     // 앱 안에서는 permission이 'denied'·'default'로 나올 수 있어서, 등록된 알림 주소가 있으면 권한 값과 상관없이 '받는 중'으로 봄
-    else if(!(await pushIsOn())&&Notification.permission==='denied')html='<span class="pb-t">🔔 알림이 꺼져 있어요</span><span class="pb-s">폰 설정 › 알림에서 이 앱(또는 브라우저) 알림을 허용하면 받을 수 있어요.</span>';
+    else if(!(await pushIsOn())&&Notification.permission==='denied')html='<span class="pb-t">🔔 알림이 꺼져 있습니다</span><span class="pb-s">폰 설정 › 알림에서 이 앱(또는 브라우저) 알림을 허용하면 받을 수 있습니다.</span>';
     else{var on=await pushIsOn();
-      html='<span class="pb-t">🔔 새 자료·공지 알림 '+(on?'<em>받는 중</em>':'')+'</span><span class="pb-s">'+(on?'새 달 자료가 열리거나 공지가 올라오면 알려 드려요.':'새 달 자료가 열리거나 공지가 올라오면 알려 드려요. 자주 보내지 않아요.')+'</span>'+
+      html='<span class="pb-t">🔔 새 자료·공지 알림 '+(on?'<em>받는 중</em>':'')+'</span><span class="pb-s">'+(on?'새 달 자료가 열리거나 공지가 올라오면 알려 드립니다.':'새 달 자료가 열리거나 공지가 올라오면 알려 드립니다. 자주 보내지 않습니다.')+'</span>'+
         '<button type="button" class="wbtn'+(on?'':' pb-on')+'" data-push="'+(on?'off':'on')+'">'+(on?'알림 끄기':'🔔 알림 받기')+'</button>';}
     boxes.forEach(function(b){b.innerHTML=html;});
   }
   document.addEventListener('click',async function(e){var t=e.target.closest('[data-push]');if(!t)return;e.preventDefault();
     var on=t.getAttribute('data-push')==='on';t.disabled=true;t.textContent=on?'켜는 중…':'끄는 중…';
-    try{if(on)await pushOn();else await pushOff();if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(on?'🔔 알림을 켰어요':'알림을 껐어요');}
-    catch(err){var m=String(err&&err.message||err);alert(m==='denied'?'알림이 막혀 있어요. 폰 설정 › 알림에서 허용해 주세요.':m==='dismissed'?'알림 허용을 누르면 받을 수 있어요.':'알림을 켜지 못했어요: '+m);}
+    try{if(on)await pushOn();else await pushOff();if(window.NaiteReading&&window.NaiteReading.toast)window.NaiteReading.toast(on?'🔔 알림을 켰습니다':'알림을 껐습니다');}
+    catch(err){var m=String(err&&err.message||err);alert(m==='denied'?'알림이 막혀 있습니다. 폰 설정 › 알림에서 허용해 주세요.':m==='dismissed'?'알림 허용을 누르면 받을 수 있습니다.':'알림을 켜지 못했어요: '+m);}
     paintPush();});
 
   function newsHTML(){
     var s=seenId(),lk='<div class="pn-links"><a href="../guide.html" target="_blank" rel="noopener" data-guidego>📚 가이드</a><button type="button" data-pn="welcome">🌱 처음 오셨나요?</button></div>';
-    if(!NEWS.length)return lk+pushBoxHTML()+'<p style="color:var(--soft);text-align:center;padding:40px 0">아직 올라온 공지가 없어요.</p>';
+    if(!NEWS.length)return lk+pushBoxHTML()+'<p style="color:var(--soft);text-align:center;padding:40px 0">아직 올라온 공지가 없습니다.</p>';
     return lk+pushBoxHTML()+NEWS.map(function(n){return '<div class="nitem'+(n.id>s?' new':'')+'"><div class="nh2"><h3>'+(n.pinned?'📌 ':'')+(n.id>s?'🆕 ':'')+esc(n.title||'공지')+'</h3><span class="nd">'+esc(fmtDay(n.created_at))+'</span></div><div class="nb">'+linkify(n.body||'')+'</div></div>';}).join('');
   }
   // 🌱 집에 있는 영어책별 활용법(2026-11-14): 나이테 120의 '이렇게 활용해요'와 같은 문구·같은 기억(naite_use120)
-  var USE120=[['🌱 아직 없어요','알아보지 말고, 지금 스터디 중인 달부터 그대로','매달 스터디 책 5권만 구해서 따라오다 보면 웬만한 유명 원서를 골고루 만나요.','🌱 알아보지 말고, 이 5권만 구해서 따라오세요'],
-    ['📦 전집 한 질','전집은 하던 대로, 원서 그림책은 나이테 120으로','잉글리시에그·월드패밀리 같은 영어 전집과 원서 그림책은 따로 가져가요. 전집은 그대로 하고, 한 달에 5권씩 더해 주세요.','📦 전집은 그대로, 이 5권을 더해 주세요'],
-    ['📚 이미 많아요','읽던 책은 그대로, 이번 달 5권은 전면책장에','매달 5권을 전면책장에 올려 두고 한 번씩만 읽어 줘도 새로운 책을 골고루 만나요.','📚 이 5권은 전면책장에 올려 두고 한 번씩 읽어 주세요']];
+  var USE120=[['🌱 아직 없어요','알아보지 말고, 지금 스터디 중인 달부터 그대로','매달 스터디 책 5권만 구해서 따라오다 보면 웬만한 유명 원서를 골고루 만납니다.','🌱 알아보지 말고, 이 5권만 구해서 따라오세요'],
+    ['📦 전집 한 질','전집은 하던 대로, 원서 그림책은 나이테 120으로','잉글리시에그·월드패밀리 같은 영어 전집과 원서 그림책은 따로 가져갑니다. 전집은 그대로 하고, 한 달에 5권씩 더해 주세요.','📦 전집은 그대로, 이 5권을 더해 주세요'],
+    ['📚 이미 많아요','읽던 책은 그대로, 이번 달 5권은 전면책장에','매달 5권을 전면책장에 올려 두고 한 번씩만 읽어 줘도 새로운 책을 골고루 만납니다.','📚 이 5권은 전면책장에 올려 두고 한 번씩 읽어 주세요']];
   function useGet(){try{var v=localStorage.getItem('naite_use120');return /^[012]$/.test(v||'')?+v:-1;}catch(e){return -1;}}
   function useLineHTML(){var u=useGet();
     return '<a class="sd-use" href="../guide/12-naite-120.html?from=app" target="_blank" rel="noopener" data-ev="이번 달 5권 활용법">'+(u<0?'📚 집에 영어책이 없어도, 많아도 — 이 5권 활용법':esc(USE120[u][3]))+'<b>활용법 ›</b></a>';}
   // 2026-11-16: '처음 오셨나요?'도 독서 로드맵 소개 ③과 같은 질문 두 개(아이 나이 + 집에 영어책)·같은 문구로. 나이는 이번 달 책과 같은 naite_age(1~3)
-  var AGE_TIP={1:['👶','조작북·반복 책부터','어린 아이도 이해하기 쉬워요. 라임 책은 노래처럼 들려주세요.'],2:['🧒','5권 골고루','조작북·반복으로 편하게 시작하고, 유머·스토리로 재미를 넓혀 가요.'],3:['🧑','유머·스토리, 라임까지','큰 아이일수록 유머와 이야기에서 재미를 더 많이 느껴요. 라임은 노래처럼 들려 색다른 재미를 줘요.']};
+  var AGE_TIP={1:['👶','조작북·반복 책부터','어린 아이도 이해하기 쉽습니다. 라임 책은 노래처럼 들려주세요.'],2:['🧒','5권 골고루','조작북·반복으로 편하게 시작하고, 유머·스토리로 재미를 넓혀 갑니다.'],3:['🧑','유머·스토리, 라임까지','큰 아이일수록 유머와 이야기에서 재미를 더 많이 느낍니다. 라임은 노래처럼 들려 색다른 재미를 줍니다.']};
   var USE_ME='<span class="me">🌳 나이테네는요 — 기존 ORT는 자기 전 매일 읽고, 전면책장 5권은 매달 바꾸면서 ‘이번 달 이 5권은 꼭’ 하는 마음으로 한 번씩 읽어 줘요.</span>';
   function usePaneHTML(u){var g=getAge(),h='';
     if(g)h+='<div class="r"><i>'+AGE_TIP[g][0]+'</i><div><b>'+AGE_TIP[g][1]+'</b>'+AGE_TIP[g][2]+'</div></div>';
@@ -2919,17 +2920,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function welcomeHTML(){
     var inst=window.NaiteReading.isStandalone();
     return '<div class="wsec winst"><h3>📲 홈 화면에 추가'+(inst?'':' <b class="must">필수</b>')+'</h3><p>이번 달 책·인증·공지를 바로 열 수 있습니다.</p>'+
-      (inst?'<p class="done">✓ 이미 홈 화면에서 열었어요</p>':'<button type="button" class="go" data-rinstall="welcome">홈 화면에 추가하기</button><a class="how" href="../install.html">방법 보기 ›</a>')+
+      (inst?'<p class="done">✓ 이미 홈 화면에서 열었습니다</p>':'<button type="button" class="go" data-rinstall="welcome">홈 화면에 추가하기</button><a class="how" href="../install.html">방법 보기 ›</a>')+
       '<div class="push" data-pushli><b>새 자료·공지 알림 (선택)</b>'+pushBoxHTML()+'</div></div>'+
       '<div class="wsec wjoin"><h3>✅ 스터디 참여 방법</h3><ol>'+
         '<li><b>무료 신청</b><span class="wsub">스터디 자료(읽어주기 방법·영상 등)에서 [무료로 참여하기]를 누르세요.</span></li>'+
-        '<li><b>채팅방 들어오기</b><span class="wsub">오픈채팅방이나 당근모임 중 편한 곳으로 오시면 돼요.</span><a class="wbtn wroom" data-room="welcome" href="'+esc(ROOM_URL)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="vertical-align:-.2em;margin-right:3px"><path fill="#3A1D1D" d="M12 3.2C6.6 3.2 2.3 6.6 2.3 10.8c0 2.7 1.8 5.1 4.5 6.4l-1 3.7c-.1.3.3.6.6.4l4.3-2.9c.4 0 .9.1 1.3.1 5.4 0 9.7-3.4 9.7-7.7S17.4 3.2 12 3.2z"/><text x="12" y="13.1" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#FEE500">TALK</text></svg>오픈채팅방</a> <a class="wbtn" data-room="welcome_daangn" href="'+DAANGN_URL+'" target="_blank" rel="noopener">🥕 당근모임</a></li>'+
-        '<li><b>매일 인증</b><span class="wsub">오른쪽 아래 [오늘 기록] 버튼으로 인증샷이나 읽은 책을 남기세요. 지난 날은 <a href="#shelf" data-pnclose data-rtab="shelf">읽기 인증</a> 달력에서 남길 수 있어요. 채팅방 공유는 자유입니다.</span></li>'+
-        '<li><b>한 달 8번 인증 + 책 후기 3건이면 수료 🎓</b><span class="wsub">책 후기는 12월 스터디부터 적용되며, 스터디 책이 아니어도 됩니다. 귀여운 수료증을 드려요.</span></li>'+
+        '<li><b>채팅방 들어오기</b><span class="wsub">오픈채팅방이나 당근모임 중 편한 곳으로 오시면 됩니다.</span><a class="wbtn wroom" data-room="welcome" href="'+esc(ROOM_URL)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="vertical-align:-.2em;margin-right:3px"><path fill="#3A1D1D" d="M12 3.2C6.6 3.2 2.3 6.6 2.3 10.8c0 2.7 1.8 5.1 4.5 6.4l-1 3.7c-.1.3.3.6.6.4l4.3-2.9c.4 0 .9.1 1.3.1 5.4 0 9.7-3.4 9.7-7.7S17.4 3.2 12 3.2z"/><text x="12" y="13.1" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#FEE500">TALK</text></svg>오픈채팅방</a> <a class="wbtn" data-room="welcome_daangn" href="'+DAANGN_URL+'" target="_blank" rel="noopener">🥕 당근모임</a></li>'+
+        '<li><b>매일 인증</b><span class="wsub">오른쪽 아래 [오늘 기록] 버튼으로 인증샷이나 읽은 책을 남기세요. 지난 날은 <a href="#shelf" data-pnclose data-rtab="shelf">읽기 인증</a> 달력에서 남길 수 있습니다. 채팅방 공유는 자유입니다.</span></li>'+
+        '<li><b>한 달 8번 인증 + 책 후기 3건이면 수료 🎓</b><span class="wsub">책 후기는 12월 스터디부터 적용되며, 스터디 책이 아니어도 됩니다. 귀여운 수료증을 드립니다.</span></li>'+
       '</ol></div>'+
       '<div class="wsec wguide"><h3>📖 엄마표영어가 처음이라면</h3><p style="margin:0;font-size:.9rem">어디서부터 시작할지, 어떻게 읽어 주면 되는지 가이드에 정리해 두었습니다. 스터디 시작 전에 한 번 읽어 보세요.</p><a class="wbtn" data-guidewel href="../guide.html" target="_blank" rel="noopener">📚 엄마표영어 가이드 보기</a> <a class="wbtn" data-guidewel href="../guide/faq.html" target="_blank" rel="noopener">❓ 자주 묻는 질문</a></div>'+
-      '<div class="wsec"><h3>📅 한 달은 이렇게 흘러가요</h3><ul>'+
-        '<li><b>매달 1일</b> — 새 주제 5권으로 시작해요</li>'+
+      '<div class="wsec"><h3>📅 한 달은 이렇게 흘러갑니다</h3><ul>'+
+        '<li><b>매달 1일</b> — 새 주제 5권으로 시작합니다</li>'+
         '<li><b>한 달 동안</b> — 읽어준 날 인증합니다</li>'+
         '<li><b>마지막 주</b> — 다음 달 책 공개<span class="wsub">📢 공지로 알려드립니다</span></li>'+
         '<li><b>한 달 끝</b> — <a href="#shelf" data-pnclose data-rtab="shelf">읽기 인증</a>에서 한 달 기록 보며 뿌듯해하기 🌳</li>'+
@@ -3099,7 +3100,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       var all=books.map(function(b,k){return (k+1)+'. '+b.title+(b.author?' ('+b.author+')':'');}).join('\n');
       var nyr=m?(+m[2]===12?+m[1]+1:+m[1]):0;NEXT={key:nx.key,ko:nx.ko,emoji:nx.emoji||'',n:t.books.length,mon:mon,ym:m?nyr+'-'+('0'+((+m[2])%12+1)).slice(-2)+'-01':''};
       var html='<section id="s-next"><div class="sh">'+ic('eye',20)+'<h2>다음 달 미리보기</h2><span class="cnt clay">'+esc(mon+' · '+t.ko)+'</span></div>'+
-        '<div class="card"><div class="nsub">미리 책을 준비해 두세요. 표지를 누르면 책정보가 열려요.</div><div class="shelf">'+cards+'</div><p class="nhave" data-nhave hidden></p>'+
+        '<div class="card"><div class="nsub">미리 책을 준비해 두세요. 표지를 누르면 책정보가 열립니다.</div><div class="shelf">'+cards+'</div><p class="nhave" data-nhave hidden></p>'+
         (gbLive(nx.key)?'<div class="sd-gbline gbapply only"><a class="gbgo" href="'+gbUrl(nx.key)+'" target="_blank" rel="noopener" data-gbapply="next_preview" data-gbtheme="'+esc(nx.key)+'">🛒 공구 구매하기</a></div>'+gbNote(nx.key):'')+'</div>'+
         (nx.blog_url?'<a class="linkrow" href="'+esc(nx.blog_url)+'" target="_blank" rel="noopener" data-npblog="1"><span>이 5권을 고른 이유<small>블로그</small></span>'+ic('right',18)+'</a>':'')+'</section>';
       NEXT.html=html;paintNextLine();
@@ -3136,16 +3137,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       try{var g=await client.auth.getSession();var u=g.data.session&&g.data.session.user;IS_ADMIN=!!(u&&window.ADMIN_EMAIL&&u.email&&u.email.toLowerCase()===window.ADMIN_EMAIL.toLowerCase());}catch(e){}
       var key=curParam();
       if(!key){var st=await client.from('settings').select('current_theme').eq('id',1).maybeSingle();key=st.data&&st.data.current_theme;}
-      if(!key){notice('아직 공개된 주제가 없어요.');return;}
+      if(!key){notice('아직 공개된 주제가 없습니다.');return;}
       // 비밀번호 없이 공개(2026-11-03, migrate_open_app.sql). 함수 이름은 예전 그대로
       var r=await client.rpc('get_study_member',{p_key:key,p_code:code});
-      if(r.error){notice('불러오지 못했어요.<br><small>'+esc(r.error.message)+'</small>');return;}
+      if(r.error){notice('불러오지 못했습니다.<br><small>'+esc(r.error.message)+'</small>');return;}
       var d=r.data||{};
       if(d.ok){render(d.theme,d.books||[],d.content||{});return;}
       if(d.error==='member'){notice('잠시 뒤 다시 열어 주세요.');return;} // DB가 아직 예전 함수(비밀번호 확인)일 때
-      if(d.error==='unpublished'){notice('아직 공개되지 않은 페이지예요.');return;}
-      notice('페이지를 찾지 못했어요.');
-    }catch(e){notice('데이터를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.<br><small>'+esc(e.message||e)+'</small>');}
+      if(d.error==='unpublished'){notice('아직 공개되지 않은 페이지입니다.');return;}
+      notice('페이지를 찾지 못했습니다.');
+    }catch(e){notice('데이터를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.<br><small>'+esc(e.message||e)+'</small>');}
   }
   boot();
 })();
