@@ -28,9 +28,13 @@ def cover_of(c):
 
 
 books, order = {}, []
+# 같은 책인데 제목이 다르게 들어온 것(2026-12-23 운영자: 한 책은 한 줄) — book_alias.json {남길 제목: [다른 제목]}
+# 같은 목록으로 supabase/migrate_book_alias.sql을 만듦(build_book_alias.py)
+ALIAS = {key(v): c for c, vs in json.load(open(os.path.join(HERE, "book_alias.json"), encoding="utf-8")).items() for v in vs}
 
 
 def add(title, cover, src, author="", sub="", series=False):
+    title = ALIAS.get(key(title), title)
     k = key(title)
     if len(k) < 2:
         return
