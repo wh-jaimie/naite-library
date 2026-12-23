@@ -116,7 +116,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .dr button:disabled{opacity:.6}
 .paper{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
 .paper p{margin:0;font-size:14px;color:var(--ink)}
-.paper .pi{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
+.paper .pi{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
 .paper .pi img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);flex:none}
 .paper .buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--sun);color:#fff;font:700 14px var(--ko);text-decoration:none}
 .paper .disc{font-size:12px;color:var(--soft)}
@@ -191,7 +191,7 @@ function files(tabbed) {
   const cards = D.months[0].books.map(b => { const a = row('술술북', of('sulsul', b.key).map(f => bt(f, '받기', 1)).join('')) + row('끄적북', of('scribble', b.key).sort((p, q) => order.indexOf(p.stage) - order.indexOf(q.stage)).map(f => bt(f, esc(f.stage))).join(''));
     return a && `<div class="dc"><b>${esc(b.title)}</b>${a}</div>`; }).join('');
   const kit = of('kit', '').map(f => bt(f, '받기', 1)).join('');
-  return `<section class="dl" id="dl">${tabbed ? '' : '<h2>자료 받기</h2>'}${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}<div class="paper"><p>이 종이로 출력해서 사용해요.</p><a class="pi" href="${PAPER}" target="_blank" rel="noopener" data-paper><img src="${PAPER_IMG}" alt="" loading="lazy"><span>탐사 스케치북 도화지<br>130g A4 250매</span></a><a class="buy" href="${PAPER}" target="_blank" rel="noopener" data-paper>구매하기</a><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>` : ''}<p class="err" role="alert"></p></section>`;
+  return `<section class="dl" id="dl">${tabbed ? '' : '<h2>자료 받기</h2>'}${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}<div class="paper"><p>이 종이로 출력해서 사용해요.</p><a class="pi" href="${PAPER}" target="_blank" rel="noopener" data-paper><img src="${PAPER_IMG}" alt="" loading="lazy"><span>탐사 스케치북 도화지<br>130g A4 250매</span></a><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>` : ''}<p class="err" role="alert"></p></section>`;
 }
 app.addEventListener('click', async e => {
   if (e.target.closest('[data-paper]')) { logEv('buy_click', { from: 'shadow', title: '만들기 도안 출력 종이', month: LOCK.month }); return; }
