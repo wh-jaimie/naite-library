@@ -692,7 +692,7 @@ renderBody();updateProgress();
 .step.rd .cover::after{content:'✓';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.step .cover{position:relative}
 .emb1 #uNow,.emb1 #prThumb,.emb1 .hero .eyebrow,.emb1 .hero h1{display:none!important}
 </style>
-<script src="c120-icons.js?v=20261223s"></script>
+<script src="c120-icons.js?v=20261223t"></script>
 <script>(function(){
 var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.classList.add('emb1');var lt=document.querySelector('.pvtabs [data-pv=list]');if(lt)lt.textContent='🗺️ 나이테 책지도';
   // 2026-12-23: 앱 안에서는 위 줄(120·공유)을 빼고 진행 칸의 '공유' 하나로. 링크 공유는 그 창 안으로
@@ -702,7 +702,7 @@ var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.clas
   if(h2)h2.textContent='이미지로 저장하거나, 나이테 120 링크를 보낼 수 있습니다.';}
 function readMark(){document.querySelectorAll('#course-body .step').forEach(function(s){s.classList.toggle('rd',seen.has(s.dataset.id)&&!altSeen[s.dataset.id]);});}
 var TC={1:'#D9793F',2:'#8A5BB5',3:'#3F7FB5',4:'#B98A1E',5:'#3E8E5A'}; // 유형 색(조작북 주황·반복 파랑·라임 보라·유머 겨자·스토리 초록)
-var MW=374,MH=388,CX=187,CY=194,SEL=null,GIFT=[[3,'🌱','새싹','새싹이'],[8,'🌸','꽃가지','꽃가지가'],[16,'🌳','나무','나무가'],[24,'🏡','나무집','나무집이']],GP=[[33,354],[341,354],[33,34],[341,34]];
+var MW=374,MH=388,CX=187,CY=194,SEL=null,GIFT=[[3,'🌱','새싹','새싹이'],[8,'🌸','꽃가지','꽃가지가'],[16,'🌳','나무','나무가'],[24,'🏡','나무집','나무집이']];
 function pos(i){var o=i<12,a=(i%12)/12*2*Math.PI-Math.PI/2+(o?0:Math.PI/12),r=o?142:93;return [CX+r*Math.cos(a),CY+r*Math.sin(a),18];}
 function hits(t){return DORD.map(function(d){return t.books.some(function(b){return b.tier===d&&seen.has(b.id);});});}
 function themeN(){return themes.filter(function(t){return hits(t).some(Boolean);}).length;}
@@ -715,7 +715,7 @@ function tag(c,x,y,t,bg,fs){c.font='800 '+fs+'px "Noto Sans KR",sans-serif';var 
 function bubble(c,x,y,R,ko){
   c.font='800 12px "Noto Sans KR",sans-serif';var w=Math.max(c.measureText(ko).width,c.measureText('지금 여기').width)+16,h=34,best=null;
   var O=themes.slice(0,24).map(function(t,i){var P=pos(i);return [P[0],P[1],24];}).filter(function(o){return Math.abs(o[0]-x)+Math.abs(o[1]-y)>2;});O.push([CX,CY,50],[CX,CY,50],[CX,CY,50]);
-  GIFT.forEach(function(g,i){O.push([GP[i][0],GP[i][1],themeN()>=g[0]?24:12]);});
+
   function pen(o,bx,by){var dx=Math.max(Math.abs(o[0]-bx)-w/2,0),dy=Math.max(Math.abs(o[1]-by)-h/2,0);return Math.max(0,o[2]-Math.sqrt(dx*dx+dy*dy));}
   for(var d=0;d<360;d+=10){var a=d*Math.PI/180,u=Math.cos(a),v=Math.sin(a),m=R+7+Math.min(w/2/Math.max(Math.abs(u),.01),h/2/Math.max(Math.abs(v),.01)),bx=Math.max(w/2+3,Math.min(MW-w/2-3,x+u*m)),by=Math.max(h/2+2,Math.min(MH-h/2-4,y+v*m)),s=pen([x,y,R+5],bx,by)*3+(v+1)*.5;O.forEach(function(o){s+=pen(o,bx,by);});if(!best||s<best[0])best=[s,bx,by];}
   var X=best[1],Y=best[2],ax=x-X,ay=y-Y,l=Math.sqrt(ax*ax+ay*ay),nx=ax/l,ny=ay/l,tx=x-nx*(R+1),ty=y-ny*(R+1);
@@ -778,7 +778,6 @@ function paint(c,k,share){
   if(!share&&SEL&&SEL!==window.C120_NOW)themes.slice(0,24).forEach(function(t,n){if(t.key===SEL){var P=pos(n);c.strokeStyle='#245648';c.lineWidth=2.200;c.beginPath();c.arc(P[0],P[1],P[2]+6.500,0,7);c.stroke();tag(c,P[0],P[1]+P[2]+7,t.ko,'#245648',11);}});
   if(last)bubble(c,last[0],last[1],last[2],last[3]);
   c.textBaseline='alphabetic';c.textAlign='center';c.fillStyle='#245648';c.font='700 40px "Gowun Batang",serif';c.fillText(String(boxN()),CX,CY+9);c.fillStyle='#7A5A35';c.font='700 12px "Noto Sans KR",sans-serif';c.fillText('120권 중',CX,CY+27);
-  var T=themeN();if(window.NaiteIcon)GIFT.forEach(function(g,i){if(T>=g[0]||!share){c.save();if(T<g[0])c.globalAlpha=.20;NaiteIcon.draw(c,'gift'+i,GP[i][0],GP[i][1],54,T<g[0]?'wood':'');c.restore();}});
 }
 function giftLv(){var T=themeN();return GIFT.filter(function(g){return T>=g[0];}).length;}
 function logEv(type,meta){try{if(localStorage.getItem('naite_notrack')==='1')return;var A='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:A,Authorization:'Bearer '+A,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:localStorage.getItem('joy_sid')||'anon',path:location.pathname,meta:meta})}).catch(function(){});}catch(e){}}
@@ -797,7 +796,7 @@ function draw(){
     '<div class="c1d"><div class="t">'+pic(t,'ti')+'<span>'+esc(t.ko)+'</span>'+(t.key===window.C120_NOW?'<small>이번 달</small>':'')+'<button type="button" data-c1go="'+esc(t.key)+'" data-ev="책지도: 책 자세히">책 자세히 ›</button></div><div class="g">'+
       DORD.map(function(d){var L=t.books.filter(function(b){return b.tier===d;}),b=L.filter(function(x){return seen.has(x.id);})[0],r=!!b;b=b||L[0];if(!b)return '';
         return '<button type="button" class="'+(r?'r':'')+'" data-c1bk="'+b.id+'" data-ev="책지도: 책" aria-label="'+esc(b.title)+(r?' 읽음':'')+'" style="color:'+TC[d]+'"><i>'+(b.cover?'<img src="'+esc(r&&altSeen[b.id]||b.cover)+'" alt="">':'')+'</i>'+esc(shortTier(b.tier_label).split('·')[0])+'</button>';}).join('')+'</div></div>'+
-    '<div class="c1d c1g"><div class="t"><span>'+(T?'주제 '+T+'개를 만났습니다':'주제 3개를 만나면 새싹이 생깁니다')+'</span></div><p>'+(NEWG&&NEWG===lv?'지도에 '+GIFT[lv-1][3]+' 생겼습니다.':'')+(nx?(T?(NEWG&&NEWG===lv?' ':'')+(nx[0]-T)+'개 더 만나면 '+nx[3]+' 생깁니다.':'주제마다 한 권만 읽어도 됩니다.'):' 24가지 주제를 모두 만났습니다.')+'</p><ol>'+
+    '<div class="c1d c1g"><div class="t"><span>'+(T?'주제 '+T+'개를 만났습니다':'주제 3개를 만나면 새싹이 생깁니다')+'</span></div><p>'+(NEWG&&NEWG===lv?GIFT[lv-1][3]+' 생겼습니다.':'')+(nx?(T?(NEWG&&NEWG===lv?' ':'')+(nx[0]-T)+'개 더 만나면 '+nx[3]+' 생깁니다.':'주제마다 한 권만 읽어도 됩니다.'):' 24가지 주제를 모두 만났습니다.')+'</p><ol>'+
       GIFT.map(function(g,i){return '<li'+(i<lv?' class="on"':i===lv&&lv?' style="--p:'+Math.round((T-GIFT[lv-1][0])/(g[0]-GIFT[lv-1][0])*100)+'%"':'')+'><b>'+pic({key:'gift'+i,emoji:g[1]},'gi')+'</b>'+g[0]+'개</li>';}).join('')+'</ol>'+(seen.size?'<button type="button" class="sh" data-c1sh data-ev="책지도: 저장·공유">지도 저장·공유</button>':'')+'</div>';
   var cv=el.querySelector('canvas'),k=Math.min(3,Math.max(2,window.devicePixelRatio||1));cv.width=MW*k;cv.height=MH*k;var c=cv.getContext('2d');c.scale(k,k);paint(c,k);
 }
