@@ -177,7 +177,7 @@ h1{font-size:20px}.hero p{font-size:.85rem}.hero p.ask{font-size:.85rem}
 (function(){var q;try{q=new URLSearchParams(location.search);}catch(e){return;}var bk=q.get('back');if(bk!=='c120'&&bk!=='pick')return;var e=q.get('embed'),t=document.querySelector('.top');if(!t)return;
   if(bk==='pick'){var hr=document.querySelector('.hero');if(hr)hr.style.display='none';} /* 2026-12-02 운영자: Pick에서 들어온 화면엔 '나이테 Pick' 제목 다시 안 띄움 */
   t.innerHTML=bk==='pick'?'<a href="pick.html?embed='+encodeURIComponent(e||'record')+'">← 책 추천</a>':'<a href="challenge.html?tab=about'+(e?'&embed='+encodeURIComponent(e):'')+'">← 나이테 120</a>'; /* 2026-12-02: 나이테 Pick '더 보기'에서 왔으면 ← 나이테 Pick */t.style.justifyContent='flex-start';if(e){t.style.setProperty('display','flex','important');}})();</script>
-<script src="road-data.js?v=20261202a"></script>
+<script src="road-data.js?v=20261223a"></script>
 <script>
 /* 드니 나이: 2021년 1월생 기준. 카드 = 개월, 연도 제목 = 연 나이 */
 function age(w){var m=/(\d{4})년 (\d{1,2})월/.exec(w);return m?((+m[1]-2021)*12+(+m[2])-1)+'개월':'';}
