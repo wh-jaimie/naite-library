@@ -23,7 +23,7 @@
 |---|---|---|
 | study | 📘 이번 달 책 | |
 | shelf | 📖 읽기 기록 | 옛 `stats`(읽기 통계)도 여기로 합침(11/7). 11/19 메뉴 이름 읽기 기록 → 읽기 인증, 12/23 프로토타입에서 다시 읽기 기록 |
-| c120 | 🌳 나이테 120 (옛 스터디 과정) | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
+| c120 | 🗺️ 나이테 책지도 (옛 나이테 120·스터디 과정) | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
 | books | 📚 내 책장 | 12/2부터 아래 탭(그 전엔 읽기 인증 안 '읽기 기록 \| 내 책장' 위 탭) |
 | shop | 🛒 인기 책장 | 안은 `domestic.html` iframe. **12/2부터 아래 탭에서 빠짐**(나이테 Pick 안 '서점 인기 100'·'노부영 세트' 줄 → 더 보기로 domestic.html) |
 | pick | 💛 나이테 Pick | 안은 12/2부터 `pick.html`(발견형 줄), 그 전 `road.html`. 더 보기 → road.html·domestic.html(back=pick) |
@@ -150,6 +150,7 @@
 | own_quiz_rec | 마친 화면에서 '오늘 읽은 책 기록하기' | n |
 | home_own_show | 📖 홈 '집에 있는 책 중 다음 책' 칸 뜸(프로토타입). 누름은 home_click what=own_read(오늘 읽었어요)·own_more(다른 책)·own_add(집에 있는 책 고르기)·own_open(표지). 기록은 book_page_read from=home_own | kind(month·have·again·empty·new = 처음 온 엄마 칸), n, have |
 | home_click (추가) | 새 홈에서 누름(프로토타입). what: log(전체 기록)·c120·next(다음 달 책)·age·pick(먼저 읽을 책)·join(신청) | what, key |
+| map_gift | 책지도 보상이 처음 생김(만난 주제 3·8·16·24개, 기기마다 단계별 1번, 2026-12-23). 지도 안 버튼은 `ui_click` label `책지도: 주제`·`책지도: 책`·`책지도: 책 자세히`·`책지도: 저장·공유` | n(주제 수), from(map 지도 / after_rec 기록 직후 창) |
 | after_rec_show / after_rec_click | 🗓️ 기록 직후 창 뜸(하루 한 번) / 누름(프로토타입). 구매는 buy_click from=after_rec | next, kind(own=집에 있는 책·month·next), have / what |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
 | (week_top_open / week_top_pick) | 2026-12-22 홈으로 옮기며 창을 없앰 → 더 이상 안 남음. 창의 buy_click from=week_top도 안 남고 홈은 from=home_week | |

@@ -1787,7 +1787,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="reading-log.js?v=20261223q9"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="reading-log.js?v=20261223r2"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261212p"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -2421,7 +2421,9 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     Object.keys(C120_ALT).forEach(function(k){if(!t1[k])t1[k]=[k,C120_ALT[k]];});
     try{var st=JSON.parse(localStorage.getItem('naite_reads_v2')||'null'),me=JSON.parse(localStorage.getItem('naite_bookmeta')||'{}');
       ((st&&st.rows)||[]).forEach(function(r){var x;if(r.k==='_other')x=t1[nm(r.o)];else{var m=me[r.b];x=m&&(t1[nm(m.title)]||t2[(m.k||r.k)+'|'+m.tier]);}if(x){s[x[0]]=1;n[x[1]]=1;}});}catch(e){}
-    return {t:s,n:Object.keys(n).length};}
+    var h={};Object.keys(n).forEach(function(q){h[q.split('|')[0]]=1;});return {t:s,n:Object.keys(n).length,th:Object.keys(h).length};}
+  // 지도 보상(주제 3·8·16·24개): 이미 알린 단계는 naite_map_gift(challenge.html 지도와 같은 값)
+  function mapGift(th){var G=[[3,'🌱','새싹이'],[8,'🌿','잎이'],[16,'🌳','나무가'],[24,'🏡','나무집이']],lv=G.filter(function(g){return th>=g[0];}).length;if(!lv||lv<=(+lsGet('naite_map_gift')||0))return null;lsSet('naite_map_gift',String(lv));logEvent('map_gift',{n:G[lv-1][0],from:'after_rec'});return G[lv-1];}
   function c120Next(T){var i=-1;T.forEach(function(t,n){if(t.key===HM.key)i=n;});return i<0?null:T[(i+1)%T.length];}
   function hmMember(){var R=window.NaiteReading,st=JS_.st;return !!((st&&st.joined)||(R&&R.hasRecords&&R.hasRecords())||lsGet('naite_backup_name'));}
   function hmTop(force){
@@ -2458,7 +2460,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function hm120(T){
     var el=document.getElementById('hm120'),n=c120Seen(T).n,t=c120Next(T);if(!el||!t)return;
     var mon=(+HM.mon||+hmToday().slice(5,7))%12+1,gb=gbLive(t.key);
-    el.innerHTML='<section class="h120"><div class="hm-h"><h2>나이테 120 <small>'+n+' / 120권</small></h2><button type="button" data-hm1="c120">120권 판 보기 ›</button></div>'+
+    el.innerHTML='<section class="h120"><div class="hm-h"><h2>나이테 120 <small>'+n+' / 120권</small></h2><button type="button" data-hm1="c120">책지도 보기 ›</button></div>'+
       '<div class="bar" role="img" aria-label="120권 중 '+n+'권"><i style="width:'+(n/1.2)+'%"></i></div>'+
       '<p class="nx">'+mon+'월에는 '+esc(t.emoji)+' '+esc(t.ko)+' 5권을 읽습니다</p><div class="h120-g">'+t.books.filter(function(b){return +b.tier<=5;}).map(function(b){
         return '<button type="button" data-hm1="next" data-t="'+esc(b.title)+'" aria-label="'+esc(b.title)+' 책 정보">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="">':esc(b.title))+'</button>';}).join('')+'</div>'+
@@ -2507,8 +2509,8 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       Promise.all([b?NaiteBook.shelf().catch(function(){return null;}):null,b?NaiteBook.buyUrl(b.title).catch(function(){return '';}):'']).then(function(a){
         if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))return;
         lsSet('naite_after_day',today);
-        var have=!!(b&&a[0]&&a[0].have[NaiteBook.key(b.title)]),n120=SN.n;
-        var sh=NaiteSheet.open('<div class="aft"><h3>오늘 기록이 채워졌습니다</h3><p class="s">이번 달 <b>'+NaiteReading.monthCount()+'일</b> · 나이테 120 중 <b>'+n120+'권</b></p>'+NaiteReading.calendar()+
+        var have=!!(b&&a[0]&&a[0].have[NaiteBook.key(b.title)]),n120=SN.n,gf=mapGift(SN.th);
+        var sh=NaiteSheet.open('<div class="aft"><h3>오늘 기록이 채워졌습니다</h3><p class="s">이번 달 <b>'+NaiteReading.monthCount()+'일</b> · 나이테 120 중 <b>'+n120+'권</b>'+(gf?'<br>'+gf[1]+' 주제 '+gf[0]+'개를 만나 지도에 '+gf[2]+' 생겼습니다':'')+'</p>'+NaiteReading.calendar()+
           (b?'<div class="nb">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="">':'')+'<div><small>'+(own?'집에 있는 다음 책':mine?'이번 달 다음 책':'다음 달에 만날 책')+'</small><b>'+esc(b.title)+'</b><span>'+
             (mine?'<button type="button" data-af="mat">읽는 법 보기</button>':'<button type="button" data-af="info">책 정보</button>')+
             (have?'':(a[1]?'<a href="'+esc(a[1])+'" target="_blank" rel="noopener sponsored nofollow" data-af="buy">구매하기 ›</a>':''))+'</span></div></div>':'')+
@@ -2812,7 +2814,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     if(!PREVIEW&&curParam()){
       document.documentElement.classList.add('pastv');
       var pbox=document.getElementById('sdBack');
-      if(pbox){pbox.innerHTML='<div class="sd-back pastbar"><a href="app.html'+(FROM_C120?'#c120':'')+'" data-sdback>'+ic('left',15)+(FROM_C120?'나이테 120':(new Date().getMonth()+1)+'월 스터디 책')+'</a><span><b>'+esc(theme.emoji||'')+' '+esc(theme.ko)+'</b> 자료</span></div>';
+      if(pbox){pbox.innerHTML='<div class="sd-back pastbar"><a href="app.html'+(FROM_C120?'#c120':'')+'" data-sdback>'+ic('left',15)+(FROM_C120?'나이테 책지도':(new Date().getMonth()+1)+'월 스터디 책')+'</a><span><b>'+esc(theme.emoji||'')+' '+esc(theme.ko)+'</b> 자료</span></div>';
         pbox.querySelector('[data-sdback]').addEventListener('click',function(){try{localStorage.setItem('naite_last_tab',FROM_C120?'c120':'study');if(FROM_C120)localStorage.setItem('naite_c120_at',theme.key);}catch(e){}logEvent('past_month_back',{theme_key:theme.key});});}
       client.from('settings').select('current_theme').eq('id',1).maybeSingle().then(function(r){
         var cur=r&&r.data&&r.data.current_theme;
@@ -2999,7 +3001,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       '<div class="wsec"><h3>📚 더 알고 싶다면</h3><ul>'+
         '<li>나이테 블로그 <a href="https://blog.naver.com/naite_library" target="_blank" rel="noopener">blog.naver.com/naite_library ↗</a></li>'+
         '<li><a href="'+GUIDE_POST_URL+'" target="_blank" rel="noopener">스터디 자세한 운영 방법 (블로그) ↗</a></li>'+
-        '<li><a href="#c120" data-pnclose data-rtab="c120">나이테 120 전체 목록 →</a></li>'+
+        '<li><a href="#c120" data-pnclose data-rtab="c120">나이테 책지도 보기 →</a></li>'+
         '<li><a href="../types.html" target="_blank" rel="noopener">왜 5가지 유형으로 골랐을까요? ↗</a></li>'+
       '</ul></div>'+
       '<div class="wsec wowner"><h3>👋 운영자</h3><p style="margin:0;font-size:.92rem">나이테(드니맘) · 6살 아이와 5년째 엄마표영어 중</p>'+
