@@ -7,6 +7,8 @@ alter table public.book_alias enable row level security;
 revoke all on public.book_alias from anon, authenticated;
 grant select, insert, update, delete on public.book_alias to service_role;
 
+-- 목록은 이 파일이 전부. 남길 제목을 바꿀 수 있게 비우고 다시 넣음
+delete from public.book_alias where true;
 insert into public.book_alias(alias_key, title) values
 --ROWS--
 on conflict (alias_key) do update set title = excluded.title;
@@ -72,6 +74,9 @@ drop trigger if exists canon_title on public.book_likes;
 create trigger canon_title before insert on public.book_likes for each row execute function public._canon_book_skip();
 drop trigger if exists canon_title on public.book_notes;
 create trigger canon_title before insert on public.book_notes for each row execute function public._canon_book_row();
+
+-- 스터디 책 제목도 짧게(2026-12-24). id·기록은 그대로
+update public.books set title = 'Knuffle Bunny' where title = 'Knuffle Bunny: A Cautionary Tale';
 
 -- 지금 있는 기록 합치기
 update public.reading_logs set other_title = public._canon_title(other_title)
