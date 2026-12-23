@@ -442,15 +442,19 @@ const LV_LABEL={1:'🌱 글밥 적음',2:'🌿 글밥 보통',3:'🌳 글밥 많
 function level(b){if(LV_T1_EASY&&b.tier===1)return 1;var w=b.word_count!=null&&b.word_count!==''?b.word_count:b.wc;if(w!=null&&w!==''){w=Number(w);return w<WC_EASY_MAX?1:(w<WC_MID_MAX?2:3);}if(b.ar==null||b.ar==='')return 0;var a=Number(b.ar);return a<LV_EASY_MAX?1:(a<LV_MID_MAX?2:3);}
 // 완주율 = 스터디 앱 '읽기 기록'에 남긴 책(2026-11-08). 표지 체크 기능은 없앰 — 앱 안·사이트 모두 같은 기준
 // 기록(naite_reads_v2)의 책 번호 → 책 정보(naite_bookmeta: 제목·주제·유형) → 120권 중 같은 제목(없으면 같은 주제·유형)
+// 바뀐 책(12월 Little Blue Truck → Suzy Goose): 예전 책을 읽어도 같은 칸이 채워지고, 칸에는 읽은 책 표지(2026-12-23)
+const ALT={littlebluetruckschristmas:{q:'christmas|3',cover:'https://covers.openlibrary.org/b/id/14434529-L.jpg'}};
+let altSeen={};
 function logSeen(){
-  const s=new Set(),norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,''),byT={},byKT={};
+  altSeen={};const own=new Set(),s=new Set(),norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,''),byT={},byKT={};
   themes.forEach(t=>t.books.forEach(b=>{byT[norm(b.title)]=b.id;byKT[t.key+'|'+b.tier]=b.id;}));
   try{
     const st=JSON.parse(localStorage.getItem('naite_reads_v2')||'null'),meta=JSON.parse(localStorage.getItem('naite_bookmeta')||'{}');
     ((st&&st.rows)||[]).forEach(r=>{
-      if(r.k==='_other'){const id=byT[norm(r.o)];if(id)s.add(id);return;} // '다른 책'으로 적은 제목이 120권에 있으면 포함
-      const m=meta[r.b];if(!m)return;const id=byT[norm(m.title)]||byKT[(m.k||r.k)+'|'+m.tier];if(id)s.add(id);
+      if(r.k==='_other'){const k=norm(r.o),id=byT[k],a=ALT[k];if(id){s.add(id);own.add(id);}else if(a&&byKT[a.q])altSeen[byKT[a.q]]=a.cover;return;} // '다른 책'으로 적은 제목이 120권에 있으면 포함
+      const m=meta[r.b];if(!m)return;const a=ALT[norm(m.title)];if(a&&byKT[a.q]&&!byT[norm(m.title)]){altSeen[byKT[a.q]]=a.cover;return;}const id=byT[norm(m.title)]||byKT[(m.k||r.k)+'|'+m.tier];if(id){s.add(id);own.add(id);}
     });
+    Object.keys(altSeen).forEach(id=>{if(own.has(id))delete altSeen[id];else s.add(id);});
   }catch(e){}
   return s;
 }
@@ -509,7 +513,7 @@ function renderBody(){
     const slice=themes.slice(m*per,m*per+per);
     html+=`<div class="month"><div class="mh">${EMBED?'':(m+1)+'개월차'}</div>${slice.map(themeHTML).join('')}</div>`;
   }
-  document.getElementById('course-body').innerHTML=html;
+  document.getElementById('course-body').innerHTML=html;if(window.c120Draw)window.c120Draw(); // 목록을 다시 그려도 읽음 표시 유지
   markNow();
 }
 // 지금 스터디 중인 개월차 표시(2026-11-20) — settings.current_theme 를 받으면 window.C120_NOW 에 넣고 다시 그림
@@ -690,14 +694,15 @@ var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.clas
   if(lk&&bs){lk.className='save';lk.dataset.t=lk.textContent='🔗 링크';bs.insertBefore(lk,document.getElementById('ovClose'));}
   if(h2)h2.textContent='이미지로 저장하거나, 나이테 120 링크를 보낼 수 있습니다.';}
 function draw(){
-  document.querySelectorAll('#course-body .step').forEach(function(s){s.classList.toggle('rd',seen.has(s.dataset.id));});
-  if(!EMB)return;var p=document.querySelector('#pvList .panel'),el=document.getElementById('c1b');if(!p)return;
+  document.querySelectorAll('#course-body .step').forEach(function(s){s.classList.toggle('rd',seen.has(s.dataset.id)&&!altSeen[s.dataset.id]);});
+  if(!EMB)return;var sb=document.getElementById('prShare');if(sb)sb.style.display=seen.size?'':'none'; // 0권이면 공유할 것이 없음
+  var p=document.querySelector('#pvList .panel'),el=document.getElementById('c1b');if(!p)return;
   if(!el){el=document.createElement('div');el.id='c1b';p.parentNode.insertBefore(el,p);
     el.addEventListener('click',function(e){var b=e.target.closest('[data-c1]');if(!b)return;var t=document.querySelector('.theme[data-key="'+b.dataset.c1+'"]');if(!t)return;
       (t.closest('.month')||t).scrollIntoView({block:'start',behavior:'smooth'});});}
   el.innerHTML='<p class="c1h"><b>매달 5권, 24달이면 120권입니다.</b><br>읽어 준 책을 기록하면 칸이 채워집니다.</p><div class="c1b">'+themes.map(function(t){
     return '<button type="button" data-c1="'+esc(t.key)+'" data-ev="120권 판: 주제"'+(t.key===window.C120_NOW?' class="nw"':'')+'><b>'+t.emoji+' '+esc(t.ko)+'</b><span>'+DORD.map(function(d){var L=t.books.filter(function(b){return b.tier===d;}),b=L.filter(function(x){return seen.has(x.id);})[0];
-      return b?'<i class="r">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="">':'✓')+'</i>':'<i></i>';}).join('')+'</span></button>';}).join('')+'</div>';
+      return b?'<i class="r">'+(b.cover?'<img src="'+esc(altSeen[b.id]||b.cover)+'" alt="">':'✓')+'</i>':'<i></i>';}).join('')+'</span></button>';}).join('')+'</div>';
 }
 window.c120Draw=draw;draw();
 window.addEventListener('storage',function(){setTimeout(draw,0);});

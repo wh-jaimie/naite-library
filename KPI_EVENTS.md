@@ -85,6 +85,7 @@
 | shop_set_open | 인기 책장 노부영 세트 카드 펼치기(2026-11-30). 세트 안 표지는 쿠팡 검색(shop_search_click), 앱 안의 '책 정보' 버튼은 book_page_open(from=shop) | set, page, src |
 | book_cover_add | 직접 찍은 책 표지 올림(12/15~) | key, title, from(book_page/shelf_add/record_new) |
 | book_cover_del | 내가 올린 표지 지움(12/15~) | key, title |
+| shelf_to_pick | 빈 내 책장 '읽고 싶어요'에서 '책 추천 보러 가기'(2026-12-23 프로토타입) | |
 | shelf_add_open | 내 책장 '+ 책 추가' 창 열기 | status(have/want) |
 | book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
 | news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18) |
