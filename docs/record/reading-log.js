@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223zb',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223zc',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1195,10 +1195,10 @@
       [c&&c.sr,c&&c.ag].forEach(function(gid){var g=gid&&CATG[gid];if(hit||!g)return;
         g.k.some(function(x){if(x===k||!CATK[x]||!links[x]||bpMine(x).n||(sh2&&sh2.have[x]))return false;hit=x;au=!!g.au;return true;});});
       if(!hit){el.innerHTML='';return;}
-      var b=CATK[hit],want=!!(sh2&&sh2.want[hit]);
+      var b=CATK[hit],want=!!(sh2&&sh2.want[hit]),gb=window.NaiteGB&&NaiteGB.book(null,b.t);
       el.innerHTML='<section class="nxb"><h4>아이가 좋아했다면, '+(au?'같은 작가의':'같은 시리즈의')+' 다음 책</h4><div class="r"><span class="cv">'+(b.c?'<img src="'+esc(b.c)+'" alt="" onerror="this.remove()">':'')+'</span><div class="t"><b>'+esc(b.t)+'</b>'+(b.a?'<small>'+esc(b.a)+'</small>':'')+
-        '<div class="a"><a class="buy" href="'+esc(links[hit])+'" target="_blank" rel="noopener sponsored nofollow" data-nxbuy="'+esc(b.t)+'">구매하기 ›</a>'+(sh2?'<button type="button" data-nxwant="'+esc(hit)+'" data-nxt="'+esc(b.t)+'" aria-pressed="'+want+'">'+(want?'♥':'♡')+' 읽고 싶어요</button>':'')+'</div></div></div>'+
-        '<p class="d">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p></section>';
+        '<div class="a">'+(gb?'<a class="buy" href="'+esc(gb.url)+'" target="_blank" rel="noopener" data-gbapply="after_read" data-gbtheme="'+esc(gb.key)+'" data-gbtitle="'+esc(b.t)+'">구매하기 ›</a>':'<a href="'+esc(links[hit])+'" target="_blank" rel="noopener sponsored nofollow" data-nxbuy="'+esc(b.t)+'">가격·판본 보기 ›</a>')+(sh2?'<button type="button" data-nxwant="'+esc(hit)+'" data-nxt="'+esc(b.t)+'" aria-pressed="'+want+'">'+(want?'♥':'♡')+' 읽고 싶어요</button>':'')+'</div></div></div>'+
+        (gb?'':'<p class="d">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p>')+'</section>';
       if(!nxShown[k+'>'+hit]){nxShown[k+'>'+hit]=1;if(S.onEvent)S.onEvent('next_book_show',{title:b.t,after:title,kind:au?'author':'series'});}
     },function(){});
   }
@@ -2331,18 +2331,14 @@
    * 나이테 엄마들 기록 수·반응·한 줄 후기·재밌어요·이 책 자료·쿠팡. 같은 책 = 책 키(bkey). 탭 안 페이지(인기 책장·Pick)는 ../book-link.js가 이걸 부름. 나이테 120은 표지 밑 칸에 NaiteBook.fill로 같은 내용을 그림.
    * 서버: migrate_book_page.sql(book_shelf·set_shelf·my_shelf·book_counts). SQL 전이면 그 칸만 조용히 숨김 */
   var BP={links:null,shelf:null,shelfOk:true};
-  // 2026-12-23: 같은 책에 링크가 여럿이면 먼저 온 답이 이겨서 열 때마다 달랐음 → 가격 있는 링크 먼저, 그다음 스터디 → 인기 책장 → 걸어온 길 순
+  // 2026-12-23: 같은 책에 링크가 여럿이면 먼저 온 답이 이겨서 열 때마다 달랐음 → 스터디 → 인기 책장 → 걸어온 길 순
   function bpLinks(){if(BP.links)return BP.links;
     BP.links=Promise.all([
       rpc('list_buy_urls',{}).then(function(d){return (d||[]).map(function(r){return [r.title,r.buy_url];});},function(){return [];}),
       S.client.from('shop_links').select('en,buy_url').then(function(r){return (r.data||[]).map(function(x){return [x.en,x.buy_url];});},function(){return [];}),
-      S.client.from('road_links').select('key,buy_url').then(function(r){return (r.data||[]).map(function(x){return [String(x.key||'').replace(/^[a-z]+:/,''),x.buy_url];});},function(){return [];}),
-      bpPrices()
-    ]).then(function(a){var m={},P=a[3];a[0].concat(a[1],a[2]).forEach(function(x){var k=bkey(x[0]),u=x[1];if(k&&u&&(!m[k]||(!P[m[k]]&&P[u])))m[k]=u;});return m;});
+      S.client.from('road_links').select('key,buy_url').then(function(r){return (r.data||[]).map(function(x){return [String(x.key||'').replace(/^[a-z]+:/,''),x.buy_url];});},function(){return [];})
+    ]).then(function(a){var m={};a[0].concat(a[1],a[2]).forEach(function(x){var k=bkey(x[0]);if(k&&x[1]&&!m[k])m[k]=x[1];});return m;});
     return BP.links;}
-  // 링크 가격(2026-12-23): link_prices(주소 → 가격). 그 링크에 넣은 가격만, 없으면 가격 없이
-  function bpPrices(){if(!BP.prices)BP.prices=S.client.from('link_prices').select('url,price').then(function(r){var m={};(r.data||[]).forEach(function(x){if(x.price>0)m[x.url]=x.price;});return m;},function(){return {};});
-    return BP.prices;}
   function bpShelf(force){if(BP.shelf&&!force)return Promise.resolve(BP.shelf);if(BP.shelfP)return BP.shelfP;
     BP.shelfP=rpcAll('my_shelf',{p_reader:S.reader}).then(function(d){var s={have:{},want:{},at:{}};(d||[]).forEach(function(r){if(s[r.status]){s[r.status][r.book_key]=r.title||1;s.at[r.status+'|'+r.book_key]=r.created_at||'';}});BP.shelf=s;BP.shelfOk=true;BP.shelfP=null;return s;},
       function(){BP.shelfOk=!!BP.shelf;BP.shelfP=null;return BP.shelf;});
@@ -2432,10 +2428,10 @@
           (o.noTop&&!o.noLike?likeBtn():'')+rvWrite()+'<div data-nxb></div>'+
         '</section>';
       var mat=(B.id&&pub&&!o.noMat?'<button type="button" class="bp-mat1" data-bpmat><span>📖 읽어주는 법·영상·영어표현</span><i aria-hidden="true">›</i></button>':'');
-      // 2026-12-23 운영자: '구매하기' 버튼 대신 준비물 같은 칸(작은 표지 · 제목·가격 · 가격·판본 보기 ›). 책 추천에서 왔는데 링크가 없으면 쿠팡 검색(예전 🛒와 같게, 파트너스 링크가 아니라 안내 없음)
-      var find=!D.link&&D.link!==undefined&&from==='pick',won=D.link&&D.prices&&D.prices[D.link];
-      var buy=((D.link||find)&&!o.noBuy?'<a class="bp-buy" href="'+esc(D.link||'https://www.coupang.com/np/search?q='+encodeURIComponent(B.t))+'" target="_blank" rel="noopener'+(find?'':' sponsored nofollow')+'" data-bpbuy="'+(find?'find':'cp')+'" data-ev="가격·판본 보기">'+
-        (B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'')+'<span><b>'+esc(B.t)+'</b>'+(won?'<em>'+Math.round(won).toLocaleString('ko-KR')+'원</em>':'')+'</span><i>가격·판본 보기 ›</i></a>'+
+      // 2026-12-23 운영자: '구매하기' 버튼 대신 준비물 같은 칸(작은 표지 · 제목 · 가격·판본 보기 ›, 가격은 눌러서 보게 안 보여 줌). 책 추천에서 왔는데 링크가 없으면 쿠팡 검색(예전 🛒와 같게, 파트너스 링크가 아니라 안내 없음)
+      var find=!D.link&&D.link!==undefined&&from==='pick',gb=window.NaiteGB&&!o.noBuy?NaiteGB.book(B.id,B.t):null; // gb = 공구 열린 책: '구매하기'는 공구 페이지로
+      var buy=(gb?'<a class="bp-gb" href="'+esc(gb.url)+'" target="_blank" rel="noopener" data-bpgb="'+esc(gb.key)+'">구매하기</a>':'')+((D.link||find)&&!o.noBuy?'<a class="bp-buy" href="'+esc(D.link||'https://www.coupang.com/np/search?q='+encodeURIComponent(B.t))+'" target="_blank" rel="noopener'+(find?'':' sponsored nofollow')+'" data-bpbuy="'+(find?'find':'cp')+'" data-ev="가격·판본 보기">'+
+        (B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'')+'<span><b>'+esc(B.t)+'</b>'+'</span><i>가격·판본 보기 ›</i></a>'+
         (find?'':'<p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'):'');
       // 2026-12-01: 같은 시리즈(없으면 같은 작가) 다른 책 한 줄 — 표지 누르면 그 책 화면. 기록 화면은 엄마들 아래, 사러 온 곳은 맨 아래(반응 → 구매하기 흐름 그대로)
       var rel=o.noRel?'':bpRel(B,D.relAll); // 스터디 과정 펼침은 소개 한 줄(noDesc)·같은 시리즈 줄(noRel)을 뺌
@@ -2452,7 +2448,6 @@
     rpc('list_likes',{p_keys:[k],p_reader:V||null}).then(function(d){var r=(d||[])[0];D.like={n:r?r.n:0,mine:!!(r&&r.mine)};draw();},function(){});
     rpc('book_counts',{p_keys:[k]}).then(function(d){D.cnt=(d||[])[0]||null;draw();},function(){});
     bpLinks().then(function(m){D.link=m[k]||null;draw();});
-    bpPrices().then(function(m){D.prices=m;draw();});
     bpShelf().then(function(s){D.shelf=s;draw();});
     box.onclick=function(e){var t;
       if((t=e.target.closest('[data-nxbuy]'))){if(S.onEvent)S.onEvent('buy_click',{title:t.getAttribute('data-nxbuy'),from:'after_read'});return;}
@@ -2484,7 +2479,8 @@
         // 2026-12-12: 그 책 스터디 자료를 바로 열기(‹ 책 정보로 돌아옴). 열 수 없으면 예전처럼 이번 달 책 탭으로
         if(window.NaiteOpenStudy){window.NaiteOpenStudy(k,'book_page');return;}
         location.href='app.html?tab=month&m='+encodeURIComponent(B.theme);return;}
-      if((t=e.target.closest('[data-bpbuy]'))){if(S.onEvent)S.onEvent(t.getAttribute('data-bpbuy')==='find'?'shop_search_click':'buy_click',{title:B.t,from:'book_page',via:from||'',at:'card',price:D.link&&D.prices&&D.prices[D.link]?1:0});return;}
+      if((t=e.target.closest('[data-bpgb]'))){if(S.onEvent)S.onEvent('groupbuy_apply_click',{from:'book_page',theme_key:t.getAttribute('data-bpgb'),book_id:B.id||null,title:B.t,via:from||''});return;}
+      if((t=e.target.closest('[data-bpbuy]'))){if(S.onEvent)S.onEvent(t.getAttribute('data-bpbuy')==='find'?'shop_search_click':'buy_click',{title:B.t,from:'book_page',via:from||'',at:'card'});return;}
     };
     if(S.onEvent)S.onEvent('book_page_open',{key:k,title:B.t,from:from||'',study:B.id?1:0});
   }

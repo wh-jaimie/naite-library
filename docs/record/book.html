@@ -43,7 +43,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR
 .jump button:last-child{border-right:0}.jump button span{display:block;font-size:20px;line-height:1.25}.jump button b{font-weight:700}
 .jump button.on{background:var(--pine);color:#fff}.jump button.on b{font-weight:800}
 .hero{gap:12px;position:relative}.hero .cv{width:64px}.hero h1{font-size:17px;margin:0}.hero .why{margin-top:3px;font-size:12.5px;line-height:1.45}.hero .tags{margin-top:3px}
-.hero.hasbuy h1,.hero.hasbuy .au{padding-right:112px}
+.hero.gbbuy h1,.hero.gbbuy .au{padding-right:112px}
 .hero.hasbuy{cursor:pointer}.hero.hasbuy .cv{cursor:default}
 .xs-tts button{min-height:36px;min-width:36px;justify-content:center}.w .xs-tts.sm{margin:0 8px 0 4px}
 .tabsec[hidden]{display:none}
@@ -85,7 +85,7 @@ details.sec[open] summary{margin-bottom:8px}
 .inl body{background:transparent}.inl .wrap{padding:0 0 12px;max-width:none}
 .inl .bar,.inl .tb,.inl .bsw,.inl .top,.inl .foot{display:none}
 .inl .jump{position:static}
-.hero .buy+.buy{margin-left:6px}.hero .buy.wb{color:var(--clay-ink);background:var(--surface);font-size:12.5px;position:static;margin:8px 0 0}
+.hero .buy+.buy{margin-left:6px}.hero .buy.wb,.hero .buy.see{color:var(--clay-ink);background:var(--surface);font-size:12.5px;position:static;margin:8px 0 0}
 .hero .cpy{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:28px;height:28px;margin-left:6px;vertical-align:middle;font-size:12.5px;padding:0;cursor:pointer}
 .rvw{display:block;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--pine,#245648);background:var(--surface);color:var(--pine,#245648);border-radius:999px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .msg{padding:40px 0;text-align:center;color:var(--ink-soft)}
@@ -119,6 +119,7 @@ details.sec[open] summary{margin-bottom:8px}
 </head>
 <body>
 <div class="wrap" id="app"><p class="msg">불러오는 중…</p></div>
+<script src="../gb-books.js?v=20261223zc"></script>
 <script src="study-extras.js?v=20261212p"></script>
 <script>
 (function(){
@@ -185,13 +186,14 @@ function paint(th,c,b){
       '<p class="pfoot">🌳 나이테 영어책육아 메이트 · @naite_library · 무단 전재·배포 금지, 공유할 때는 출처(나이테)를 밝혀 주세요.</p></section>';
     P=P.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]\s?/gu,''); // PDF엔 이모지 빼기(컬러 이모지는 Type3로 박혀 깨짐)
     document.getElementById('app').innerHTML=P;try{window.__bookReady=true;}catch(x){}return;}
+  var gb=window.NaiteGB?NaiteGB.book(b.id,b.title):null; // 2026-12-23 운영자: '구매하기'는 공구 페이지로만, 쿠팡은 '가격·판본 보기'
   var J=[],h='<a class="top" href="app.html">'+RING+'나이테 스터디</a>';
   var BL=DATA?DATA.books:[],bi=BL.indexOf(b);
   var BACK=FROM==='book_page'?'‹ 책 정보':FROM==='c120'?'‹ 스터디 과정':FROM==='past'?'‹ 목록':'‹ '+(new Date().getMonth()+1)+'월 스터디 책';
   if(EMB)h+='<div class="tb"><button type="button" data-back>'+BACK+'</button><span>'+e(mon)+' '+e(th.ko||'')+(bi>=0?' · '+(bi+1)+'/'+BL.length:'')+'</span></div>';
   if(EMB&&BL.length>1)h+='<nav class="bsw" aria-label="이 달 책">'+BL.map(function(x){return '<button type="button" data-sw="'+e(bkey(x.title))+'"'+(x===b?' class="on"':'')+' aria-label="'+e(x.title)+'">'+(x.cover?'<img src="'+e(x.cover)+'" alt="">':'')+'</button>';}).join('')+'</nav>';
-  h+='<div class="head"><section class="hero'+(b.buy_url?' hasbuy':'')+'">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><h1>'+e(b.title)+(PR?'':'<button type="button" class="cpy" data-cp aria-label="제목 복사" title="제목 복사">📋</button>')+'</h1><div class="au">'+e(b.author||'')+'</div>'+
-    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(b.buy_url?'<a class="buy" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">🛒 구매하기</a>':'')+(b.workbook?'<a class="buy wb" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
+  h+='<div class="head"><section class="hero'+(b.buy_url?' hasbuy':'')+(gb?' gbbuy':'')+'">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><h1>'+e(b.title)+(PR?'':'<button type="button" class="cpy" data-cp aria-label="제목 복사" title="제목 복사">📋</button>')+'</h1><div class="au">'+e(b.author||'')+'</div>'+
+    '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(gb?'<a class="buy" href="'+e(gb.url)+'" target="_blank" rel="noopener" data-gb="'+e(gb.key)+'">🛒 구매하기</a>':b.buy_url?'<a class="buy see" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">가격·판본 보기 ›</a>':'')+(b.workbook?'<a class="buy wb" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
   var S='';
   // 첫 탭 '읽어주기' = 영상 + 유튜브 링크 + 읽어주는 팁 (탭 ID tip은 KPI 때문에 그대로)
@@ -212,7 +214,7 @@ function paint(th,c,b){
   // 2026-12-03 운영자: 바로가기는 스크롤 이동이 아니라 탭(누르면 그 칸만 보임, 옆으로 밀어도 넘어감)
   if(J.length)h+='<nav class="jump" role="tablist">'+J.map(function(j,i){return '<button type="button" role="tab" data-tab="'+j[0]+'"'+(i?'':' class="on"')+'><span aria-hidden="true">'+j[2]+'</span><b>'+j[1]+'</b></button>';}).join('')+'</nav>';
   // 2026-12-19 운영자: 읽어주기 탭에서는 준비물을 영상 바로 아래('이렇게 읽어 주세요' 위) 두 칸으로. 다른 탭은 그대로 끝에
-  if(pitems.length&&!PR&&S.indexOf('<div id="tip">')===0){var at='<div id="tip">'+VID;S=at+'<section class="sec prep pr2" id="prep2"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2><div class="r">'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span><b>'+e(it.name)+'</b><i>구매하기 ›</i></span></a>';}).join('')+'</div><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>'+S.slice(at.length);}
+  if(pitems.length&&!PR&&S.indexOf('<div id="tip">')===0){var at='<div id="tip">'+VID;S=at+'<section class="sec prep pr2" id="prep2"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2><div class="r">'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span><b>'+e(it.name)+'</b><i>'+(it.sm==='책'?'가격·판본 보기 ›':'보기 ›')+'</i></span></a>';}).join('')+'</div><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>'+S.slice(at.length);}
   h+='<div class="cols">'+S+PREP+'</div>';
 
   h+='<p class="foot">🌳 나이테 영어책육아 메이트 · @naite_library · 무단 전재·배포 금지, 공유할 때는 출처(나이테)를 밝혀 주세요.</p>';
@@ -227,6 +229,7 @@ function paint(th,c,b){
 }
 // 기록: 앱 안(덮인 화면)이면 앱의 기록 함수로 바로, 아니면 앱으로 이 책 주소를 넘김
 function app(){try{return EMB&&parent!==window&&parent.NaiteReading?parent:null;}catch(x){return null;}}
+document.addEventListener('click',function(x){var g=x.target.closest('[data-gb]');if(g&&B)ev('groupbuy_apply_click',{at:'study_page',theme_key:g.getAttribute('data-gb'),book_id:B.id,title:B.title});},true);
 document.addEventListener('click',function(x){var y=x.target.closest('[data-say]');if(y)ev('study_page_click',{what:y.closest('#words')?'tts_word':y.getAttribute('data-slow')?'tts_expr_slow':'tts_expr'});},true);
 document.addEventListener('click',function(x){var c=x.target.closest('[data-cp]');if(c&&B){var ok=function(){c.textContent='✓';setTimeout(function(){c.textContent='📋';},1500);};try{navigator.clipboard.writeText(B.title).then(ok,function(){});}catch(y){}ev('title_copy',{title:B.title,from:'book'});return;}
   var w=x.target.closest('[data-rvw]');if(w&&B){var p=app();if(p&&p.NaiteReview){var k=KEY;p.NaiteReview.write(B.id,function(){delete RVC[k];revFill();});}}},false);
@@ -270,5 +273,5 @@ rpc('list_published').then(function(ths){ths=(ths||[]).slice().reverse();var i=0
 })();
 </script>
 <script src="../swipe-tabs.js?v=20261202a" data-tabs=".jump" data-btn="button" data-on=".on"></script>
-<script src="../c120-icons.js?v=20261223zb"></script><script>NaiteIcon.auto();</script></body>
+<script src="../c120-icons.js?v=20261223zc"></script><script>NaiteIcon.auto();</script></body>
 </html>

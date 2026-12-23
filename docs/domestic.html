@@ -239,7 +239,7 @@ function setsHtml(){return '<p class="sets-h">세트를 누르면 들어 있는 
   var strip=st.books.slice(0,7).map(function(b){return '<i'+(b.c?' style="background-image:url(&quot;'+esc(b.c)+'&quot;)"':'')+'></i>';}).join('');
   var g=st.books.map(function(b){var L=LINKS[norm(b.t)];return '<div class="sbx"><a class="sb cvl" href="'+esc(L||cpq(b.t))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-book="'+esc(b.t)+'" data-t="'+esc(b.t)+'" data-k="'+(L?'cp':'find')+'" aria-label="'+esc(b.t)+'"><span class="sc"><span class="ph">'+esc(b.t)+'</span>'+(b.c?'<img loading="lazy" src="'+esc(b.c)+'" alt="" onerror="this.remove()">':'')+'</span><span class="stt">'+esc(b.t)+'</span></a></div>';}).join('');
   return '<section class="st"><button type="button" class="st-hd" data-sopen="'+i+'"><span class="st-tx"><span class="st-nm">'+esc(st.name)+'</span><span class="st-n">'+st.books.length+'권</span><span class="st-strip">'+strip+'</span></span></button>'+
-    '<div class="st-bd"><div class="st-g">'+g+'</div>'+(SET_CP[st.name]?'<a class="buy cp st-cp" href="'+esc(SET_CP[st.name])+'" target="_blank" rel="noopener sponsored nofollow" data-t="'+esc(st.name)+'">쿠팡에서 세트 사기</a>':'<a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a>')+'</div></section>';}).join('');}
+    '<div class="st-bd"><div class="st-g">'+g+'</div>'+(SET_CP[st.name]?'<a class="buy cp st-cp" href="'+esc(SET_CP[st.name])+'" target="_blank" rel="noopener sponsored nofollow" data-t="'+esc(st.name)+'">'+(/[?&]embed=record/.test(location.search)?'세트 가격·구성 보기 ›':'쿠팡에서 세트 사기')+'</a>':'<a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a>')+'</div></section>';}).join('');}
 var VIEW_KEY='naite_shop_view';
 function setView(v,tap){var sets=v==='sets';
   document.querySelectorAll('#vt button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
@@ -294,7 +294,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
     function(){say(t);});
   ev('title_copy',{title:t,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 </script>
-<script src="c120-icons.js?v=20261223zb"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261223zb" data-page="국내 인기 책장"></script>
+<script src="c120-icons.js?v=20261223zc"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261223zc" data-page="국내 인기 책장"></script>
 <script src="likes.js?v=20261201b" data-page="국내 인기 책장"></script>
 <script src="swipe-tabs.js?v=20261202a" data-tabs="#vt" data-on=".on"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
