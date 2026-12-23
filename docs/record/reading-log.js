@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223q5',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223q6',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1202,7 +1202,7 @@
       if(!nxShown[k+'>'+hit]){nxShown[k+'>'+hit]=1;if(S.onEvent)S.onEvent('next_book_show',{title:b.t,after:title,kind:au?'author':'series'});}
     },function(){});
   }
-  function openRecordSheet(day,onAdded){
+  function openRecordSheet(day,onAdded,src){
     S.onFirst=onAdded||null; // 첫 기록 창(app.html)에서 '다른 책'으로 온 경우: 한 권 기록하면 창을 닫고 알려 줌
     // 2026-11-20 운영자 요청: 기록하기 = 따로 한 페이지. 표지는 아주 작게 한 줄 목록, 검색,
     // 이 달 스터디 책 · 내가 적은 다른 책 · 나이테 120권 · 다른 엄마들이 적은 책(2명 이상)까지 한 번에 찾기
@@ -1310,7 +1310,7 @@
       if(e.target.id==='rpQ'&&e.key==='Enter'){e.preventDefault();try{e.target.blur();}catch(x){}return;}
       if(e.target.id==='rsMemo'&&e.key==='Enter'){e.preventDefault();var b2=box.querySelector('[data-smemo]');if(b2)b2.click();}});
     render();
-    if(S.onEvent)S.onEvent('record_sheet_open',{day:day,past:day!==logicalToday()});
+    if(S.onEvent)S.onEvent('record_sheet_open',{day:day,past:day!==logicalToday(),from:src||''});
   }
   // 후기(2026-11-20 운영자 요청: 스터디 책이 아니어도). 이번 달 책 = 기존 후기(app.html), 지난 달 스터디 책 = 책 id 후기, 그 밖 = 제목 후기
   var RVX={},RXL=[['laugh','😆','웃었어요'],['again','🔁','또 읽어 달래요'],['talk','🗣️','따라 말했어요'],['notyet','😴','아직 관심 없어요']];
@@ -2291,6 +2291,7 @@
       if((t=e.target.closest('[data-rshare]'))){openShareCard(t.getAttribute('data-rshare'));return;}
       if((t=e.target.closest('[data-rmonth]'))){openMonthCard(t.getAttribute('data-rmonth')==='5w');return;}
       if((t=e.target.closest('[data-rstamp]'))){openStampCamera();return;}
+      if((t=e.target.closest('[data-msrec]'))){openRecordSheet(logicalToday(),null,'shelf_'+t.getAttribute('data-msrec'));return;}
       if((t=e.target.closest('[data-rtoday]'))){openRecordSheet(logicalToday());return;}
       if((t=e.target.closest('[data-tfab]'))){var fo=!$('tdFab').classList.contains('open');fabToggle(fo);if(fo&&S.onEvent)S.onEvent('today_fab',{});return;}
       if((t=e.target.closest('[data-tcam]'))){fabToggle(false);openStampCamera(logicalToday());if(S.onEvent)S.onEvent('today_cam',{});return;}
@@ -2507,7 +2508,12 @@
       return '<button type="button" data-msf="'+c[0]+'"'+(f===c[0]?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+c[1]+'<b>'+c[2]+'</b></button>';}).join('')+'</div>';
     var srt='<button type="button" class="ms-sort" data-msort>'+(many?'많이 읽은 순':(f==='read'?'최근 읽은 순':'최근 넣은 순'))+' <span aria-hidden="true">⇅</span></button>';
     if(f==='read'){
-      if(!rk.length)return h+'<div class="ms-first"><p>기록을 남기면 읽은 책이 여기에 꽂힙니다.<br>집에 있는 영어책부터 골라 두세요.</p>'+(BP.shelfOk?'<button type="button" data-msadd="have" data-msfirst>'+(oqResume()?'이어서 넣기':'집에 있는 책 고르기')+'</button>':'')+'</div>';
+      // 읽은 책 0권: 기록이 먼저(2026-12-23 운영자). 집에 있는 책이 있으면 그 표지부터(표지 → 책 화면의 '오늘 읽었어요', 바로 기록되지는 않음)
+      if(!rk.length){var H0=sh?Object.keys(sh.have).sort(function(a,b){return (sh.at['have|'+a]||'')<(sh.at['have|'+b]||'')?1:-1;}).slice(0,8):[];
+        if(H0.length)return h+'<div class="ms-first has"><p>집에 있는 책 중에 오늘 읽어 준 책이 있나요?<br>표지를 누르고 \'오늘 읽었어요\'를 누르세요.</p></div>'+msGrid(H0.map(function(k){var t=typeof sh.have[k]==='string'?sh.have[k]:k;return msCell({k:k,t:t,c:catCover(t)},'','read');}))+
+          '<div class="ms-alt"><button type="button" data-msrec="have">다른 책 기록하기 ›</button></div>';
+        return h+'<div class="ms-first"><p>읽어 준 책을 기록하면 여기에 꽂힙니다.</p><button type="button" data-msrec="empty">읽은 책 기록하기</button></div>'+
+          (BP.shelfOk?'<div class="ms-alt"><span>오늘 안 읽었다면</span><button type="button" data-msadd="have" data-msfirst>'+(oqResume()?'집에 있는 책 이어서 넣기 ›':'집에 있는 책 넣기 ›')+'</button></div>':'');}
       var L=rk.map(function(k){return R[k];}).sort(many?function(a,b){return b.n-a.n||(a.last<b.last?1:a.last>b.last?-1:b.lt-a.lt);}:function(a,b){return a.last<b.last?1:a.last>b.last?-1:b.lt-a.lt;});
       return h+'<div class="ms-tool"><span>표지를 누르면 책 화면</span>'+srt+'</div>'+msGrid(L.map(function(x){return msCell(x,'<span class="ms-n">'+x.n+'번</span>','read');}));}
     if(!sh)return h+'<p class="ms-empty">불러오는 중입니다…</p>';

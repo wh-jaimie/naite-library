@@ -89,7 +89,7 @@
 | book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
 | news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18) |
 | push_on / push_off / push_denied | 알림 켜기 / 끄기 / 거절 | |
-| record_sheet_open | 읽은 책 기록 창 열기 | |
+| record_sheet_open | 읽은 책 기록 창 열기 | day, past, from(shelf_empty = 빈 내 책장 '읽은 책 기록하기', shelf_have = 읽은 책은 없고 집에 있는 책만 있을 때 '다른 책 기록하기', 2026-12-23 프로토타입) |
 | other_read | 다른 책 기록 | titled |
 | today_fab / today_cam / today_book / today_share | ✏️ 오늘 기록 버튼과 그다음 행동 | |
 | cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
