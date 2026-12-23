@@ -57,7 +57,6 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
 .rkt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}.rkt button{border:1.5px solid var(--line);background:#fff;border-radius:11px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);min-height:42px;white-space:nowrap;cursor:pointer}
 .box .pk.rk{padding:8px 0;border-top:1px solid var(--line)}.box>p.rkn{margin:8px 2px 2px}.box .rkn+.pk.rk{border-top:0}
 .age{margin:0 0 10px}
-.pbuy{flex:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:15.5px;text-decoration:none;-webkit-tap-highlight-color:transparent}.pbuy:active{transform:translateY(1px)}
 .mo{white-space:nowrap}
 .empty{font-size:12.5px;color:var(--muted);padding:6px 0}
 .disc{margin:28px 0 0;font-size:11px;color:var(--muted);text-align:center}
@@ -78,7 +77,7 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
   <div id="rows"></div>
   <p class="disc">※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
-<script src="c120-icons.js?v=20261223za"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="road-data.js?v=20261223a"></script>
+<script src="c120-icons.js?v=20261223zb"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="road-data.js?v=20261223a"></script>
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
@@ -101,11 +100,9 @@ function srch(t){return 'https://www.coupang.com/np/search?q='+encodeURIComponen
 // 표지(쿠팡). cls: cv = '책 정보' 버튼 붙는 책, cv2 = 영상·세트·준비물
 function cover(t,c,row,cls,buy){var L=buy||link(t),u=L||srch(t);
   return '<a class="'+(cls||'cv')+'" href="'+e(u)+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+e(t)+'" data-row="'+row+'" data-k="'+(L?'cp':'find')+'" aria-label="'+e(t)+'"><span class="ph">'+e(t)+'</span>'+img(c)+'</a>';}
-// 스터디 앱 탭 안(2026-12-22 운영자): 표지 = 책 정보 창, 🛒 = 쿠팡(링크 없으면 쿠팡 검색). 앱 밖에선 지금처럼 표지 = 쿠팡
+// 스터디 앱 탭 안(2026-12-22 운영자): 표지 = 책 정보 창(쿠팡은 책 정보의 '가격·판본 보기' 칸, 2026-12-23 🛒 뺌). 앱 밖에선 표지 = 쿠팡
 var APP=(function(){try{return /[?&]embed=record/.test(location.search)&&window.parent!==window&&!!window.parent.NaiteBook;}catch(x){return false;}})();
-function cart(t,row,buy){if(!APP)return '';var L=buy||link(t);
-  return '<a class="pbuy" href="'+e(L||srch(t))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+e(t)+'" data-row="'+row+'" data-k="'+(L?'cp':'find')+'" aria-label="구매하기">🛒</a>';}
-function card(t,c,row,foot,cls,buy){return '<div class="pk">'+cover(t,c,row,cls,buy)+'<span class="bt">'+e(t)+'</span><div class="bf">'+(foot||'')+cart(t,row,buy)+'</div></div>';}
+function card(t,c,row,foot,cls,buy){return '<div class="pk">'+cover(t,c,row,cls,buy)+'<span class="bt">'+e(t)+'</span><div class="bf">'+(foot||'')+'</div></div>';}
 function row(id,title,sub,body,more){
   var g=OPEN[id];
   return '<section class="row" data-rowid="'+id+'"><div class="rh"><div><h2>'+hT(title)+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+
@@ -132,7 +129,7 @@ function paint(){
     var rk=0,prev=-1;L.forEach(function(x,i){if(x.n!==prev){rk=i+1;prev=x.n;}x.r=rk;});}
   h+='<section class="row box" data-rowid="'+D.rank+'"><h2>'+hT('🏆 순위로 보기')+'</h2><div class="rkt"><button type="button" data-rank="best"'+(isShop?'':' class="on" aria-pressed="true"')+'>👍 엄마들 추천 순</button><button type="button" data-rank="shop"'+(isShop?' class="on" aria-pressed="true"':'')+'>🛒 서점 인기 순</button></div>'+
     '<p class="rkn">'+(isShop?'국내 서점에서 많이 산 책입니다.':'나이테가 읽혀 본 책 중 👍를 많이 받은 순서입니다.')+'</p>'+
-    L.map(function(x){return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,D.rank)+'<span class="bt"><b>'+e(x.t)+'</b></span><div class="bf">'+(x.n?'<span class="n">👍 '+x.n+'</span>':'')+cart(x.t,D.rank)+'</div></div>';}).join('')+
+    L.map(function(x){return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,D.rank)+'<span class="bt"><b>'+e(x.t)+'</b></span><div class="bf">'+(x.n?'<span class="n">👍 '+x.n+'</span>':'')+'</div></div>';}).join('')+
     '<a class="all" href="'+e(isShop?sub('domestic.html','&view=top'):sub('road.html','&tab=bestSec'))+'" data-more="'+D.rank+'">'+(isShop?'서점 인기 100권':'추천 책')+' 모두 보기 ›</a></section>';
   // ④ 🧒 나이로 보기
   var all=[];ROAD.forEach(function(y){y[1].forEach(function(i){all.push(i);});});
@@ -153,7 +150,6 @@ document.addEventListener('click',function(x){var t=x.target,b;
   if((b=t.closest('[data-rank]'))){D.rank=b.dataset.rank;paint();ev('pick_rank_tab',{mode:D.rank,row:D.rank});return;}
   if((b=t.closest('[data-tier]'))){D.tier=+b.dataset.tier;OPEN.type=false;paint();ev('pick_type',{tier:b.dataset.nm,row:'type'});return;}
   if((b=t.closest('[data-more]'))){var id=b.dataset.more;ev('pick_more',{row:id});if(b.tagName==='BUTTON'){OPEN[id]=!OPEN[id];paint();}return;}
-  if((b=t.closest('a.pbuy'))){ev(b.dataset.k==='cp'?'buy_click':'shop_search_click',{title:b.dataset.t,row:b.dataset.row,at:'cart'});return;}
   if(APP&&(b=t.closest('a.cv'))){x.preventDefault();window.parent.NaiteBook.open(b.dataset.t,'pick');return;}
   if((b=t.closest('a.cv,a.cv2'))){ev(b.dataset.k==='cp'?'buy_click':'shop_search_click',{title:b.dataset.t,row:b.dataset.row});}
 },true);
@@ -172,6 +168,6 @@ Promise.all([rpc('list_buy_urls',{}).catch(function(){return [];}),get('shop_lin
 })();
 </script>
 <script src="likes.js?v=20261201b" data-page="나이테 Pick"></script>
-<script src="track.js?v=20261223za" defer></script>
+<script src="track.js?v=20261223zb" defer></script>
 </body>
 </html>

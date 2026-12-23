@@ -212,3 +212,4 @@
 
 > 2026-12-22: 앱 아래 메뉴 '나이테 Pick' → '책 추천'으로 이름만 변경. 탭 ID `pick`, meta.page='나이테 Pick'은 그대로.
 > 2026-12-22: 책 추천(pick.html) 앱 안에서는 표지 = 책 정보(book_page_open from=pick), 🛒 = buy_click meta.at='cart'(링크 없으면 shop_search_click). 이번 달 책 맨 위 표지는 눌러도 안 움직임 → buy_click at='cover'는 더 이상 안 남음.
+> 2026-12-23(프로토타입): 책 추천(pick.html)의 책마다 붙은 🛒를 뺌 → buy_click·shop_search_click의 at='cart'는 더 이상 안 남음. 책 정보의 '구매하기' 버튼은 작은 표지·가격·'가격·판본 보기 ›' 칸으로 바꿈 → buy_click from=book_page 그대로 + at='card', price(가격이 보였으면 1). 책 추천에서 연 책에 쿠팡 링크가 없으면 쿠팡 검색 = shop_search_click from=book_page. 효과는 via=pick인 buy_click 사람 수 ÷ book_page_open from=pick 사람 수로 봄.
