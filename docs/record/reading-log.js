@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223zm',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223zn',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1398,7 +1398,7 @@
       if(S.onEvent)S.onEvent('book_cover_del',{key:k,title:title});
     },function(){toast('지우지 못했습니다. 잠시 뒤 다시 해 주세요.');});
   }
-  var SRC_NM={'120':'120권',best:'대박책',shop:'인기 책장',added:'엄마들이 등록한 책'};
+  var SRC_NM={'120':'120권',added:'엄마들이 등록한 책'};
   function catSub(b){var x=[];if(b.g)x.push(b.g);b.s.forEach(function(k){if((k!=='120'||!b.g)&&SRC_NM[k])x.push(SRC_NM[k]);});if(b.ser)x.push('시리즈');return x.join(' · ');}
   // 메모·후기 창(2026-11-17): 기록 창 위에 화면 위쪽에 따로 띄움 — 키보드가 올라와도 입력칸이 안 가려지게
   var MEMO_POP=false; // 2026-11-17: false = 메모·후기를 기록 창 안에(시안), true = 따로 뜨는 창
@@ -2524,7 +2524,7 @@
         return h+'<div class="ms-first"><p>읽어 준 책을 기록하면 여기에 꽂힙니다.</p><button type="button" data-msrec="empty">읽은 책 기록하기</button></div>'+
           (BP.shelfOk?'<div class="ms-alt"><span>오늘 안 읽었다면</span><button type="button" data-msadd="have" data-msfirst>'+(oqResume()?'집에 있는 책 이어서 넣기 ›':'집에 있는 책 넣기 ›')+'</button></div>':'');}
       var L=rk.map(function(k){return R[k];}).sort(many?function(a,b){return b.n-a.n||(a.last<b.last?1:a.last>b.last?-1:b.lt-a.lt);}:function(a,b){return a.last<b.last?1:a.last>b.last?-1:b.lt-a.lt;});
-      return h+'<div class="ms-tool"><span>표지를 누르면 책 화면</span>'+srt+'</div>'+msGrid(L.map(function(x){return msCell(x,'<span class="ms-n">'+x.n+'번</span>','read');}));}
+      return h+'<div class="ms-tool"><span>표지를 누르면 책 정보</span>'+srt+'</div>'+msGrid(L.map(function(x){return msCell(x,'<span class="ms-n">'+x.n+'번</span>','read');}));}
     if(!sh)return h+'<p class="ms-empty">불러오는 중입니다…</p>';
     var M=Object.keys(sh[f]).map(function(k){var r=R[k],t=typeof sh[f][k]==='string'?sh[f][k]:(r&&r.t)||k;return {k:k,t:t,c:(r&&r.c)||catCover(t),n:r?r.n:0,at:sh.at[f+'|'+k]||''};})
       .sort(many?function(a,b){return b.n-a.n||(a.at<b.at?1:-1);}:function(a,b){return a.at<b.at?1:a.at>b.at?-1:0;});
@@ -2538,7 +2538,7 @@
       if(ed)return msEditCell(x,f);
       return msCell(x,x.n?'<span class="ms-n">'+x.n+'번</span>':(f==='have'?'<span class="ms-w">아직 안 읽음</span>':''),f==='want'?'want':'read');}));
     if(f==='have'&&!ed)h+='<button type="button" class="ms-own" data-msadd="have" data-msfirst>'+(oqResume()?'<b>이어서 넣기</b> · 지난번에 하던 곳부터 나옵니다 ›':'<b>표지 보면서 한 권씩 넣기</b> ›')+'</button>';
-    return h+'<div class="ms-tool"><span>'+(ed?'빼고 싶은 책의 표지를 누르세요':'표지를 누르면 책 화면')+'</span><span>'+(M.length>1&&!ed?srt:'')+
+    return h+'<div class="ms-tool"><span>'+(ed?'빼고 싶은 책의 표지를 누르세요':'표지를 누르면 책 정보')+'</span><span>'+(M.length>1&&!ed?srt:'')+
       (M.length?'<button type="button" class="ms-sort" data-msedit>'+(ed?'완료':'편집')+'</button>':'')+'</span></div>'+msGrid(cells);
   }
   // 책 추가 창: 나이테 책 목록에서 찾아서 바로 넣기(창을 닫지 않고 여러 권). 목록에 없는 책은 적은 제목 그대로. 검색 전엔 읽은 책 중 아직 안 넣은 책
