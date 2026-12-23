@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223q1',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223q2',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2559,7 +2559,7 @@
   }
   /* ── 집에 이 책 있나요?(2026-12-23 운영자) ── 표지를 한 권씩 넘기며 집에 있는 책 넣기.
    * 있다고 한 책이 시리즈·노부영 세트면 그 묶음을 한 화면에서 한 번에, 아니면 그 책이 있는 집에 같이 있는 책(own_pairs, 세 집 이상) → 많이 보는 책 순.
-   * '없어요'는 폰에만 기억(naite_own_no = 책, naite_own_set = 물어본 묶음). 저장은 책장 '집에 있어요' 그대로 */
+   * 답은 없어요 / 읽고 싶어요(책장 '읽고 싶어요'에 담김) / 있어요. '없어요'는 폰에만 기억(naite_own_no = 책, naite_own_set = 물어본 묶음). 저장은 책장 '집에 있어요' 그대로 */
   var OQ={sets:null,pairs:null};
   function oqMem(n,v){try{if(v)localStorage.setItem(n,JSON.stringify(v));else return JSON.parse(localStorage.getItem(n)||'{}')||{};}catch(e){}return v||{};}
   function oqLoad(){
@@ -2579,55 +2579,64 @@
     if(!S)return;
     oqLoad().then(function(shelf){
       if(!shelf||!(CAT||[]).length){toast('잠시 뒤 다시 눌러 주세요.');return;}
-      var no=oqMem('naite_own_no'),done=oqMem('naite_own_set'),seeds=oqSeeds(),hist=[],yes=[],setQ=[],seen=0,cur=null,pick={},fin=false;
+      var no=oqMem('naite_own_no'),done=oqMem('naite_own_set'),seeds=oqSeeds(),hist=[],yes=[],wish=[],mark={},setQ=[],seen=0,cur=null,pick={},fin=false;
       var has=function(k){return !!BP.shelf.have[k];};
+      var wants=function(k){return !!BP.shelf.want[k];},wished=function(){return wish.filter(wants);};
       var added=function(){return yes.filter(has);}; // 저장에 실패해 되돌려진 책은 빼고 셈
       function wantSets(k){oqGroups(k).forEach(function(g){if(!done[g.id]&&!setQ.some(function(x){return x.id===g.id;}))setQ.push(g);});}
       Object.keys(BP.shelf.have).forEach(wantSets);
       function left(g){return g.k.filter(function(k){return !has(k)&&!no[k]&&oqBook(k);});}
-      function next(){var i,j,g,L,k;pick={};
+      function next(){var i,j,g,L,k;pick={};mark={};if(fin){end('stop');return;}
         while(setQ.length){g=setQ.shift();L=left(g);if(!done[g.id]&&L.length>1){cur={set:g,L:L};draw();return;}}
-        for(i=yes.length-1;i>=0;i--){L=OQ.near[yes[i]]||[];for(j=0;j<L.length;j++){k=L[j][0];if(has(yes[i])&&!has(k)&&!no[k]&&oqBook(k)){cur={k:k,by:yes[i]};draw();return;}}}
-        for(i=0;i<seeds.length;i++){k=seeds[i];if(!has(k)&&!no[k]&&oqBook(k)){cur={k:k};draw();return;}}
+        for(i=yes.length-1;i>=0;i--){L=OQ.near[yes[i]]||[];for(j=0;j<L.length;j++){k=L[j][0];if(has(yes[i])&&!has(k)&&!wants(k)&&!no[k]&&oqBook(k)){cur={k:k,by:yes[i]};draw();return;}}}
+        for(i=0;i<seeds.length;i++){k=seeds[i];if(!has(k)&&!wants(k)&&!no[k]&&oqBook(k)){cur={k:k};draw();return;}}
         end('all');}
-      function step(on,off){seen++;hist.push({cur:cur,q:setQ.slice(),on:on,off:off,want:on.filter(function(k){return BP.shelf.want[k];})});
+      function step(on,off,wn){wn=(wn||[]).filter(function(k){return !wants(k);});off=off.filter(function(k){return !wants(k);});
+        seen++;hist.push({cur:cur,q:setQ.slice(),on:on,off:off,wn:wn,want:on.filter(wants)});
         off.forEach(function(k){no[k]=1;});oqMem('naite_own_no',no);
-        if(cur.set){done[cur.set.id]=1;oqMem('naite_own_set',done);if(S.onEvent)S.onEvent('own_quiz_set',{set:cur.set.n,n:on.length,of:cur.L.length});}
+        if(cur.set){done[cur.set.id]=1;oqMem('naite_own_set',done);if(S.onEvent)S.onEvent('own_quiz_set',{set:cur.set.n,n:on.length,want:wn.length,of:cur.L.length});}
         on.forEach(function(k){yes.push(k);shelfSet(k,oqBook(k).t,'have',true,cur.set?'quiz_set':'quiz',head);});
+        wn.forEach(function(k){wish.push(k);shelfSet(k,oqBook(k).t,'want',true,cur.set?'quiz_set':'quiz',head);});
         on.forEach(wantSets);next();}
+      // 묶음 화면에서 표시해 둔 대로 저장. rest = 표시 안 한 책도 있어요
+      function commit(rest){var f=function(v){return cur.L.filter(function(k){return mark[k]===v;});};step(rest?cur.L.filter(function(k){return mark[k]!=='want';}):f('have'),rest?[]:cur.L.filter(function(k){return !mark[k];}),f('want'));}
       function back(){var h=hist.pop();if(!h)return;seen--;
         h.off.forEach(function(k){delete no[k];});oqMem('naite_own_no',no);
         if(h.cur.set){delete done[h.cur.set.id];oqMem('naite_own_set',done);}
         h.on.forEach(function(k){yes.splice(yes.lastIndexOf(k),1);if(has(k))shelfSet(k,oqBook(k).t,'have',false,'quiz_undo',head);});
+        h.wn.forEach(function(k){wish.splice(wish.lastIndexOf(k),1);if(wants(k))shelfSet(k,oqBook(k).t,'want',false,'quiz_undo',head);});
         h.want.forEach(function(k){shelfSet(k,oqBook(k).t,'want',true,'quiz_undo');});
-        cur=h.cur;setQ=h.q;pick={};draw();}
+        cur=h.cur;setQ=h.q;pick={};mark={};draw();}
       var sh=openSheet('<div class="oq"><div class="rp-hd"><button type="button" class="bk" data-oq="stop" aria-label="그만하기">‹</button><h3>집에 이 책 있나요?</h3><b class="oq-n" aria-live="polite"></b></div><div class="oq-st" aria-hidden="true"></div><div class="oq-bd"></div><div class="oq-ft"></div></div>');
       sheetEl.classList.add('rs-page');
       var bd=sh.querySelector('.oq-bd'),ft=sh.querySelector('.oq-ft');
       function img(b){return '<img src="'+esc(b.c)+'" alt="" onerror="this.remove()">';}
       function btn(w,t,c){return '<button type="button" data-oq="'+w+'"'+(c?' class="'+c+'"':'')+'>'+t+'</button>';}
-      function head(){var A=added();sh.querySelector('.oq-n').textContent=A.length?A.length+'권 넣음':'';
+      function head(){var A=added(),W=wished();sh.querySelector('.oq-n').textContent=[A.length?'있어요 '+A.length:'',W.length?'읽고 싶어요 '+W.length:''].filter(Boolean).join(' · ');
         sh.querySelector('.oq-st').innerHTML=fin?'':A.slice(-9).map(function(k){return '<i>'+img(oqBook(k))+'</i>';}).join('');}
-      function foot(){var n=Object.keys(pick).length;
-        ft.innerHTML=(cur.set?'<div class="r">'+btn('none','없어요')+(n?btn('put','고른 '+n+'권 넣기','on'):btn('all','다 있어요','on'))+'</div>':'<div class="r">'+btn('no','없어요')+btn('yes','있어요','on')+'</div>')+
+      function foot(){var n=Object.keys(pick).length,m=Object.keys(mark).length;
+        ft.innerHTML='<div class="r">'+(!cur.set?btn('no','없어요')+btn('want','읽고 싶어요','w')+btn('yes','있어요','on'):n?btn('mwant',n+'권 읽고 싶어요','w')+btn('mhave',n+'권 있어요','on'):m?(m<cur.L.length?btn('all','나머지 다 있어요'):'')+btn('go','다음','on'):btn('none','다 없어요')+btn('all','다 있어요','on'))+'</div>'+
           '<div class="l">'+(hist.length?btn('back','‹ 이전으로'):'<span></span>')+btn('find','제목으로 찾기')+btn('stop','그만하기')+'</div>';}
-      function draw(){var b;head();
-        if(cur.set)bd.innerHTML='<div class="oq-s"><h4>'+esc(cur.set.n)+'</h4><p>이 책들도 있나요? 있는 책만 골라도 됩니다.</p><div class="oq-g">'+cur.L.map(function(k){b=oqBook(k);return '<button type="button" data-oqk="'+esc(k)+'" aria-pressed="false" aria-label="'+esc(b.t)+'"><span>'+esc(shortTitle(b.t))+'</span>'+img(b)+'</button>';}).join('')+'</div></div>';
+      function draw(stay){var b;head();
+        if(cur.set)bd.innerHTML='<div class="oq-s"><h4>'+esc(cur.set.n)+'</h4><p>이 책들도 있나요?<br>표지를 고른 뒤 있어요·읽고 싶어요를 누르세요.</p><div class="oq-g">'+cur.L.map(function(k){b=oqBook(k);return '<button type="button" data-oqk="'+esc(k)+'"'+(mark[k]?' data-m="'+(mark[k]==='have'?'있어요':'읽고 싶어요')+'"':'')+' aria-pressed="false" aria-label="'+esc(b.t)+'"><span>'+esc(shortTitle(b.t))+'</span>'+img(b)+'</button>';}).join('')+'</div></div>';
         else{b=oqBook(cur.k);bd.innerHTML='<div class="oq-c"><p>'+(cur.by?'<b>'+esc(shortTitle(oqBook(cur.by).t))+'</b> 있는 집에는 이 책도 있습니다.<br>갖고 계신가요?':'많이 보는 영어 그림책입니다.<br>집에 있나요?')+'</p><span class="cv">'+img(b)+'</span><h4>'+esc(b.t)+'</h4>'+(b.a?'<small>'+esc(b.a)+'</small>':'')+'</div>';}
-        bd.scrollTop=0;foot();}
-      function end(how){var A=added();if(S.onEvent)S.onEvent('own_quiz_done',{n:A.length,seen:seen,how:how});
-        if(!A.length&&how==='stop'){closeSheet();return;}
+        if(!stay)bd.scrollTop=0;foot();}
+      function end(how){var A=added(),W=wished();if(S.onEvent)S.onEvent('own_quiz_done',{n:A.length,want:W.length,seen:seen,how:how});
+        if(!A.length&&!W.length&&how==='stop'){closeSheet();return;}
         fin=true;head();sh.querySelector('.oq-n').textContent='';sh.querySelector('h3').textContent='우리 집 책장';
-        bd.innerHTML='<div class="oq-e"><h4>'+(A.length?'<b>'+A.length+'권</b>을 넣었습니다':'많이 보는 책을 모두 확인했습니다')+'</h4><p>'+(A.length?'이제 집에 있는 책 중에 오늘 읽을 책을 골라 드립니다.':'다른 책은 제목으로 찾아서 넣으세요.')+'</p><div class="oq-g">'+A.slice().reverse().map(function(k){return '<span>'+img(oqBook(k))+'</span>';}).join('')+'</div></div>';
-        ft.innerHTML='<div class="r">'+(A.length?btn('rec','오늘 읽은 책 기록하기','on'):btn('find','제목으로 찾기','on'))+'</div><div class="l">'+(how==='all'?'<span></span>':btn('more','이어서 더 넣기'))+btn('close','닫기')+'</div>';}
+        bd.innerHTML='<div class="oq-e"><h4>'+(A.length?'집에 있는 책 <b>'+A.length+'권</b>을 넣었습니다':W.length?'읽고 싶은 책 <b>'+W.length+'권</b>을 담았습니다':'많이 보는 책을 모두 확인했습니다')+'</h4><p>'+(A.length?'이제 집에 있는 책 중에 오늘 읽을 책을 골라 드립니다.':W.length?'내 책장의 읽고 싶어요에 모아 두었습니다.':'다른 책은 제목으로 찾아서 넣으세요.')+'</p><div class="oq-g">'+A.slice().reverse().map(function(k){return '<span>'+img(oqBook(k))+'</span>';}).join('')+'</div>'+
+          (W.length?(A.length?'<h4 class="w">읽고 싶은 책 <b>'+W.length+'권</b></h4>':'')+'<p>표지를 누르면 책 정보가 열립니다.</p><div class="oq-g">'+W.slice().reverse().map(function(k){var b=oqBook(k);return '<button type="button" data-oqw="'+esc(b.t)+'" aria-label="'+esc(b.t)+' 책 정보"><span>'+esc(shortTitle(b.t))+'</span>'+img(b)+'</button>';}).join('')+'</div>':'')+'</div>';
+        ft.innerHTML='<div class="r">'+(A.length?btn('rec','오늘 읽은 책 기록하기','on'):W.length?btn('more','이어서 더 넣기','on'):btn('find','제목으로 찾기','on'))+'</div><div class="l">'+(how==='all'||!A.length?'<span></span>':btn('more','이어서 더 넣기'))+btn('close','닫기')+'</div>';}
       sh.querySelector('.oq').onclick=function(e){var t=e.target.closest('[data-oqk]'),w,k;
-        if(t){k=t.getAttribute('data-oqk');if(pick[k])delete pick[k];else pick[k]=1;t.setAttribute('aria-pressed',!!pick[k]);foot();return;}
+        if((w=e.target.closest('[data-oqw]'))){openBook(w.getAttribute('data-oqw'),'want');return;}
+        if(t){k=t.getAttribute('data-oqk');if(mark[k]){delete mark[k];t.removeAttribute('data-m');}if(pick[k])delete pick[k];else pick[k]=1;t.setAttribute('aria-pressed',!!pick[k]);foot();return;}
         t=e.target.closest('[data-oq]');if(!t)return;w=t.getAttribute('data-oq');
         if(w==='yes')step([cur.k],[]);else if(w==='no')step([],[cur.k]);
-        else if(w==='all')step(cur.L.slice(),[]);else if(w==='none')step([],cur.L.slice());
-        else if(w==='put')step(cur.L.filter(function(x){return pick[x];}),cur.L.filter(function(x){return !pick[x];}));
+        else if(w==='want')step([],[],[cur.k]);
+        else if(w==='all')commit(true);else if(w==='none'||w==='go')commit();
+        else if(w==='mhave'||w==='mwant'){Object.keys(pick).forEach(function(x){mark[x]=w==='mhave'?'have':'want';});pick={};draw(true);}
         else if(w==='back')back();else if(w==='find')openShelfAdd('have');
-        else if(w==='stop'){if(fin)closeSheet();else end('stop');}
+        else if(w==='stop'){if(fin){closeSheet();return;}if(cur.set&&Object.keys(mark).length){fin=true;commit();return;}end('stop');}
         else if(w==='more'){fin=false;sh.querySelector('h3').textContent='집에 이 책 있나요?';draw();}
         else if(w==='rec'){if(S.onEvent)S.onEvent('own_quiz_rec',{n:added().length});openRecordSheet(logicalToday());}
         else if(w==='close')closeSheet();};

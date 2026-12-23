@@ -143,9 +143,9 @@
 | home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
 | home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰 | mode |
-| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), have |
-| own_quiz_set | 시리즈·노부영 세트 묶음에 답함 | set, n(넣은 권수), of(보여 준 권수) |
-| own_quiz_done | 그만하기 또는 끝까지 봄. 앱을 그냥 닫으면 안 남음 | n(넣은 권수), seen(답한 화면 수), how(stop/all) |
+| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), have |
+| own_quiz_set | 시리즈·노부영 세트 묶음에 답함 | set, n(있어요 권수), want(읽고 싶어요 권수), of(보여 준 권수) |
+| own_quiz_done | 그만하기 또는 끝까지 봄. 앱을 그냥 닫으면 안 남음 | n(있어요 권수), want(읽고 싶어요 권수), seen(답한 화면 수), how(stop/all) |
 | own_quiz_rec | 마친 화면에서 '오늘 읽은 책 기록하기' | n |
 | home_own_show | 📖 홈 '집에 있는 책 중 다음 책' 칸 뜸(프로토타입). 누름은 home_click what=own_read(오늘 읽었어요)·own_more(다른 책)·own_add(집에 있는 책 고르기)·own_open(표지). 기록은 book_page_read from=home_own | kind(month·have·again·empty·new = 처음 온 엄마 칸), n, have |
 | home_click (추가) | 새 홈에서 누름(프로토타입). what: log(전체 기록)·c120·next(다음 달 책)·age·pick(먼저 읽을 책)·join(신청) | what, key |
