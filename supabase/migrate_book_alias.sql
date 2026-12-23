@@ -10,6 +10,8 @@ grant select, insert, update, delete on public.book_alias to service_role;
 insert into public.book_alias(alias_key, title) values
   (public._title_key('Fire Engine (픽토리)'), 'Fire Engine'),
   (public._title_key('Fire Engine Pictory'), 'Fire Engine'),
+  (public._title_key('Choo Choo'), 'Noisy Peekaboo! Choo! Choo!'),
+  (public._title_key('The Wheels on the Bus Go Round and Round'), 'The Wheels on the Bus'),
   (public._title_key('Dear Zoo: A Lift-the-Flap Book'), 'Dear Zoo'),
   (public._title_key('The Color Monster'), 'The Color Monster: A Pop-Up Book of Feelings'),
   (public._title_key('Knuffle Bunny'), 'Knuffle Bunny: A Cautionary Tale'),
