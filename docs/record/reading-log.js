@@ -380,7 +380,7 @@
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl&&!sheetEl.hidden)closeSheet();});}
     sheetReturn=document.activeElement;sheetEl.classList.remove('rs-page');
     sheetEl.firstChild.innerHTML='<div class="grab" aria-hidden="true"></div>'+html;sheetEl.hidden=false;
-    var pn=document.getElementById('pn');sheetEl.style.zIndex=pn&&!pn.hidden?'85':''; // 위 창(처음 오셨나요?·공지)에서 연 창은 그 위에(같은 높이면 뒤에 가려졌음)
+    var pn=document.getElementById('pn');sheetEl.style.zIndex=(pn&&!pn.hidden)||document.querySelector('.next-sheet')?'85':''; // 위 창(처음 오셨나요?·공지)에서 연 창은 그 위에(같은 높이면 뒤에 가려졌음)
     document.documentElement.classList.add('rl-lock');hideToast();
     return sheetEl.firstChild;
   }
@@ -2398,7 +2398,7 @@
       var cv=B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'';
       var cnt={},n=0,bodies=[];(D.rv||[]).forEach(function(r){n++;(r.reactions||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1;});if(r.body)bodies.push(r);});
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
-      var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
+      var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'||from==='next_preview'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
         (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
         (B.d&&!o.noDesc?'<p class="bp-d">'+esc(B.d)+'</p>':'');
