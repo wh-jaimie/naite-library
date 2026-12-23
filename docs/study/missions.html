@@ -128,6 +128,7 @@ header .wrap{display:flex;align-items:center;gap:10px;padding:11px 20px}
       var d=r.data||{};
       if(d.ok){try{if(pass)sessionStorage.setItem(passKey(key),pass);}catch(e){}render(d.theme,d.content||{});return;}
       if(d.error==='badpass'){try{sessionStorage.removeItem(passKey(key));}catch(e){}showGate(key,fromForm?'비밀번호가 맞지 않아요.':'');return;}
+      if(d.error==='closed'){notice('지난 달 자료는 닫혔습니다.<br><a href="../record/app.html?tab=month">이번 달 자료</a>');return;}
       if(d.error==='unpublished'){notice('아직 공개되지 않은 페이지예요.');return;}
       if(d.error==='member'){var mc=memberCode();if(mc&&pass!==mc){gate(key,mc,false);return;}notice('지난 달 미션은 회원 전용 <b>나이테 기록 앱</b>에서 볼 수 있어요.<br><a href="../record/?m='+encodeURIComponent(key)+'" style="display:inline-block;margin-top:12px;font-weight:800;color:#245648">나이테 기록 앱에서 보기 →</a>');return;}
       notice('페이지를 찾지 못했어요.');
