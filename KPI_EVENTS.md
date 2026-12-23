@@ -141,7 +141,7 @@
 | home_open | 🏠 홈 화면 열림(2026-12-22~). 첫 탭 ID study는 그대로라 tab_view study는 이때부터 '홈' | from=init·tab·back·button |
 | month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
 | home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
-| home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). **더 이상 안 남음**(2026-12-23 버튼 줄 뺌) | |
+| home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
 | home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰 | mode |
 | home_click (추가) | 새 홈에서 누름(프로토타입). what: log(전체 기록)·c120·next(다음 달 책)·age·pick(먼저 읽을 책)·join(신청) | what, key |
 | after_rec_show / after_rec_click | 🗓️ 기록 직후 창 뜸(하루 한 번) / 누름(프로토타입). 구매는 buy_click from=after_rec | next, kind(month·next), have / what |
