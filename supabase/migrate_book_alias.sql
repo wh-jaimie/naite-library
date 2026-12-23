@@ -7,14 +7,16 @@ alter table public.book_alias enable row level security;
 revoke all on public.book_alias from anon, authenticated;
 grant select, insert, update, delete on public.book_alias to service_role;
 
+-- 목록은 이 파일이 전부. 남길 제목을 바꿀 수 있게 비우고 다시 넣음
+delete from public.book_alias where true;
 insert into public.book_alias(alias_key, title) values
+  (public._title_key('Knuffle Bunny: A Cautionary Tale'), 'Knuffle Bunny'),
   (public._title_key('Fire Engine (픽토리)'), 'Fire Engine'),
   (public._title_key('Fire Engine Pictory'), 'Fire Engine'),
   (public._title_key('Choo Choo'), 'Noisy Peekaboo! Choo! Choo!'),
   (public._title_key('The Wheels on the Bus Go Round and Round'), 'The Wheels on the Bus'),
   (public._title_key('Dear Zoo: A Lift-the-Flap Book'), 'Dear Zoo'),
   (public._title_key('The Color Monster'), 'The Color Monster: A Pop-Up Book of Feelings'),
-  (public._title_key('Knuffle Bunny'), 'Knuffle Bunny: A Cautionary Tale'),
   (public._title_key('Knuffle Bunny Too: A Case of Mistaken Identity (Knuffle Bunny...'), 'Knuffle Bunny Too'),
   (public._title_key('Knuffle Bunny Free: An Unexpected Diversion'), 'Knuffle Bunny Free'),
   (public._title_key('Horray for fish'), 'Hooray for Fish!'),
@@ -112,6 +114,9 @@ drop trigger if exists canon_title on public.book_likes;
 create trigger canon_title before insert on public.book_likes for each row execute function public._canon_book_skip();
 drop trigger if exists canon_title on public.book_notes;
 create trigger canon_title before insert on public.book_notes for each row execute function public._canon_book_row();
+
+-- 스터디 책 제목도 짧게(2026-12-24). id·기록은 그대로
+update public.books set title = 'Knuffle Bunny' where title = 'Knuffle Bunny: A Cautionary Tale';
 
 -- 지금 있는 기록 합치기
 update public.reading_logs set other_title = public._canon_title(other_title)
