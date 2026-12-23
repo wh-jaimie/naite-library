@@ -217,4 +217,4 @@
 > 2026-12-23(프로토타입) 운영자: 책 자료 화면(book.html) 아래 '오늘 이 책 읽었어요'·'다음 책' 버튼을 뺌 → study_page_click what=read·other는 더 이상 안 남음. 책 바꾸기는 위 표지 줄(what=switch), 기록은 앱의 '오늘 기록' 버튼.
 > 2026-12-23(프로토타입) 운영자: 홈 'N월 스터디 책' 카드에 '스터디 자료 보기 ›' = home_click what=study_go, month_open from=go(아직 안 읽은 첫 책 자료). 표지(what=cover)·영상·단어 등(home_q_*)은 그대로.
 > 2026-12-23(프로토타입) 운영자: 책 추천 순위 = 나이테 읽기 기록(recent_reads·book_counts). pick_rank_tab mode=week(최근 7일)·two(최근 두 달)·again(여러 번 읽은 책), 예전 best·shop은 더 이상 안 남음. 모두 보기 = pick_more row=rank. 시기별 책·영상의 '대박책' 탭·제목 검색을 뺌 → best_search, pick_tab t=대박책, pick_form_open kind=book은 더 이상 안 남음. 책지도 유형을 누르면 읽은 책 목록, 표지 = ui_click '책지도: 읽은 책'.
-> 2026-12-23(프로토타입) 운영자: 책지도에서 책(주제 카드·유형별 읽은 책)을 누르면 그 줄 밑에 책 정보 = c120_book_detail(120 목록과 같은 이벤트, 책 정보 창 book_page_open 아님). 주제 보상(새싹·꽃가지·나무·나무집)은 지도·기록 뒤 창에서 뺌.
+> 2026-12-23(프로토타입) 운영자: 책지도에서 책(주제 카드·유형별 읽은 책)을 누르면 그 줄 밑에 책 정보 = c120_book_detail + book_page_open(120 목록에서 펼칠 때와 같음). 주제 보상(새싹·꽃가지·나무·나무집)은 지도·기록 뒤 창에서 뺌.
