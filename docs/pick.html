@@ -26,7 +26,7 @@ h1{font-family:'Gowun Batang',serif;font-size:20px;font-weight:700;margin:0;colo
 .rh h2{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
 .rh p{margin:1px 0 0;font-size:11px;color:var(--muted)}
 .pk.rk{flex:none;flex-direction:row;align-items:center;gap:12px}
-.rk .rn{flex:none;width:22px;text-align:center;font-size:15.5px;font-weight:800;color:var(--clay-ink)}
+.rk .rn{flex:none;width:28px;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:lining-nums;text-align:center;font-size:15.5px;font-weight:800;color:var(--clay-ink)}
 .rk .cv{flex:none;width:48px}
 .rk .bt{flex:1;display:block;overflow:visible;min-height:0;font-size:14px;font-weight:700}.rk .bt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
 .rk .bt small{display:table;margin-top:2px;padding:1px 7px;border-radius:999px;background:var(--pine-soft);color:var(--pine);font-size:11px;font-weight:700;vertical-align:1px}
@@ -77,14 +77,14 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
   <div id="rows"></div>
   <p class="disc">※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
-<script src="c120-icons.js?v=20261223zh"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="road-data.js?v=20261223a"></script>
+<script src="c120-icons.js?v=20261223zi"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="road-data.js?v=20261223a"></script>
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
 if(/[?&]embed=/.test(location.search))document.write('<style>html .wrap{max-width:560px}</style>');
 var EMB=(new URLSearchParams(location.search)).get('embed')||'';
 // 2026-12-23 운영자: 앱 안에서는 홈과 같은 카드·제목(이모지·밑줄 없음). 웹에서 바로 연 화면은 그대로
-if(EMB)document.head.insertAdjacentHTML('beforeend','<style>.row,.row.box{margin-top:8px}.row:not(.box){margin-top:8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow,0 1px 2px rgba(35,41,31,.05),0 8px 22px rgba(35,41,31,.08))}.row:not(.box) .rh{padding-bottom:0;border-bottom:0}.row:not(.box) .rh p{font-size:12.5px}.row:not(.box) .sc{margin:0 -12px;padding-inline:12px;scroll-padding-inline:12px}</style>');
+if(EMB)document.head.insertAdjacentHTML('beforeend','<style>.pk.rk{cursor:pointer;-webkit-tap-highlight-color:transparent}.pk.rk:active{background:var(--pine-soft)}.row,.row.box{margin-top:8px}.row:not(.box){margin-top:8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow,0 1px 2px rgba(35,41,31,.05),0 8px 22px rgba(35,41,31,.08))}.row:not(.box) .rh{padding-bottom:0;border-bottom:0}.row:not(.box) .rh p{font-size:12.5px}.row:not(.box) .sc{margin:0 -12px;padding-inline:12px;scroll-padding-inline:12px}</style>');
 function hT(t){return EMB?t.replace(/^\S+ /,''):t;}
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 // 책 키: 앱(bkey)·추천(likes.js)과 같은 규칙
@@ -153,6 +153,7 @@ document.addEventListener('click',function(x){var t=x.target,b;
   if((b=t.closest('[data-rank]'))){D.rank=b.dataset.rank;OPEN.rank=false;paint();ev('pick_rank_tab',{mode:D.rank,row:D.rank});return;}
   if((b=t.closest('[data-tier]'))){D.tier=+b.dataset.tier;OPEN.type=false;paint();ev('pick_type',{tier:b.dataset.nm,row:'type'});return;}
   if((b=t.closest('[data-more]'))){var id=b.dataset.more;ev('pick_more',{row:id});if(b.tagName==='BUTTON'){OPEN[id]=!OPEN[id];paint();}return;}
+  if(APP&&(b=t.closest('.pk.rk'))){x.preventDefault();window.parent.NaiteBook.open(b.querySelector('a.cv').dataset.t,'pick');return;} // 순위는 칸 어디를 눌러도 책 정보(2026-12-23 운영자)
   if(APP&&(b=t.closest('a.cv'))){x.preventDefault();window.parent.NaiteBook.open(b.dataset.t,'pick');return;}
   if((b=t.closest('a.cv,a.cv2'))){ev(b.dataset.k==='cp'?'buy_click':'shop_search_click',{title:b.dataset.t,row:b.dataset.row});}
 },true);
@@ -174,6 +175,6 @@ Promise.all([rpc('list_buy_urls',{}).catch(function(){return [];}),get('shop_lin
 })();
 </script>
 <script src="likes.js?v=20261201b" data-page="나이테 Pick"></script>
-<script src="track.js?v=20261223zh" defer></script>
+<script src="track.js?v=20261223zi" defer></script>
 </body>
 </html>
