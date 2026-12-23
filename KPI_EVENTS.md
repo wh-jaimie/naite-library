@@ -150,7 +150,7 @@
 | own_quiz_rec | 마친 화면에서 '오늘 읽은 책 기록하기' | n |
 | home_own_show | 📖 홈 '집에 있는 책 중 다음 책' 칸 뜸(프로토타입). 누름은 home_click what=own_read(오늘 읽었어요)·own_more(다른 책)·own_add(집에 있는 책 고르기)·own_open(표지). 기록은 book_page_read from=home_own | kind(month·have·again·empty·new = 처음 온 엄마 칸), n, have |
 | home_click (추가) | 새 홈에서 누름(프로토타입). what: log(전체 기록)·c120·next(다음 달 책)·age·pick(먼저 읽을 책)·join(신청) | what, key |
-| map_gift | 책지도 보상이 처음 생김(만난 주제 3·8·16·24개, 기기마다 단계별 1번, 2026-12-23). 지도 안 버튼은 `ui_click` label `책지도: 주제`·`책지도: 유형`·`책지도: 책`·`책지도: 책 자세히`·`책지도: 저장·공유` | n(주제 수), from(map 지도 / after_rec 기록 직후 창) |
+| map_gift | **더 이상 안 남음**(2026-12-23 운영자: 보상 뺌). 책지도 보상이 처음 생김(만난 주제 3·8·16·24개, 기기마다 단계별 1번, 2026-12-23). 지도 안 버튼은 `ui_click` label `책지도: 주제`·`책지도: 유형`·`책지도: 책`·`책지도: 책 자세히`·`책지도: 저장·공유` | n(주제 수), from(map 지도 / after_rec 기록 직후 창) |
 | after_rec_show / after_rec_click | 🗓️ 기록 직후 창 뜸(하루 한 번) / 누름(프로토타입). 구매는 buy_click from=after_rec | next, kind(own=집에 있는 책·month·next), have / what |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
 | (week_top_open / week_top_pick) | 2026-12-22 홈으로 옮기며 창을 없앰 → 더 이상 안 남음. 창의 buy_click from=week_top도 안 남고 홈은 from=home_week | |
@@ -216,3 +216,5 @@
 > 2026-12-23(프로토타입) 운영자: '구매하기'는 공구 페이지로만, 쿠팡 링크는 '가격·판본 보기 ›'. 공구 책·주소·기간은 docs/gb-books.js 한 곳(1월부터 마감일 없음). 공구가 열린 책의 '구매하기' = groupbuy_apply_click: 책 정보 from=book_page(via=연 곳) · 책 자료 위쪽 at=study_page · 기록 직후 창 from=after_rec · 다음 책 칸 from=after_read. 쿠팡 쪽 이벤트(buy_click, study_page_click what=buy_head·buy_prep)는 이름 그대로. 공구가 열린 책은 책 자료 화면(book.html)에서 쿠팡 책 칸·빈 곳 누름(at=blank)이 없음.
 > 2026-12-23(프로토타입) 운영자: 책 자료 화면(book.html) 아래 '오늘 이 책 읽었어요'·'다음 책' 버튼을 뺌 → study_page_click what=read·other는 더 이상 안 남음. 책 바꾸기는 위 표지 줄(what=switch), 기록은 앱의 '오늘 기록' 버튼.
 > 2026-12-23(프로토타입) 운영자: 홈 'N월 스터디 책' 카드에 '스터디 자료 보기 ›' = home_click what=study_go, month_open from=go(아직 안 읽은 첫 책 자료). 표지(what=cover)·영상·단어 등(home_q_*)은 그대로.
+> 2026-12-23(프로토타입) 운영자: 책 추천 순위 = 나이테 읽기 기록(recent_reads·book_counts). pick_rank_tab mode=week(최근 7일)·two(최근 두 달)·again(여러 번 읽은 책), 예전 best·shop은 더 이상 안 남음. 모두 보기 = pick_more row=rank. 시기별 책·영상의 '대박책' 탭·제목 검색을 뺌 → best_search, pick_tab t=대박책, pick_form_open kind=book은 더 이상 안 남음. 책지도 유형을 누르면 읽은 책 목록, 표지 = ui_click '책지도: 읽은 책'.
+> 2026-12-23(프로토타입) 운영자: 책지도에서 책(주제 카드·유형별 읽은 책)을 누르면 그 줄 밑에 책 정보 = c120_book_detail(120 목록과 같은 이벤트, 책 정보 창 book_page_open 아님). 주제 보상(새싹·꽃가지·나무·나무집)은 지도·기록 뒤 창에서 뺌.

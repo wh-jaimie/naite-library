@@ -165,10 +165,9 @@ h1{font-size:20px}.hero p{font-size:.85rem}.hero p.ask{font-size:.85rem}
     <p>나이테가 5개월부터 읽혀 본 영어책·영상입니다.</p>
   </header>
   <!-- 나이테 Pick 탭(2026-12-02 운영자): 이름은 버튼 글씨만 바꾸면 됨. data-t(칸 id)는 KPI용이라 그대로 -->
-  <nav class="rtab2" id="rtab2"><button type="button" class="on" data-t="list">시기별 책·영상</button><button type="button" data-t="bestSec">대박책</button><button type="button" data-t="gearSec">엄마표 준비물</button></nav>
+  <nav class="rtab2" id="rtab2"><button type="button" class="on" data-t="list">시기별 책·영상</button><button type="button" data-t="gearSec">엄마표 준비물</button></nav>
   <main id="list"></main>
   <section id="gearSec" hidden><p class="bsub">엄마표영어 할 때 필요한 준비물입니다.</p><div id="gear"></div></section>
-  <section id="bestSec" hidden><p class="bsub">나이테가 읽혀서 반응이 좋았던 책과 엄마들 추천 책입니다. 👍 추천 많은 순.</p><div class="bsrch"><div class="in"><span aria-hidden="true">🔍</span><input id="bq" type="text" placeholder="책 제목으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="책 제목으로 찾기"><button type="button" class="x" id="bqx" aria-label="지우기" hidden>✕</button></div><p class="res" id="bqr" aria-live="polite"></p></div><div class="bgrid" id="best"></div></section>
   <p class="disc" id="disc" hidden>※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <p class="foot">© 2026 나이테 영어책육아 메이트</p>
 </div>
@@ -198,13 +197,12 @@ document.getElementById('gear').innerHTML=GH;
 document.getElementById('list').innerHTML=AG.map(function(y,yi){var g=y[0];
  return '<details class="ag"><summary><span class="an">'+g+'살</span><span class="ar">'+((g-1)*12+1)+'~'+(g*12)+'개월 · '+y[1].length+'개</span></summary>'+y[1].map(function(i){
  return '<article class="it">'+'<div class="row">'+wrap(lk(i.n,i),cov(i),i.n)+'<div class="tx"><div class="h"><b>'+e(i.n)+'</b><span class="k">'+e(i.k)+'</span>'+pr(lk(i.n,i))+'</div><p><span class="when">'+e(age(i.w))+'</span><br>'+e(i.d)+'</p>'+
-  (i.picks?'<details class="picks"><summary>대박책 '+i.picks.length+'권 보기</summary><ul>'+i.picks.map(function(x){return '<li>'+wrap(lk(x[0]),(x[1]?img(x[1]):'<span class="ph">📚</span>'),x[0])+'<div><b>'+e(x[0])+'</b>'+pr(lk(x[0]))+'<span>'+e(x[2])+'</span><button type="button" data-like="'+e(x[0])+'" hidden></button></div></li>';}).join('')+'</ul></details>':'')+
+  (i.picks?'<details class="picks"><summary>재미있게 읽은 책 '+i.picks.length+'권 보기</summary><ul>'+i.picks.map(function(x){return '<li>'+wrap(lk(x[0]),(x[1]?img(x[1]):'<span class="ph">📚</span>'),x[0])+'<div><b>'+e(x[0])+'</b>'+pr(lk(x[0]))+'<span>'+e(x[2])+'</span><button type="button" data-like="'+e(x[0])+'" hidden></button></div></li>';}).join('')+'</ul></details>':'')+
   (i.story?'<a href="'+e(i.story)+'" target="_blank" rel="noopener">우리 집 이야기 ›</a>':'')+'</div></div></article>';}).join('')+'</details>';}).join('');
-document.getElementById('best').innerHTML=BEST.map(function(b){return '<div class="bk">'+(function(u,h){return u?wrap(u,h,b[0]):'<span class="cv">'+h+'</span>';})(lk(b[0]),(b[1]?img(b[1]):'<span class="ph">📚</span>'))+'<span class="bt">'+e(b[0])+'</span>'+pr(lk(b[0]))+'<button type="button" data-like="'+e(b[0])+'" hidden></button></div>';}).join('');
 document.getElementById('disc').hidden=!Object.keys(LINKS).length&&!GH&&!ROAD.some(function(y){return y[1].some(function(i){return i.buy;});});}
 paintRoad();
-(function(){var m=/[?&]tab=(list|bestSec|gearSec)\b/.exec(location.search);if(!m)return;["list","bestSec","gearSec"].forEach(function(id){document.getElementById(id).hidden=id!==m[1];});[].forEach.call(document.getElementById("rtab2").children,function(x){x.classList.toggle("on",x.dataset.t===m[1]);});})(); // 나이테 Pick '더 보기'(2026-12-02)
-document.getElementById("rtab2").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;["list","bestSec","gearSec"].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t;});if(window.naitePickEv)window.naitePickEv('pick_tab',{t:b.textContent});[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});window.scrollTo(0,0);});
+(function(){var m=/[?&]tab=(list|gearSec)\b/.exec(location.search);if(!m)return;["list","gearSec"].forEach(function(id){document.getElementById(id).hidden=id!==m[1];});[].forEach.call(document.getElementById("rtab2").children,function(x){x.classList.toggle("on",x.dataset.t===m[1]);});})(); // 나이테 Pick '더 보기'(2026-12-02)
+document.getElementById("rtab2").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;["list","gearSec"].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t;});if(window.naitePickEv)window.naitePickEv('pick_tab',{t:b.textContent});[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});window.scrollTo(0,0);});
 (function(){var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
   fetch(U+'/rest/v1/road_links?select=key,buy_url',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(rows){var n=0;(rows||[]).forEach(function(r){if(r.buy_url){LINKS[r.key]=r.buy_url;n++;}});if(n)paintRoad();}).catch(function(){});
   // 쿠팡 가격(관리자 입력, link_prices)
@@ -218,28 +216,13 @@ document.getElementById("rtab2").addEventListener("click",function(e){var b=e.ta
     fetch(U+'/rest/v1/events',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},keepalive:true,body:JSON.stringify({type:'buy_click',session_id:localStorage.getItem('joy_sid')||'anon',path:location.pathname,meta:{title:a.dataset.buy,page:'걸어온 길'}})}).catch(function(){});}catch(e){}});
 })();
 </script>
-<script>/* 대박책 제목 검색(2026-11-20): 띄어쓰기·대소문자·기호 무시. 엄마들 추천 책도 같이. 검색어는 best_search 로 집계 */
-(function(){var q=document.getElementById('bq'),x=document.getElementById('bqx'),r=document.getElementById('bqr'),box=document.getElementById('best');if(!q||!box)return;
-  function nz(t){return String(t||'').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');}
-  var lastLog='',tm=null;
-  function logQ(v,n){if(!v||v===lastLog||v.length<2)return;lastLog=v;try{if(localStorage.getItem('naite_notrack')==='1')return;var A='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',sid=localStorage.getItem('joy_sid')||'anon',src=/[?&]embed=record/.test(location.search)?'record':'';
-    fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:A,Authorization:'Bearer '+A,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:'best_search',session_id:sid,path:location.pathname,meta:{q:v.slice(0,30),hits:n,page:'나이테 Pick',src:src}})}).catch(function(){});}catch(e){}}
-  function run(){var raw=q.value.trim(),k=nz(raw),n=0,ws=raw.split(/\s+/).map(nz).filter(Boolean);x.hidden=!raw;
-    [].forEach.call(box.querySelectorAll('.bk'),function(b){var t=b.querySelector('.bt'),tt=nz(t&&t.textContent),hit=!k||tt.indexOf(k)>=0||ws.every(function(w){return tt.indexOf(w)>=0;});b.hidden=!hit;if(hit&&k)n++;});
-    r.textContent=k?(n?n+'권 찾았어요':'찾는 책이 없어요'):'';
-    clearTimeout(tm);if(k)tm=setTimeout(function(){logQ(raw,n);},1200);}
-  q.addEventListener('input',run);
-  q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();try{q.blur();}catch(x){}}});
-  x.addEventListener('click',function(){q.value='';run();q.focus();});
-  new MutationObserver(function(){if(q.value.trim())run();}).observe(box,{childList:true});
-})();</script>
 <script>/* 나이테 Pick 이벤트(pick_tab 등). 공구 추천 탭은 2026-12-02 운영자 결정으로 뺌 */
 (function(){
   window.naitePickEv=function(type,meta){try{if(localStorage.getItem('naite_notrack')==='1')return;var A='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';meta=meta||{};meta.page='나이테 Pick';meta.src=/[?&]embed=record/.test(location.search)?'record':'';
     fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:A,Authorization:'Bearer '+A,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:localStorage.getItem('joy_sid')||'anon',path:location.pathname,meta:meta})}).catch(function(){});}catch(x){}};
 })();
 </script>
-<script src="c120-icons.js?v=20261223zg"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261223zg" defer></script>
+<script src="c120-icons.js?v=20261223zh"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261223zh" defer></script>
 <script src="likes.js?v=20261201b" data-page="나이테 Pick"></script>
 <script src="swipe-tabs.js?v=20261202a" data-tabs="#rtab2" data-on=".on"></script>
 <script src="reviews.js?v=20261120b" data-page="나이테 Pick"></script>

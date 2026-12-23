@@ -54,7 +54,7 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
 .tyd{margin:12px 2px;font-size:14px;font-weight:700;color:var(--pine)}
 .tyg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}.tyg .pk{flex:none}.tyg .bt{font-size:11px}.tyg .th{font-size:11px;letter-spacing:-.4px;color:var(--soft);font-weight:700;white-space:nowrap;min-width:0}.tyg .bf{flex-wrap:nowrap;gap:2px}
 .all{display:block;width:100%;margin-top:12px;border:1.5px solid var(--pine);background:#fff;color:var(--pine);border-radius:12px;font:inherit;font-size:14px;font-weight:800;padding:12px;text-align:center;text-decoration:none;cursor:pointer}
-.rkt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}.rkt button{border:1.5px solid var(--line);background:#fff;border-radius:11px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);min-height:42px;white-space:nowrap;cursor:pointer}
+.rkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}.rkt button{border:1.5px solid var(--line);background:#fff;border-radius:11px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);min-height:40px;padding:0 2px;white-space:nowrap;cursor:pointer}
 .box .pk.rk{padding:8px 0;border-top:1px solid var(--line)}.box>p.rkn{margin:8px 2px 2px}.box .rkn+.pk.rk{border-top:0}
 .age{margin:0 0 10px}
 .mo{white-space:nowrap}
@@ -77,7 +77,7 @@ a.cv:active,a.cv2:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,
   <div id="rows"></div>
   <p class="disc">※ 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
-<script src="c120-icons.js?v=20261223zg"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="road-data.js?v=20261223a"></script>
+<script src="c120-icons.js?v=20261223zh"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="road-data.js?v=20261223a"></script>
 <script>
 (function(){
 var U='https://vvfqrewseibjdwcuscaz.supabase.co',K='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi',H={apikey:K,Authorization:'Bearer '+K};
@@ -92,7 +92,7 @@ function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*
 function rkey(t){return String(t||'').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');}
 function img(c){if(!c)return '';var u=c.indexOf('http')===0?c:(c.indexOf('road/')===0?c:'https://covers.openlibrary.org/b/'+c+'-M.jpg');return '<img loading="lazy" src="'+e(u)+'" alt="" onerror="this.remove()">';}
 function age(w){var m=/(\d{4})년 (\d{1,2})월/.exec(w||'');return m?((+m[1]-2021)*12+(+m[2])-1):0;}
-var D={links:{},rlinks:{},likes:{},rank:'best',c120:null,shop:null,tier:1};
+var D={links:{},rlinks:{},rank:'week',week:null,two:null,cnt:{},cat:null,cur:'',c120:null,tier:1};
 var AGE=(function(){try{var v=+localStorage.getItem('naite_age');return v>=1&&v<=3?v:0;}catch(x){return 0;}})();
 var OPEN={};
 function link(t){return D.links[bkey(t)]||D.rlinks[rkey(t)]||'';}
@@ -111,6 +111,9 @@ function row(id,title,sub,body,more){
 function sub(page,q){return page+'?embed='+encodeURIComponent(EMB||'record')+'&back=pick'+(q||'');}
 var AGES={1:[0,47,'0~3세'],2:[48,83,'4~6세'],3:[84,999,'7~9세']};
 var TIERS=[[1,'📖','조작북','조작북','열고 당기고 만지면서 보는 책'],[3,'🔁','반복','반복·패턴','같은 말이 되풀이돼서 따라 하기 쉬운 책'],[2,'🎵','라임','라임·운율','노래처럼 소리가 재미있는 책'],[4,'😆','유머','유머·반전','엉뚱한 반전에 같이 웃는 책'],[5,'🌙','스토리','스토리','이야기에 푹 빠져드는 책']];
+var RANKS={week:{nm:'최근 7일',from:'week',tx:'최근 7일 동안 읽은 집이 많은 순서입니다.'},two:{nm:'최근 두 달',from:'two',tx:'최근 두 달 동안 읽은 집이 많은 순서입니다.'},again:{nm:'여러 번 읽은 책',from:'two',tx:'한 집에서 평균 몇 번 읽었는지로 매긴 순서입니다. 다섯 집 이상 읽은 책만 셉니다.'}};
+function month(){var m={};try{((window.parent!==window&&window.parent.NaiteHome&&window.parent.NaiteHome.month)?window.parent.NaiteHome.month():[]).forEach(function(t){m[bkey(t)]=1;});}catch(x){}
+  if(D.cur&&D.c120)D.c120.themes.forEach(function(t){if(t.key===D.cur)t.books.forEach(function(b){m[bkey(b.title)]=1;});});return m;}
 function paint(){
   var h='';
   // ① 유형으로 찾기(나이테 120)
@@ -122,15 +125,15 @@ function paint(){
   // ② 🧰 엄마표 준비물
   if(typeof GEAR!=='undefined'&&GEAR.length)h+=row('gear','🧰 엄마표 준비물','엄마표영어 할 때 필요한 준비물',GEAR.map(function(i){
     return '<div class="pk">'+cover(i.n,i.photo,'gear','cv2 sq',i.buy)+'<span class="bt">'+e(i.n)+'</span></div>';}).join(''),sub('road.html','&tab=gearSec'));
-  // ③ 🏆 순위로 보기: 엄마들 추천(👍 많은 순, 같은 수는 같은 순위) · 서점 인기
-  var isShop=D.rank==='shop',L;
-  if(isShop)L=((D.shop&&D.shop.items)||[]).slice(0,5).map(function(it,i){return {t:it.en||it.ko,c:it.cover,r:i+1,n:0};});
-  else{L=BEST.map(function(b,i){return {t:b[0],c:b[1],n:D.likes[bkey(b[0])]||0,i:i};}).sort(function(a,b){return b.n-a.n||a.i-b.i;}).slice(0,5);
-    var rk=0,prev=-1;L.forEach(function(x,i){if(x.n!==prev){rk=i+1;prev=x.n;}x.r=rk;});}
-  h+='<section class="row box" data-rowid="'+D.rank+'"><h2>'+hT('🏆 순위로 보기')+'</h2><div class="rkt"><button type="button" data-rank="best"'+(isShop?'':' class="on" aria-pressed="true"')+'>👍 엄마들 추천 순</button><button type="button" data-rank="shop"'+(isShop?' class="on" aria-pressed="true"':'')+'>🛒 서점 인기 순</button></div>'+
-    '<p class="rkn">'+(isShop?'국내 서점에서 많이 산 책입니다.':'나이테가 읽혀 본 책 중 👍를 많이 받은 순서입니다.')+'</p>'+
-    L.map(function(x){return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,D.rank)+'<span class="bt"><b>'+e(x.t)+'</b></span><div class="bf">'+(x.n?'<span class="n">👍 '+x.n+'</span>':'')+'</div></div>';}).join('')+
-    '<a class="all" href="'+e(isShop?sub('domestic.html','&view=top'):sub('road.html','&tab=bestSec'))+'" data-more="'+D.rank+'">'+(isShop?'서점 인기 100권':'추천 책')+' 모두 보기 ›</a></section>';
+  // ③ 🏆 순위로 보기(2026-12-23 운영자): 나이테 읽기 기록으로만. 이번 달 스터디 책은 뺌. 홈 '많이 읽어준 책'과 같은 순서
+  var R=RANKS[D.rank],mine=month(),cat=D.cat||{},src=D[R.from];
+  if(src){var L=src.filter(function(x){return !mine[x.book_key];}).map(function(x){var c=cat[x.book_key]||{},n=D.cnt[x.book_key];return {t:c.t||x.title,c:c.c||'',n:x.readers,a:n&&n.readers>=5?Math.round(n.reads/n.readers*10)/10:0};});
+    if(D.rank==='again')L=L.filter(function(x){return x.a>=1.5;}).sort(function(p,q){return q.a-p.a;});
+    var rk=0,prev=-1;L.forEach(function(x,i){var v=D.rank==='again'?x.a:x.n;if(v!==prev){rk=i+1;prev=v;}x.r=rk;});
+    h+='<section class="row box" data-rowid="'+D.rank+'"><h2>'+hT('🏆 나이테 엄마들이 많이 읽어준 책')+'</h2><div class="rkt">'+Object.keys(RANKS).map(function(k){return '<button type="button" data-rank="'+k+'"'+(k===D.rank?' class="on" aria-pressed="true"':'')+'>'+RANKS[k].nm+'</button>';}).join('')+'</div>'+
+      '<p class="rkn">'+R.tx+' 이번 달 스터디 책은 뺐습니다.</p>'+
+      (L.length?L.slice(0,OPEN.rank?L.length:10).map(function(x){return '<div class="pk rk"><span class="rn">'+x.r+'</span>'+cover(x.t,x.c,D.rank)+'<span class="bt"><b>'+e(x.t)+'</b></span><div class="bf"><span class="n">'+(D.rank==='again'?x.a+'번':x.n+'집')+'</span></div></div>';}).join(''):'<p class="rkn">아직 기록이 모이지 않았습니다.</p>')+
+      (L.length>10?'<button type="button" class="all" data-more="rank">'+(OPEN.rank?'접기':L.length+'권 모두 보기 ›')+'</button>':'')+'</section>';}
   // ④ 🧒 나이로 보기
   var all=[];ROAD.forEach(function(y){y[1].forEach(function(i){all.push(i);});});
   all.forEach(function(i){i._m=age(i.w);});all.sort(function(a,b){return a._m-b._m;});
@@ -147,7 +150,7 @@ function ev(type,meta){try{if(localStorage.getItem('naite_notrack')==='1')return
     body:JSON.stringify({type:type,session_id:localStorage.getItem('joy_sid')||'anon',path:location.pathname,meta:meta})}).catch(function(){});}catch(x){}}
 document.addEventListener('click',function(x){var t=x.target,b;
   if((b=t.closest('[data-age]'))){AGE=+b.dataset.age;try{localStorage.setItem('naite_age',String(AGE));}catch(y){}paint();ev('pick_age',{age:AGES[AGE][2],row:'age'});return;}
-  if((b=t.closest('[data-rank]'))){D.rank=b.dataset.rank;paint();ev('pick_rank_tab',{mode:D.rank,row:D.rank});return;}
+  if((b=t.closest('[data-rank]'))){D.rank=b.dataset.rank;OPEN.rank=false;paint();ev('pick_rank_tab',{mode:D.rank,row:D.rank});return;}
   if((b=t.closest('[data-tier]'))){D.tier=+b.dataset.tier;OPEN.type=false;paint();ev('pick_type',{tier:b.dataset.nm,row:'type'});return;}
   if((b=t.closest('[data-more]'))){var id=b.dataset.more;ev('pick_more',{row:id});if(b.tagName==='BUTTON'){OPEN[id]=!OPEN[id];paint();}return;}
   if(APP&&(b=t.closest('a.cv'))){x.preventDefault();window.parent.NaiteBook.open(b.dataset.t,'pick');return;}
@@ -158,8 +161,11 @@ function get(p){return fetch(U+'/rest/v1/'+p,{headers:H}).then(function(r){retur
 paint();
 var day=new Date().toISOString().slice(0,10),later=null;function again(){clearTimeout(later);later=setTimeout(paint,60);}
 fetch('c120_data.json?v='+day).then(function(r){return r.json();}).then(function(d){D.c120=d;again();}).catch(function(){});
-fetch('shop_data.json?v='+day).then(function(r){return r.json();}).then(function(d){D.shop=d;again();}).catch(function(){});
-rpc('list_likes',{p_keys:BEST.map(function(b){return bkey(b[0]);}),p_reader:null}).then(function(r){(r||[]).forEach(function(x){D.likes[x.book_key]=x.n;});again();},function(){});
+fetch('books.json?v='+day).then(function(r){return r.json();}).then(function(d){D.cat={};(d.books||[]).forEach(function(b){D.cat[b.k]=b;});again();}).catch(function(){});
+get('settings?select=current_theme&id=eq.1').then(function(r){D.cur=r&&r[0]&&r[0].current_theme||'';again();});
+rpc('recent_reads',{p_days:6,p_limit:60}).then(function(r){D.week=r||[];again();},function(){D.week=[];again();});
+rpc('recent_reads',{p_days:60,p_limit:60}).then(function(r){D.two=r||[];again();return rpc('book_counts',{p_keys:D.two.map(function(x){return x.book_key;})});}).then(function(r){(r||[]).forEach(function(x){D.cnt[x.book_key]=x;});again();}).catch(function(){D.two=D.two||[];again();});
+if(EMB){var mt=0,mi=setInterval(function(){try{if(window.parent.NaiteHome.month().length){clearInterval(mi);again();}}catch(x){}if(++mt>20)clearInterval(mi);},500);} // 앱이 이번 달 책을 받은 뒤 다시 그림
 Promise.all([rpc('list_buy_urls',{}).catch(function(){return [];}),get('shop_links?select=en,buy_url'),get('road_links?select=key,title,buy_url')]).then(function(a){
   (a[0]||[]).forEach(function(r){if(r.buy_url)D.links[bkey(r.title)]=r.buy_url;});
   (a[1]||[]).forEach(function(r){if(r.buy_url&&!D.links[bkey(r.en)])D.links[bkey(r.en)]=r.buy_url;});
@@ -168,6 +174,6 @@ Promise.all([rpc('list_buy_urls',{}).catch(function(){return [];}),get('shop_lin
 })();
 </script>
 <script src="likes.js?v=20261201b" data-page="나이테 Pick"></script>
-<script src="track.js?v=20261223zg" defer></script>
+<script src="track.js?v=20261223zh" defer></script>
 </body>
 </html>
