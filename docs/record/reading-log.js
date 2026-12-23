@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223zn',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223zo',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2430,7 +2430,7 @@
       var mat=(B.id&&pub&&!o.noMat?'<button type="button" class="bp-mat1" data-bpmat><span>📖 읽어주는 법·영상·영어표현</span><i aria-hidden="true">›</i></button>':'');
       // 2026-12-23 운영자: '구매하기' 버튼 대신 준비물 같은 칸(작은 표지 · 제목 · 가격·판본 보기 ›, 가격은 눌러서 보게 안 보여 줌). 책 추천에서 왔는데 링크가 없으면 쿠팡 검색(예전 🛒와 같게, 파트너스 링크가 아니라 안내 없음)
       var find=!D.link&&D.link!==undefined&&from==='pick',gb=window.NaiteGB&&!o.noBuy?NaiteGB.book(B.id,B.t):null; // gb = 공구 열린 책: '구매하기'는 공구 페이지로
-      var buy=(gb?'<a class="bp-gb" href="'+esc(gb.url)+'" target="_blank" rel="noopener" data-bpgb="'+esc(gb.key)+'">구매하기</a>':'')+((D.link||find)&&!o.noBuy?'<a class="bp-buy" href="'+esc(D.link||'https://www.coupang.com/np/search?q='+encodeURIComponent(B.t))+'" target="_blank" rel="noopener'+(find?'':' sponsored nofollow')+'" data-bpbuy="'+(find?'find':'cp')+'" data-ev="가격·판본 보기">'+
+      var buy=(gb?'<a class="bp-gb" href="'+esc(gb.url)+'" target="_blank" rel="noopener" data-bpgb="'+esc(gb.key)+'">공구 구매하기</a>':'')+((D.link||find)&&!o.noBuy?'<a class="bp-buy" href="'+esc(D.link||'https://www.coupang.com/np/search?q='+encodeURIComponent(B.t))+'" target="_blank" rel="noopener'+(find?'':' sponsored nofollow')+'" data-bpbuy="'+(find?'find':'cp')+'" data-ev="가격·판본 보기">'+
         (B.c?'<img src="'+esc(B.c)+'" alt="" onerror="this.remove()">':'')+'<span><b>'+esc(B.t)+'</b>'+'</span><i>가격·판본 보기 ›</i></a>'+
         (find?'':'<p class="bp-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'):'');
       // 2026-12-01: 같은 시리즈(없으면 같은 작가) 다른 책 한 줄 — 표지 누르면 그 책 화면. 기록 화면은 엄마들 아래, 사러 온 곳은 맨 아래(반응 → 구매하기 흐름 그대로)
