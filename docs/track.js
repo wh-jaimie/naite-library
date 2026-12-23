@@ -41,7 +41,7 @@
   var lastK='',lastT=0;
   document.addEventListener('click',function(e){
     var el=e.target&&e.target.closest&&e.target.closest('a,button,summary,[role=button],.cover');if(!el)return;
-    var label=el.getAttribute('data-ev')||(el.classList.contains('cover')?'표지 체크':'')||(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40)||el.getAttribute('aria-label')||el.tagName.toLowerCase();
+    var label=el.getAttribute('data-ev')||(el.classList.contains('cover')?'표지 체크':'')||((window.NaiteIcon?NaiteIcon.textOf(el):el.textContent)||'').replace(/\s+/g,' ').trim().slice(0,40)||el.getAttribute('aria-label')||el.tagName.toLowerCase();
     var k=label+'|'+(el.getAttribute('href')||''),now=Date.now();if(k===lastK&&now-lastT<700)return;lastK=k;lastT=now;
     var href=el.getAttribute('href')||'';if(href.length>120)href=href.slice(0,120);
     post({type:'ui_click',session_id:sid(),path:location.pathname,meta:{page:page,label:label,href:href,src:src}});

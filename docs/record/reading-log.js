@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223x',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223z',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1097,7 +1097,7 @@
       function tile(im,x,y,w,h,r,other){c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=14;c.shadowOffsetY=5;rrect(c,x,y,w,h,r);c.fillStyle=other?'#F3E7DA':'#EBEDE3';c.fill();c.restore();
         c.save();rrect(c,x,y,w,h,r);c.clip();
         if(im){var k=Math.max(w/im.width,h/im.height);c.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);}
-        else{c.font=Math.round(w*.4)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('📚',x+w/2,y+h/2);c.textAlign='left';c.textBaseline='alphabetic';}
+        else{c.font=Math.round(w*.4)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';NaiteIcon.draw(c,'books',x+w/2,y+h/2,w*.5);c.textAlign='left';c.textBaseline='alphabetic';}
         c.restore();}
       function badge(n,x,y){var t='×'+n;c.font='800 26px '+sans;var w=c.measureText(t).width+22;rrect(c,x-w+8,y-10,w,38,19);c.fillStyle='#B87343';c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(t,x-w/2+8,y+18);c.textAlign='left';}
       var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F4F3EC');g.addColorStop(1,'#E8E7DC');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -1512,7 +1512,7 @@
         function cover(src,bx,by,bw,bh,other){c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=6;c.shadowOffsetY=2;rrect(c,bx,by,bw,bh,7);c.fillStyle='#EBEDE3';c.fill();c.restore();
           c.save();rrect(c,bx,by,bw,bh,7);c.clip();var im=src&&img[src];
           if(im){var r=Math.max(bw/im.width,bh/im.height);c.drawImage(im,bx+(bw-im.width*r)/2,by+(bh-im.height*r)/2,im.width*r,im.height*r);}
-          else if(other){c.fillStyle='#F3E7DA';c.fillRect(bx,by,bw,bh);c.font=Math.round(bw*.45)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('📚',bx+bw/2,by+bh/2);c.textBaseline='alphabetic';}
+          else if(other){c.fillStyle='#F3E7DA';c.fillRect(bx,by,bw,bh);c.font=Math.round(bw*.45)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';NaiteIcon.draw(c,'books',bx+bw/2,by+bh/2,bw*.56);c.textBaseline='alphabetic';}
           c.restore();}
         // 달력 칸과 같은 규칙: 사진 + 표지를 섞어 1·2·3·4열 격자
         var T=D.tiles,n=T.length+(D.more?1:0),cols=n<=1?1:n<=4?2:n<=9?3:4,rws=Math.ceil(n/cols),g2=cols>2?4:6,pad=cols===1?12:8;
@@ -1804,7 +1804,7 @@
       for(var i=0;i<=N;i++){var slot=i<N?i:7,row=slot<4?0:1,col=slot%4,x=L+col*(tw+gap),y=top+row*(th+gap+44),ty=y+40;
         if(i<N){var dd=dateOf(I.days[i].d);c.fillStyle='#545C4B';c.font='700 26px '+sans;c.fillText(dd.getDate()+' '+WDS[dd.getDay()],x+4,y+28);
           if(I.days[i].read)tile(ims[i],x,ty,tw,th,16);else empty(x,ty,tw,th,'');}
-        else{c.fillStyle='#B87343';c.font='800 26px '+sans;c.fillText('✏️ 워크북',x+4,y+28);if(wim)tile(wim,x,ty,tw,th,16);else empty(x,ty,tw,th,'워크북');}}
+        else{c.fillStyle='#B87343';c.font='800 26px '+sans;NaiteIcon.text(c,'','✏️',' 워크북',x+4,y+28,26);if(wim)tile(wim,x,ty,tw,th,16);else empty(x,ty,tw,th,'워크북');}}
       var y2=1150;
       function line(label,val,ok,y){c.font='700 34px '+sans;c.fillStyle='#23291F';c.fillText(label,L,y);c.textAlign='right';c.fillStyle=ok?'#245648':'#8A917E';c.fillText(val+(ok?'  ✓':''),W-58,y);c.textAlign='left';}
       line('📖 읽어주기 인증',I.read+'일 / '+ch.read+'일',I.read>=ch.read,y2);line('✏️ 워크북 활용',I.wb+'번 / '+ch.wb+'번',I.wb>=ch.wb,y2+56);
