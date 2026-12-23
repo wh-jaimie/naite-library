@@ -18,7 +18,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261223p1',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261223p2',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1059,10 +1059,10 @@
     return cells;
   }
   function dayInfo(ds){var it=dayItems(ds);return {it:it,sum:it.reduce(function(a,x){return a+x.n;},0),ph:S.photoUrls[ds],pl:S.photoList[ds]||[]};}
-  function calendarHtml(mi,hint){
+  function calendarHtml(mi,hint,week){ // week: 날짜 7개면 그 한 줄만(홈 '최근 7일')
     var today=logicalToday();
-    return '<div class="ncal"><div class="ncal-wd">'+['일','월','화','수','목','금','토'].map(function(x,i){return '<span'+(i===0?' class="sun"':'')+'>'+x+'</span>';}).join('')+'</div><div class="ncal-grid">'+
-      monthGrid(mi).map(function(w){return w.map(function(ds,i){
+    return '<div class="ncal"><div class="ncal-wd">'+(week?week.map(function(d){return WD[dateOf(d).getDay()];}):['일','월','화','수','목','금','토']).map(function(x,i){return '<span'+((week?x==='일':i===0)?' class="sun"':'')+'>'+x+'</span>';}).join('')+'</div><div class="ncal-grid">'+
+      (week?[week]:monthGrid(mi)).map(function(w){return w.map(function(ds,i){
         if(!ds)return '<div class="nc empty"></div>';
         // 그날 사진(최근 것 먼저) + 읽은 책 표지를 한 칸에 섞어서. 장수에 따라 1·2·3·4열로 줄어듦(최대 16칸)
         var D=dayInfo(ds),it=D.it,th='',tl=[];
@@ -1074,7 +1074,7 @@
         var badge='';
         var cls='nc'+(ds===today?' today':'')+(ds>today?' future':'')+(D.ph?' has-p':'')+(it.length||D.ph?' has':'');
         return '<div class="'+cls+'"'+(ds<=today?' data-rcal="'+ds+'" role="button" tabindex="0" aria-label="'+(+ds.slice(5,7))+'월 '+(+ds.slice(8))+'일 '+(it.length||D.ph?'기록 보기':'기록하기')+'"':'')+'>'+
-          '<span class="dn'+(i===0?' sun':'')+'">'+(+ds.slice(8))+'</span>'+badge+(th?'<span class="th">'+th+'</span>':'')+
+          '<span class="dn'+((week?dateOf(ds).getDay()===0:i===0)?' sun':'')+'">'+(+ds.slice(8))+'</span>'+badge+(th?'<span class="th">'+th+'</span>':'')+
           (hint&&ds===today?'<span class="cal-finger" aria-hidden="true">👆</span>':'')+'</div>';
       }).join('');}).join('')+'</div></div>';
   }
@@ -2563,7 +2563,8 @@
     hasRecords:function(){return !S||S.rows.length>0||Object.keys(S.photoList||{}).some(function(d){return (S.photoList[d]||[]).length;});},
     today:function(){return logicalToday();},shift:function(d,n){return addDays(d,n);},
     monthCount:function(){return S?recDays().month:0;},
-    calendar:function(){return S?calendarHtml(monthInfo()):'';}, // 홈·기록 직후 창의 이번 달 달력(읽기 인증과 같은 달력)
+    week:function(){if(!S)return '';var a=[],t=logicalToday();for(var i=6;i>=0;i--)a.push(addDays(t,-i));return calendarHtml(monthInfo(),false,a);}, // 홈: 최근 7일 한 줄(한 달 달력은 읽기 인증에만)
+    calendar:function(){return S?calendarHtml(monthInfo()):'';}, // 기록 직후 창의 이번 달 달력(읽기 인증과 같은 달력)
     addFirst:function(bid,title,day){if(!S)return null;return bid&&S.byId[bid]?addRead(+bid,day):addOtherRead(title,day);},
     recordSheet:function(day,onAdded){if(S)openRecordSheet(day,onAdded);},
     titleOf:function(bid){return (S&&S.byId[bid]||{}).title||'';},
