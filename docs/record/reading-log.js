@@ -1616,6 +1616,11 @@
   }
   function monthOf(label){var m=/(\d{4})\s*년\s*(\d{1,2})\s*월/.exec(label||'');return m?{y:+m[1],m:+m[2]}:null;}
   function themeName(t){var mo=monthOf(t.month_label);return (mo?mo.m+'월 ':'')+(t.ko||'');}
+  // 지난 달 자료 닫힘 표시(2026-12-23): 이번 달·지난달만 열림, 2027-01-01부터. 실제 차단은 서버(study_closed)와 같은 규칙
+  window.NaiteClosed=function(label){var mo=monthOf(label);if(!mo)return false;
+    var k=new Date(Date.now()+324e5),y=k.getUTCFullYear(),m=k.getUTCMonth()+1;
+    if(/[?&]closed=preview/.test(location.search)&&y<2027){y=2027;m=1;}
+    return y>=2027&&mo.y*12+mo.m<y*12+m-1;};
   // 공개된 달 목록(최근 달 먼저). 이번 달(home)은 항상 맨 앞
   function shelfThemes(){
     var list=(S.pubs||[]).slice();
@@ -2373,7 +2378,7 @@
     o=o||{};var B=bpBook(title),k=B.k;if(!k)return;
     box.classList.add('bp-in');var tok=box._bpTok=(box._bpTok||0)+1;
     var D={rv:null,like:null,cnt:null,link:undefined,shelf:BP.shelf,my:undefined,busy:0,msg:''};
-    var pub=B.theme&&(B.theme===S.home.key||(S.pubs||[]).some(function(t){return t.key===B.theme;}));
+    var pub=B.theme&&(B.theme===S.home.key||(S.pubs||[]).some(function(t){return t.key===B.theme&&!NaiteClosed(t.month_label);}));
     function likeBtn(){return D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'" aria-label="추천'+(D.like.mine?' 취소':'')+'">👍 추천 <b>'+D.like.n+'</b></button>':'';}
     // 후기 남기기(2026-12-01 운영자: 모든 책에서. 추천과 별개 = 아이 반응 + 한 줄 후기, 이름 없이)
     function rvWrite(){if(!window.NaiteRv||D.my===undefined)return '';var m=D.my,on={};(m&&m.reactions||[]).forEach(function(x){on[x]=1;});

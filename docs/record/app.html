@@ -886,6 +886,7 @@ body:has(.rl-instbar) .td-fab{bottom:calc(136px + env(safe-area-inset-bottom,0px
 /* 지난 달 자료 페이지(2026-11-20) */
 .pastv #rtabs,.pastv #tdFab,.pastv .sd-bar,.pastv #newsLatest,.pastv #sdJoin,.pastv #sdSul,.pastv #sdFiles,.pastv #sdNextTop,.pastv #sdGb{display:none!important}
 .pastv body{padding-bottom:24px}
+.closedv #s-how,.closedv .sd-mid,.closedv details.guide{display:none!important}
 .sd-back.pastbar{position:sticky;top:0;z-index:30;margin:0 -2px;border-radius:0 0 12px 12px;background:#FBF8F2;border-color:var(--line);box-shadow:0 2px 8px rgba(35,41,31,.08)}
 .sd-back.pastbar a{background:none;color:#245648;padding:4px 2px;font-size:13.5px}
 .sd-back.pastbar span{color:var(--ink);font-size:13.5px}
@@ -2272,7 +2273,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function mbBook(){return MB.books.filter(function(b){return mbKey(b.title)===MB.sel;})[0];}
   function mbSelect(k,how,tab){var f=document.getElementById('mbFrame');if(!f)return;var first=!MB.sel;MB.sel=k;mbPaint();
     var from=curParam()?'past':'month';
-    if(first||!f.dataset.ld){f.src='book.html?embed=record&inline=1&from='+from+'&auto='+(how==='auto'?1:0)+'&k='+encodeURIComponent(k)+(tab?'&tab='+tab:'')+'&v=20261222k';}
+    if(first||!f.dataset.ld){f.src='book.html?embed=record&inline=1&from='+from+'&auto='+(how==='auto'?1:0)+'&k='+encodeURIComponent(k)+(tab?'&tab='+tab:'')+'&v=20261223d';}
     else{try{f.contentWindow.postMessage({naite:'select',k:k,auto:how==='auto'?1:0,tab:tab||''},location.origin);}catch(e){}}
     var cb=document.querySelector('#mbCovers .mbc.on'),nav=document.getElementById('mbCovers');
     if(cb&&nav&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cb.offsetLeft-16,behavior:'smooth'});
@@ -2863,7 +2864,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       pn.innerHTML='<div class="pn-top"><button type="button" data-pnclose>← 닫기</button><b id="pnT"></b></div><div class="pn-body" id="pnB"></div>';document.body.appendChild(pn);}
     document.getElementById('pnT').textContent=kind==='news'?'📢 공지':kind==='guide'?'📚 엄마표영어 가이드':kind==='study'?'📘 이 책 스터디 자료':'🌱 처음 오셨나요?';
     pn.classList.toggle('pn-frame',kind==='guide'||kind==='study');
-    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="'+(GUIDE_PAGE||'../guide.html')+'?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&v=20261219e&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'&v=20261212b" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
+    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="'+(GUIDE_PAGE||'../guide.html')+'?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&v=20261223d&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'&v=20261212b" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
     pn.hidden=false;pn.scrollTop=0;document.body.style.overflow='hidden';
     try{history.replaceState(history.state,'',location.pathname+location.search+'#'+kind);}catch(e){}
     if(kind==='news'&&NEWS.length){lsSet(NEWS_SEEN_KEY,String(Math.max.apply(null,NEWS.map(function(n){return n.id;}))));paintNewsBar();}
@@ -3011,7 +3012,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       var el=document.getElementById('arch'); if(!el)return;
       if(!others.length){el.innerHTML='';return;}
       el.innerHTML='<section class="arch"><div class="sh">'+ic('book',20)+'<h2>지난 달 스터디</h2></div>'+
-        '<div class="card">'+others.map(function(m){return '<a class="arow" href="?m='+encodeURIComponent(m.key)+'"><b>'+esc(m.ko)+'</b><span>'+esc(m.month_label||m.en||'')+'</span>'+ic('right',16)+'</a>';}).join('')+'</div></section>';
+        '<div class="card">'+others.map(function(m){return '<a class="arow" href="?m='+encodeURIComponent(m.key)+'"><b>'+esc(m.ko)+'</b><span>'+esc(m.month_label||m.en||'')+(window.NaiteClosed&&NaiteClosed(m.month_label)?' · 자료 닫힘':'')+'</span>'+ic('right',16)+'</a>';}).join('')+'</div></section>';
     }catch(e){}
   }
 
@@ -3032,10 +3033,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       if(!key){var st=await client.from('settings').select('current_theme').eq('id',1).maybeSingle();key=st.data&&st.data.current_theme;}
       if(!key){notice('아직 공개된 주제가 없어요.');return;}
       // 비밀번호 없이 공개(2026-11-03, migrate_open_app.sql). 함수 이름은 예전 그대로
-      var r=await client.rpc('get_study_member',{p_key:key,p_code:code});
+      var r=await client.rpc('get_study_member',{p_key:key,p_code:/[?&]closed=preview/.test(location.search)?'preview-closed':code});
       if(r.error){notice('불러오지 못했어요.<br><small>'+esc(r.error.message)+'</small>');return;}
       var d=r.data||{};
-      if(d.ok){render(d.theme,d.books||[],d.content||{});return;}
+      if(d.ok){if(d.closed)document.documentElement.classList.add('closedv');render(d.theme,d.books||[],d.content||{});return;}
       if(d.error==='member'){notice('잠시 뒤 다시 열어 주세요.');return;} // DB가 아직 예전 함수(비밀번호 확인)일 때
       if(d.error==='unpublished'){notice('아직 공개되지 않은 페이지예요.');return;}
       notice('페이지를 찾지 못했어요.');

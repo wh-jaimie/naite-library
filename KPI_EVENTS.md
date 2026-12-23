@@ -54,6 +54,7 @@
 | read_aloud_click | 읽어주기 영상 | title |
 | workbook_click | 워크지 | title |
 | extra_click | 부가자료 열기 | title |
+| study_closed_view / study_closed_go | (2027-01-01부터) 닫힌 지난 달 책 자료 화면이 보임 / 그 화면의 '이번 달 자료' 버튼 | theme, from(view) |
 | buy_click | 쿠팡 클릭. **2026-12-19부터 책 자료 화면(record/book.html, 이번 달 책·QR) 맨 위 표지(at:'cover')·책 칸 빈 곳(at:'blank')을 누르면 쿠팡 → buy_click(meta.page='study_page', via='study_page', from=month·qr·app·web)** (그 화면의 🛒 구매 버튼·놀이 준비물은 예전처럼 study_page_click what=buy_head·buy_prep) | title, from?, pick?, at(이번 달 표지 카드: 'btn'=🛒 구매 버튼 · 'cover'=표지·제목, 11/17부터). 2026-12-23부터 쉐도잉 1월 페이지 만들기 도안 칸의 출력 종이 구매하기 = `from:'shadow'`(month). 2026-11-30부터 책 화면의 구매하기 버튼은 `from:'book_page'`, via=책 화면을 연 곳(2026-12-23부터 다음 달 미리보기 표지도 책 화면을 열어 via='next_preview', from='next_preview' buy_click은 더 이상 안 남음). 이번 달 5권 표지는 2026-11-30 저녁~밤 몇 시간만 쿠팡이 아니었고(#149·#150, 그동안 at:'info' = 소개 칸 큰 구매하기), 운영자 결정으로 다시 표지 = 쿠팡(at:'cover')·🛒 구매(at:'btn') 다음 달 미리 보기(`from:'next_preview'`)는 2026-12-01부터 have=그 5권 중 집에 있어요 권수. |
 | title_copy | 책 제목 복사(다른 데서 사려는 행동). from: study(이번 달 책) · next(다음 달 미리보기 한 권씩, 2026-11-22부터 — 그 전 next_all = 5권 한 번에) | title, from |
 | book_info_go / guide_click / blog_click / insta_click | 책 정보·가이드·블로그·인스타 | from 등 |
