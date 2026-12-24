@@ -22,8 +22,8 @@
 | tab ID | 화면 이름 | 비고 |
 |---|---|---|
 | study | 📘 이번 달 책 | |
-| shelf | 📖 읽기 인증 | 옛 `stats`(읽기 통계)도 여기로 합침(11/7). 11/19 메뉴 이름 읽기 기록 → 읽기 인증 |
-| c120 | 🌳 스터디 과정 | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
+| shelf | 📖 읽기 기록 | 옛 `stats`(읽기 통계)도 여기로 합침(11/7). 11/19 메뉴 이름 읽기 기록 → 읽기 인증, 12/23 프로토타입에서 다시 읽기 기록 |
+| c120 | 🗺️ 나이테 책지도 (옛 나이테 120·스터디 과정) | 안은 `challenge.html` iframe. 11/19 독서 로드맵 → 스터디 과정 |
 | books | 📚 내 책장 | 12/2부터 아래 탭(그 전엔 읽기 인증 안 '읽기 기록 \| 내 책장' 위 탭) |
 | shop | 🛒 인기 책장 | 안은 `domestic.html` iframe. **12/2부터 아래 탭에서 빠짐**(나이테 Pick 안 '서점 인기 100'·'노부영 세트' 줄 → 더 보기로 domestic.html) |
 | pick | 💛 나이테 Pick | 안은 12/2부터 `pick.html`(발견형 줄), 그 전 `road.html`. 더 보기 → road.html·domestic.html(back=pick) |
@@ -86,11 +86,12 @@
 | shop_set_open | 인기 책장 노부영 세트 카드 펼치기(2026-11-30). 세트 안 표지는 쿠팡 검색(shop_search_click), 앱 안의 '책 정보' 버튼은 book_page_open(from=shop) | set, page, src |
 | book_cover_add | 직접 찍은 책 표지 올림(12/15~) | key, title, from(book_page/shelf_add/record_new) |
 | book_cover_del | 내가 올린 표지 지움(12/15~) | key, title |
+| shelf_to_pick | 빈 내 책장 '읽고 싶어요'에서 '책 추천 보러 가기'(2026-12-23 프로토타입) | |
 | shelf_add_open | 내 책장 '+ 책 추가' 창 열기 | status(have/want) |
 | book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
 | news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18) |
 | push_on / push_off / push_denied | 알림 켜기 / 끄기 / 거절 | |
-| record_sheet_open | 읽은 책 기록 창 열기 | |
+| record_sheet_open | 읽은 책 기록 창 열기 | day, past, from(shelf_empty = 빈 내 책장 '읽은 책 기록하기', shelf_have = 읽은 책은 없고 집에 있는 책만 있을 때 '다른 책 기록하기', 2026-12-23 프로토타입) |
 | other_read | 다른 책 기록 | titled |
 | today_fab / today_cam / today_book / today_share | ✏️ 오늘 기록 버튼과 그다음 행동 | |
 | cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
@@ -141,8 +142,17 @@
 | exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
 | home_open | 🏠 홈 화면 열림(2026-12-22~). 첫 탭 ID study는 그대로라 tab_view study는 이때부터 '홈' | from=init·tab·back·button |
 | month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
-| home_click | 🏠 홈 칸 누름. 홈의 쿠팡은 buy_click from=home_week, 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
-| home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). **더 이상 안 남음**(2026-12-23 버튼 줄 뺌) | |
+| home_click | 🏠 홈 칸 누름. 홈 인기 책의 쿠팡 버튼(buy_click from=home_week)은 2026-12-23 프로토타입에서 뺌(표지 → 책 정보 → 구매하기), 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
+| home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
+| home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰 | mode |
+| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), resume(1 = 지난번에 이어서), have |
+| own_quiz_set | 시리즈·노부영 세트 묶음에 답함 | set, n(있어요 권수), want(읽고 싶어요 권수), of(보여 준 권수) |
+| own_quiz_done | 그만하기 또는 끝까지 봄. 앱을 그냥 닫으면 안 남음 | n(있어요 권수), want(읽고 싶어요 권수), seen(답한 화면 수), how(stop/all) |
+| own_quiz_rec | 마친 화면에서 '오늘 읽은 책 기록하기' | n |
+| home_own_show | 📖 홈 '집에 있는 책 중 다음 책' 칸 뜸(프로토타입). 누름은 home_click what=own_read(오늘 읽었어요)·own_more(다른 책)·own_add(집에 있는 책 고르기)·own_open(표지). 기록은 book_page_read from=home_own | kind(month·have·again·empty·new = 처음 온 엄마 칸), n, have |
+| home_click (추가) | 새 홈에서 누름(프로토타입). what: log(전체 기록)·c120·next(다음 달 책)·age·pick(먼저 읽을 책)·join(신청)·tete(캐릭터 테테 누름, 2026-12-24) | what, key |
+| map_gift | **더 이상 안 남음**(2026-12-23 운영자: 보상 뺌). 책지도 보상이 처음 생김(만난 주제 3·8·16·24개, 기기마다 단계별 1번, 2026-12-23). 지도 안 버튼은 `ui_click` label `책지도: 테테`(가운데 캐릭터를 눌러 최근 7일 읽은 날 보기, 2026-12-24)·`책지도: 주제`·`책지도: 유형`·`책지도: 책`·`책지도: 책 자세히`·`책지도: 저장·공유` | n(주제 수), from(map 지도 / after_rec 기록 직후 창) |
+| after_rec_show / after_rec_click | 🗓️ 기록 직후 창 뜸(하루 한 번) / 누름(프로토타입). 구매는 buy_click from=after_rec | next, kind(own=집에 있는 책·month·next), have / what |
 | phrase_open / phrase_listen | 💬 이번 달 책 첫 화면 '오늘의 한마디' 누름(영어표현 열기) / 🔊 듣기 (2026-12-22~) | key(책) |
 | (week_top_open / week_top_pick) | 2026-12-22 홈으로 옮기며 창을 없앰 → 더 이상 안 남음. 창의 buy_click from=week_top도 안 남고 홈은 from=home_week | |
 | exit_ad_click | 위 창의 쿠팡 배너 누름(액자가 초점을 가져가면 셈) | — |
@@ -203,3 +213,10 @@
 
 > 2026-12-22: 앱 아래 메뉴 '나이테 Pick' → '책 추천'으로 이름만 변경. 탭 ID `pick`, meta.page='나이테 Pick'은 그대로.
 > 2026-12-22: 책 추천(pick.html) 앱 안에서는 표지 = 책 정보(book_page_open from=pick), 🛒 = buy_click meta.at='cart'(링크 없으면 shop_search_click). 이번 달 책 맨 위 표지는 눌러도 안 움직임 → buy_click at='cover'는 더 이상 안 남음.
+> 2026-12-23(프로토타입): 책 추천(pick.html)의 책마다 붙은 🛒를 뺌 → buy_click·shop_search_click의 at='cart'는 더 이상 안 남음. 책 정보의 '구매하기' 버튼은 작은 표지·제목·'가격·판본 보기 ›' 칸으로 바꿈(가격은 안 보여 줌) → buy_click from=book_page 그대로 + at='card'. 책 추천에서 연 책에 쿠팡 링크가 없으면 쿠팡 검색 = shop_search_click from=book_page. 효과는 via=pick인 buy_click 사람 수 ÷ book_page_open from=pick 사람 수로 봄.
+> 2026-12-23(프로토타입) 운영자: '구매하기'는 공구 페이지로만, 쿠팡 링크는 '가격·판본 보기 ›'. 공구 책·주소·기간은 docs/gb-books.js 한 곳(1월부터 마감일 없음). 공구가 열린 책의 '구매하기' = groupbuy_apply_click: 책 정보 from=book_page(via=연 곳) · 책 자료 위쪽 at=study_page · 기록 직후 창 from=after_rec · 다음 책 칸 from=after_read. 쿠팡 쪽 이벤트(buy_click, study_page_click what=buy_head·buy_prep)는 이름 그대로. 공구가 열린 책은 책 자료 화면(book.html)에서 쿠팡 책 칸·빈 곳 누름(at=blank)이 없음.
+> 2026-12-23(프로토타입) 운영자: 책 자료 화면(book.html) 아래 '오늘 이 책 읽었어요'·'다음 책' 버튼을 뺌 → study_page_click what=read·other는 더 이상 안 남음. 책 바꾸기는 위 표지 줄(what=switch), 기록은 앱의 '오늘 기록' 버튼.
+> 2026-12-23(프로토타입) 운영자: 홈 'N월 스터디 책' 카드에 '스터디 자료 보기 ›' = home_click what=study_go, month_open from=go(아직 안 읽은 첫 책 자료). 표지(what=cover)·영상·단어 등(home_q_*)은 그대로.
+> 2026-12-23(프로토타입) 운영자: 책 추천 순위 = 나이테 읽기 기록(recent_reads·book_counts). pick_rank_tab mode=week(최근 7일)·two(최근 두 달)·again(여러 번 읽은 책)·like(👍 추천 많은 책), 예전 best·shop은 더 이상 안 남음. 모두 보기 = pick_more row=rank. 시기별 책·영상의 '대박책' 탭·제목 검색을 뺌 → best_search, pick_tab t=대박책, pick_form_open kind=book은 더 이상 안 남음. 책지도 유형을 누르면 읽은 책 목록, 표지 = ui_click '책지도: 읽은 책'.
+> 2026-12-23(프로토타입) 운영자: 책지도에서 책(주제 카드·유형별 읽은 책)을 누르면 그 줄 밑에 책 정보 = c120_book_detail + book_page_open(120 목록에서 펼칠 때와 같음). 주제 보상(새싹·꽃가지·나무·나무집)은 지도·기록 뒤 창에서 뺌.
+> 2026-12-23(프로토타입) 운영자: 회원 홈 칸 순서를 다음 달 안내(월말) → 오늘은 이 책 → 스터디 책 → 달력 → 나이테 120 으로 바꿈. 이벤트 이름은 그대로(순서 바뀐 전후를 견줄 때 이 날짜 기준). 읽은 공지는 홈에서 숨기므로 news_open은 줄 수 있음.

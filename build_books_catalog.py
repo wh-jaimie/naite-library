@@ -91,6 +91,11 @@ if os.path.exists(SB):
 else:
     print("⚠️ 시리즈 책 파일 없음:", SB, "— 시리즈로 더한 책이 빠짐")
 
+# 5.6) 엄마들이 제목으로 기록했는데 목록에 없던 책(2026-12-23 운영자: 순위에 표지가 비어 보여서) — 앱에 이름 없는 출처 'rec'
+KB = "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/%s.jpg"
+for t, isbn, a in [("Little Beauty", "9780763649678", "Anthony Browne"), ("Dump Truck Disco", "9781782854081", "Skye Silver")]:
+    add(t, KB % isbn, "rec", a)
+
 # 6) 한 줄 소개(책 정보 화면, 2026-12-01): 120권은 c120_data reason, 나머지는 마케팅 세션이 조사해 쓴 로컬 파일
 #    C:\Users\user1\.naite\book_desc.json (운영자: 조사 데이터는 저장소에 올리지 않음 — 결과인 books.json의 "d"만 커밋)
 for th in c120["themes"]:

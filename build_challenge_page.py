@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """challenge.json -> 나이테 120 (파닉스 전 첫 영어 그림책 로드맵) 페이지 (challenge.html)"""
+# ⚠️ 2026-12-24: docs/challenge.html은 책지도(나이테 그림)로 바뀌어 이 틀(TEMPLATE)과 다름. output/challenge.html을 docs로 통째로 복사하지 말 것.
+#    책 정보만 바뀌었으면 docs/challenge.html의 'const P={…}' 자료만 바꾸고, docs/c120_data.json도 바뀐 책만 다른지 git diff로 확인.
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "output", "challenge.json")
@@ -472,7 +474,7 @@ function updateProgress(){
   document.getElementById('prBig').textContent=`${done} / ${total}`;
   document.getElementById('prBar').style.width=pct+'%';
   document.getElementById('prSub').textContent = done===0
-    ? '스터디 앱 읽기 인증에 남긴 책이 여기에 쌓여요'
+    ? '스터디 앱 읽기 기록에 남긴 책이 여기에 쌓여요'
     : `${total}권 중 ${done}권 읽어줬어요 · ${pct}%` + (done>=total?' 🎉 120권 완주!':'');
 }
 async function copyTitle(btn){
@@ -734,3 +736,4 @@ _mini = {"themes": [{"key": t["key"], "emoji": t["emoji"], "ko": t["ko"], "en": 
          for t in data["themes"]]}
 json.dump(_mini, open(os.path.join(os.path.dirname(OUT), "..", "docs", "c120_data.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(f"생성: {OUT} ({len(html_out)//1024} KB), 120권/24주제 + docs/c120_data.json")
+print("⚠️ docs/challenge.html로 통째로 복사하면 책지도가 사라짐 — 'const P=' 자료만 옮기기")

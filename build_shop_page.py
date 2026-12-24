@@ -359,7 +359,7 @@ function setsHtml(){return '<p class="sets-h">세트를 누르면 들어 있는 
   var strip=st.books.slice(0,7).map(function(b){return '<i'+(b.c?' style="background-image:url(&quot;'+esc(b.c)+'&quot;)"':'')+'></i>';}).join('');
   var g=st.books.map(function(b){var L=LINKS[norm(b.t)];return '<div class="sbx"><a class="sb cvl" href="'+esc(L||cpq(b.t))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-book="'+esc(b.t)+'" data-t="'+esc(b.t)+'" data-k="'+(L?'cp':'find')+'" aria-label="'+esc(b.t)+'"><span class="sc"><span class="ph">'+esc(b.t)+'</span>'+(b.c?'<img loading="lazy" src="'+esc(b.c)+'" alt="" onerror="this.remove()">':'')+'</span><span class="stt">'+esc(b.t)+'</span></a></div>';}).join('');
   return '<section class="st"><button type="button" class="st-hd" data-sopen="'+i+'"><span class="st-tx"><span class="st-nm">'+esc(st.name)+'</span><span class="st-n">'+st.books.length+'권</span><span class="st-strip">'+strip+'</span></span></button>'+
-    '<div class="st-bd"><div class="st-g">'+g+'</div>'+(SET_CP[st.name]?'<a class="buy cp st-cp" href="'+esc(SET_CP[st.name])+'" target="_blank" rel="noopener sponsored nofollow" data-t="'+esc(st.name)+'">쿠팡에서 세트 사기</a>':'<a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a>')+'</div></section>';}).join('');}
+    '<div class="st-bd"><div class="st-g">'+g+'</div>'+(SET_CP[st.name]?'<a class="buy cp st-cp" href="'+esc(SET_CP[st.name])+'" target="_blank" rel="noopener sponsored nofollow" data-t="'+esc(st.name)+'">'+(/[?&]embed=record/.test(location.search)?'세트 가격·구성 보기 ›':'쿠팡에서 세트 사기')+'</a>':'<a class="buy find st-cp" href="'+cpq(st.name)+'" target="_blank" rel="noopener" data-t="'+esc(st.name)+'">쿠팡에서 세트 찾기</a>')+'</div></section>';}).join('');}
 var VIEW_KEY='naite_shop_view';
 function setView(v,tap){var sets=v==='sets';
   document.querySelectorAll('#vt button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
@@ -376,6 +376,8 @@ paint();
   // 나이테 Pick 세트 줄에서 왔으면(?set=번호) 그 세트를 펼침(2026-12-02)
   var m=/[?&]set=(\d+)/.exec(location.search),h=m&&document.querySelector('#setsv [data-sopen="'+m[1]+'"]');if(h&&v==='sets'){h.closest('.st').classList.add('open');if(+m[1]>0)setTimeout(function(){h.scrollIntoView({block:'start'});},50);}})();
 // 나이테 Pick에서 '더 보기'로 왔으면(?back=pick) 맨 위에 '← 나이테 Pick'(2026-12-02)
+if(/[?&]embed=/.test(location.search)){document.write('<style>html .wrap{max-width:560px}html .fp{max-width:560px;margin:0 auto;box-sizing:border-box}</style>'); // 앱 안: 컴퓨터에서도 다른 탭과 같은 너비 + 휴대폰 배치(필터는 버튼으로)
+  [].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){if(!r.media)return;var m=r.media.mediaText.replace(/\s/g,'');if(m==='(max-width:899px)')r.media.mediaText='all';else if(m==='(min-width:900px)'||m==='(min-width:700px)')r.media.mediaText='not all';});}catch(e){}});}
 (function(){if(!/[?&]back=pick/.test(location.search))return;var m=/[?&]embed=([^&]*)/.exec(location.search),a=document.createElement('a');a.className='pkback';a.href='pick.html?embed='+(m?m[1]:'record');a.textContent='← 책 추천';var w=document.getElementById('vt');if(w)w.parentNode.insertBefore(a,w);var eh=document.querySelector('.emb-h');if(eh)eh.style.setProperty('display','none','important');})();
 // 📤 페이지 공유 — 모바일은 공유시트, 아니면 링크 복사
 document.getElementById('shareBtn').addEventListener('click',function(){var btn=this,url=location.origin+location.pathname;
@@ -412,7 +414,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button.cop
     function(){say(t);});
   ev('title_copy',{title:t,page:'국내 인기 책장',src:window.NAITE_SRC||'direct'});});
 </script>
-<script src="track.js" data-page="국내 인기 책장"></script>
+<script src="c120-icons.js?v=20261224t"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261224t" data-page="국내 인기 책장"></script>
 <script src="likes.js?v=20261201b" data-page="국내 인기 책장"></script>
 <script src="swipe-tabs.js?v=20261202a" data-tabs="#vt" data-on=".on"></script>
 <script src="reviews.js?v=20261120b" data-page="국내 인기 책장"></script>
