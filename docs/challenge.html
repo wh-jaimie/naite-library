@@ -677,7 +677,7 @@ renderBody();updateProgress();
   x.addEventListener('click',function(){q.value='';run();q.focus();});
   new MutationObserver(function(){if(q.value.trim())run();}).observe(document.getElementById('course-body'),{childList:true});
 })();</script>
-<script src="track.js?v=20261224o" data-page="나이테 120"></script>
+<script src="track.js?v=20261224r" data-page="나이테 120"></script>
 <style>
 /* 2026-12-23 프로토타입: 앱 안 맨 위 나이테 지도 — 24주제를 나이테 위에, 테두리 5조각 = 책 유형 5가지. 수료증과 같은 배치 */
 .c1i{margin:12px 2px 0}.c1i b{font:700 17px "Gowun Batang",serif;color:var(--teal-deep)}.c1i p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:keep-all}.c1i em{font-style:normal;font-weight:700;color:var(--coral)}
@@ -685,7 +685,6 @@ renderBody();updateProgress();
 .c1m .tt{position:absolute;left:50%;top:48.45%;width:68px;height:100px;margin:-94px 0 0 -34px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.c1m .tt .tete{left:34px;top:94px}
 .c1m .h{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.c1m .h.nw{width:62px;height:62px;margin:-31px 0 0 -31px}.c1m .h:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
 .c1y{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 8px}.c1y button{min-width:0;min-height:44px;padding:5px 2px;border:1.5px solid var(--p);border-radius:12px;background:var(--surface);font:700 12.5px/1.3 "Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}.c1y i{display:block;width:26px;height:6px;margin:0 auto 4px;border-radius:6px;background:var(--t)}.c1y b{margin-left:3px;color:var(--t)}.c1y [aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}.c1y [aria-pressed=true] b{color:#fff}.c1y [aria-pressed=true] i{background:#fff}.emb1 #course-body,.emb1 #pvAbout{--t1:#D9793F;--t2:#3F7FB5;--t3:#8A5BB5;--t4:#B98A1E;--t5:#3E8E5A}.emb1 .emo img{width:1.7em;height:1.7em;display:block}.emb1 #pvAbout .emo img{display:inline-block;width:26px;height:26px;margin:0 3px 3px 0}.emb1 .ce{width:20px;height:20px;vertical-align:-5px}
-.c1n{margin:4px 0 0;text-align:center;text-wrap:balance;font-size:12.5px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
 .c1h{margin:0 0 8px;font-size:12.5px;color:var(--ink-soft);text-align:center;word-break:keep-all}.c1r{margin:0 0 12px!important}.c1r>p{margin:4px 0 0;font-size:14px;color:var(--ink-soft)}.c1r .g{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 8px!important;margin-top:8px!important}.c1r .g>button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);line-height:1.3}
 .c1d{scroll-margin:12px;margin-top:12px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.c1d .t{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:700;color:var(--teal-deep);font-family:"Gowun Batang",serif}.c1d .t small{font:700 11px "Noto Sans KR",sans-serif;background:var(--coral);color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .c1d>.t button{font:700 12.5px "Noto Sans KR",sans-serif;color:var(--teal-deep);background:none;border:0;min-height:36px;cursor:pointer;white-space:nowrap}.c1d>.t button{margin-left:auto;padding:0}
@@ -697,7 +696,7 @@ renderBody();updateProgress();
 .step.rd .cover::after{content:'✓';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.step .cover{position:relative}
 .emb1 #uNow,.emb1 #prThumb,.emb1 .hero .eyebrow,.emb1 .hero h1{display:none!important}
 </style>
-<script src="tete.js?v=20261224o"></script><script src="c120-icons.js?v=20261224o"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
+<script src="tete.js?v=20261224r"></script><script src="c120-icons.js?v=20261224r"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
 <script>(function(){
 var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.classList.add('emb1');var lt=document.querySelector('.pvtabs [data-pv=list]');if(lt)lt.textContent='🗺️ 나이테 책지도';
   // 2026-12-23: 앱 안에서는 위 줄(120·공유)을 빼고 진행 칸의 '공유' 하나로. 링크 공유는 그 창 안으로
@@ -834,10 +833,9 @@ function draw(){
   if(!el){el=document.createElement('div');el.id='c1b';p.parentNode.insertBefore(el,p);el.addEventListener('click',click);
     if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 36px "Gowun Batang"','0123456789'),document.fonts.load('800 12px "Noto Sans KR"','지금 여기/권')]).then(function(){draw();},function(){});}
   var key=SEL||window.C120_NOW||themes[0].key,t=themes.filter(function(x){return x.key===key;})[0]||themes[0],T=themeN();
-  el.innerHTML='<div class="c1i"><b>매달 다섯 권, 나이테 한 겹</b><p>24가지 주제, 5가지 유형. <em>읽은 책만큼 색이 채워집니다.</em></p></div><div class="c1m"><canvas role="img" aria-label="120권 중 '+boxN()+'권, 주제 '+T+'개"></canvas>'+themes.slice(0,24).map(function(x,i){var P=pos(i);return '<button type="button" class="h'+(x.key===window.C120_NOW?' nw':'')+(SEL===x.key?' on':'')+'" data-c1="'+esc(x.key)+'" data-ev="책지도: 주제" aria-label="'+esc(x.ko)+' '+hits(x).filter(Boolean).length+'권 / 5권" style="left:'+P[0]/MW*100+'%;top:'+P[1]/MH*100+'%"></button>';}).join('')+'<button type="button" class="tt" data-c1tt data-ev="책지도: 테테" aria-label="테테. '+NaiteTete.say()+'">'+NaiteTete.html(98)+'</button></div>'+
+  el.innerHTML='<div class="c1i"><b>매달 다섯 권, 나이테 한 겹</b><p>읽은 책만큼 색이 채워집니다.</p></div><div class="c1m"><canvas role="img" aria-label="120권 중 '+boxN()+'권, 주제 '+T+'개"></canvas>'+themes.slice(0,24).map(function(x,i){var P=pos(i);return '<button type="button" class="h'+(x.key===window.C120_NOW?' nw':'')+(SEL===x.key?' on':'')+'" data-c1="'+esc(x.key)+'" data-ev="책지도: 주제" aria-label="'+esc(x.ko)+' '+hits(x).filter(Boolean).length+'권 / 5권" style="left:'+P[0]/MW*100+'%;top:'+P[1]/MH*100+'%"></button>';}).join('')+'<button type="button" class="tt" data-c1tt data-ev="책지도: 테테" aria-label="테테. '+NaiteTete.say()+'">'+NaiteTete.html(98)+'</button></div>'+
     '<div class="c1y" role="group" aria-label="책 유형">'+DORD.map(function(d){return '<button type="button" data-c1ty="'+d+'" data-ev="책지도: 유형" aria-pressed="'+(TY===d)+'" style="--t:'+TC[d]+';--p:'+TP[d]+'"><i></i><span>'+TN[d]+'</span>'+(seen.size?'<b>'+typeN(d)+'</b>':'')+'</button>';}).join('')+'</div>'+
     typeCard()+
-    '<p class="c1n">어떤 책이든 자주 읽어 주면 테테가 신나게 달립니다.<br>새 주제를 만나면 잎이 돋고, 다섯 권을 다 읽으면 금빛이 됩니다.<br>점선은 매달 읽는 순서, 어느 주제부터든 좋습니다.</p>'+
     '<div class="c1d"><div class="t">'+pic(t,'ti')+'<span>'+esc(t.ko)+'</span>'+(t.key===window.C120_NOW?'<small>이번 달</small>':'')+'<button type="button" data-c1go="'+esc(t.key)+'" data-ev="책지도: 책 자세히">책 자세히 ›</button></div><div class="g">'+
       DORD.map(function(d){var L=t.books.filter(function(b){return b.tier===d;}),b=L.filter(function(x){return seen.has(x.id);})[0],r=!!b;b=b||L[0];if(!b)return '';
         return '<button type="button" class="'+(r?'r':'')+'" data-c1bk="'+b.id+'" data-ev="책지도: 책" aria-label="'+esc(b.title)+(r?' 읽음':'')+'" style="color:'+TC[d]+'"><i>'+(b.cover?'<img src="'+esc(r&&altSeen[b.id]||b.cover)+'" alt="">':'')+'</i>'+esc(shortTier(b.tier_label).split('·')[0])+'</button>';}).join('')+'</div></div>'+
@@ -846,7 +844,7 @@ function draw(){
   var cv=el.querySelector('canvas'),k=Math.min(3,Math.max(2,window.devicePixelRatio||1));cv.width=MW*k;cv.height=MH*k;var c=cv.getContext('2d');c.scale(k,k);paint(c,k);
 }
 // 유형을 누르면 그 유형에서 읽은 책(2026-12-23 운영자: 숫자만으론 무슨 책인지 궁금함). 읽기 기록만, 집에 있어요는 안 셈. 표지 = 책 정보
-function typeCard(){if(!TY)return seen.size?'<p class="c1h">숫자는 읽은 책 수입니다. 유형을 누르면 읽은 책이 보입니다.</p>':'';
+function typeCard(){if(!TY)return '';
   var L=[];themes.forEach(function(t){var b=t.books.filter(function(x){return x.tier===TY&&seen.has(x.id);})[0];if(b)L.push(b);});
   return '<div class="c1d c1r"><div class="t"><span>읽은 '+TN[TY]+(TY===1?'':' 책')+' '+L.length+'권</span></div>'+(L.length?'<div class="g">'+L.map(function(b){var a=altSeen[b.id],tt=a?altTitle(b.id):b.title,cv=a||b.cover;
     return '<button type="button" data-c1rd="'+b.id+'" data-ev="책지도: 읽은 책" aria-label="'+esc(tt)+' 책 정보"><i>'+(cv?'<img src="'+esc(cv)+'" alt="">':'')+'</i><span>'+esc(tt)+'</span></button>';}).join('')+'</div>':'<p>아직 읽은 책이 없습니다. 읽고 기록하면 여기에 모입니다.</p>')+'</div>';}

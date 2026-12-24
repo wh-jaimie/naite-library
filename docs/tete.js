@@ -1,7 +1,7 @@
 /* 테테(2026-12-24 운영자): 통나무를 깎아 만든 꼬마 나무 인형. 최근 7일에 읽은 날(어떤 책이든) 4일↑ dash 전력 질주(먼지) · 2~3일 run 가볍게 달리기 · 1일 walk 책을 안고 걷기 · 0일 read 앉아서 책 읽기.
  * 2주 넘게 기록이 없으면 rest 기력이 없어 새싹이 처짐(2026-12-24 운영자). 우는 모습은 만들지 않음. 그림 = c120/tete-*.webp(가로 16장) */
 (function(){
-var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224o';
+var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224r';
 var G={run:[180,291,0.3944,0.9264],dash:[243,297,0.5844,0.9178],walk:[139,273,0.4748,0.9472],rest:[160,237,0.4562,0.8539],trip:[189,303,0.5026,0.9062],pop:[174,323,0.4195,0.9646],read:[142,259,0.4789,0.8663],wave:[190,278,0.3895,0.9589],jump:[191,324,0.4764,0.9648],dance:[193,281,0.4767,0.9594],spin:[237,301,0.5063,0.9621],achoo:[190,280,0.5421,0.9592]}; // [한 장 폭, 높이, 발 닿는 곳 x, y]
 function days(){ // 최근 7일(오늘 포함) 가운데 읽은 날 수
   var S={},n=new Date(),L=[],i,st=null;for(i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);L.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2));}
@@ -17,7 +17,7 @@ function css(){if(css.on)return;css.on=1;var s=document.createElement('style');
     '.tsc{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:radial-gradient(closest-side,#000 74%,transparent);background:linear-gradient(var(--a),var(--b) 71%)}.tsc span{position:absolute;display:block}.tsc .l{left:0;top:0;bottom:0;width:calc(100% + 486px);background-repeat:repeat-x;background-size:486px 300px;animation:teteBg linear infinite;will-change:transform}.tsc .l2{background-position:0 -100px}.tsc .l3{background-position:0 -200px}@keyframes teteBg{to{transform:translate3d(-486px,0,0)}}.act .tsc .l{animation-play-state:paused}'+
     '.tsc .f{width:3px;height:3px;border-radius:50%;background:#FFE9A0;box-shadow:0 0 6px 2px rgba(255,214,110,.75);animation:teteFly 5s ease-in-out infinite alternate}@keyframes teteFly{0%{transform:translate(0,0);opacity:.15}40%{opacity:1}70%{opacity:.35}100%{transform:translate(14px,-12px);opacity:.95}}'+
     '.tsc .r{left:0;right:0;top:-64px;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\' stroke=\'%23fff\' stroke-width=\'1.3\' stroke-linecap=\'round\' opacity=\'.8\'%3E%3Cpath d=\'M8 6v9M27 30v8M44 12v10M57 44v8M17 50v8M36 56v7\'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(90deg,transparent 80px,#000 100px);mask-image:linear-gradient(90deg,transparent 80px,#000 100px);animation:teteRain .75s linear infinite}@keyframes teteRain{to{transform:translate3d(0,64px,0)}}@media (prefers-reduced-motion:reduce){.tsc span{animation:none!important}}'+
-    '.tete .th{position:absolute;left:calc(var(--h)*-.36);top:calc(var(--h)*-.98);width:calc(var(--h)*.72);height:calc(var(--h)*1.06);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.tete .ts{position:absolute;bottom:calc(var(--h)*1.03);left:0;z-index:6;padding:8px 13px;border-radius:16px;background:#fff;color:#2B2A26;font:700 13px/1.4 "Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:nowrap;text-align:center;box-shadow:0 5px 16px rgba(60,40,10,.26);transform-origin:var(--ax) 100%;animation:teteSay .28s cubic-bezier(.3,1.6,.6,1) both}.tete .ts::after{content:"";position:absolute;left:var(--ax);top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.tete .ts.out{opacity:0;transition:opacity .25s}@keyframes teteSay{from{transform:scale(.6);opacity:0}}'+
+    '.tete .th{position:absolute;left:calc(var(--h)*-.36);top:calc(var(--h)*-.98);width:calc(var(--h)*.72);height:calc(var(--h)*1.06);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.tete .ts{position:absolute;bottom:calc(var(--h)*1.03);left:0;z-index:6;padding:8px 13px;border-radius:16px;background:#fff;color:#2B2A26;font:700 13px/1.4 "Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:pre;text-align:center;box-shadow:0 5px 16px rgba(60,40,10,.26);transform-origin:var(--ax) 100%;animation:teteSay .28s cubic-bezier(.3,1.6,.6,1) both}.tete .ts::after{content:"";position:absolute;left:var(--ax);top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.tete .ts.out{opacity:0;transition:opacity .25s}@keyframes teteSay{from{transform:scale(.6);opacity:0}}'+
     '@keyframes teteRun{from{background-position:0 0}to{background-position:106.6667% 0}}@media (prefers-reduced-motion:reduce){.tete .tf{animation-play-state:paused!important}}';document.head.appendChild(s);}
 var SC={dash:['#8FD3F2','#E9F8F4',3,11,42],run:['#CDEBDD','#F4FBE4',6.4,21,76],walk:['#FFC48A','#FFEBC8',21,66,210],read:['#27305F','#6A74B0'],rest:['#C3CEDD','#EEF3F2']}; // 하늘 위·아래 색, 땅·가운데·먼 곳이 한 번 도는 초
 function scene(m){css();m=m||mood();var c=SC[m.k],h='',i;for(i=1;i<4;i++)h+='<span class="l l'+i+'" style="background-image:url('+B.replace('tete-','scene-')+m.k+'.webp'+V+');'+(c[2]?'animation-duration:'+c[5-i]+'s':'animation:none')+'"></span>';
@@ -38,12 +38,19 @@ var SAY={wave:['안녕! 나는 테테야.','또 왔네! 나 보고 싶었구나?
   jump:['야호! 새 책 냄새다. 킁킁.','Again! …헉헉, 잠깐만.','나 방금 구름 만졌어.','폴짝! 높이 뛴 거 맞지?'],
   dance:['엉덩이가 저절로 흔들려. 말려 줘!','이 춤 이름은 통나무춤이야.','책 읽으면 춤이 나와. 왜지?','Dance with me! 발 조심해, 나 나무야.'],
   spin:['빙글빙글… 책이 두 권으로 보여!','돌았더니 나이테가 늘었어.','Look at me! …어, 나 어디 봐?','지구가 도는 거야. 난 가만히 있었어.'],
-  achoo:['에, 에… 에취! 톱밥 나왔다.','에취! 잎 날아갈 뻔했네.','Achoo! 책 먼지, 너 이리 와.','에취! 누가 내 얘기 하나 봐.'],
+  achoo:['에, 에… 에취!\n톱밥 나왔다.','에취! 잎 날아갈 뻔했네.','Achoo! 책 먼지, 너 이리 와.','에취! 누가 내 얘기 하나 봐.'],
   trip:['꽈당! …아무도 못 봤지?','괜찮아. 엉덩이도 나무야.','Oops! 연습한 거야, 진짜야.','바닥이 나를 좋아하나 봐.'],
   pop:['앗, 머리가 빠졌다! …다시 꼈다.','생각을 너무 많이 했나 봐.','Surprise! 머리만 점프했어.','뚜껑 열린 거 아니야. 신난 거야.']};
+// 상태별 대사(2026-12-24 운영자가 준 문장, 말투는 반말로)
+var MY={dash:['잎 휘날리는 거 보여? 나 지금 신났어!','오늘 폼 미쳤어. 엄마 덕분이야.','운동화 끈 꽉 묶었어. 한 권 더 가볼까?'],
+  run:['이 속도 딱 좋아. 무리하지 않고 오래 가.','나이테가 차곡차곡 쌓이는 중이야.','오늘도 한 겹에 조금 가까워졌어.'],
+  walk:['천천히 가도 도착해. 그림책은 원래 음미하는 거야.','한 권만 읽어주면 내 속도 바로 붙어.','걱정 마. 내 잎은 아직 싱싱해.'],
+  read:['나 쉬는 거야. 포기한 거 아니야.','물 한 잔 마셨어. 한 권이면 다시 출발해.','적게 읽은 달도 나이테야. 나 안 삐졌어.']},TICKLE='간지러워. 잎 떨어져 ㅋㅋ';
 // 기록이 뜸하면(최근 7일 1일 이하, 오늘 기록 없음) 읽어 달라고 조름(2026-12-24 운영자). 한 번도 기록 안 한 사람에게는 안 함
-var LOW={r:['책 좀 읽어줘…','이러다 의자 되겠어…','한 권이면 벌떡 일어날게!','눈꺼풀이 통나무야…'],0:['책 좀 읽어줘…','심심해… 개미랑 세 번 인사했어.','한 권만 읽어 주면 달릴 수 있어!','나 이러다 뿌리내리겠어…','무슨 책이든 좋아!'],1:['책 좀 읽어줘…','이 책 읽어 줄래? 팔 아파.','오늘 한 권 어때?','한 권 더 읽으면 달릴 수 있어!']},lowN=0;
-function low(){var d=days(),st=null;if(d.today||d.n>1)return null;try{st=JSON.parse(localStorage.getItem('naite_reads_v2')||'null');}catch(e){}return st&&st.rows&&st.rows.length?LOW[d.long?'r':d.n]:null;}
+var LOW={rest:['책 좀 읽어줘…',MY.read[0],'이러다 의자 되겠어…',MY.read[1],'한 권이면 벌떡 일어날게!',MY.read[2],'눈꺼풀이 통나무야…'],
+  read:['책 좀 읽어줘…',MY.read[0],'심심해… 개미랑 세 번 인사했어.',MY.read[1],'나 이러다 뿌리내리겠어…',MY.read[2]],
+  walk:['책 좀 읽어줘…',MY.walk[0],'이 책 읽어 줄래? 팔 아파.',MY.walk[1],'오늘 한 권 어때?',MY.walk[2]]},lowN=0;
+function low(){var d=days(),st=null;if(d.today||d.n>1)return null;try{st=JSON.parse(localStorage.getItem('naite_reads_v2')||'null');}catch(e){}return st&&st.rows&&st.rows.length?LOW[mood().k]:null;}
 var bag=[],used={},taps=0;
 function next(){if(!bag.length){bag=Object.keys(ACT).filter(function(k){return taps||k!=='wave';});for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=bag[i];bag[i]=bag[j];bag[j]=x;}if(!taps)bag.push('wave');}return bag.pop();} // 처음은 인사, 다음부터 섞어서
 function line(k){var d=days(),X=[];
@@ -52,10 +59,15 @@ function line(k){var d=days(),X=[];
   X=X.concat(SAY[k]);var n=used[k]=(used[k]||0)+1;return X[(n-1)%X.length];}
 function put(t,k,s,once){var o=t.querySelector('.tf'),g=G[k],z=parseFloat(t.style.fontSize)/G.run[1],f=o.cloneNode(false),S=f.style;
   S.left=-g[0]*z*g[2]+'px';S.top=-g[1]*z*g[3]+'px';S.width=g[0]*z+'px';S.height=g[1]*z+'px';S.backgroundImage='url('+B+k+'.webp'+V+')';S.animationDuration=s+'s';S.animationIterationCount=once?1:'infinite';o.replaceWith(f);}
-function talk(t,x){var o=t.querySelector('.ts');if(o)o.remove();var b=document.createElement('span');b.className='ts';b.setAttribute('role','status');b.textContent=x;b.style.animation='none';if(mood().k==='rest')b.style.bottom='calc(var(--h)*.82)';t.appendChild(b);
+function talk(t,x){var o=t.querySelector('.ts');if(o)o.remove();var b=document.createElement('span');b.className='ts';b.setAttribute('role','status');b.textContent=x.length>17&&x.indexOf('\n')<0?x.replace(/([.!?…]) (?=\S)/g,'$1\n'):x;b.style.animation='none';if(mood().k==='rest')b.style.bottom='calc(var(--h)*.82)';t.appendChild(b);
   var w=b.offsetWidth,X=t.getBoundingClientRect().left,l=Math.max(10-X,Math.min(-w/2,document.documentElement.clientWidth-10-w-X));b.style.left=l+'px';b.style.setProperty('--ax',Math.max(16,Math.min(w-16,-l))+'px');void b.offsetWidth;b.style.animation='';
-  clearTimeout(t._s);t._s=setTimeout(function(){b.classList.add('out');setTimeout(function(){b.remove();},260);},3000);}
-function play(t){if(!t)return;if(mood().k==='rest'){taps++;talk(t,LOW.r[lowN++%LOW.r.length]);return;}var A=t.closest('.tl');var n=t._n=(t._n||0)+1,q=low(),ask=q&&taps%2===0,k=ask?'wave':next();taps++;talk(t,ask?q[lowN++%q.length]:line(k));Object.keys(ACT).forEach(function(a){load({k:a});});
+  clearTimeout(t._s);t._s=setTimeout(function(){b.classList.add('out');setTimeout(function(){b.remove();},260);},Math.max(3000,1500+x.length*95));}
+var myN=0,streak=0,last=0;
+function play(t){if(!t)return;var N=Date.now(),mk=mood().k;streak=N-last<4000?streak+1:1;last=N;
+  var tick=streak===5||(streak>5&&Math.random()<.2),q=low(); // 쉬지 않고 계속 누르면 가끔 간지러워함
+  if(mk==='rest'){taps++;talk(t,tick?TICKLE:LOW.rest[lowN++%LOW.rest.length]);return;}
+  var A=t.closest('.tl'),n=t._n=(t._n||0)+1,my=!tick&&taps%2===0&&(q||(taps>1&&MY[mk]&&mk!=='read')),k=tick?'dance':my?(q?'wave':['jump','dance','wave'][myN%3]):next();taps++;
+  talk(t,tick?TICKLE:my?(q?q[lowN++%q.length]:MY[mk][myN++%3]):line(k));Object.keys(ACT).forEach(function(a){load({k:a});});
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   load({k:k}).then(function(im){if(!im||t._n!==n||!t.isConnected)return;put(t,k,ACT[k],1);if(A)A.classList.add('act');clearTimeout(t._t);t._t=setTimeout(function(){if(t._n===n){var m=mood();put(t,m.k,m.s);if(A)A.classList.remove('act');}},ACT[k]*1000-15);});}
 var wm;function warm(){if(!wm)wm=setTimeout(function(){load({k:'wave'});nudge();},3500);}
