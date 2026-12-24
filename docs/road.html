@@ -94,7 +94,7 @@ a.cv:active>img{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,41,31,.26
 .it:has(.row>a.cv){box-shadow:0 1px 2px rgba(35,41,31,.08),0 5px 14px rgba(35,41,31,.12);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
 .it:has(.row>a.cv):active{transform:translateY(2px);box-shadow:0 1px 3px rgba(35,41,31,.14)}
 .row:has(>a.cv){position:relative;padding-right:26px}
-.row:has(>a.cv)::after{content:"›";position:absolute;right:0;top:28px;width:22px;height:22px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;padding-bottom:2px}
+.row:has(>a.cv)::after{content:"›";position:absolute;right:0;top:28px;box-sizing:border-box;width:22px;height:22px;min-width:22px;overflow:hidden;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;padding-bottom:2px}
 .picks li:has(a.cv){position:relative;padding-right:26px}
 .picks li:has(a.cv)::after{content:"›";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--pine);font-weight:800;font-size:18px}
 .bk:has(a.cv){background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 6px 9px;box-shadow:0 1px 2px rgba(35,41,31,.08),0 5px 14px rgba(35,41,31,.12);transition:transform .1s;-webkit-tap-highlight-color:transparent}
@@ -222,7 +222,7 @@ document.getElementById("rtab2").addEventListener("click",function(e){var b=e.ta
     fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:A,Authorization:'Bearer '+A,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:localStorage.getItem('joy_sid')||'anon',path:location.pathname,meta:meta})}).catch(function(){});}catch(x){}};
 })();
 </script>
-<script src="c120-icons.js?v=20261224f"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261224f" defer></script>
+<script src="c120-icons.js?v=20261224g"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script><script src="track.js?v=20261224g" defer></script>
 <script src="likes.js?v=20261201b" data-page="나이테 Pick"></script>
 <script src="swipe-tabs.js?v=20261202a" data-tabs="#rtab2" data-on=".on"></script>
 <script src="reviews.js?v=20261120b" data-page="나이테 Pick"></script>
