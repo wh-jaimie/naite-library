@@ -1,7 +1,7 @@
 /* 테테(2026-12-24 운영자): 통나무를 깎아 만든 꼬마 나무 인형. 최근 7일에 읽은 날(어떤 책이든) 4일↑ dash 전력 질주(먼지) · 2~3일 run 가볍게 달리기 · 1일 walk 책을 안고 걷기 · 0일 read 앉아서 책 읽기.
  * 2주 넘게 기록이 없으면 rest 기력이 없어 새싹이 처짐(2026-12-24 운영자). 우는 모습은 만들지 않음. 그림 = c120/tete-*.webp(가로 16장) */
 (function(){
-var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224r';
+var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224s';
 var G={run:[180,291,0.3944,0.9264],dash:[243,297,0.5844,0.9178],walk:[139,273,0.4748,0.9472],rest:[160,237,0.4562,0.8539],trip:[189,303,0.5026,0.9062],pop:[174,323,0.4195,0.9646],read:[142,259,0.4789,0.8663],wave:[190,278,0.3895,0.9589],jump:[191,324,0.4764,0.9648],dance:[193,281,0.4767,0.9594],spin:[237,301,0.5063,0.9621],achoo:[190,280,0.5421,0.9592]}; // [한 장 폭, 높이, 발 닿는 곳 x, y]
 function days(){ // 최근 7일(오늘 포함) 가운데 읽은 날 수
   var S={},n=new Date(),L=[],i,st=null;for(i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);L.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2));}
