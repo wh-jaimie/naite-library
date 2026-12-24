@@ -144,7 +144,8 @@
 | month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
 | home_click | 🏠 홈 칸 누름. 홈 인기 책의 쿠팡 버튼(buy_click from=home_week)은 2026-12-23 프로토타입에서 뺌(표지 → 책 정보 → 구매하기), 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
-| home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰 | mode |
+| home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰. **2026-12-24부터 처음 온 엄마 초록 카드에도 회원과 같은 '○월 스터디 책 n / n권 · 스터디 자료 보기 ›'와 이번 달 표지**(그 전엔 여러 달 책 맛보기 표지 → 책 정보) | mode |
+| (mode 붙임) | 2026-12-24부터 `home_click`(what=cover·study_go), `home_q_*`, `join_lock_click`에 `mode`(new·member)를 붙임 → 처음 온 엄마의 '자료 보기' 누름 = home_click what=study_go·cover mode=new, 자료 → 신청 누름 = join_lock_click mode=new | mode |
 | own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), resume(1 = 지난번에 이어서), have |
 | own_quiz_set | 시리즈·노부영 세트 묶음에 답함 | set, n(있어요 권수), want(읽고 싶어요 권수), of(보여 준 권수) |
 | own_quiz_done | 그만하기 또는 끝까지 봄. 앱을 그냥 닫으면 안 남음 | n(있어요 권수), want(읽고 싶어요 권수), seen(답한 화면 수), how(stop/all) |
@@ -186,6 +187,7 @@
   - `inapp_open_try` `{how}`: 기본 브라우저로 열기 시도. how = auto(열자마자, 카톡·라인·안드로이드 인스타·쓰레드·페이스북만, 이 창에 기록 없을 때. 12/18 밤부터 안드로이드 당근·이름 모르는 앱(wv)도) · bar(바 버튼) · join(신청 창 버튼) · shop_join(shop 신청 버튼)
   - `inapp_copy` / `inapp_stay`: 바의 주소 복사 / 여기서 계속(하루 동안 바·자동 열기 안 함)
 - `join_done`·`join_again`·`join_edit`에 `br`(위 kind, 12/18~): 어느 브라우저에서 신청했는지
+- **join_done 빠짐(~2026-12-24):** 신청 창에서 '이미 쓰는 닉네임 → 이어보고 신청'으로 간 신청은 새로 고침 직전에 신청돼서 `join_done`이 안 남았음(12/19·12/24 확인, study_joins에는 저장됨). 12/24 PR부터 새로 고친 뒤 이어서 신청하고 `join_done`을 남김
 - `study_join_link` `{page}` (12/14~): 받기 페이지(worksheet·study_pdf)의 '무료 스터디 상시모집 신청' 누름
 - shop 페이지(2026-12-14): 맨 위 '무료 스터디 상시모집 신청' 버튼 = `ui_click` label `shop_join`. 누르면 앱 신청 창이 바로 열려 `join_open`이 남음
 - 나이테 120(독서 로드맵) 탭(2026-11-16): `ui_click` label로 남아요 — `로드맵 탭: 120권 목록` / `로드맵 탭: 나이테 120 소개`, 소개 탭 안 `소개: 0~3세`·`소개: 4~6세`·`소개: 7~9세`·`소개: 책 없음`·`소개: 전집 한 질`·`소개: 이미 많아요`·`소개: 목록 보러 가기`, 목록 탭 `로드맵: 지금 스터디 달로`. 처음 연 기기는 소개 탭부터(`naite_c120_about_seen`), `?tab=about|list`로 지정. 고른 답은 `naite_age`(1~3, 앱 '이번 달 책' 나이와 공유)·`naite_use120`(앱 '처음 오셨나요?'와 공유).
