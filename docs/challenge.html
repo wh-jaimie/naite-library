@@ -677,7 +677,7 @@ renderBody();updateProgress();
   x.addEventListener('click',function(){q.value='';run();q.focus();});
   new MutationObserver(function(){if(q.value.trim())run();}).observe(document.getElementById('course-body'),{childList:true});
 })();</script>
-<script src="track.js?v=20261224s" data-page="나이테 120"></script>
+<script src="track.js?v=20261224t" data-page="나이테 120"></script>
 <style>
 /* 2026-12-23 프로토타입: 앱 안 맨 위 나이테 지도 — 24주제를 나이테 위에, 테두리 5조각 = 책 유형 5가지. 수료증과 같은 배치 */
 .c1i{margin:12px 2px 0}.c1i b{font:700 17px "Gowun Batang",serif;color:var(--teal-deep)}.c1i p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:keep-all}.c1i em{font-style:normal;font-weight:700;color:var(--coral)}
@@ -696,7 +696,7 @@ renderBody();updateProgress();
 .step.rd .cover::after{content:'✓';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.step .cover{position:relative}
 .emb1 #uNow,.emb1 #prThumb,.emb1 .hero .eyebrow,.emb1 .hero h1{display:none!important}
 </style>
-<script src="tete.js?v=20261224s"></script><script src="c120-icons.js?v=20261224s"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
+<script src="tete.js?v=20261224t"></script><script src="c120-icons.js?v=20261224t"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
 <script>(function(){
 var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.classList.add('emb1');var lt=document.querySelector('.pvtabs [data-pv=list]');if(lt)lt.textContent='🗺️ 나이테 책지도';
   // 2026-12-23: 앱 안에서는 위 줄(120·공유)을 빼고 진행 칸의 '공유' 하나로. 링크 공유는 그 창 안으로
@@ -846,7 +846,7 @@ function draw(){
 // 유형을 누르면 그 유형에서 읽은 책(2026-12-23 운영자: 숫자만으론 무슨 책인지 궁금함). 읽기 기록만, 집에 있어요는 안 셈. 표지 = 책 정보
 function typeCard(){if(!TY)return '';
   var L=[];themes.forEach(function(t){var b=t.books.filter(function(x){return x.tier===TY&&seen.has(x.id);})[0];if(b)L.push(b);});
-  return '<div class="c1d c1r"><div class="t"><span>읽은 '+TN[TY]+(TY===1?'':' 책')+' '+L.length+'권</span></div>'+(L.length?'<div class="g">'+L.map(function(b){var a=altSeen[b.id],tt=a?altTitle(b.id):b.title,cv=a||b.cover;
+  return '<div class="c1d c1r"><div class="t"><span>읽은 '+TN[TY]+(TY===1?'':' 유형 책')+' '+L.length+'권</span></div>'+(L.length?'<div class="g">'+L.map(function(b){var a=altSeen[b.id],tt=a?altTitle(b.id):b.title,cv=a||b.cover;
     return '<button type="button" data-c1rd="'+b.id+'" data-ev="책지도: 읽은 책" aria-label="'+esc(tt)+' 책 정보"><i>'+(cv?'<img src="'+esc(cv)+'" alt="">':'')+'</i><span>'+esc(tt)+'</span></button>';}).join('')+'</div>':'<p>아직 읽은 책이 없습니다. 읽고 기록하면 여기에 모입니다.</p>')+'</div>';}
 function altTitle(id){var r='';Object.keys(ALT).forEach(function(k){themes.forEach(function(t){t.books.forEach(function(b){if(b.id===id&&ALT[k].q===t.key+'|'+b.tier)r=ALT[k].t;});});});return r;}
 // 책을 누르면 그 줄 바로 밑에 책 정보(2026-12-23 운영자). 지도를 다시 그려도 펼친 칸은 그대로 옮겨 붙임

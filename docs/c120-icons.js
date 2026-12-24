@@ -158,7 +158,7 @@ function cell(c,k,x,y,s){var i=N3[k];if(!A3||i==null)return false;var z=s*68/64;
 function load3(){if(A3||!S3||load3.on)return;load3.on=1;var m=new Image();m.onload=function(){A3=m;var old={};Object.keys(U).forEach(function(u){if(N3[u]!=null){old[U[u]]=u;delete U[u];}});
   document.querySelectorAll('img').forEach(function(x){var k=old[x.getAttribute('src')];if(k)x.src=url(k);});
   if(STY)STY.textContent=STY.textContent.replace(/\.ni-([\w-]+)\{background-image:url\([^)]*\)\}/g,function(a,k){return '.ni-'+k+'{background-image:url('+url(k)+')}';});try{window.dispatchEvent(new Event('naite-icons'));}catch(e){}};
-  m.src=S3.replace(/c120-icons\.js.*$/,'icons3d.webp?v=20261224s');}
+  m.src=S3.replace(/c120-icons\.js.*$/,'icons3d.webp?v=20261224t');}
 try{localStorage.removeItem('naite_cvr');}catch(e){}
 function look(){if(look.on)return;look.on=1;load3();
   var d=document,s=d.createElement('style'),pri='.sd-nexttop .go,.czA .go,.wsec.winst .go,.bt .on,.bt .A,.td-main,.td-menu button.pri,.installbtn,.sd-nextm,.sd-nextl .go,.h120 .bt a,.hm-gb a,.hmn .go,.aft .go,.aft .nb a,.hmn .ag button.on,.rl-sheet .pri,.sv-pop .sv-go,.rv-install,.rs-share,.rk-btn.fill,.st-share,.sd-join button,.sd-gb button,.gcard .ggo,.fr1 .pri,.wpop>.pri,.ms-first button,.ms-chips button.on,.njoin button,.rs-pop .row button.pri,.jump button.on,.hero .buy,.closed a,.age button.on,.tys button.on,.rkt button.on,.oq-ft .r .on,.bd-buy,.bp-gb,.pushbox .wbtn.pb-on';
