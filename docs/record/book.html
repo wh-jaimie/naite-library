@@ -109,11 +109,12 @@ details.sec[open] summary{margin-bottom:8px}
 .scb a,.scb button,.scv button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 8px;border-radius:999px;border:1px solid var(--pine);background:var(--surface);color:var(--pine);font:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}
 .scb a.on{background:var(--pine-soft)}.scb a small{font-size:11px;font-weight:600;color:var(--ink-soft)}
 .scb.one{grid-template-columns:1fr}
+.closed{margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:12px;text-align:center}.closed p{margin:0 0 12px;font-size:14px}.closed a{display:block;background:var(--pine);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:12px;border-radius:999px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"><p class="msg">불러오는 중…</p></div>
-<script src="../gb-books.js?v=20261224a"></script>
+<script src="../gb-books.js?v=20261224c"></script>
 <script src="study-extras.js?v=20261212p"></script>
 <script>
 (function(){
@@ -165,6 +166,8 @@ function paint(th,c,b){
   var mon=((c.month_label||'').match(/(\d{1,2})월/)||[])[0]||'',lv=level(b),id=ytid(b.read_aloud);
   var ws=words(b.words),ex=lines(c.expressions).filter(function(l){return mine(l,b.title);}).map(expr),ac=lines(c.activities).filter(function(l){return mine(l,b.title);}).map(act);
   document.title=b.title+' 스터디 자료 · 나이테';
+  var CL=!!(DATA&&DATA.closed);
+  if(PR&&CL){document.getElementById('app').innerHTML='<p class="msg">지난 달 자료는 닫혔습니다.</p>';return;}
   if(PR){var LVP={1:'🌱 글밥 적음',2:'🌿 글밥 보통',3:'🌳 글밥 많음'},half=Math.ceil(ws.length/2);
     function wt(list){return '<table>'+list.map(function(w){return '<tr><td class="we">'+e(w.en)+'</td><td>'+e(w.ko)+(w.ex?'<span class="ws">'+e(w.ex)+'</span>':'')+'</td></tr>';}).join('')+'</table>';}
     var P='<section class="pg"><header>'+(b.cover?'<img class="pc" src="'+e(b.cover)+'" alt="">':'')+'<div class="hm"><p class="pmon">나이테 스터디 · '+e(mon)+' '+e(th.ko||'')+'</p><h1>'+e(b.title)+'</h1><p class="pau">'+e(b.author||'')+'</p>'+
@@ -189,6 +192,8 @@ function paint(th,c,b){
   h+='<div class="head"><section class="hero'+(b.buy_url&&!gb?' hasbuy':'')+(gb?' gbbuy':'')+'">'+(b.cover?'<div class="cv"><img src="'+e(b.cover)+'" alt=""></div>':'')+'<div><h1>'+e(b.title)+(PR?'':'<button type="button" class="cpy" data-cp aria-label="제목 복사" title="제목 복사">📋</button>')+'</h1><div class="au">'+e(b.author||'')+'</div>'+
     '<div class="tags">'+(b.tier_label?'<span class="ty t'+tyc(b)+'">'+e(b.tier_label)+'</span>':'')+(lv?'<span>'+LV[lv]+'</span>':'')+'</div>'+(b.reason?'<p class="why">'+e(b.reason)+'</p>':'')+(gb?'<a class="buy" href="'+e(gb.url)+'" target="_blank" rel="noopener" data-gb="'+e(gb.key)+'">🛒 구매하기</a>':b.buy_url?'<a class="buy see" href="'+e(b.buy_url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_head">가격·판본 보기 ›</a>':'')+(b.workbook?'<a class="buy wb" href="'+e(b.workbook)+'" target="_blank" rel="noopener" data-ev="workbook">📄 워크지</a>':'')+'</div></section>'+
     '<div class="qrs" id="qrs"></div></div>';
+  // 2026-12-23 운영자: 지난 달 자료는 닫고 책 소개만(서버 migrate_close_old_study.sql)
+  if(CL)h+='<div class="closed"><p>지난 달 자료는 닫혔습니다.</p><a href="app.html?tab=month" target="_top" data-closedgo>이번 달 자료</a></div>';
   var S='';
   // 첫 탭 '읽어주기' = 영상 + 유튜브 링크 + 읽어주는 팁 (탭 ID tip은 KPI 때문에 그대로)
   var VID=(id&&!PR)?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&enablejsapi=1" title="'+e(b.title)+' 읽어주기 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="yt" href="'+e(b.read_aloud)+'" target="_blank" rel="noopener" data-ev="video_yt">영상이 안 나오면 유튜브에서 보기 ›</a>':'';
@@ -204,9 +209,9 @@ function paint(th,c,b){
   if(EMB){J.push(['rv','후기','⭐']);S+=revSec();}
   // 이 책과 함께 준비하면 좋습니다(놀이 탭 밖의 탭 끝에): 책 + 놀이 준비물
   var pitems=[];if(b.buy_url&&!gb)pitems.push({name:b.title,url:b.buy_url,img:b.cover||'',sm:'책'});ac.forEach(function(a){a.items.forEach(function(it){if(!pitems.some(function(q){return q.url===it.url;}))pitems.push({name:it.name,url:it.url,img:it.img,sm:'놀이 준비물'});});});
-  var PREP=pitems.length?'<section class="sec prep" id="prep"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2>'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span>'+e(it.name)+'<small>'+it.sm+' · 쿠팡</small></span><i>보기 ›</i></a>';}).join('')+'<p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>':'';
+  var PREP=pitems.length&&!CL?'<section class="sec prep" id="prep"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2>'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span>'+e(it.name)+'<small>'+it.sm+' · 쿠팡</small></span><i>보기 ›</i></a>';}).join('')+'<p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>':'';
   // 2026-12-03 운영자: 바로가기는 스크롤 이동이 아니라 탭(누르면 그 칸만 보임, 옆으로 밀어도 넘어감)
-  if(J.length)h+='<nav class="jump" role="tablist">'+J.map(function(j,i){return '<button type="button" role="tab" data-tab="'+j[0]+'"'+(i?'':' class="on"')+'><span aria-hidden="true">'+j[2]+'</span><b>'+j[1]+'</b></button>';}).join('')+'</nav>';
+  if(J.length&&!CL)h+='<nav class="jump" role="tablist">'+J.map(function(j,i){return '<button type="button" role="tab" data-tab="'+j[0]+'"'+(i?'':' class="on"')+'><span aria-hidden="true">'+j[2]+'</span><b>'+j[1]+'</b></button>';}).join('')+'</nav>';
   // 2026-12-19 운영자: 읽어주기 탭에서는 준비물을 영상 바로 아래('이렇게 읽어 주세요' 위) 두 칸으로. 다른 탭은 그대로 끝에
   if(pitems.length&&!PR&&S.indexOf('<div id="tip">')===0){var at='<div id="tip">'+VID;S=at+'<section class="sec prep pr2" id="prep2"><h2>🧺 이 책과 함께 준비하면 좋습니다</h2><div class="r">'+pitems.map(function(it){return '<a class="prod" href="'+e(it.url)+'" target="_blank" rel="noopener sponsored nofollow" data-ev="buy_prep">'+(it.img?'<img src="'+e(it.img)+'" alt="">':'')+'<span><b>'+e(it.name)+'</b><i>'+(it.sm==='책'?'가격·판본 보기 ›':'보기 ›')+'</i></span></a>';}).join('')+'</div><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>'+S.slice(at.length);}
   h+='<div class="cols">'+S+PREP+'</div>';
@@ -218,6 +223,7 @@ function paint(th,c,b){
   revFill();
   var nv=document.querySelector('.jump');if(nv)window.NAVY=nv.getBoundingClientRect().top+window.scrollY;
   ev('study_page_open',{title:b.title,theme:th.key,auto:AUTO?1:0,inline:INL?1:0});AUTO=false;
+  if(CL)ev('study_closed_view',{theme:th.key,from:FROM||'web'});
   try{window.__bookReady=true;}catch(x){}
 }
 // 기록: 앱 안(덮인 화면)이면 앱의 기록 함수로 바로, 아니면 앱으로 이 책 주소를 넘김
@@ -231,6 +237,7 @@ document.addEventListener('click',function(x){var c=x.target.closest('[data-cp]'
 document.addEventListener('click',function(x){if(PR||!B||!B.buy_url||(window.NaiteGB&&NaiteGB.book(B.id,B.title)))return;var h=x.target.closest('.hero');if(!h||x.target.closest('a,button,[data-cp],[data-say],.cv'))return; // 표지는 눌러도 아무 일 없음(2026-12-22 운영자)
   x.preventDefault();var at='blank';var a=document.createElement('a');a.href=B.buy_url;a.target='_blank';a.rel='noopener sponsored nofollow';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
   ev('buy_click',{title:B.title,at:at,via:'study_page'});},false);
+document.addEventListener('click',function(x){if(x.target.closest('[data-closedgo]')&&TH)ev('study_closed_go',{theme:TH.key});},false);
 document.addEventListener('click',function(x){var bk=x.target.closest('[data-back]');if(bk){var p0=app();if(p0&&p0.NaiteReading.closeStudy)p0.NaiteReading.closeStudy();else history.back();ev('study_page_click',{what:'back'});return;}
   var sw=x.target.closest('[data-sw]');if(sw&&DATA){var nb=DATA.books.filter(function(y){return bkey(y.title)===sw.dataset.sw;})[0];if(nb){KEY=sw.dataset.sw;paint(DATA.th,DATA.c,nb);window.scrollTo(0,0);ev('study_page_click',{what:'switch'});}return;}
   var t=x.target.closest('[data-tab]');if(t){var id=t.dataset.tab,nav=t.parentNode;
@@ -245,6 +252,7 @@ document.addEventListener('click',function(x){var bk=x.target.closest('[data-bac
 function sendH(){if(!INL||parent===window)return;try{var h=Math.ceil(document.getElementById('app').getBoundingClientRect().height)+12;parent.postMessage({naite:'h',h:h},location.origin);}catch(x){}}
 if(INL){try{new ResizeObserver(sendH).observe(document.getElementById('app'));}catch(x){}window.addEventListener('load',sendH);
   window.addEventListener('message',function(m){var d=m.data;if(m.origin!==location.origin||!d||d.naite!=='select')return;PEND=String(d.k||'');AUTO=!!d.auto;PTAB=String(d.tab||'');selPend();});}
+var CP=(function(){try{return /[?&]closed=preview/.test(location.search+(parent!==window?parent.location.search:''));}catch(x){return false;}})();
 var PEND='',PTAB=q.get('tab')||'',NOEV=false;
 // 첫 화면 '오늘의 한마디'에서 들어오면 그 탭(영어표현)을 바로 열기(누름 집계는 안 함)
 function openTab(){if(!PTAB)return;var t=document.querySelector('[data-tab="'+PTAB.replace(/[^a-z]/g,'')+'"]');PTAB='';if(t){NOEV=true;t.click();NOEV=false;}}
@@ -253,11 +261,11 @@ function fail(m){document.getElementById('app').innerHTML='<p class="msg">'+e(m)
 if(!KEY)return fail('책을 찾지 못했습니다.');
 rpc('list_published').then(function(ths){ths=(ths||[]).slice().reverse();var i=0;
   (function next(){if(i>=ths.length)return fail('이 책의 스터디 자료가 아직 없습니다.');var th=ths[i++];
-    rpc('get_study_member',{p_key:th.key,p_code:''}).then(function(d){var b=(d&&d.books||[]).filter(function(x){return bkey(x.title)===KEY;})[0];
-      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[]};paint(DATA.th,DATA.c,b);openTab();selPend();}else next();},next);})();
+    rpc('get_study_member',{p_key:th.key,p_code:CP?'preview-closed':''}).then(function(d){var b=(d&&d.books||[]).filter(function(x){return bkey(x.title)===KEY;})[0];
+      if(b){DATA={th:d.theme||th,c:d.content||{},books:d.books||[],closed:!!d.closed};paint(DATA.th,DATA.c,b);openTab();selPend();}else next();},next);})();
 },function(){fail('불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');});
 })();
 </script>
 <script src="../swipe-tabs.js?v=20261202a" data-tabs=".jump" data-btn="button" data-on=".on"></script>
-<script src="../c120-icons.js?v=20261224a"></script><script>NaiteIcon.auto();</script></body>
+<script src="../c120-icons.js?v=20261224c"></script><script>NaiteIcon.auto();</script></body>
 </html>
