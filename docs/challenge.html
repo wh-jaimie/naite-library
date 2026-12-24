@@ -675,7 +675,7 @@ renderBody();updateProgress();
   x.addEventListener('click',function(){q.value='';run();q.focus();});
   new MutationObserver(function(){if(q.value.trim())run();}).observe(document.getElementById('course-body'),{childList:true});
 })();</script>
-<script src="track.js?v=20261224d" data-page="나이테 120"></script>
+<script src="track.js?v=20261224e" data-page="나이테 120"></script>
 <style>
 /* 2026-12-23 프로토타입: 앱 안 맨 위 나이테 지도 — 24주제를 나이테 위에, 테두리 5조각 = 책 유형 5가지. 수료증과 같은 배치 */
 .c1i{margin:12px 2px 0}.c1i b{font:700 17px "Gowun Batang",serif;color:var(--teal-deep)}.c1i p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:keep-all}.c1i em{font-style:normal;font-weight:700;color:var(--coral)}
@@ -694,7 +694,7 @@ renderBody();updateProgress();
 .step.rd .cover::after{content:'✓';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}.step .cover{position:relative}
 .emb1 #uNow,.emb1 #prThumb,.emb1 .hero .eyebrow,.emb1 .hero h1{display:none!important}
 </style>
-<script src="c120-icons.js?v=20261224d"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
+<script src="c120-icons.js?v=20261224e"></script><script>if(/[?&]embed=/.test(location.search))NaiteIcon.auto();</script>
 <script>(function(){
 var EMB=/[?&]embed=/.test(location.search);if(EMB){document.documentElement.classList.add('emb1');var lt=document.querySelector('.pvtabs [data-pv=list]');if(lt)lt.textContent='🗺️ 나이테 책지도';
   // 2026-12-23: 앱 안에서는 위 줄(120·공유)을 빼고 진행 칸의 '공유' 하나로. 링크 공유는 그 창 안으로
@@ -772,7 +772,7 @@ function sprig(c,i,full){var a=(-90+i*137.508)*Math.PI/180,p=170*wob(a),x=CX+p*M
   leaf(c,x,y,a+(i%2?-1.35:1.35),13,G);leaf(c,x,y,t,17,G);leaf(c,x,y,a+(i%2?-.35:.35),15,[G[0],'#A5DA88']);
   if(full){x+=3*Math.cos(a);y+=3*Math.sin(a);for(var n=0;n<5;n++){c.fillStyle='#F7A8B0';c.beginPath();c.arc(x+3.200*Math.cos(n*1.2566+a),y+3.200*Math.sin(n*1.2566+a),2.700,0,7);c.fill();}c.fillStyle='#F6C95B';c.beginPath();c.arc(x,y,2.100,0,7);c.fill();}}
 // 지도 그림 하나로 화면과 공유 이미지를 같이 그림(k = 배율)
-function paint(c,k,share){var TY0=TY;if(share)TY=0;try{paint0(c,k,share);}finally{TY=TY0;}}
+function paint(c,k,share){var TY0=TY;if(share)TY=0;try{(B3.ok?paint3:paint0)(c,k,share);}finally{TY=TY0;}}
 function flat(c,x,y,fn){c.save();c.translate(x,y);c.scale(1,SQ);fn();c.restore();} // 나무 윗면에 눕혀 그리기
 function disc(c,x,y,R){c.beginPath();c.ellipse(x,y,R,R*SQ,0,0,7);}
 // 도톰한 원판 하나: 바닥 그림자 → 옆면 → 윗면. 윗면 가운데 높이는 y-h
@@ -813,6 +813,25 @@ function paint0(c,k,share){
   if(last)bubble(c,last[0],last[1],last[2],last[3]);
   c.textBaseline='alphabetic';c.textAlign='center';var num=String(TY?typeN(TY):boxN());c.font='700 38px "Gowun Batang",serif';c.fillStyle='rgba(150,100,50,.35)';c.fillText(num,CX+1.200,CY+6.400);c.fillStyle='#245648';c.fillText(num,CX,CY+5);c.fillStyle='#7A5A35';c.font='700 12px "Noto Sans KR",sans-serif';c.fillText(TY?TN[TY]+' 24권 중':'120권 중',CX,CY+22);
 }
+// 2026-12-24 운영자 '100배 퀄리티': 3D로 만들어 빛을 계산해 구운 그림 3장(c120/tree·coin·leaf.webp). 다 받기 전이나 주제 순서가 바뀌면 위의 그린 나무로 보임
+var B3={n:0},B3K='animals,vehicles,christmas,food,colors,numbers,family,bedtime,feelings,body,bugs,dinosaurs,nature,weather-seasons,pets,farm,ocean,monsters,halloween,songs-rhymes,school-friends,daily-routine,opposites-concepts,imagination';
+if(EMB&&themes.slice(0,24).map(function(t){return t.key;}).join()===B3K)B3.go=Promise.all(['tree','coin','leaf'].map(function(n){return new Promise(function(ok,no){var m=new Image();m.onload=function(){B3[n]=m;ok();};m.onerror=no;m.src='c120/'+n+'.webp?v=20261224e';});})).then(function(){B3.ok=1;draw();},function(){B3.go=0;draw();});
+if(B3.go)setTimeout(function(){if(!B3.ok){B3.late=1;draw();}},2500); // 그림을 받는 동안은 비워 두었다가(그린 나무가 잠깐 보였다 바뀌지 않게) 2.5초가 넘으면 그린 나무 먼저
+function paint3(c,k,share){
+  var col=DORD.map(function(d){return TC[d];}),U=-Math.PI/2,met=0,last=null;KS=k;c.imageSmoothingQuality='high';
+  c.drawImage(B3.tree,0,0,MW,MH);
+  themes.slice(0,24).forEach(function(t){var H=hits(t);if(!H.some(Boolean))return;var i=met++,j=i+(H.every(Boolean)?24:0),a=(-90+i*137.508)*Math.PI/180,p=171*wob(a),x=Math.floor((CX+p*Math.cos(a)-32)*3)/3,y=Math.floor((CY+SQ*p*Math.sin(a)-38)*3)/3;c.drawImage(B3.leaf,j%8*192,(j/8|0)*192,192,192,x,y,64,64);});
+  var L=themes.slice(0,24).map(function(t,n){return [t,pos(n),n];}).sort(function(x,y){return x[1][1]-y[1][1];});
+  L.forEach(function(q){if(q[0].key!==window.C120_NOW)return;var P=q[1];flat(c,P[0],P[1],function(){var g=c.createRadialGradient(0,0,22,0,0,44);g.addColorStop(0,'rgba(255,214,92,1)');g.addColorStop(1,'rgba(255,214,92,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,44,0,7);c.fill();});});
+  L.forEach(function(q){var t=q[0],x=q[1][0],y=q[1][1],now=t.key===window.C120_NOW,H=hits(t),full=H.every(Boolean),s=now?(q[2]<12?1.200:1.120):1,off=TY&&!H[DORD.indexOf(TY)],j=q[2]+(full?24:0),top=y-5.300*s;
+    if(H.some(Boolean)||now){if(off)c.globalAlpha=.5;c.drawImage(B3.coin,j%8*180,(j/8|0)*180,180,180,x-30*s,y-32*s,60*s,60*s);c.globalAlpha=1;
+      if(!off)flat(c,x,top,function(){c.scale(s,s);c.lineCap='butt';H.forEach(function(v,n){if(TY?0:!v)return;var a=U+n*2*Math.PI/5+.055,b=a+2*Math.PI/5-.11;function arc(r,w,o,s,m){c.globalCompositeOperation=m||'source-over';c.globalAlpha=o;c.lineWidth=w;c.strokeStyle=s;c.beginPath();c.arc(0,0,r,a,b);c.stroke();}var z=TY?TC[TY]:col[n];arc(18.100,4.900,1,z,'multiply');arc(18.100,4.700,.62,z);arc(19.300,.9,.30,'#fff');c.globalAlpha=1;});});}
+    if(now)last=[x,top,21.600*s,t.ko];else if(GR[t.key])tag(c,x,y+20,'수료','#245648',10);
+  });
+  if(!share&&SEL&&SEL!==window.C120_NOW)L.forEach(function(q){var t=q[0],P=q[1];if(t.key===SEL){var up=hits(t).some(Boolean);c.strokeStyle='#245648';c.lineWidth=2.400;disc(c,P[0],P[1]-(up?2.500:0),up?25.500:23.500);c.stroke();tag(c,P[0],P[1]+25,t.ko,'#245648',11);}});
+  if(last)bubble(c,last[0],last[1],last[2],last[3]);
+  c.textBaseline='alphabetic';c.textAlign='center';var num=String(TY?typeN(TY):boxN());c.font='700 36px "Gowun Batang",serif';c.fillStyle='rgba(255,255,255,.75)';c.fillText(num,CX,CY+2.900);c.fillStyle='#245648';c.fillText(num,CX,CY+2);c.fillStyle='#6B4A28';c.font='700 '+(TY?10.500:11.500)+'px "Noto Sans KR",sans-serif';c.fillText(TY?TN[TY]+' 24권 중':'120권 중',CX,CY+17);
+}
 function logEv(type,meta){try{if(localStorage.getItem('naite_notrack')==='1')return;var A='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:A,Authorization:'Bearer '+A,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({type:type,session_id:localStorage.getItem('joy_sid')||'anon',path:location.pathname,meta:meta})}).catch(function(){});}catch(e){}}
 var GR={};
 // 수료한 주제(앱의 수료 기록)에 '수료' 표시
@@ -837,7 +856,7 @@ function draw(){
         return '<button type="button" class="'+(r?'r':'')+'" data-c1bk="'+b.id+'" data-ev="책지도: 책" aria-label="'+esc(b.title)+(r?' 읽음':'')+'" style="color:'+TC[d]+'"><i>'+(b.cover?'<img src="'+esc(r&&altSeen[b.id]||b.cover)+'" alt="">':'')+'</i>'+esc(shortTier(b.tier_label).split('·')[0])+'</button>';}).join('')+'</div></div>'+
     (seen.size?'<button type="button" class="c1sh" data-c1sh data-ev="책지도: 저장·공유">지도 저장·공유</button>':'');
   bkPut(el);
-  var cv=el.querySelector('canvas'),k=Math.min(3,Math.max(2,window.devicePixelRatio||1));cv.width=MW*k;cv.height=MH*k;var c=cv.getContext('2d');c.scale(k,k);paint(c,k);
+  var cv=el.querySelector('canvas'),k=Math.min(3,Math.max(2,window.devicePixelRatio||1));cv.width=MW*k;cv.height=MH*k;var c=cv.getContext('2d');c.scale(k,k);if(B3.ok||!B3.go||B3.late)paint(c,k);
 }
 // 유형을 누르면 그 유형에서 읽은 책(2026-12-23 운영자: 숫자만으론 무슨 책인지 궁금함). 읽기 기록만, 집에 있어요는 안 셈. 표지 = 책 정보
 function typeCard(){if(!TY)return seen.size?'<p class="c1h">숫자는 읽은 책 수입니다. 유형을 누르면 읽은 책이 보입니다.</p>':'';
@@ -866,6 +885,7 @@ function click(e){var b=e.target.closest('button');if(!b)return;
   else if(b.dataset.c1bk)bkOpen(b.dataset.c1bk,'c1bk');
   else if('c1sh' in b.dataset)openShare();}
 if(EMB)window.makeShareCanvas=async function(){
+  if(B3.go)await Promise.race([B3.go,new Promise(function(r){setTimeout(r,6000);})]);
   try{await Promise.all([document.fonts.load('700 60px "Gowun Batang"','나이테 책지도0123456789'),document.fonts.load('800 30px "Noto Sans KR"','영어그림책권지금여기@naite_library')]);}catch(e){}
   var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');var bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#FFF9EC');bg.addColorStop(1,'#EDF0DC');c.fillStyle=bg;c.fillRect(0,0,W,H);c.textAlign='center';
   c.fillStyle='#245648';c.font='700 68px "Gowun Batang",serif';c.fillText('나이테 책지도',W/2,130);c.fillStyle='#5E6253';c.font='700 32px "Noto Sans KR",sans-serif';c.fillText('매달 다섯 권, 나이테 한 겹',W/2,188);
