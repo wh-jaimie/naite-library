@@ -1,8 +1,8 @@
 /* 테테(2026-12-24 운영자): 나이테 나무에 사는 꼬마 나무. 최근 7일에 읽은 날이 많으면 신나게 달리고, 뜸하면 걷다가, 기록이 없으면 앉아서 책을 읽음.
  * 축 처지거나 우는 모습은 만들지 않음(아이도 엄마도 평가하지 않기). 그림 = c120/tete-*.webp(가로 16장) */
 (function(){
-var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224i';
-var G={run:[151,318,0.5563,0.9428],walk:[151,295,0.5099,0.9587],read:[160,274,0.5687,0.9096]}; // [한 장 폭, 높이, 발 닿는 곳 x, y]
+var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224j';
+var G={run:[157,293,0.5541,0.9414],walk:[157,272,0.5096,0.9552],read:[159,264,0.5346,0.9062]}; // [한 장 폭, 높이, 발 닿는 곳 x, y]
 function days(){ // 최근 7일(오늘 포함) 가운데 읽은 날 수
   var S={},n=new Date(),L=[],i,st=null;for(i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);L.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2));}
   try{st=JSON.parse(localStorage.getItem('naite_reads_v2')||'null');}catch(e){}
