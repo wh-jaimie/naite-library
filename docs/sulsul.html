@@ -38,6 +38,7 @@ body{background:#E4E7DD;color:#23291F;font-family:'Noto Sans KR',system-ui,-appl
 .acc{margin:12px 0;padding:14px;border-radius:12px;background:#F3E7DA;color:#7A4520;text-align:center}.acc b{display:block;font-size:20px}.acc span{display:block;font-size:14px;margin:4px 0 8px;overflow-wrap:anywhere}
 .acc button{border:1px solid #B87343;background:#fff;color:#7A4520;font:inherit;font-size:14px;font-weight:700;border-radius:999px;min-height:36px;padding:0 16px;cursor:pointer}
 .nt{margin:8px 0 0;font-size:12.5px;color:var(--soft)}
+.acc a.kp{display:block;margin-top:10px;min-height:44px;line-height:44px;border-radius:999px;background:#FEE500;color:#191919;text-decoration:none;font-size:15px;font-weight:800}
 .cafe{display:block;margin-top:14px;min-height:52px;line-height:52px;border-radius:999px;background:var(--tealD);color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:15.5px}
 .ok{margin:8px 0 0;font-size:12.5px;color:var(--tealD);text-align:center;min-height:18px}
 </style>
@@ -61,6 +62,7 @@ body{background:#E4E7DD;color:#23291F;font-family:'Noto Sans KR',system-ui,-appl
 <script>
 (function(){
   var URL_='https://vvfqrewseibjdwcuscaz.supabase.co',ANON='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
+  var KP='https://qr.kakaopay.com/Ej8j1D9ZK38a402970'; // 2026-12-24 운영자 카카오페이 송금 주소(앱 신청 창과 같음)
   var SRC=window.NAITE_SRC||'direct',SUL=null,app=document.getElementById('app');
   function ls(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
   function lset(k,v){try{localStorage.setItem(k,v);}catch(e){}}
@@ -81,7 +83,7 @@ body{background:#E4E7DD;color:#23291F;font-family:'Noto Sans KR',system-ui,-appl
       (SUL.from?'<li><b>신청 기간</b><span>'+d(SUL.from)+' ~ '+d(SUL.to)+'</span></li>':'<li><b>신청 마감</b><span>'+d(SUL.to)+'까지</span></li>')+'</ul></section>';}
   function pay(){
     return '<section class="box pay"><h2>입금 안내</h2><p class="sub">아래 계좌로 입금하신 뒤 카페에 가입 신청하시면 됩니다.</p>'+
-      '<div class="acc"><b>'+Number(SUL.price).toLocaleString('ko-KR')+'원</b>'+(SUL.account?'<span>'+esc(SUL.account)+'</span><button type="button" data-copy>계좌 복사</button>':'<span>입금 계좌는 곧 안내합니다.</span>')+'</div>'+
+      '<div class="acc"><b>'+Number(SUL.price).toLocaleString('ko-KR')+'원</b>'+(SUL.account?'<span>'+esc(SUL.account)+'</span><button type="button" data-copy>계좌 복사</button>':'<span>입금 계좌는 곧 안내합니다.</span>')+'<a class="kp" href="'+KP+'" target="_blank" rel="noopener" data-kp>카카오페이로 보내기</a></div>'+
       '<p class="nt">처음이시면 카페 가입 신청 때, 이미 회원이시면 이번 달 신청 글 댓글에 입금자명을 적어 주세요. 자료 비밀번호는 카페에서 안내합니다.</p>'+
       (SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+
       (/^https:\/\//.test(SUL.cafe||'')?'<a class="cafe" href="'+esc(SUL.cafe)+'" target="_blank" rel="noopener" data-cafe>카페 가입 신청하기</a>':'<p class="nt">카페 주소는 곧 안내합니다.</p>')+
@@ -94,6 +96,7 @@ body{background:#E4E7DD;color:#23291F;font-family:'Noto Sans KR',system-ui,-appl
     if(e.target.closest('[data-go]')){lset('naite_sulgo_'+SUL.id,'1');log('sulsul_apply',{});draw();var p=document.querySelector('.pay');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});return;}
     if(e.target.closest('[data-copy]')){var ok=function(){var o=document.getElementById('ok');if(o)o.textContent='계좌를 복사했습니다';};
       try{navigator.clipboard.writeText(SUL.account).then(ok,function(){});}catch(x){}log('sulsul_account_copy',{});return;}
+    if(e.target.closest('[data-kp]')){log('sulsul_kakaopay_click',{});return;}
     if(e.target.closest('[data-cafe]')){log('sulsul_cafe_click',{});return;}
   });
   var rd=ls('naite_reader');
