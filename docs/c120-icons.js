@@ -18,7 +18,7 @@ body:[['#F2B58E','M12 36q-3-13 7-14q9 0 9 11q0 6-2 11q-1 9-7 9q-6-1-5-9q0-4-2-8Z
 bugs:[['#5B9A3E','M19 14q-3-8-8-8M27 13q1-8 6-9',2.400],['#E5533D',e(10.500,6,2.600)+e(33.500,4,2.600)],['#7FBF56',e(54,47,7,7.500)],['#6AAE46',e(45,49,8.500,8.500)],['#8CCB62',e(34,46,9.500,10)],['#6AAE46',e(25,38,10,10.500)],['#E8604C',e(23,24,13,12.500)],eyes(18,28,23,2.700),['#8E2F22','M20 29.500q3 3 6 0',1.800],['#F6C95B',e(34,47,2.600)+e(46,50,2.200)+e(26,42,2.400)]],
 dinosaurs:[['#E59A3C','M12 25l-3-6 7 1 0-7 6 5 4-7 4 8 6-4 1 8Z'],['#4FA37A','M5 56q8-1 9-13q1-18 14-20q3 0 5 1q1-13 14-13q13 0 13 11q0 8-9 8h-5q3 8 0 15l1 8q0 3-3 3h-5q-2 0-2-3v-4h-8v4q0 3-3 3h-5q-3 0-3-4q-6 5-13 4Z'],['#CDE7B8','M36 30q6 10 0 18q-6 2-10-1q9-5 10-17Z'],[K,e(48,18,2.600)],[W,e(48.700,17.200,.9)],['#2F6E50','M50 25q5 1 9-2',1.800],['#F29C8E',e(43,24,2.600,1.800)]],
 nature:[['#C9764A','M17 42h30l-3.500 16q-.5 2-3 2h-17q-2.500 0-3-2Z'],['#DD8C5C',r(14,37,36,8,3)],['#4C9A52','M32 38q-1-10 0-19',3.400],['#6DB95F','M32 27q-17 1-18-14q16-2 18 14Z'],['#57A64F','M32 22q0-15 17-17q2 17-17 17Z'],['#A9DB8E','M19 17q6 2 10 7M44 10q-6 3-9 8',1.600]],
-'weather-seasons':[['#F6BE3E',e(24,24,12)],['#F6BE3E','M24 4v5M7 12l4 3M4 27l5-1M41 11l-4 4',3.400],['#EAF1F5',e(24,40,10)+e(36,33,13)+e(48,41,9.500)+r(22,38,28,12.500,5)],['#5AA3D6','M24 54l-2 5M35 54l-2 5M46 54l-2 5',3.400]],
+'weather-seasons':[['#F6BE3E',e(24,24,12)],['#F6BE3E','M24 4v5M7 12l4 3M4 27l5-1M41 11l-4 4',3.400],['#EAF1F5',r(22,38,28,12.5,5)],['#EAF1F5',e(24,40,10)+e(36,33,13)+e(48,41,9.5)],['#5AA3D6','M24 54l-2 5M35 54l-2 5M46 54l-2 5',3.400]],
 pets:[['#8A5630','M12 14q-9 3-7 20q2 10 9 8q5-3 5-24ZM52 14q9 3 7 20q-2 10-9 8q-5-3-5-24Z'],['#F1D3A6','M32 10q19 0 19 21q0 24-19 24T13 31Q13 10 32 10Z'],['#B97F4B','M38 12q12 3 12 18q-5 7-12 2q-5-8 0-20Z'],[W,e(32,43,10.500,8.500)],[K,e(32,38,4.300,3.200)],eyes(23,41,29,2.800),['#E8776A','M29 46h6v4q-3 4.500-6 0Z'],[K,'M32 41v3M32 44q-4 4-7 1M32 44q4 4 7 1',1.700]],
 farm:[['#5C6B73',r(14,14,4,14,1.500)],['#3E8E5A','M8 28h22v18H8q-3 0-3-3V32q0-4 3-4Z'],['#2F7A4C',r(28,36,22,10,2)],['#3E8E5A','M28 40V14q0-3 3-3h18q3 0 3 3v26Z'],['#CDE8F2',r(33,16,14,13,2)],['#F6C95B',e(8,34,2.300)],['#3E3A3A',e(44,46,13)+e(14,50,8.500)],['#F2B33D',e(44,46,6.500)+e(14,50,4)],['#3E3A3A',e(44,46,2.300)+e(14,50,1.400)]],
 ocean:[['#4E9FD0','M5 38q1-17 22-17q17 0 22 13q8 1 9-9q4 24-13 28q-8 4-20 4Q5 57 5 38Z'],['#E9F4F8','M7 45q9 6 20 3q5 6 13 6q-7 3-15 3Q10 57 7 45Z'],['#4E9FD0','M57 28q-9-1-10-9q7-1 10 4q2-6 7-5q0 9-7 10Z'],['#8CC8E8','M25 18q0-7-6-8M25 18q0-8 7-9',2.800],[K,e(16,37,2.500)],[W,e(16.700,36.200,.8)],['#2F7FB0','M12 44q5 3 9 0',1.800],['#3A86B8','M30 43q6 0 9 8q-9 1-9-8Z']],
@@ -117,14 +117,14 @@ function mix(a,b,t){return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-
 var P={},DK=[96,56,24],LT=[226,184,128];
 function path(k){return P[k]||(P[k]=I[k].map(function(s){return new Path2D(s[1]);}));}
 // 색은 위가 밝고 아래가 살짝 어두운 동화책 느낌, 'wood'는 나무에 새긴 갈색 한 가지
-function draw(c,k,x,y,s,mode){if(!I[k])return false;var p=path(k);c.save();c.translate(x-s/2,y-s/2);c.scale(s/64,s/64);c.lineCap=c.lineJoin='round';
+function draw(c,k,x,y,s,mode){if(!I[k])return false;if(!mode&&cell(c,k,x,y,s))return true;var p=path(k);c.save();c.translate(x-s/2,y-s/2);c.scale(s/64,s/64);c.lineCap=c.lineJoin='round';
   I[k].forEach(function(q,i){var v=rgb(q[0]),f;
     if(mode==='wood'){var l=(v[0]*.3+v[1]*.59+v[2]*.11)/255;f=mix(DK,LT,Math.max(0,Math.min(1,(l-.2)/.8)));}
     else{f=c.createLinearGradient(20,4,40,60);f.addColorStop(0,mix(v,[255,255,255],.14));f.addColorStop(.5,mix(v,v,0));f.addColorStop(1,mix(v,[70,30,20],.13));}
     if(q[2]){c.strokeStyle=f;c.lineWidth=q[2];c.stroke(p[i]);}else{c.fillStyle=f;c.fill(p[i]);}});
   c.restore();return true;}
 var U={};
-function url(k,mode){var u=k+(mode||'');if(U[u])return U[u];var v=document.createElement('canvas');v.width=v.height=132;if(!draw(v.getContext('2d'),k,66,66,126,mode))return '';return U[u]=v.toDataURL();}
+function url(k,mode){var u=k+(mode||'');if(U[u])return U[u];var v=document.createElement('canvas');v.width=v.height=132;if(!mode&&cell(v.getContext('2d'),k,66,66,124))return U[u]=v.toDataURL();if(!draw(v.getContext('2d'),k,66,66,126,mode))return '';return U[u]=v.toDataURL();}
 // 주제 이모지 → 새 그림(앱 여러 곳에서 같이 씀). 모르는 이모지는 그대로
 var EM={'🐻':'animals','🚗':'vehicles','🎄':'christmas','🍎':'food','🌈':'colors','🔢':'numbers','👨‍👩‍👧':'family','🌙':'bedtime','😊':'feelings','👣':'body','🐛':'bugs','🦖':'dinosaurs','🌱':'nature','🌦':'weather-seasons','🐶':'pets','🚜':'farm','🌊':'ocean','👻':'monsters','🎃':'halloween','🎶':'songs-rhymes','🏫':'school-friends','🛁':'daily-routine','🔀':'opposites-concepts','🎨':'imagination'};
 function key(em){return EM[String(em||'').replace(/\uFE0F/g,'').trim()]||'';}
@@ -144,9 +144,46 @@ function swap(n){var t=n.nodeValue,p=n.parentNode;if(!p||!t||t.length>20000)retu
   while(m=RX.exec(t)){if(m.index>at)w.appendChild(document.createTextNode(t.slice(at,m.index)));x=document.createElement('n-i');x.className=cls(key2(m[0]));x.setAttribute('data-em',m[0]);x.setAttribute('aria-hidden','true');w.appendChild(x);at=m.index+m[0].length;}
   if(at<t.length)w.appendChild(document.createTextNode(t.slice(at)));p.replaceChild(w,n);if(w.querySelector('.ni-cart')){var g=getComputedStyle(p).color.match(/\d+/g);if(g&&+g[0]>225&&+g[1]>225)w.className='ni-on';}}
 function scan(r){if(r.nodeType===3)return swap(r);if(r.nodeType!==1&&r.nodeType!==9)return;var w=document.createTreeWalker(r,4),L=[],n;while(n=w.nextNode())L.push(n);L.forEach(swap);}
-function auto(){if(STY||!window.MutationObserver)return;STY=document.createElement('style');STY.textContent='n-t{display:inline}n-i{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.28em;background:center/contain no-repeat;pointer-events:none}.ni-on n-i{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}';document.head.appendChild(STY);
+function auto(){look();if(STY||!window.MutationObserver)return;STY=document.createElement('style');STY.textContent='n-t{display:inline}n-i{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.28em;background:center/contain no-repeat;pointer-events:none}.ni-on n-i{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}';document.head.appendChild(STY);
   new MutationObserver(function(M){M.forEach(function(m){if(m.type==='characterData')swap(m.target);else [].forEach.call(m.addedNodes,function(n){if(n.isConnected)scan(n);});});}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
   if(document.body)scan(document.body);}
 function textOf(el){var o='';(function g(n){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3)o+=c.nodeValue;else if(c.nodeType===1){if(c.tagName==='N-I')o+=c.getAttribute('data-em');else g(c);}});})(el);return o;}
+/* ── 앱 전체 마감(2026-12-24 운영자 '전반적인 퀄리티'): 3D 아이콘 · 안 잘리는 표지 · 버튼·카드 입체감 · 줄바꿈. auto()를 부르는 앱 화면에만 적용 ── */
+var A3=null,K3='animals,vehicles,christmas,food,colors,numbers,family,bedtime,feelings,body,bugs,dinosaurs,nature,weather-seasons,pets,farm,ocean,monsters,halloween,songs-rhymes,school-friends,daily-routine,opposites-concepts,imagination,books,book,bookg,bookb,medal,gold,silver,bronze,talk,cart,bell,grad,repeat,box,memo,laugh,sleep,heart,phone,share,pencil,party,camera,thumb,speak,write,globe,moonstar,note,baby,child,person,lock,clip,horn,gift,flag,trophy,target,hands,cal,map,abc,blossom,clap,raise,refuse,korea,bulb,puzzle,search,sound,phones,ruler,teddy,star,pin,new,check,carrot,ask,house,wave,pray,coffee,up,right,pic,printer,save,link,pinkheart,doc,basket,bars,plus,tools'.split(','),N3={},S3=(document.currentScript&&document.currentScript.src)||'';
+K3.forEach(function(k,i){N3[k]=i;});
+function cell(c,k,x,y,s){var i=N3[k];if(!A3||i==null)return false;var z=s*68/64;c.imageSmoothingQuality='high';c.drawImage(A3,i%11*144,(i/11|0)*144,144,144,x-z/2,y-z/2,z,z);return true;}
+function load3(){if(A3||!S3||load3.on)return;load3.on=1;var m=new Image();m.onload=function(){A3=m;var old={};Object.keys(U).forEach(function(u){if(N3[u]!=null){old[U[u]]=u;delete U[u];}});
+  document.querySelectorAll('img').forEach(function(x){var k=old[x.getAttribute('src')];if(k)x.src=url(k);});
+  if(STY)STY.textContent=STY.textContent.replace(/\.ni-([\w-]+)\{background-image:url\([^)]*\)\}/g,function(a,k){return '.ni-'+k+'{background-image:url('+url(k)+')}';});};
+  m.src=S3.replace(/c120-icons\.js.*$/,'icons3d.webp?v=20261224f');}
+var CVR={},CVS=0;try{CVR=JSON.parse(localStorage.getItem('naite_cvr')||'{}');}catch(e){}
+function ck(m){return (m.currentSrc||m.src||'').split('?')[0].slice(-44);}
+// 표지: 자리 크기는 그대로 두고 책 비율대로(가로로 넓은 책은 낮게 세워 둠) — 제목이 잘려 보이지 않게
+function fit(m){
+  if(m._f===m.src)return;var s=m.src||'';if(!s||/^(data|blob):|ytimg|ads-partners|\/photo|icons3d/.test(s)||m.closest('.ph,.vid,.sd-vid,.thumb,.oq-st,[data-nofit]'))return;
+  if(m._f)[m,m.parentElement].forEach(function(b){if(b&&b._o!=null){b.setAttribute('style',b._o);b._o=null;}}); // 같은 자리에 다른 책이 들어온 경우
+  var r=CVR[ck(m)];if(!r)return;var w=m.offsetWidth,h=m.offsetHeight;if(!w||!h){if(IO)IO.observe(m);return;}
+  var c=getComputedStyle(m);if(c.objectFit!=='cover')return;var t=w/h;if(t<.55||t>1.05){m._f=m.src;return;}
+  var p=m.parentElement,b=p&&Math.abs(p.offsetWidth-w)<7&&Math.abs(p.offsetHeight-h)<7?p:m,q=b.parentElement;w=b.offsetWidth;h=b.offsetHeight;t=w/h;m._f=m.src;
+  if(r>t*1.04){var n=Math.round(Math.max(h*.5,w/r)),g=h-n,cs=getComputedStyle(b),mt=parseFloat(cs.marginTop)||0,mb=parseFloat(cs.marginBottom)||0,R=b.getBoundingClientRect(),row=q&&[].some.call(q.children,function(x){if(x===b||x.querySelector('img:not([src^="data:"])')||x.tagName==='IMG')return false;var y=x.getBoundingClientRect();return y.width>40&&y.left>=R.right-2&&y.top<R.bottom&&y.bottom>R.top;}); // 표지 옆에 글이 있는 줄인지
+    
+    b._o=b._o||b.getAttribute('style')||'';b.style.height=n+'px';b.style.minHeight='0';b.style.aspectRatio='auto';if(row&&h>66)b.style.alignSelf='start';else if(row){b.style.alignSelf='center';b.style.marginTop=mt+Math.floor(g/2)+'px';b.style.marginBottom=mb+Math.ceil(g/2)+'px';}else{b.style.alignSelf='end';b.style.marginTop=mt+g+'px';}}
+  else if(r<t*.9){if(b===m){m.style.objectFit='contain';return;}b._o=b._o||b.getAttribute('style')||'';var nw=Math.round(h*r),sd=(w-nw)/2;b.style.width=nw+'px';b.style.height=h+'px';b.style.flex='none';b.style.aspectRatio='auto';b.style.marginLeft=(parseFloat(getComputedStyle(b).marginLeft)||0)+sd+'px';b.style.marginRight=(parseFloat(getComputedStyle(b).marginRight)||0)+sd+'px';}}
+var IO=window.IntersectionObserver&&new IntersectionObserver(function(E){E.forEach(function(e){if(e.isIntersecting){IO.unobserve(e.target);fit(e.target);}});},{rootMargin:'400px'});
+function seen(m){if(m.naturalWidth>30&&m.naturalHeight>30){var k=ck(m),v=Math.round(m.naturalWidth/m.naturalHeight*1000)/1000;if(CVR[k]!==v){CVR[k]=v;clearTimeout(CVS);CVS=setTimeout(function(){try{var K=Object.keys(CVR);if(K.length>900)K.slice(0,300).forEach(function(x){delete CVR[x];});localStorage.setItem('naite_cvr',JSON.stringify(CVR));}catch(e){}},900);}}fit(m);}
+function look(){if(look.on)return;look.on=1;load3();
+  var d=document,s=d.createElement('style'),pri='.sd-nexttop .go,.czA .go,.wsec.winst .go,.bt .on,.bt .A,.td-main,.td-menu button.pri,.installbtn,.sd-nextm,.sd-nextl .go,.h120 .bt a,.hm-gb a,.hmn .go,.aft .go,.aft .nb a,.hmn .ag button.on,.rl-sheet .pri,.sv-pop .sv-go,.rv-install,.rs-share,.rk-btn.fill,.st-share,.sd-join button,.sd-gb button,.gcard .ggo,.fr1 .pri,.wpop>.pri,.ms-first button,.ms-chips button.on,.njoin button,.rs-pop .row button.pri,.jump button.on,.hero .buy,.closed a,.age button.on,.tys button.on,.rkt button.on,.oq-ft .r .on,.bd-buy,.bp-gb,.pushbox .wbtn.pb-on';
+  s.textContent=':root{--shadow:0 0 0 .5px rgba(60,48,28,.05),0 1px 1px rgba(60,48,28,.05),0 3px 6px -1px rgba(60,48,28,.07),0 14px 28px -10px rgba(60,48,28,.16)!important;--sh:var(--shadow)}'+
+   'body{word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}p,li,small,dd,blockquote{text-wrap:pretty}.nitem .nb{word-break:keep-all}h1,h2,h3,.sd-nexttop b{text-wrap:balance}input:focus-visible,textarea:focus-visible{outline:2px solid #245648;outline-offset:1px}'+
+   pri+'{background-image:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 48%,rgba(0,0,0,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(40,30,15,.18),0 5px 12px -5px rgba(40,30,15,.38)}'+
+   'button,a.btn,[role=button]{transition:transform .16s cubic-bezier(.2,.8,.3,1.2),box-shadow .16s,background-color .16s,border-color .16s}'+pri.replace(/([^,]+)/g,'$1:active')+'{transform:scale(.965)}'+
+   '@keyframes lkIn{from{opacity:0}to{opacity:1}}[id^="v-"]:not([hidden]){animation:lkIn .24s ease-out}'+
+   '@media (prefers-reduced-motion:reduce){[id^="v-"]:not([hidden]){animation:none}button{transition:none}}';
+  (d.body||d.head).appendChild(s);
+  d.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IMG')seen(t);},true);
+  function sc(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')n.complete?seen(n):fit(n);else n.querySelectorAll('img').forEach(function(m){m.complete&&m.naturalWidth?seen(m):fit(m);});}
+  if(window.MutationObserver)new MutationObserver(function(M){M.forEach(function(m){m.addedNodes.forEach(sc);});}).observe(d.documentElement,{childList:true,subtree:true});
+  sc(d.documentElement);
+  var W0=innerWidth;addEventListener('resize',function(){if(innerWidth===W0)return;W0=innerWidth;d.querySelectorAll('img').forEach(function(m){if(!m._f)return;[m,m.parentElement].forEach(function(b){if(b&&b._o!=null){b.setAttribute('style',b._o);b._o=null;}});m._f='';});sc(d.documentElement);});}
 window.NaiteIcon={auto:auto,textOf:textOf,key:key,tag:tag,text:text,draw:draw,url:url,has:function(k){return !!I[k];},keys:Object.keys(I)};
 })();
