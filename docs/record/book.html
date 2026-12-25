@@ -126,7 +126,8 @@ var ALIAS={'산타':'Dear Santa','트리':'Pick a Pine Tree','수지':'Suzy Goos
   '검피':'Mr Gumpy','공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon",
   '케첩':'Ketchup on Your Cornflakes','잼베리':'Jamberry','월요일':'Today Is Monday','수박씨':'The Watermelon Seed','토마토':'I Will Not Ever Never Eat a Tomato',
     '믹스':'Mix It Up','피트':'Pete the Cat','초록양':'Where Is the Green Sheep','크레용':'The Day the Crayons Quit','생쥐':'Mouse Paint',
-  '침대':'There Were Ten in the Bed','소시지':'Ten Fat Sausages','까만점':'Ten Black Dots','사과':'Ten Apples Up on Top','초인종':'The Doorbell Rang'};
+  '침대':'There Were Ten in the Bed','소시지':'Ten Fat Sausages','까만점':'Ten Black Dots','사과':'Ten Apples Up on Top','초인종':'The Doorbell Rang',
+  '숨바꼭질':"Where Is Baby's Mommy",'라마':'Is Your Mama a Llama','아기새':'Are You My Mother','우리엄마':'My Mum','토끼':'Guess How Much I Love You'};
 var LV={1:'🌱 글밥 적음',2:'🌿 글밥 보통',3:'🌳 글밥 많음'};
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}

@@ -2351,7 +2351,8 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     '검피':'Mr Gumpy','공사장':'Goodnight, Goodnight','비둘기':"Don't Let the Pigeon",
     '케첩':'Ketchup on Your Cornflakes','잼베리':'Jamberry','월요일':'Today Is Monday','수박씨':'The Watermelon Seed','토마토':'I Will Not Ever Never Eat a Tomato',
     '믹스':'Mix It Up','피트':'Pete the Cat','초록양':'Where Is the Green Sheep','크레용':'The Day the Crayons Quit','생쥐':'Mouse Paint',
-    '침대':'There Were Ten in the Bed','소시지':'Ten Fat Sausages','까만점':'Ten Black Dots','사과':'Ten Apples Up on Top','초인종':'The Doorbell Rang'};
+    '침대':'There Were Ten in the Bed','소시지':'Ten Fat Sausages','까만점':'Ten Black Dots','사과':'Ten Apples Up on Top','초인종':'The Doorbell Rang',
+  '숨바꼭질':"Where Is Baby's Mommy",'라마':'Is Your Mama a Llama','아기새':'Are You My Mother','우리엄마':'My Mum','토끼':'Guess How Much I Love You'};
   // 그 달 표현을 날짜 순서대로 하루 하나(하루 기준은 읽기 기록과 같음). 책을 못 찾는 줄은 뺌
   function todayHTML(books,text){
     var L=String(text||'').split(/\n/).map(function(l){
@@ -3057,7 +3058,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       pn.innerHTML='<div class="pn-top"><button type="button" data-pnclose>← 닫기</button><b id="pnT"></b></div><div class="pn-body" id="pnB"></div>';document.body.appendChild(pn);}
     document.getElementById('pnT').textContent=kind==='news'?'📢 공지':kind==='guide'?'📚 엄마표영어 가이드':kind==='study'?'📘 이 책 스터디 자료':'🌱 처음 오셨나요?';
     pn.classList.toggle('pn-frame',kind==='guide'||kind==='study');
-    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="'+(GUIDE_PAGE||'../guide.html')+'?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&v=20261224t&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
+    document.getElementById('pnB').innerHTML=kind==='news'?newsHTML():kind==='guide'?'<iframe src="'+(GUIDE_PAGE||'../guide.html')+'?embed=record" title="엄마표영어 가이드"></iframe>':kind==='study'?'<iframe src="book.html?embed=record&v=20261225a&k='+encodeURIComponent(STUDY.k)+'&from='+encodeURIComponent(STUDY.from)+'" title="책 스터디 자료"></iframe>':welcomeHTML();if(kind!=='guide'&&kind!=='study')paintPush();
     pn.hidden=false;pn.scrollTop=0;document.body.style.overflow='hidden';
     try{history.replaceState(history.state,'',location.pathname+location.search+'#'+kind);}catch(e){}
     if(kind==='news'&&NEWS.length){lsSet(NEWS_SEEN_KEY,String(Math.max.apply(null,NEWS.map(function(n){return n.id;}))));paintNewsBar();}
