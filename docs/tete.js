@@ -18,7 +18,7 @@ function css(){if(css.on)return;css.on=1;var s=document.createElement('style');
     '.tsc .f{width:3px;height:3px;border-radius:50%;background:#FFE9A0;box-shadow:0 0 6px 2px rgba(255,214,110,.75);animation:teteFly 5s ease-in-out infinite alternate}@keyframes teteFly{0%{transform:translate(0,0);opacity:.15}40%{opacity:1}70%{opacity:.35}100%{transform:translate(14px,-12px);opacity:.95}}'+
     '.tsc .r{left:0;right:0;top:-64px;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\' stroke=\'%23fff\' stroke-width=\'1.3\' stroke-linecap=\'round\' opacity=\'.8\'%3E%3Cpath d=\'M8 6v9M27 30v8M44 12v10M57 44v8M17 50v8M36 56v7\'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(90deg,transparent 80px,#000 100px);mask-image:linear-gradient(90deg,transparent 80px,#000 100px);animation:teteRain .75s linear infinite}@keyframes teteRain{to{transform:translate3d(0,64px,0)}}@media (prefers-reduced-motion:reduce){.tsc span{animation:none!important}}'+
     '.tete .th{position:absolute;left:calc(var(--h)*-.36);top:calc(var(--h)*-.98);width:calc(var(--h)*.72);height:calc(var(--h)*1.06);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.tete .ts{position:absolute;bottom:calc(var(--h)*1.03);left:0;z-index:6;padding:8px 13px;border-radius:16px;background:#fff;color:#2B2A26;font:700 13px/1.4 "Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:pre;text-align:center;box-shadow:0 5px 16px rgba(60,40,10,.26);transform-origin:var(--ax) 100%;animation:teteSay .28s cubic-bezier(.3,1.6,.6,1) both}.tete .ts::after{content:"";position:absolute;left:var(--ax);top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.tete .ts.out{opacity:0;transition:opacity .25s}@keyframes teteSay{from{transform:scale(.6);opacity:0}}'+
-    '@keyframes teteRun{from{background-position:0 0}to{background-position:106.6667% 0}}@media (prefers-reduced-motion:reduce){.tete .tf{animation-play-state:paused!important}}';document.head.appendChild(s);}
+    '@keyframes teteIn{0%{transform:translateX(-170px)}100%{transform:none}}@keyframes teteRun{from{background-position:0 0}to{background-position:106.6667% 0}}@media (prefers-reduced-motion:reduce){.tete .tf{animation-play-state:paused!important}}';document.head.appendChild(s);}
 var SC={dash:['#8FD3F2','#E9F8F4',3,11,42],run:['#CDEBDD','#F4FBE4',6.4,21,76],walk:['#FFC48A','#FFEBC8',21,66,210],read:['#27305F','#6A74B0'],rest:['#C3CEDD','#EEF3F2']}; // 하늘 위·아래 색, 땅·가운데·먼 곳이 한 번 도는 초
 function scene(m){css();m=m||mood();var c=SC[m.k],h='',i;for(i=1;i<4;i++)h+='<span class="l l'+i+'" style="background-image:url('+B.replace('tete-','scene-')+m.k+'.webp'+V+');'+(c[2]?'animation-duration:'+c[5-i]+'s':'animation:none')+'"></span>';
   if(m.k==='read')h+='<span class="f" style="left:66%;top:30%"></span><span class="f" style="left:16%;top:62%;animation-delay:-3.6s;animation-duration:5.8s"></span>';
@@ -26,7 +26,7 @@ function scene(m){css();m=m||mood();var c=SC[m.k],h='',i;for(i=1;i<4;i++)h+='<sp
   return '<div class="tsc" data-k="'+m.k+'" aria-hidden="true" style="--a:'+c[0]+';--b:'+c[1]+'">'+h+'</div>';}
 // h = 테테 키(px, 달리는 그림 기준). 놓는 자리(left·top)가 발 닿는 곳
 function html(h,m,tap){css();warm();m=m||mood();var g=G[m.k],z=h/G.run[1],w=g[0]*z,H=g[1]*z;
-  return '<span class="tete" style="width:0;height:0;font-size:'+h+'px;--h:'+h+'px"><span class="tf" style="left:'+(-w*g[2]).toFixed(1)+'px;top:'+(-H*g[3]).toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+H.toFixed(1)+'px;background-image:url('+B+m.k+'.webp'+V+');--d:'+m.s+'s;animation-duration:'+m.s+'s"></span>'+(tap?'<button type="button" class="th" aria-label="테테 부르기"></button>':'')+'</span>';}
+  return '<span class="tete" style="'+(tap&&arrives(m)?'animation:teteIn 1s cubic-bezier(.2,.7,.4,1) '+-(Date.now()-T0)+'ms both;':'')+'width:0;height:0;font-size:'+h+'px;--h:'+h+'px"><span class="tf" style="left:'+(-w*g[2]).toFixed(1)+'px;top:'+(-H*g[3]).toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+H.toFixed(1)+'px;background-image:url('+B+m.k+'.webp'+V+');--d:'+m.s+'s;animation-duration:'+m.s+'s"></span>'+(tap?'<button type="button" class="th" aria-label="테테 부르기"></button>':'')+'</span>';}
 function say(m){m=m||mood();return m.k==='rest'?'기운이 없습니다':m.n?'최근 7일 중 '+m.n+'일 읽었습니다':'다음 책을 펴고 있습니다';}
 // 공유 그림(canvas)용: 지금 모습 한 장
 var IM={};function share(){var m=mood();return m.k==='rest'?{k:'read',s:4.4,n:0}:m;} // 공유 그림에는 기운 없는 모습을 쓰지 않음
@@ -62,21 +62,46 @@ function put(t,k,s,once){var o=t.querySelector('.tf'),g=G[k],z=parseFloat(t.styl
 function talk(t,x){var o=t.querySelector('.ts');if(o)o.remove();var b=document.createElement('span');b.className='ts';b.setAttribute('role','status');b.textContent=x.length>17&&x.indexOf('\n')<0?x.replace(/([.!?…]) (?=\S)/g,'$1\n'):x;b.style.animation='none';if(mood().k==='rest')b.style.bottom='calc(var(--h)*.82)';t.appendChild(b);
   var w=b.offsetWidth,X=t.getBoundingClientRect().left,l=Math.max(10-X,Math.min(-w/2,document.documentElement.clientWidth-10-w-X));b.style.left=l+'px';b.style.setProperty('--ax',Math.max(16,Math.min(w-16,-l))+'px');void b.offsetWidth;b.style.animation='';
   clearTimeout(t._s);t._s=setTimeout(function(){b.classList.add('out');setTimeout(function(){b.remove();},260);},Math.max(3000,1500+x.length*95));}
+// 동작 하나 하고 원래 걸음으로(누르기·등장·딴짓이 같이 씀)
+var DUR=Object.assign({read:4.4},ACT);
+function act(t,k){var A=t.closest('.tl'),n=t._n=(t._n||0)+1;if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  load({k:k}).then(function(im){if(!im||t._n!==n||!t.isConnected)return;put(t,k,DUR[k],1);if(A)A.classList.add('act');clearTimeout(t._t);t._t=setTimeout(function(){if(t._n===n){var m=mood();put(t,m.k,m.s);if(A)A.classList.remove('act');}},DUR[k]*1000-15);});}
 var myN=0,streak=0,last=0;
 function play(t){if(!t)return;var N=Date.now(),mk=mood().k;streak=N-last<4000?streak+1:1;last=N;
   var tick=streak===5||(streak>5&&Math.random()<.2),q=low(); // 쉬지 않고 계속 누르면 가끔 간지러워함
   if(mk==='rest'){taps++;talk(t,tick?TICKLE:LOW.rest[lowN++%LOW.rest.length]);return;}
-  var A=t.closest('.tl'),n=t._n=(t._n||0)+1,my=!tick&&taps%2===0&&(q||(taps>1&&MY[mk]&&mk!=='read')),k=tick?'dance':my?(q?'wave':['jump','dance','wave'][myN%3]):next();taps++;
+  var my=!tick&&taps%2===0&&(q||(taps>1&&MY[mk]&&mk!=='read')),k=tick?'dance':my?(q?'wave':['jump','dance','wave'][myN%3]):next();taps++;
   talk(t,tick?TICKLE:my?(q?q[lowN++%q.length]:MY[mk][myN++%3]):line(k));Object.keys(ACT).forEach(function(a){load({k:a});});
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  load({k:k}).then(function(im){if(!im||t._n!==n||!t.isConnected)return;put(t,k,ACT[k],1);if(A)A.classList.add('act');clearTimeout(t._t);t._t=setTimeout(function(){if(t._n===n){var m=mood();put(t,m.k,m.s);if(A)A.classList.remove('act');}},ACT[k]*1000-15);});}
-var wm;function warm(){if(!wm)wm=setTimeout(function(){load({k:'wave'});nudge();},3500);}
+  act(t,k);}
+var wm;function warm(){if(!wm)wm=setTimeout(function(){load({k:'wave'});nudge();},3500);live();}
 // 뜸할 때는 누르지 않아도 하루 한 번 먼저 말함: 테테가 화면에 보이고 다른 창에 가려지지 않았을 때
+function said(){var n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate();}
+function seen(){ // 지금 화면에 보이고 다른 창에 가려지지 않은 테테
+  if(document.hidden)return null;var fe=window.frameElement;if(fe){var R=fe.getBoundingClientRect(),P=fe.ownerDocument,e=R.width&&P.elementFromPoint(R.left+R.width/2,Math.max(R.top,0)+140);if(e!==fe)return null;}
+  var L=document.querySelectorAll('.tete');for(var i=0;i<L.length;i++){var r=L[i].querySelector('.tf').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(!r.width||r.top<110||r.bottom>innerHeight-70)continue;var h=document.elementFromPoint(x,y);if(h&&(L[i].contains(h)||h.contains(L[i])))return L[i];}
+  return null;}
 function nudge(){var K='naite_tete_said',iv=setInterval(function(){try{
-  var n=new Date(),D=n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate();if(localStorage.getItem(K)===D||taps){clearInterval(iv);return;}
-  if(document.hidden||!low())return;var fe=window.frameElement;if(fe){var R=fe.getBoundingClientRect(),P=fe.ownerDocument,e=R.width&&P.elementFromPoint(R.left+R.width/2,Math.max(R.top,0)+140);if(e!==fe)return;}
-  var L=document.querySelectorAll('.tete');for(var i=0;i<L.length;i++){var r=L[i].querySelector('.tf').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(!r.width||r.top<110||r.bottom>innerHeight-70)continue;var h=document.elementFromPoint(x,y);if(!h||!(L[i].contains(h)||h.contains(L[i])))continue;
-    localStorage.setItem(K,D);clearInterval(iv);play(L[i]);return;}}catch(x){clearInterval(iv);}},1200);}
+  var D=said();if(localStorage.getItem(K)===D||taps){clearInterval(iv);return;}
+  var t=low()&&seen();if(t){localStorage.setItem(K,D);clearInterval(iv);play(t);}}catch(x){clearInterval(iv);}},1200);}
+/* 혼자서도 놀기(2026-12-26 운영자: 들어갈 때마다 같은 자세로 뛰기만 하면 재미없음)
+ * 1 들어올 때(앱 열기·20초 넘게 안 보이다 다시 보일 때)마다 다른 등장 2 보고 있으면 몇 초마다 딴짓. 기록에 따른 걸음은 그대로. 기운 없는 rest는 말만 함 */
+var IN=[['wave',1,'또 왔네! 나 보고 싶었구나?'],['dance',0,'앗, 언제 왔어?\n나 춤 안 췄어.'],['jump',1,'왔다! 기다렸잖아.'],['pop',0,'깜짝이야!\n머리 빠질 뻔했네.'],['trip',1,'꽈당! …아무도 못 봤지?'],['read',0,'쉿, 지금 중요한 장면이야.'],['spin',1,'너무 빨리 왔나… 어지러워.'],['achoo',0,'에취! 누가 내 얘기 하나 봐.']]; // [동작, 달려서 들어오기, 한마디]
+var IDLE=['achoo','jump','read','wave','spin','dance','pop','trip'],MUM={achoo:'에취!',read:'잠깐, 한 장만 읽고.',trip:'앗, 돌멩이.',pop:'어, 내 머리 어디 갔지?',dance:'룰루랄라~',jump:'폴짝!',spin:'빙그르르~',wave:'나 여기 있어!'};
+var T0=0,inN=-1,ibag=[],lastAct='';
+function pick(){if(inN<0){try{inN=(+localStorage.getItem('naite_tete_in')||0)%IN.length;localStorage.setItem('naite_tete_in',(inN+1)%IN.length);}catch(e){inN=Math.floor(Math.random()*IN.length);}}return IN[inN];}
+function moves(m){return m.k==='dash'||m.k==='run'||m.k==='walk';}
+function arrives(m){if(!T0)T0=Date.now();return Date.now()-T0<1000&&moves(m)&&!!pick()[1];} // 카드가 다시 그려져도 들어오던 자리에서 이어짐
+function idle(){if(!ibag.length){ibag=IDLE.slice();for(var i=ibag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=ibag[i];ibag[i]=ibag[j];ibag[j]=x;}if(ibag[ibag.length-1]===lastAct)ibag.unshift(ibag.pop());}return ibag.pop();}
+function enter(t,again){var m=mood(),e=pick();inN=-1;
+  if(m.k==='rest'){talk(t,LOW.rest[lowN++%LOW.rest.length]);return;}
+  if(again&&moves(m)&&e[1]&&t.closest('.tl')){t.style.animation='none';void t.offsetWidth;t.style.animation='teteIn 1s cubic-bezier(.2,.7,.4,1) both';}
+  setTimeout(function(){if(!t.isConnected||Date.now()-last<3000)return;lastAct=e[0];talk(t,days().n||low()||e[0]!=='wave'?e[2]:'안녕! 나는 테테야.');act(t,e[0]);},again&&e[1]?950:0);}
+function live(){if(live.on)return;live.on=1;var vis=0,at=0,num=0;
+  setInterval(function(){try{var N=Date.now(),t=seen();if(!t)return;var fresh=!vis||N-vis>20000,first=!vis;
+    if(fresh&&first&&T0&&N-T0<1500)return; // 처음엔 카드가 몇 번 다시 그려지므로 자리 잡은 뒤에
+    vis=N;if(fresh){num=0;at=N+6500+Math.random()*2500;if(low()&&!taps&&localStorage.getItem('naite_tete_said')!==said())return;enter(t,!first);return;} // 조르는 날은 조르기가 먼저
+    if(N<at||mood().k==='rest')return;at=N+(num>7?16000:6000)+Math.random()*4000;if(N-last<6000||t.querySelector('.ts'))return;
+    var k=idle();if(k==='read'&&mood().k==='read')k='wave';num++;lastAct=k;act(t,k);if(num%2)talk(t,MUM[k]);}catch(x){}},400);}
  // 첫 인사 그림만 미리 받고, 나머지는 처음 누를 때
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tete .th');if(!b)return;e.preventDefault();e.stopPropagation();play(b.parentNode);document.dispatchEvent(new CustomEvent('naite-tete'));},true);
 window.NaiteTete={play:play,mood:mood,html:html,say:say,load:load,draw:draw,scene:scene};
