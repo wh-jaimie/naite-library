@@ -617,7 +617,6 @@ button.rs-book{border:0;background:none;padding:0;font:inherit;color:inherit;cur
 .rk .cal-d[data-rcal]:not(.future){cursor:pointer}
 .rk .rk-hint{margin:12px 0 4px}
 .cal-d{position:relative}
-.cal-finger{position:absolute;right:2px;bottom:2px;font-size:20px;pointer-events:none;animation:rkTap 1.4s ease-in-out infinite}
 .rk-rs h3 small{font-size:.8rem;color:var(--soft);font-weight:700}
 .rk-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:10px}
 .rk-grid3 .rk-cover{border-radius:10px}
@@ -689,16 +688,6 @@ button.rs-book{border:0;background:none;padding:0;font:inherit;color:inherit;cur
 .st-note svg{color:var(--pine)}
 .st-share{width:100%;margin-top:13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--clay);color:#fff;border:none;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:var(--shadow)}
 .st-share:active{background:var(--clay-2)}
-.st-soft{font-size:13px;color:var(--ink-soft);margin:0}
-.st-top{display:flex;gap:14px}
-.st-top .cv{width:76px;aspect-ratio:3/4;border-radius:9px;flex:0 0 auto;box-shadow:var(--shadow);object-fit:cover}
-.st-top .cv.nt{display:grid;place-items:center;background:#EBEDE3;font-size:12px;padding:6px;text-align:center}
-.st-top .tt{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink)}
-.st-top .cnt{font-size:14px;font-weight:700;color:var(--clay);margin-top:3px}
-.st-top .say,.st-say{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
-.st-say b{color:var(--clay)}
-.st-favs{display:flex;gap:8px;flex-wrap:wrap}
-.st-favs img,.st-favs .nt{width:64px;aspect-ratio:3/4;border-radius:8px;object-fit:cover;box-shadow:var(--shadow)}
 .st-types .row{display:grid;grid-template-columns:72px 1fr 26px;align-items:center;gap:10px;margin-bottom:10px}
 .st-types .tl{font-size:13px;font-weight:700;color:var(--ink)}
 .st-types .track{height:11px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;display:block}
@@ -924,11 +913,6 @@ body:has(.rl-instbar) .td-fab{bottom:calc(136px + env(safe-area-inset-bottom,0px
 .rs-list li.x{display:none}
 .rs-list.open li.x{display:flex}
 .rs-more{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--surface);color:var(--tealD);font:inherit;font-size:.86rem;font-weight:700;padding:9px;border-radius:12px;cursor:pointer}
-.st-top .cv,.st-favs .cv{position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#2F6E58,#245648);box-shadow:var(--shadow)}
-.st-top .cv{width:76px;flex:0 0 76px;aspect-ratio:3/4;border-radius:9px}
-.st-favs .cv{width:64px;aspect-ratio:3/4;border-radius:8px}
-.st-top .cv img,.st-favs .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.st-top .cv .fb,.st-favs .cv .fb{position:absolute;inset:0;display:grid;place-items:center;padding:6px;text-align:center;color:#fff;font-family:"Gowun Batang",Georgia,serif;font-weight:700;font-size:12px;line-height:1.25}
 .rk-footlinks{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:var(--soft)}
 .rk-footlinks{flex-wrap:wrap}.rk-footlinks .rv-leave{white-space:nowrap;margin:0;display:inline-flex;align-items:center;gap:4px}
 .rs-list .dl{white-space:nowrap}
@@ -1397,7 +1381,7 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .rp-hd .bk.bk{min-width:44px;min-height:44px;margin:-6px 0 -6px -8px;padding:0 0 4px}.ms-sort{min-height:36px}.cal-tg button{min-height:34px}.rk-footlinks .rv-leave{min-height:40px}.sd-foot .ig,.sd-foot a[data-site],.sd-foot .adm{display:inline-flex;align-items:center;min-height:40px}.at-nm{min-height:28px}
 .rk .nc.future{min-height:30px}.rk .nc.empty{min-height:0}
 /* 오늘 기록 버튼: 내려 읽는 동안은 동그랗게 줄어 글·숫자를 가리지 않음, 올리면 다시 펼쳐짐 */
-.td-main{transition:padding .18s}.td-fab.open{z-index:70}.fab-min .td-fab:not(.open) .td-main,body.hm .td-fab:not(.open) .td-main{gap:0;padding:13px;font-size:0}/* 홈은 처음부터 동그랗게(2026-12-26, 표지·버튼을 가려서) */.td-fab.open::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(20,26,18,.4);animation:lkIn .18s}
+.td-main{transition:padding .18s}.td-fab.open{z-index:70}.fab-min .td-fab:not(.open) .td-main,body.hm .td-fab:not(.open) .td-main,body.rkt .td-fab:not(.open) .td-main{gap:0;padding:13px;font-size:0}/* 홈·읽기 기록은 처음부터 동그랗게(2026-12-26, 표지·버튼을 가려서) */.td-fab.open::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(20,26,18,.4);animation:lkIn .18s}
 /* 컴퓨터: 맨 위 바와 오늘 기록 버튼도 가운데 화면 폭에 맞춤 */
 @media (min-width:600px){.apptop{padding-left:calc(50vw - 280px);padding-right:calc(50vw - 280px)}.td-fab{right:calc(50vw - 280px)}}
 .v-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px;text-align:center;background:var(--paper);color:var(--ink)}.v-off b{font-size:17px}.v-off p{margin:0 0 12px;font-size:14px;color:var(--ink-soft)}.v-embed .v-off button[type]{min-height:44px;padding:0 24px;border:0;border-radius:999px;background:var(--pine,#245648) !important;color:#fff;font:inherit;font-weight:700;cursor:pointer}
@@ -1414,7 +1398,6 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .sj-badge{margin:14px 0 4px;border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:12px;background:#EEF3EE;color:var(--tealD);font-size:13px;line-height:1.5}
 .sj-badge .ic{font-size:26px;flex:none}.sj-badge b.t{display:block;font-size:15px;color:#1F3D33}
 .sj-badge .bar{display:flex;gap:3px;margin:6px 0 4px}.sj-badge .bar i{flex:1;height:6px;border-radius:3px;background:#D3DFD6}.sj-badge .bar i.on{background:var(--tealD)}
-.sj-badge .wk{display:block;font-size:12px;color:var(--soft)}.sj-badge .wk b{color:#B87343}
 .sd-join.off{background:#F3F4EE;border-color:var(--line)}.sd-join.off .tx{color:var(--soft)}
 .join-sheet .rule{margin:14px 0 0;background:#F3F4EE;border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.6;color:#3A4236}.join-sheet .rule b{color:var(--tealD)}
 .sd-wb{display:flex;gap:8px;margin:0 0 12px} /* 2026-12-12 운영자: 챌린지 활동지 버튼과 같은 모양을 작게, 한 줄에 */
@@ -1560,7 +1543,6 @@ body:has(.rl-instbar) .td-fab{bottom:calc(124px + env(safe-area-inset-bottom,0px
 .st-card{padding:14px 14px;margin-top:12px;border-radius:16px}
 .st-card h2,.st-sharecard h2{font-size:15px;margin-bottom:10px}
 .st-kpi .v{font-size:22px}
-.st-top .tt{font-size:15.5px}.st-top .cnt{font-size:13px}
 .st-share{padding:10px;border-radius:12px}
 .st-sharecard .sc-tile .lb{font-size:13px;font-weight:700}
 .rv-h3{font-size:16px;margin-top:22px}
@@ -1615,7 +1597,6 @@ html .rk-cover .ttl{font-size:14px}
 html .rk-finger{font-size:21.5px}
 html .rl-cam-top .at{font-size:15.5px}
 html .cam-cancel{font-size:14px}
-html .cal-finger{font-size:17px}
 html .st-share{font-size:14px}
 html .sd-bar .brand{font-size:15.5px}
 html .sd-hero h1 .emo{font-size:19.5px}
@@ -1804,9 +1785,19 @@ body{background:#EFF1EA}#v-shelf,#v-shelf .rv,#v-books,#v-books .rv{border-top:0
 .rk .rk-hint{margin:9px 0 2px}
 .nx-st{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:10px 0}
 .nx-st .sj-badge{background:none;margin:0;padding:10px 0;border-radius:0;gap:9px}.nx-st .sj-badge .ic{font-size:17px!important;align-self:flex-start}
-.nx-st .sj-badge .wk{display:none}.nx-st .sj-badge .bar{margin:5px 0 3px}.nx-st .sj-badge b.t{font-size:14px}
+.nx-st .sj-badge .bar{margin:5px 0 3px}.nx-st .sj-badge b.t{font-size:14px}
 .nx-st .ch-card{border:0;box-shadow:none;margin:0;padding:8px 0;border-radius:0;border-top:1px solid var(--line)}
 .nx-st .sj-badge:empty+.ch-card,.nx-st>.ch-card:first-child{border-top:0}
+/* 읽기 기록 탭(2026-12-26): 빈 주는 낮게, 글씨 대비, 최근 5주 날짜, 수료 칸 후기 쓰기, N월에 읽은 책 */
+.rk .nc{min-height:40px}.rk .nc .dn{font-size:11px}.rk .ncal-wd,.rk .rk-hint{color:var(--ink-soft)}.rk .ncal-wd .sun,.rk .nc .dn.sun{color:var(--clay-ink)}.rk .nc.future .dn{color:var(--muted)}
+.rk .rk-hint{margin:8px 0 12px;text-align:center}.rk-go{margin-top:12px}
+.rk .rk-wk5 .wk-g{max-width:none;gap:4px}.rk .rk-wk5 .wk-g i{aspect-ratio:auto;height:40px;padding:6px 0 0 6px;box-sizing:border-box;font-size:11px;font-weight:700;font-style:normal;line-height:1;color:var(--ink-soft)}.rk .rk-wk5 .wk-g i.l1,.rk .rk-wk5 .wk-g i.l2{color:var(--ink)}.rk .rk-wk5 .wk-g i.l3{color:var(--paper)}.rk .rk-wk5 .wk-g i.td{outline-offset:-2px}
+.sj-badge .bd{flex:1;min-width:0}.sj-badge .ex{display:block;font-size:12.5px;color:var(--ink-soft)}.gorv{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--pine);color:var(--paper);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.nx-st:has(>.czA:only-child),.nx-st:has(>.czD:only-child){padding:0;border:0;background:none;box-shadow:none}
+.rk #v-statsin .st-books:first-child{margin-top:8px;scroll-margin-top:12px}.st-books h2 small{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;font-weight:400;color:var(--ink-soft)}
+.sb-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.sb{min-width:0}.sb .cv{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--pine);box-shadow:var(--shadow);cursor:pointer}.sb .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sb .fb{position:absolute;inset:0;display:grid;place-items:center;padding:6px;text-align:center;color:var(--paper);font-family:var(--serif);font-size:11px;font-weight:700;line-height:1.3}
+.sb .n{position:absolute;right:4px;bottom:4px;padding:0 6px;border-radius:999px;background:var(--clay-ink);color:var(--paper);font-size:11px;line-height:18px}.rvw,.rvd{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;color:var(--ink-soft)}.rvw{font-weight:700;color:var(--pine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sb-more{width:100%;min-height:40px;margin-top:4px;border:1px solid var(--line-2);border-radius:999px;background:none;color:var(--pine);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.sb-say{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
 .ch-join-s{border:0;background:var(--pine,#245648);color:#fff;font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;height:36px;padding:0 14px;cursor:pointer}
 .nx-st .ch-fold{width:36px;height:36px}
 body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안 '오늘 기록' 버튼 숨김(2026-12-12) */
@@ -1823,7 +1814,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 <body>
 <div id="app"><div class="wrap"><p class="empty" style="padding:60px 0;text-align:center">불러오는 중…</p></div></div>
 <script src="../study/config.js"></script>
-<script src="../tete.js?v=20261224t"></script><script src="../c120-icons.js?v=20261224t"></script><script src="../gb-books.js?v=20261224t"></script><script>NaiteIcon.auto();</script><script src="reading-log.js?v=20261226b"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
+<script src="../tete.js?v=20261224t"></script><script src="../c120-icons.js?v=20261224t"></script><script src="../gb-books.js?v=20261224t"></script><script>NaiteIcon.auto();</script><script src="reading-log.js?v=20261226c"></script><script src="../swipe-tabs.js?v=20261202a" data-tabs="#v-shelf" data-btn="[data-msf]" data-on=".on" data-block=".rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])"></script><!-- 2026-12-02: 내 책장 칸 옆으로 밀어서 넘기기 --><script>/* 2026-11-17: 홈 화면 앱은 며칠씩 열린 채로 있어 새 버전이 안 들어감 → 다시 앱으로 돌아올 때 새 버전이 있으면 새로 고침(아래 창·카메라가 열려 있으면 다음에) */(function(){var el=document.querySelector('script[src*="reading-log.js"]'),m=el&&/v=([0-9a-z]+)/.exec(el.getAttribute('src')),V=m?m[1]:'',last=Date.now();if(!V)return;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||Date.now()-last<6e4)return;last=Date.now();fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var n=/reading-log\.js\?v=([0-9a-z]+)/.exec(t||'');if(n&&n[1]!==V&&!document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])'))location.reload();}).catch(function(){});});})();</script><!-- 화면과 스크립트가 어긋나지 않게 바꿀 때마다 v 올리기 -->
 <script src="study-extras.js?v=20261212p"></script><!-- 영어표현 듣기 · 단어·줄거리 (바꿀 때마다 v 올리기) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1845,7 +1836,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
 
   function sid(){var s;try{s=localStorage.getItem('joy_sid');if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('joy_sid',s);}}catch(e){s='anon';}return s;}
   var curKey=null;
-  async function logEvent(type,extra){if(type==='review_save'||type==='review_delete')joinRefreshSoon();if(PREVIEW||IS_ADMIN||noTrack())return;try{var row={type:type,theme_key:curKey,session_id:sid(),path:location.pathname,meta:extra||null};if(extra&&extra.book_id)row.book_id=extra.book_id;await client.from('events').insert(row);}catch(e){}}
+  async function logEvent(type,extra){if(type==='review_save'||type==='review_delete'){joinRefreshSoon();if(window.NaiteReading&&NaiteReading.rvDirty)NaiteReading.rvDirty();}if(PREVIEW||IS_ADMIN||noTrack())return;try{var row={type:type,theme_key:curKey,session_id:sid(),path:location.pathname,meta:extra||null};if(extra&&extra.book_id)row.book_id=extra.book_id;await client.from('events').insert(row);}catch(e){}}
 
   function parseExpr(t){return (t||'').split(/\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){var m=l.split(/\s*[|\-–]\s*/);return {en:m[0]||'',ko:m.slice(1).join(' - ')};});}
   function parseList(t){return (t||'').split(/\n/).map(function(l){return l.trim();}).filter(Boolean);}
@@ -2481,7 +2472,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
     var st=JS_.st,th=JS_.theme;if(!st||!th||!st.joined||st.cur!==th.key||st.reviews==null)return '';
     var d=Math.max(0,GRAD_DAYS-n),v=rvRule(st.month)?Math.max(0,GRAD_RV-(+st.reviews||0)):0,left=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate()-(+t.slice(8))+1,got=lsGet('naite_cert_got_'+th.key);
     if(d>left)return '';
-    return '<button type="button" class="hmc-gr" data-hm1="grad"><span>🎓 '+(d||v?'수료까지 '+[d?'<b>기록 '+d+'번</b>':'',v?'<b>책 후기 '+v+'건</b>':''].filter(Boolean).join(' · ')+(d&&v?'':' 남았습니다'):'<b>'+(+t.slice(5,7))+'월 수료증</b>을 '+(got?'받았습니다':'받을 수 있습니다'))+'</span><u>'+(d||v||got?'보기':'받기')+' ›</u></button>';
+    return '<button type="button" class="hmc-gr" data-hm1="grad"><span>🎓 '+(d||v?'수료까지 '+[d?'<b>기록 '+d+'일</b>':'',v?'<b>책 후기 '+v+'건</b>':''].filter(Boolean).join(' · ')+(d&&v?'':' 남았습니다'):'<b>'+(+t.slice(5,7))+'월 수료증</b>을 '+(got?'받았습니다':'받을 수 있습니다'))+'</span><u>'+(d||v||got?'보기':'받기')+' ›</u></button>';
   }
   function hmTop(force){
     var el=document.getElementById('hmA');if(!el||!window.NaiteReading)return;
@@ -2650,16 +2641,17 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
   function studyBadge(m,n,rec){
     var st=JS_.st,th=JS_.theme;if(!st||!th||!st.joined||st.cur!==th.key||!n)return '';
     var nm=(th.emoji?NaiteIcon.tag(th.emoji)+' ':'')+esc(th.ko),mon=st.month?+String(st.month).slice(5,7):new Date().getMonth()+1;
-    if(rec){var md=rec.month,wd=rec.week,hasRv=st.reviews!=null&&rvRule(st.month),rv=+st.reviews||0,rvOk=!hasRv||rv>=GRAD_RV;
+    if(rec){var md=rec.month,hasRv=st.reviews!=null&&rvRule(st.month),rv=+st.reviews||0,rvOk=!hasRv||rv>=GRAD_RV;
       if(md>=GRAD_DAYS&&rvOk){try{var kk='naite_sj_grad_'+th.key;if(!localStorage.getItem(kk)){localStorage.setItem(kk,'1');logEvent('study_graduate',{theme_key:th.key,days:md,reviews:rv});}}catch(e){}
         var got=0;try{got=localStorage.getItem('naite_cert_got_'+th.key)?1:0;}catch(e){}
         var at=' data-cert data-cname="'+esc(certNick())+'" data-cmon="'+mon+'"';
         return got?'<button type="button" class="czD"'+at+'><img alt="" data-czthumb><span>'+mon+'월 수료증을 받았습니다'+'</span><u>다시 보기 ›</u></button>'
-          :'<button type="button" class="czA"'+at+'><img class="p" alt="" data-czthumb><b class="t">'+mon+'월 스터디 수료!</b><small>'+md+'번 기록'+(hasRv?' · 후기 '+rv+'건':'')+'</small><span class="go">🎓 수료증 받기</span></button>';}
-      var bar='';for(var i=0;i<GRAD_DAYS;i++)bar+='<i'+(i<md?' class="on"':'')+'></i>';
-      return '<div class="sj-badge"><span class="ic">🌱</span><span style="flex:1;min-width:0"><b class="t">'+mon+'월 '+nm+' 스터디 참여 중</b><span class="bar">'+bar+'</span>기록한 날 <b>'+Math.min(md,GRAD_DAYS)+'/8번</b>'+(md>=GRAD_DAYS?' ✓':'')+
-        (hasRv?' · 책 후기 <b>'+Math.min(rv,GRAD_RV)+'/3건</b>'+(rv>=GRAD_RV?' ✓':'')+'<span class="wk">둘 다 채우면 수료증 🎓'+' · 후기는 어떤 책이든 됩니다</span>':' · 8번이면 수료증 🎓')+
-        '<span class="wk">이번 주 '+wd+'번 기록했습니다'+(wd>=2?' ✓':' · <b>주 2번</b>이 목표입니다')+'</span></span></div>';
+          :'<button type="button" class="czA"'+at+'><img class="p" alt="" data-czthumb><b class="t">'+mon+'월 스터디 수료!</b><small>'+md+'일 기록'+(hasRv?' · 후기 '+rv+'건':'')+'</small><span class="go">🎓 수료증 받기</span></button>';}
+      // 2026-12-26 운영자: 남은 것을 제목으로 + 후기 쓰기 버튼, 읽은 날은 '일'(맨 위 '10번'은 읽은 횟수라 헷갈려서). 남은 날로 못 채우면 남은 수는 안 씀(홈 hmGrad와 같음)
+      var bar='',t=hmToday(),dn=Math.min(md,GRAD_DAYS),dl=GRAD_DAYS-dn,rl=hasRv?Math.max(0,GRAD_RV-rv):0,ok=dl<=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate()-(+t.slice(8))+1;
+      for(var i=0;i<GRAD_DAYS;i++)bar+='<i'+(i<md?' class="on"':'')+'></i>';
+      return '<div class="sj-badge"><span class="bd"><b class="t">'+(ok?'🎓 수료까지 '+[dl?'기록 '+dl+'일':'',rl?'후기 '+rl+'건':''].filter(Boolean).join(' · ')+(dl&&rl?'':' 남았습니다'):mon+'월 '+nm+' 스터디 참여 중')+'</b><span class="bar">'+bar+'</span>기록한 날 <b>'+dn+' / '+GRAD_DAYS+'일</b>'+(dl?'':' ✓')+
+        (hasRv?' · 책 후기 <b>'+Math.min(rv,GRAD_RV)+' / '+GRAD_RV+'건</b>'+(rl?'':' ✓'):'')+(ok&&rl?'<span class="ex">후기는 어떤 책이든 됩니다</span>':'')+'</span>'+(ok&&rl&&md?'<button type="button" class="gorv" data-gorv>후기 쓰기</button>':'')+'</div>';
     }
     if(m>=n){try{var k='naite_sj_done_'+th.key;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');logEvent('study_complete',{theme_key:th.key});}}catch(e){}
       return '<div class="sj-badge done"><span class="ic">🎉</span><span><b class="t">'+mon+'월 '+nm+' 스터디 완주!</b>'+(certNick()?esc(certNick())+'님, ':'')+'이번 달 '+n+'권 다 만났습니다</span></div>';}
