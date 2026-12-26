@@ -2872,7 +2872,7 @@ body.bd-open #tdFab{display:none} /* 스터디 과정에서 책을 펼친 동안
       },function(){});
     }
     // pwa:1 = 홈 화면에 설치한 앱으로 연 것 → KPI '설치한 폰' 집계(처음 설치 앱으로 연 날 = 설치일) — 2026-11-08
-    logEvent('page_view',{theme:theme.ko,pwa:window.NaiteReading&&window.NaiteReading.isStandalone()?1:0,src:(new URLSearchParams(location.search).get('src')||'').slice(0,20)});
+    logEvent('page_view',{theme:theme.ko,pwa:window.NaiteReading&&window.NaiteReading.isStandalone()?1:0,src:(function(q){return (q.get('src')||q.get('from')||'').trim().toLowerCase().slice(0,20);})(new URLSearchParams(location.search))});
     if(!window.__naiteInstEv){window.__naiteInstEv=1;window.addEventListener('appinstalled',function(){logEvent('app_installed',{});});}
     // 체류시간
     var start=Date.now();

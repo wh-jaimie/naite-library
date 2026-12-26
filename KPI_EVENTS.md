@@ -46,7 +46,7 @@
 
 | type | 뜻 | meta |
 |---|---|---|
-| page_view | 스터디 앱 열기 | theme, pwa(홈 화면 앱이면 1) |
+| page_view | 스터디 앱 열기 | theme, pwa(홈 화면 앱이면 1), src = 링크의 `?src=`, 없으면 `?from=`(blog·c120·qr 등, 12/26부터 `?from=`도 읽음) |
 | app_installed | 설치 완료(안드로이드만 잡힘) | |
 | dwell | 머문 시간 | seconds |
 | book_click | 책 표지 눌러 보기 | book_id, title, pick(💛 먼저 읽기 표시된 표지면 1) |
