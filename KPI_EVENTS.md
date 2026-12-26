@@ -60,7 +60,7 @@
 | book_info_go / guide_click / blog_click / insta_click | 책 정보·가이드·블로그·인스타 | from 등 |
 | guide_click (상세) | 사이트 guide.html 글 클릭 = `{title}`(11/19 전엔 insert에 .then이 없어 한 번도 안 남음 → KPI ‘가이드 글 클릭’·많이 누른 글은 guide.html의 글 링크 **ui_click**(href = guide/NN-… 또는 블로그 주소)으로 셈) / 스터디 앱 버튼 = `{from}`: app_top(맨 위 📚 가이드)·month_shelf(이번 달 책 5권 활용법, guide:12)·welcome(처음 안내) → KPI 나이테 탭 ‘앱에서 가이드로 가는 버튼’ 표(2026-11-19 분리) | title 또는 from |
 | groupbuy_interest | 공동구매 관심(11월까지) | theme_key, page |
-| groupbuy_apply_click | 공구 구매하기(상품 페이지로 이동, 11/24부터 · 그 전엔 공동구매 신청 구글 폼, 12월 자료부터): 이번 달 자료(month) · 다음 달 미리보기(next_preview) · 스터디 신청 창(join) · 첫 화면 맨 위 띠(next_top, 11/23~) · 인스타 shop 페이지(shop, 11/26~, meta.page=인스타 상품) · 이번 달 자료의 공구 책 '공구 구매하기' 버튼(book, 12/2~, app.html GB_BOOKS에 있는 책만, 마감일(until)까지) · 공구 책 표지는 12/2~12/8엔 여기(at=cover), 12/8부터는 쿠팡으로 가서 buy_click, 11/21~ | from, theme (book이면 book_id, title, at=btn·cover)_key |
+| groupbuy_apply_click | 공구 구매하기(상품 페이지로 이동, 11/24부터 · 그 전엔 공동구매 신청 구글 폼, 12월 자료부터): 이번 달 자료(month) · 다음 달 미리보기(next_preview) · 스터디 신청 창(join) · 첫 화면 맨 위 띠(next_top, 11/23~, **2026-12-26부터 회원 홈만** — 처음 온 엄마는 공구 칸 home으로) · 인스타 shop 페이지(shop, 11/26~, meta.page=인스타 상품) · 이번 달 자료의 공구 책 '공구 구매하기' 버튼(book, 12/2~, app.html GB_BOOKS에 있는 책만, 마감일(until)까지) · 공구 책 표지는 12/2~12/8엔 여기(at=cover), 12/8부터는 쿠팡으로 가서 buy_click, 11/21~ | from, theme (book이면 book_id, title, at=btn·cover)_key |
 | age_pick | 아이 나이 고르기 | age, from(popup·change·welcome) |
 | age_popup_open / age_popup_skip / age_change_open | 처음 한 번 뜨는 나이 창 / '나중에' / 표지 아래 '나이 바꾸기' (11/17부터) | |
 | survey_pop_open / _go / _today / _close | 노부영 공구 수요조사 팝업 뜸 / 참여 누름 / 오늘 안 보기 / 닫기 (12/8~12/10). 제출 수는 구글폼 응답으로 | id |
@@ -130,7 +130,7 @@
 | chal_apply_open / chal_apply_save / chal_file_click / chal_done | 미니 챌린지 앱 안 신청(2026-12-08~): 신청 창 열기 / 신청(준비한 스터디 책 수) / 활동지·키트 파일 받기 / 완주 확인(키트 열림, 기기당 1번) | id, from(card·edit·link) / id, books(0~5), year(연생), again / id, kind(wb·kit), label / id, kit(키트 파일 수) |
 | challenge_apply_click / challenge_apply_done | 챌린지 구글폼 신청 버튼 / '신청했어요' — **더 이상 안 남음**(12/8 앱 안 신청으로 바뀜) | id |
 | study_graduate / cert_open / cert_save / cert_share | 이번 달 기록한 날 8번 = 수료(주제당 기기 한 번) / 읽기 기록 수료 표시의 🎓 수료증 열기·저장·공유(11/18~) · cert_open meta: first=1(처음 받기)/0(다시 보기), past=1(지난 달 수료증, 읽기 인증 ‹ 달에서 수료한 달만 '다시 보기') (12/12~) | theme_key, days |
-| next_preview_open | 다음 달 미리보기 창 열기(from=top 맨 위 띠 · hero 주제 줄). 관리자 '다음 달 미리보기'가 켜졌을 때만 | theme_key, from |
+| next_preview_open | 다음 달 미리보기 창 열기(from=top 맨 위 띠 · hero 주제 줄 · home_gb 처음 온 엄마 홈의 공구 칸 '미리 보기', 2026-12-26~). 관리자 '다음 달 미리보기'가 켜졌을 때만 | theme_key, from |
 | next_join_click | 다음 달 미리 신청 — **더 이상 안 남음**(2026-12-12 뺌: 월이 바뀌어 자료가 열리면 신청). 12월 신청까지의 옛 기록만 | theme_key |
 | study_file_click | 📄 신청하면 받는 워크지(kind=wb) 누름(2027-01 스터디부터). 수료 키트(kind=kit)는 2026-12-20에 없앰 | kind, theme_key, label |
 | sulsul_open / sulsul_apply | 🌿 술술 스터디 신청 창 열기 / [신청하기] 눌러 계좌를 봄(2026-12-21부터 입력 없음. 12/12~12/20엔 닉네임·이메일·입금자명 내고 신청 완료)(from=popup 팝업 · line 이번 달 책 위 한 줄. **2026-12-22부터 소개 페이지 docs/sulsul.html에서도 같은 이름으로 남김: meta.src='page', from=유입 출처(blog·insta 등, ?from= 꼬리표)**) | id, from, applied |
@@ -166,6 +166,7 @@
 | room_click | '처음 오셨나요?'의 💬 오픈채팅방 참여하기(오픈채팅방으로 바로, 11/19~) | at |
 | join_lock_click / study_complete | 잠긴 스터디 자료(신청 전)에서 [참여하기] / 신청한 엄마가 이번 달 5권 다 만남(주제당 기기 한 번, 11/18~) | sec / theme_key |
 | join_open / join_done / join_again / join_edit | 스터디 참여 신청(잠긴 스터디 자료의 [참여하기], 신청자 전용 자료는 12월부터): 참여 창 열기 / 처음 참여 / 지난 달 참여자가 버튼 한 번으로 이번 달도 참여 / 참여 정보 고치기. 명단은 관리 › 운영 › 🌱 이번 달 스터디 참여(study_joins) | how / theme_key, age, from |
+| join_retry | 처음 온 엄마 홈의 '무료 스터디 신청하기'를 눌렀는데 신청 정보를 아직 못 받아 다시 불러옴(2026-12-26, 전에는 눌러도 반응이 없었음). ok=0이면 '연결이 잠시 끊겼습니다' 안내가 뜸(인터넷이 완전히 끊긴 폰은 이 이벤트도 안 남음) | ok(1/0) |
 | backup_made / backup_restored | 기록 백업 / 이어보기(아빠와 같이 쓰기 포함) | |
 | family_open / family_share | 아빠와 같이 쓰기 열기 / 아빠에게 링크 보내기 | |
 | file_backup / file_restore | 메모·사진 파일 저장 / 불러오기 | n, p(개수만) |
@@ -219,6 +220,7 @@
 > 2026-12-23(프로토타입): 책 추천(pick.html)의 책마다 붙은 🛒를 뺌 → buy_click·shop_search_click의 at='cart'는 더 이상 안 남음. 책 정보의 '구매하기' 버튼은 작은 표지·제목·'가격·판본 보기 ›' 칸으로 바꿈(가격은 안 보여 줌) → buy_click from=book_page 그대로 + at='card'. 책 추천에서 연 책에 쿠팡 링크가 없으면 쿠팡 검색 = shop_search_click from=book_page. 효과는 via=pick인 buy_click 사람 수 ÷ book_page_open from=pick 사람 수로 봄.
 > 2026-12-23(프로토타입) 운영자: '구매하기'는 공구 페이지로만, 쿠팡 링크는 '가격·판본 보기 ›'. 공구 책·주소·기간은 docs/gb-books.js 한 곳(1월부터 마감일 없음). 공구가 열린 책의 '구매하기' = groupbuy_apply_click: 책 정보 from=book_page(via=연 곳) · 책 자료 위쪽 at=study_page · 기록 직후 창 from=after_rec · 다음 책 칸 from=after_read. 쿠팡 쪽 이벤트(buy_click, study_page_click what=buy_head·buy_prep)는 이름 그대로. 공구가 열린 책은 책 자료 화면(book.html)에서 쿠팡 책 칸·빈 곳 누름(at=blank)이 없음.
 > 2026-12-23(프로토타입) 운영자: 책 자료 화면(book.html) 아래 '오늘 이 책 읽었어요'·'다음 책' 버튼을 뺌 → study_page_click what=read·other는 더 이상 안 남음. 책 바꾸기는 위 표지 줄(what=switch), 기록은 앱의 '오늘 기록' 버튼.
+> 2026-12-26 운영자: 처음 온 엄마 홈에서 '무료 스터디 신청하기'를 첫 화면(소개 글 아래)으로 올림. 효과는 home_mode mode=new 폰 중 home_click what=join → join_open → join_done 비율로 배포 전후를 비교. 맨 위 다음 달 띠를 숨겨서 처음 온 엄마의 next_preview_open from=top·groupbuy_apply_click from=next_top은 줄고 from=home_gb·home으로 옮겨 감.
 > 2026-12-23(프로토타입) 운영자: 홈 'N월 스터디 책' 카드에 '스터디 자료 보기 ›' = home_click what=study_go, month_open from=go(아직 안 읽은 첫 책 자료). 표지(what=cover)·영상·단어 등(home_q_*)은 그대로.
 > 2026-12-23(프로토타입) 운영자: 책 추천 순위 = 나이테 읽기 기록(recent_reads·book_counts). pick_rank_tab mode=week(최근 7일)·two(최근 두 달)·again(여러 번 읽은 책)·like(👍 추천 많은 책), 예전 best·shop은 더 이상 안 남음. 모두 보기 = pick_more row=rank. 시기별 책·영상의 '대박책' 탭·제목 검색을 뺌 → best_search, pick_tab t=대박책, pick_form_open kind=book은 더 이상 안 남음. 책지도 유형을 누르면 읽은 책 목록, 표지 = ui_click '책지도: 읽은 책'.
 > 2026-12-23(프로토타입) 운영자: 책지도에서 책(주제 카드·유형별 읽은 책)을 누르면 그 줄 밑에 책 정보 = c120_book_detail + book_page_open(120 목록에서 펼칠 때와 같음). 주제 보상(새싹·꽃가지·나무·나무집)은 지도·기록 뒤 창에서 뺌.
