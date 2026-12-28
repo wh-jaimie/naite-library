@@ -163,6 +163,7 @@
 | sulsul_kakaopay_click | 🌿 술술 입금 안내의 '카카오페이로 보내기'(운영자 카카오페이 송금 주소, 2026-12-24~). 앱 신청 창과 소개 페이지(sulsul.html, meta.src='page') 둘 다 | id, from |
 | shadow_file_get | 🎧 쉐도잉 페이지(shadow/YYYY-MM/) 자료 받기 버튼. kind=sulsul 술술북 · scribble 끄적북 · kit 만들기 도안 | month, kind, book, stage |
 | shadow_tab | 🎧 쉐도잉 페이지 첫 화면 탭 바꿈(2026-12-23). 문장과 자료가 둘 다 있을 때만 탭이 보임. 처음엔 쉐도잉 | month, tab(ln=쉐도잉 · dl=자료 받기) |
+| shadow_day | 🎧 쉐도잉 페이지에서 그날 처음으로 문장 하나를 듣고 따라 말하기까지 끝냄(2026-12-28). 기기·달마다 하루 1번. 수료는 15일 | month, n(이번 달 체크한 날 수) |
 | site_click | 앱에서 나이테 사이트(🌳 나이테를 만든 이야기 보기 → 사이트 맨 위)로: 처음 오셨나요? 운영자 칸(welcome_owner) · 이번 달 책 맨 아래(month_foot), 11/19~ | from |
 | contact_click | 💬 운영자에게 문의하기(운영자 카톡 오픈프로필로 이동): 처음 오셨나요? 운영자 칸(welcome_owner), 11/21~ | from |
 | room_click | '처음 오셨나요?'의 💬 오픈채팅방 참여하기(오픈채팅방으로 바로, 11/19~) | at |
