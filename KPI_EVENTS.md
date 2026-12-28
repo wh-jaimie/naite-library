@@ -70,7 +70,7 @@
 | review_prompt | 💬 기록할 때 후기 유도 칩이 보임 (2026-11-17, 이번 달 책·후기 없을 때) | book_id, from(card / sheet) |
 | next_book_show | 📚 기록 창·책 정보 화면에서 아이 반응(웃었어요·또 읽어 달래요·따라 말했어요) 뒤 '다음 책' 칸이 보임 (2026-12-19). 칸의 '구매하기' = buy_click(from=after_read), '읽고 싶어요' = book_shelf_set(from=after_read) | title, after, kind(series/author) |
 | book_like | 👍 추천 켜기/끄기 — 2026-12-01부터 하트 '재밌어요'를 엄지 '추천'으로 이름만 바꿈(같은 표·같은 이벤트) (2026-11-17, 나이테 120 · 국내 인기 책장 · 나이테 Pick 대박책, likes.js) | title, key(책 칸), on(켜기 1·끄기 0), page(나이테 120 / 국내 인기 책장 / 나이테 Pick), src(record = 앱 안에서 연 페이지) |
-| book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정 표지에서, 인기 책장 단행본·Pick 대박책은 카드 아래 꺽쇠 '책 정보 ⌄'(그 줄 밑에 펼침), 세트·Pick 시기별 추천템은 '책 정보' 버튼(앱 안에서만)(2026-11-30 밤부터 — 그 전엔 표지를 누르면 열렸음, 이제 표지·카드는 쿠팡) | key(책 키), title, from(shelf / c120 / shop / pick / myshelf = 내 책장), study(스터디 책이면 1) |
+| book_page_open | 📖 책 한 권 화면 열기(2026-11-30). 읽기 인증 최근 기록·가장 많이 반복한 책·스터디 과정 표지에서, 인기 책장 단행본·Pick 대박책은 카드 아래 꺽쇠 '책 정보 ⌄'(그 줄 밑에 펼침), 세트·Pick 시기별 추천템은 '책 정보' 버튼(앱 안에서만)(2026-11-30 밤부터 — 그 전엔 표지를 누르면 열렸음, 이제 표지·카드는 쿠팡) | key(책 키), title, from(shelf / c120 / shop / pick / myshelf = 내 책장 / myshelf_next = 내 책장 '집에 있는데 아직 안 읽은 책' 줄, 2026-12-28부터), study(스터디 책이면 1) |
 | book_related_open | 책 화면 아래 '같은 시리즈 · ○○' / '○○의 다른 책' 표지 누름(2026-12-01) → 같은 칸에 그 책 화면. 구매는 그 다음 buy_click(from=book_page, via=처음 연 곳) | key, title, to, kind(series/author), from |
 | book_page_read | 책 화면에서 '오늘 읽었어요' 기록 | key, title, study, from |
 | book_shelf_set | 책 화면 '집에 있어요'·'읽고 싶어요' 켜기/끄기(서버 book_shelf). 내 책장 '책 추가' 창에서도 | key, title, status(have/want), on, from(책 화면을 연 곳 / add = 책 추가 창 / add_own = 목록에 없는 책 제목 그대로 / next_preview = 다음 달 미리 보기 표지 아래, 2026-12-01부터 / edit = 내 책장 [편집]에서 × 로 뺌, edit_undo = 그 알림의 [되돌리기], 2026-12-11부터) |
@@ -81,12 +81,13 @@
 | (pick_rank_filter) | **더 이상 안 남음**(2026-12-22 책 추천 개편: '최근 한 달 많이 읽은 책'·노부영 세트 줄을 뺌. row=recent·sets도 안 남음) | |
 | pick_rank_tab | 책 추천 '순위로 보기'의 [엄마들 추천 순]/[서점 인기 순] 바꾸기. meta: mode=best·shop, row | mode |
 | pick_more / pick_age / pick_type | 나이테 Pick 발견형 화면(pick.html, 앱 안 2026-12-02~): 줄 '더 보기 ›' / 맨 위 나이 버튼(naite_age) / 유형 색 버튼. 같은 화면의 표지 클릭은 buy_click(쿠팡 링크)·shop_search_click(검색), 세트 칸은 shop_set_open — 모두 meta.row(best·recent·age·type·shop·sets·gear)로 어느 줄에서 눌렀는지 | row, age, tier, title, set, page, src |
-| my_shelf_open | 📚 내 책장 열기·칸 바꾸기(2026-11-30, 12/2부터 아래 탭 '내 책장'(tab_view tab=books)을 열 때도 남음. 그 전엔 읽기 인증 안 위 탭) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1) |
+| my_shelf_open | 📚 내 책장 열기·칸 바꾸기(2026-11-30, 12/2부터 아래 탭 '내 책장'(tab_view tab=books)을 열 때도 남음. 그 전엔 읽기 인증 안 위 탭) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1), from(next = '집에 있는데 아직 안 읽은 책' 줄의 [모두 보기], 2026-12-28부터) |
 | shop_view_switch | 인기 책장 맨 위 '단행본·세트' 탭 바꾸기(2026-11-30) | v(top/sets), page, src |
 | shop_set_open | 인기 책장 노부영 세트 카드 펼치기(2026-11-30). 세트 안 표지는 쿠팡 검색(shop_search_click), 앱 안의 '책 정보' 버튼은 book_page_open(from=shop) | set, page, src |
 | book_cover_add | 직접 찍은 책 표지 올림(12/15~) | key, title, from(book_page/shelf_add/record_new) |
 | book_cover_del | 내가 올린 표지 지움(12/15~) | key, title |
 | shelf_to_pick | 빈 내 책장 '읽고 싶어요'에서 '책 추천 보러 가기'(2026-12-23 프로토타입) | |
+| shelf_find | 📚 내 책장 '읽은 책'에서 제목 찾기(20권부터 나옴, 2026-12-28). 앱을 연 동안 1번만, 적은 글자는 안 남김 | n(책장 권수) |
 | shelf_add_open | 내 책장 '+ 책 추가' 창 열기 | status(have/want) |
 | book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
 | news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18) |
@@ -147,7 +148,7 @@
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
 | home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰. **2026-12-24부터 처음 온 엄마 초록 카드에도 회원과 같은 '○월 스터디 책 n / n권 · 스터디 자료 보기 ›'와 이번 달 표지**(그 전엔 여러 달 책 맛보기 표지 → 책 정보) | mode |
 | (mode 붙임) | 2026-12-24부터 `home_click`(what=cover·study_go), `home_q_*`, `join_lock_click`에 `mode`(new·member)를 붙임 → 처음 온 엄마의 '자료 보기' 누름 = home_click what=study_go·cover mode=new, 자료 → 신청 누름 = join_lock_click mode=new | mode |
-| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 빈 책장 / add = 책 추가 창), resume(1 = 지난번에 이어서), have |
+| own_quiz_open | 📚 '집에 이 책 있나요?'(표지 넘기며 집에 있는 책 넣기) 열기(프로토타입). 넣은 책은 book_shelf_set status=have/want, from=quiz(낱권)·quiz_set(묶음)·quiz_undo(이전으로) | from(home_new = 처음 온 엄마 홈 / home / shelf = 내 책장 '집에 있어요' / shelf_few = 읽은 책이 12권 미만이고 집에 있는 책이 없을 때 책장 아래 버튼, 2026-12-28부터 / add = 책 추가 창), resume(1 = 지난번에 이어서), have |
 | own_quiz_set | 시리즈·노부영 세트 묶음에 답함 | set, n(있어요 권수), want(읽고 싶어요 권수), of(보여 준 권수) |
 | own_quiz_done | 그만하기 또는 끝까지 봄. 앱을 그냥 닫으면 안 남음 | n(있어요 권수), want(읽고 싶어요 권수), seen(답한 화면 수), how(stop/all) |
 | own_quiz_rec | 마친 화면에서 '오늘 읽은 책 기록하기' | n |
@@ -221,6 +222,7 @@
 > 2026-12-23(프로토타입): 책 추천(pick.html)의 책마다 붙은 🛒를 뺌 → buy_click·shop_search_click의 at='cart'는 더 이상 안 남음. 책 정보의 '구매하기' 버튼은 작은 표지·제목·'가격·판본 보기 ›' 칸으로 바꿈(가격은 안 보여 줌) → buy_click from=book_page 그대로 + at='card'. 책 추천에서 연 책에 쿠팡 링크가 없으면 쿠팡 검색 = shop_search_click from=book_page. 효과는 via=pick인 buy_click 사람 수 ÷ book_page_open from=pick 사람 수로 봄.
 > 2026-12-23(프로토타입) 운영자: '구매하기'는 공구 페이지로만, 쿠팡 링크는 '가격·판본 보기 ›'. 공구 책·주소·기간은 docs/gb-books.js 한 곳(1월부터 마감일 없음). 공구가 열린 책의 '구매하기' = groupbuy_apply_click: 책 정보 from=book_page(via=연 곳) · 책 자료 위쪽 at=study_page · 기록 직후 창 from=after_rec · 다음 책 칸 from=after_read. 쿠팡 쪽 이벤트(buy_click, study_page_click what=buy_head·buy_prep)는 이름 그대로. 공구가 열린 책은 책 자료 화면(book.html)에서 쿠팡 책 칸·빈 곳 누름(at=blank)이 없음.
 > 2026-12-23(프로토타입) 운영자: 책 자료 화면(book.html) 아래 '오늘 이 책 읽었어요'·'다음 책' 버튼을 뺌 → study_page_click what=read·other는 더 이상 안 남음. 책 바꾸기는 위 표지 줄(what=switch), 기록은 앱의 '오늘 기록' 버튼.
+> 2026-12-28 운영자: 내 책장 — 읽은 책이 12권 미만이면 책장 아래에 '집에 있는데 아직 안 읽은 책'(없으면 '표지 보면서 한 권씩 넣기'), '집에 있어요'는 안 읽은 책·읽은 책으로 나눔, 많으면 달별. 효과는 book_page_open from=myshelf_next → book_page_read from=myshelf_next, own_quiz_open from=shelf_few → own_quiz_done, my_shelf_open filter=have 폰 수를 배포 전후로 비교. '집에 있어요'의 '표지 보면서 한 권씩 넣기'는 맨 아래로 옮겨서 own_quiz_open from=shelf는 줄 수 있음(from=add와 같이 볼 것).
 > 2026-12-26 운영자: 읽기 기록 탭 — '가장 많이 반복한 책' 한 권 대신 'N월에 읽은 책' 목록. 표지 = book_page_open from=shelf(그대로), 표지 아래 '후기 쓰기' = book_page_open from=shelf_rv(책 정보의 후기 칸이 펼쳐진 채 열림, 그래서 review_expand는 안 남음) → 저장은 review_save via=shelf_rv. 효과는 review_save 폰 수와 study_graduate 폰 수를 배포 전후로 비교. '나이테 공유'가 읽은 책 아래로 내려가서 month_card_open은 줄 수 있음. '오늘 기록'이 동그란 버튼이 되어 today_fab도 같이 봄. 최근 5주는 4주 전 일요일부터 이번 주까지로 요일 줄을 맞춤(공유 이미지도 같음).
 > 2026-12-26 운영자: 회원 홈 — 위쪽 알림을 한 줄 높이로, 달력 아래 '오늘 읽은 책 기록하기'(이번 달 기록 0) 또는 '수료까지 남은 것', 공구 구매 버튼은 늘 한 곳(맨 위 띠 next_top → 달이 바뀌면 이번 달 초록 칸 home_month). 그래서 회원의 groupbuy_apply_click from=home(나이테 120 칸)은 맨 위 띠에 공구 버튼이 있는 동안 안 남음. 떠 있는 '오늘 기록'은 홈에서 동그란 버튼 → today_fab 수가 줄어드는지 같이 볼 것. 효과: home_mode mode=member 중 home_click what=first_rec 뒤 기록, what=grad 뒤 후기·study_graduate. 술술 팝업은 닫기만 눌러도 그날 안 떠서 sulsul_open from=popup이 줄어듦.
 > 2026-12-28 운영자: 스터디 자료 화면 정리. 준비물 칸을 읽어주기·놀이 탭에만 둠 → study_page_click what=buy_prep은 줄 수 있음(전후 비교는 이 날짜 기준). 책을 바꿔도 보던 탭이 그대로라 책마다 다시 누르던 tab_words·tab_expr 등의 횟수는 줄 수 있음 → 탭은 횟수보다 폰 수로 볼 것. 나이 고르기·활용법·읽는 법을 '이번 달 책 읽는 법'으로 접어 age_change_open도 줄 수 있음. 술술 모집 띠는 홈에만(자료 화면에서는 안 보임).
