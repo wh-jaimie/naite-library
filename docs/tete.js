@@ -1,15 +1,15 @@
-/* 테테(2026-12-24 운영자): 통나무를 깎아 만든 꼬마 나무 인형. 최근 7일에 읽은 날 수(어떤 책이든)대로 일곱 가지(2026-12-28 운영자): 1 walk 책 안고 걷기 · 2 run 가볍게 달리기 · 3 skip 깡충깡충 · 4 dash 전력 질주(먼지) · 5 plane 팔 벌려 비행기 · 6 surf 책 타고 파도 · 7 fly 망토 두르고 날기. 0일 read 앉아서 책 읽기. 화면에 단계 이름·숫자는 쓰지 않음.
+/* 테테(2026-12-24 운영자): 통나무를 깎아 만든 꼬마 나무 인형. 최근 7일에 읽은 날 수(어떤 책이든)대로 일곱 가지(2026-12-28 운영자): 1 walk 책 안고 걷기 · 2 run 가볍게 달리기 · 3 skip 깡충깡충 · 4 dash 전력 질주(먼지) · 5 scoot 킥보드(처음엔 팔 벌려 비행기였는데 4와 비슷해 보인다고 해서 바꿈) · 6 surf 책 타고 파도 · 7 fly 망토 두르고 날기. 0일 read 앉아서 책 읽기. 화면에 단계 이름·숫자는 쓰지 않음.
  * 2주 넘게 기록이 없으면 rest 기력이 없어 새싹이 처짐(2026-12-24 운영자). 우는 모습은 만들지 않음. 그림 = c120/tete-*.webp(가로 16장) */
 (function(){
 var B=((document.currentScript||{}).src||'').replace(/tete\.js.*$/,'c120/tete-'),V='?v=20261224t';
-var G={skip:[204,293,0.4755,0.9610],plane:[249,302,0.5020,0.9225],surf:[214,301,0.4907,1.0318],fly:[253,230,0.5178,1.3105],run:[180,291,0.3944,0.9264],dash:[243,297,0.5844,0.9178],walk:[139,273,0.4748,0.9472],rest:[160,237,0.4562,0.8539],trip:[189,303,0.5026,0.9062],pop:[174,323,0.4195,0.9646],read:[142,259,0.4789,0.8663],wave:[190,278,0.3895,0.9589],jump:[191,324,0.4764,0.9648],dance:[193,281,0.4767,0.9594],spin:[237,301,0.5063,0.9621],achoo:[190,280,0.5421,0.9592]}; // [한 장 폭, 높이, 발 닿는 곳 x, y]
+var G={scoot:[158,303,0.4747,0.9161],skip:[204,293,0.4755,0.9610],surf:[214,301,0.4907,1.0318],fly:[253,230,0.5178,1.3105],run:[180,291,0.3944,0.9264],dash:[243,297,0.5844,0.9178],walk:[139,273,0.4748,0.9472],rest:[160,237,0.4562,0.8539],trip:[189,303,0.5026,0.9062],pop:[174,323,0.4195,0.9646],read:[142,259,0.4789,0.8663],wave:[190,278,0.3895,0.9589],jump:[191,324,0.4764,0.9648],dance:[193,281,0.4767,0.9594],spin:[237,301,0.5063,0.9621],achoo:[190,280,0.5421,0.9592]}; // [한 장 폭, 높이, 발 닿는 곳 x, y]
 function days(){ // 최근 7일(오늘 포함) 가운데 읽은 날 수
   var S={},n=new Date(),L=[],i,st=null;for(i=0;i<7;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);L.push(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2));}
   try{st=JSON.parse(localStorage.getItem('naite_reads_v2')||'null');}catch(e){}
   ((st&&st.rows)||[]).forEach(function(r){if(L.indexOf(r.d)>=0)S[r.d]=1;});
   var R=(st&&st.rows)||[],z=R.reduce(function(a,r){return r.d>a?r.d:a;},''),q=new Date(n.getFullYear(),n.getMonth(),n.getDate()-13),w=q.getFullYear()+'-'+('0'+(q.getMonth()+1)).slice(-2)+'-'+('0'+q.getDate()).slice(-2);
   return {n:Object.keys(S).length,today:!!S[L[0]],long:!!z&&z<w};} // long = 마지막 기록이 14일 전 이상(한 번도 기록 안 한 사람은 제외)
-var STEP=[['walk',1.6],['run',.95],['skip',1.1],['dash',.52],['plane',.6],['surf',1.9],['fly',2.1]]; // 최근 7일에 읽은 날 1~7일: [그림, 한 바퀴 도는 초]
+var STEP=[['walk',1.6],['run',.95],['skip',1.1],['dash',.52],['scoot',1],['surf',1.9],['fly',2.1]]; // 최근 7일에 읽은 날 1~7일: [그림, 한 바퀴 도는 초]
 function mood(){var d=days(),n=d.n,q=n&&STEP[Math.max(n,d.today?2:1)-1];
   return q?{k:q[0],s:q[1],n:n}:d.long?{k:'rest',s:5,n:0}:{k:'read',s:4.4,n:0};} // 오늘 기록하면 쉬었더라도 바로 달림
 function css(){if(css.on)return;css.on=1;var s=document.createElement('style');
@@ -21,7 +21,7 @@ function css(){if(css.on)return;css.on=1;var s=document.createElement('style');
     '.tete .th{position:absolute;left:calc(var(--h)*-.36);top:calc(var(--h)*-.98);width:calc(var(--h)*.72);height:calc(var(--h)*1.06);padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.tete .ts{position:absolute;bottom:calc(var(--h)*1.03);left:0;z-index:6;padding:8px 13px;border-radius:16px;background:#fff;color:#2B2A26;font:700 13px/1.4 "Noto Sans KR",sans-serif;letter-spacing:-.01em;white-space:pre;text-align:center;box-shadow:0 5px 16px rgba(60,40,10,.26);transform-origin:var(--ax) 100%;animation:teteSay .28s cubic-bezier(.3,1.6,.6,1) both}.tete .ts::after{content:"";position:absolute;left:var(--ax);top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.tete .ts.out{opacity:0;transition:opacity .25s}@keyframes teteSay{from{transform:scale(.6);opacity:0}}'+
     '@keyframes teteIn{0%{transform:translateX(-170px)}100%{transform:none}}@keyframes teteRun{from{background-position:0 0}to{background-position:106.6667% 0}}@media (prefers-reduced-motion:reduce){.tete .tf{animation-play-state:paused!important}}';document.head.appendChild(s);}
 var SC={dash:['#8FD3F2','#E9F8F4',3,11,42],run:['#CDEBDD','#F4FBE4',6.4,21,76],walk:['#FFC48A','#FFEBC8',21,66,210],read:['#27305F','#6A74B0'],rest:['#C3CEDD','#EEF3F2'],
-  skip:['#BFE6F7','#FFF0F4',4.8,16,58],plane:['#9ED8F0','#FFF4D2',2.8,10,38],surf:['#86D2F2','#EAFAFB',2.6,9,34],fly:['#6FA8EE','#E6F0FF',2.4,7.5,28]}; // 하늘 위·아래 색, 땅·가운데·먼 곳이 한 번 도는 초
+  skip:['#BFE6F7','#FFF0F4',4.8,16,58],scoot:['#A9DDF0','#FFF1D6',2.8,10,38],surf:['#86D2F2','#EAFAFB',2.6,9,34],fly:['#6FA8EE','#E6F0FF',2.4,7.5,28]}; // 하늘 위·아래 색, 땅·가운데·먼 곳이 한 번 도는 초
 function scene(m){css();m=m||mood();var c=SC[m.k],h='',i;for(i=1;i<4;i++)h+='<span class="l l'+i+'" style="background-image:url('+B.replace('tete-','scene-')+m.k+'.webp'+V+');'+(c[2]?'animation-duration:'+c[5-i]+'s':'animation:none')+'"></span>';
   if(m.k==='read')h+='<span class="f" style="left:66%;top:30%"></span><span class="f" style="left:16%;top:62%;animation-delay:-3.6s;animation-duration:5.8s"></span>';
   if(m.k==='rest')h+='<span class="r"></span>';
@@ -33,7 +33,7 @@ function say(m){m=m||mood();return m.k==='rest'?'기운이 없습니다':m.n?'�
 // 공유 그림(canvas)용: 지금 모습 한 장
 var IM={};function share(){var m=mood();return m.k==='rest'?{k:'read',s:4.4,n:0}:m;} // 공유 그림에는 기운 없는 모습을 쓰지 않음
 function load(m){m=m||share();return IM[m.k]||(IM[m.k]=new Promise(function(ok){var x=new Image();x.onload=function(){ok(x);};x.onerror=function(){ok(null);};x.src=B+m.k+'.webp'+V;}));}
-function draw(c,im,x,y,h,m){if(!im)return;m=m||share();var g=G[m.k],z=h/G.run[1],f={run:1,dash:1,skip:4,plane:3,surf:2}[m.k]||0;c.save();c.fillStyle='rgba(74,40,10,.30)';c.beginPath();c.ellipse(x,y,h*.27,h*.085,0,0,7);c.fill();c.drawImage(im,g[0]*f,0,g[0],g[1],x-g[0]*z*g[2],y-g[1]*z*g[3],g[0]*z,g[1]*z);c.restore();}
+function draw(c,im,x,y,h,m){if(!im)return;m=m||share();var g=G[m.k],z=h/G.run[1],f={run:1,dash:1,skip:4,scoot:8,surf:2}[m.k]||0;c.save();c.fillStyle='rgba(74,40,10,.30)';c.beginPath();c.ellipse(x,y,h*.27,h*.085,0,0,7);c.fill();c.drawImage(im,g[0]*f,0,g[0],g[1],x-g[0]*z*g[2],y-g[1]*z*g[3],g[0]*z,g[1]*z);c.restore();}
 // 누르면 일곱 동작 가운데 하나를 하면서 한마디(2026-12-24 운영자). 아이를 평가하는 말은 쓰지 않음
 var ACT={wave:1.6,jump:1.15,dance:1.7,spin:1.5,achoo:1.8,trip:2.4,pop:2};
 var SAY={wave:['안녕! 나는 테테야.','또 왔네! 나 보고 싶었구나?','무슨 책이든 좋아! 먹는 거 말고.','Hi! 방금 나 영어 했다, 봤지?'],
@@ -48,7 +48,7 @@ var MY={dash:['잎 휘날리는 거 보여? 나 지금 신났어!','오늘 폼 �
   run:['이 속도 딱 좋아. 무리하지 않고 오래 가.','나이테가 차곡차곡 쌓이는 중이야.','오늘도 한 겹에 조금 가까워졌어.'],
   walk:['천천히 가도 도착해. 그림책은 원래 음미하는 거야.','한 권만 읽어주면 내 속도 바로 붙어.','걱정 마. 내 잎은 아직 싱싱해.'],
   skip:['깡충깡충! 발에 스프링 들었나 봐.','꽃길만 걸으래. 난 뛸 건데?','엉덩이가 발보다 먼저 뛰어.'],
-  plane:['부웅~ 비켜 비켜! 나무 비행기 지나간다.','팔 벌리면 나는 거 맞지? …아직 아니네.','나 기장 테테야. 잎 벨트 꽉 매!'],
+  scoot:['따르릉~ 비켜 비켜! 테테 지나간다.','운전은 내가 할게. 책은 엄마가 읽어 줘.','기름? 안 넣어. 책 한 권이면 가.'],
   surf:['이 책은 읽는 책 말고 타는 책이야.','나무라서 물에 떠. 걱정 마.','파도 온다! 책장 꽉 잡아.'],
   fly:['슈퍼 테테 출동! 망토는 어제 빨았어.','책 읽었더니 진짜 날았어. 나도 깜짝이야.','저 아래 보여? 우리 집 책장이야.'],
   read:['나 쉬는 거야. 포기한 거 아니야.','물 한 잔 마셨어. 한 권이면 다시 출발해.','적게 읽은 달도 나이테야. 나 안 삐졌어.']},TICKLE='간지러워. 잎 떨어져 ㅋㅋ';
@@ -92,8 +92,8 @@ function nudge(){var K='naite_tete_said',iv=setInterval(function(){try{
 /* 혼자서도 놀기(2026-12-26 운영자: 들어갈 때마다 같은 자세로 뛰기만 하면 재미없음)
  * 1 들어올 때(앱 열기·20초 넘게 안 보이다 다시 보일 때)마다 다른 등장 2 보고 있으면 몇 초마다 딴짓. 기록에 따른 걸음은 그대로. 기운 없는 rest는 말만 함 */
 var IN=[['wave',1,'또 왔네! 나 보고 싶었구나?'],['dance',0,'앗, 언제 왔어?\n나 춤 안 췄어.'],['jump',1,'왔다! 기다렸잖아.'],['pop',0,'깜짝이야!\n머리 빠질 뻔했네.'],['trip',1,'꽈당! …아무도 못 봤지?'],['read',0,'쉿, 지금 중요한 장면이야.'],['spin',1,'너무 빨리 왔나… 어지러워.'],['achoo',0,'에취! 누가 내 얘기 하나 봐.']]; // [동작, 달려서 들어오기, 한마디]
-var IDLE=['achoo','jump','read','wave','spin','dance','pop','trip'],FAV={walk:['read','achoo'],run:['wave','jump'],skip:['jump','dance'],dash:['trip','jump'],plane:['spin','trip'],surf:['wave','dance'],fly:['spin','pop']}, // FAV = 걸음마다 자주 하는 딴짓
-  OWN={walk:'이 장면 또 봐야지.',run:'하나 둘, 하나 둘.',skip:'깡충!',dash:'앗, 너무 빨랐다.',plane:'착륙! …어지러워.',surf:'어푸, 물 튀었어.',fly:'망토 엉켰다!'},MUM={achoo:'에취!',read:'잠깐, 한 장만 읽고.',trip:'앗, 돌멩이.',pop:'어, 내 머리 어디 갔지?',dance:'룰루랄라~',jump:'폴짝!',spin:'빙그르르~',wave:'나 여기 있어!'};
+var IDLE=['achoo','jump','read','wave','spin','dance','pop','trip'],FAV={walk:['read','achoo'],run:['wave','jump'],skip:['jump','dance'],dash:['trip','jump'],scoot:['spin','wave'],surf:['wave','dance'],fly:['spin','pop']}, // FAV = 걸음마다 자주 하는 딴짓
+  OWN={walk:'이 장면 또 봐야지.',run:'하나 둘, 하나 둘.',skip:'깡충!',dash:'앗, 너무 빨랐다.',scoot:'핸들을 너무 꺾었어!',surf:'어푸, 물 튀었어.',fly:'망토 엉켰다!'},MUM={achoo:'에취!',read:'잠깐, 한 장만 읽고.',trip:'앗, 돌멩이.',pop:'어, 내 머리 어디 갔지?',dance:'룰루랄라~',jump:'폴짝!',spin:'빙그르르~',wave:'나 여기 있어!'};
 var T0=0,inN=-1,ibag=[],lastAct='';
 function pick(){if(inN<0){try{inN=(+localStorage.getItem('naite_tete_in')||0)%IN.length;localStorage.setItem('naite_tete_in',(inN+1)%IN.length);}catch(e){inN=Math.floor(Math.random()*IN.length);}}return IN[inN];}
 function moves(m){return SC[m.k].length>2;}
