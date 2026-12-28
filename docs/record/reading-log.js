@@ -2282,7 +2282,7 @@
     if(S&&S.tab!=='study')showTab('study');else if(window.NaiteHome&&NaiteHome.deep())NaiteHome.show();
   }
   function syncBack(){
-    if(BG.skip)return; // 되돌리는 중
+    if(BG.skip||window.NaiteLeaving)return; // 되돌리는 중 · 다른 주소로 떠나는 중(history.go가 그 이동을 취소해서 '홈'이 안 눌렸음, 2026-12-28)
     var want=backWant();
     while(BG.n<want){BG.n++;try{history.pushState({naiteBack:1,d:BG.n},'',location.href);}catch(e){BG.n--;break;}}
     if(BG.n>want){var k=BG.n-want;BG.n=want;if(history.state&&history.state.naiteBack){BG.skip++;history.go(-k);}}
