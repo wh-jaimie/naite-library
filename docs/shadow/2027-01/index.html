@@ -120,6 +120,16 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .paper .pi img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);flex:none}
 .paper .buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--sun);color:#fff;font:700 14px var(--ko);text-decoration:none}
 .paper .disc{font-size:12px;color:var(--soft)}
+.days{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;display:grid;gap:10px}
+.days .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.days .dh b{font-size:17px;color:var(--leafD)}
+.days .dh span{font-size:13px;font-weight:700;color:var(--soft)}
+.days .bar{height:8px;border-radius:999px;background:var(--leaf-soft);overflow:hidden}
+.days .bar i{display:block;height:100%;background:var(--leaf);border-radius:999px}
+.days p{margin:0;font-size:14px;color:var(--soft)}
+.days.ok .dh b{color:var(--sun)}
+.dayb{align-self:flex-start;font-size:13px;font-weight:700;color:var(--leaf);background:var(--leaf-soft);border-radius:999px;padding:4px 12px}
+.dayb.on{background:var(--leaf);color:var(--on-leaf)}
 </style>
 </head>
 <body>
@@ -157,6 +167,14 @@ async function unlock(pw) {
 }
 const logEv = (type, meta) => { try { if (localStorage.getItem('naite_notrack') === '1') return; let s = localStorage.getItem('joy_sid'); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('joy_sid', s); }
   fetch(SB + '/rest/v1/events', { method: 'POST', keepalive: true, headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ type, session_id: s, path: location.pathname, meta }) }).catch(() => {}); } catch (e) {} };
+// 쉐도잉한 날 체크(2026-12-28): 문장 하나를 듣고 따라 말하기까지 끝내면 그날(서울 날짜) 체크. 하루에 여러 번 해도 1일. 수료는 15일
+const GOAL = 15, DK = 'naite_shadow_days_' + LOCK.month;
+const kst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const getDays = () => { try { const a = JSON.parse(localStorage.getItem(DK) || '[]'); return Array.isArray(a) ? [...new Set(a.filter(d => typeof d === 'string' && d.slice(0, 7) === LOCK.month))] : []; } catch (e) { return []; } };
+const markDay = () => { const t = kst(); if (t.slice(0, 7) !== LOCK.month) return 0; const d = getDays(); if (d.includes(t)) return 0; d.push(t); try { localStorage.setItem(DK, JSON.stringify(d)); } catch (e) {} logEv('shadow_day', { month: LOCK.month, n: d.length }); return d.length; };
+const daysCard = () => { const n = getDays().length;
+  return `<section class="days${n >= GOAL ? ' ok' : ''}"><div class="dh"><b>쉐도잉 ${n}일${n >= GOAL ? ' · 수료 🎉' : ''}</b><span>수료 ${GOAL}일</span></div><div class="bar"><i style="width:${Math.min(100, n / GOAL * 100)}%"></i></div><p>${n >= GOAL ? '수료 기준 15일을 채웠어요.' : `수료까지 ${GOAL - n}일 남았어요. 문장 하나를 듣고 따라 말하면 그날 체크돼요. 하루에 여러 번 해도 하루로 세요.`}</p></section>`; };
+const dayBadge = () => { const d = getDays(), on = d.includes(kst()); return `<span class="dayb${on ? ' on' : ''}" id="dayb">${on ? '✓ 오늘 쉐도잉 체크' : '오늘 쉐도잉 전'} · ${d.length}/${GOAL}일</span>`; };
 const packs = {}, urls = {};
 const grab = async k => { const r = await fetch(LINKS[D.books[k].pack]); if (!r.ok) throw new Error('pack'); return new Uint8Array(await r.arrayBuffer()); };
 const pack = k => packs[k] || (packs[k] = grab(k).catch(() => unlock(PASS).then(() => grab(k))).catch(e => { delete packs[k]; throw e; }));  // 오래 켜 두어 주소가 끝났으면 한 번 새로 받음
@@ -208,7 +226,7 @@ let TAB = (() => { try { return sessionStorage.getItem('naite_shadow_tab') || 'l
 function home() {
   const L = D.months[0].books.filter(b => has(b.key)), two = L.length && FILES.length;
   if (!two) TAB = L.length ? 'ln' : 'dl';
-  const ln = `${L.length ? '<p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>' : ''}
+  const ln = `${L.length ? '<p class="lead">이번 달 책에서 어려운 문장만 골랐어요. 듣고, 멈추면 따라 말해요.</p>' + daysCard() : ''}
   ${D.months.map(m => `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
     ${L.map(b => `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${D.books[b.key].lines.length}개 ›</span></a>`).join('')}
   </section>`).join('')}
@@ -231,6 +249,7 @@ function book(key) {
   <div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
   <h1 class="en">${esc(B.title)}</h1>
   <p class="lead">${esc(B.author)} · ${countText(B)}</p>
+  ${dayBadge()}
   ${B.video ? `<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-ln" aria-selected="true">문장 따라 하기</button><button type="button" role="tab" id="tab-vd" aria-selected="false">읽어주기 영상</button></div>` : ''}
   <div class="pane" id="pane-ln">
   <section class="how"><p>책을 펴 놓고 ▶를 눌러요. 원어민이 읽고 멈추면, 원이 다 찰 때까지 그대로 따라 말해요.</p></section>
@@ -311,6 +330,7 @@ function book(key) {
       if (!(await playOnce(i, token))) return false;
       stEl.textContent = '따라 말해요';
       if (!(await wait(Math.max(1800, (audio.duration || 2) * 1300 + 600), token, li.querySelector('.ring')))) return false;
+      if (markDay()) { const db = document.getElementById('dayb'); if (db) db.outerHTML = dayBadge(); }
     }
     clearOn(); return true;
   }
