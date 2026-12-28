@@ -19,7 +19,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20261228f',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20261228h',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1346,11 +1346,15 @@
   // 나이테 책 목록(2026-11-20 운영자 요청: 스터디 달과 끊고 '책 DB'처럼) = docs/books.json(120권·대박책·인기 책장·우리 집 기록 책, build_books_catalog.py)
   // 같은 책 = 같은 책 키(likes.js key()와 같은 규칙: 대소문자·띄어쓰기·기호 무시, 부제가 다르면 다른 책). 기록·메모·후기·재밌어요는 책 키로 모임
   var CAT=null,CATK={},CATG={};
+  // 글밥(2026-12-28 운영자): 나이테 120은 단어 수가 다 있음(c120_data.json wc). 책 키 → 단어 수. 기준은 app.html level()과 같음. 단어 수를 모르는 책은 표시하지 않음
+  var WC={},LVN=['','🌱 글밥 적음','🌿 글밥 보통','🌳 글밥 많음'];
+  function wcLv(w){w=+w||0;return w?(w<250?1:w<450?2:3):0;}
+  function wcLoad(){return fetch('../c120_data.json?v='+new Date().toISOString().slice(0,10)).then(function(r){return r.json();}).then(function(d){(d.themes||[]).forEach(function(t){(t.books||[]).forEach(function(b){if(b.wc)WC[bkey(b.title)]=+b.wc;});});}).catch(function(){});}
   function bkey(t){t=String(t||'').toLowerCase().replace(/&/g,'and').replace(/^\s*the\s+/,'');return t.replace(/[^0-9a-z가-힣]/g,'').slice(0,80);}
   function loadCat(){if(CAT)return Promise.resolve(CAT);if(S&&S.catP)return S.catP;
     // + 회원이 등록한 책(2026-11-30 운영자: 엄마들이 적은 책·내 책장에 넣은 책도 다같이 쓰는 책 목록) = 서버 added_books(), 표지는 book_covers
     var added=(S&&S.client)?rpcAll('added_books',{}).then(null,function(){return [];}):Promise.resolve([]);
-    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added,loadUserCovers()]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CATG=(d&&d.grp)||{};CAT.forEach(function(b){CATK[b.k]=b;});
+    var pr=Promise.all([fetch('../books.json?v='+EV).then(function(r){return r.json();}),added,loadUserCovers(),wcLoad()]).then(function(a){var d=a[0];CAT=(d&&d.books)||[];CATK={};CATG=(d&&d.grp)||{};CAT.forEach(function(b){CATK[b.k]=b;});
       (a[1]||[]).forEach(function(x){var k=bkey(x.book_key),b=CATK[k];if(!k||k.length<2)return;
         if(b){if(!b.c&&x.cover)b.c=x.cover;return;}
         b=CATK[k]={k:k,t:String(x.title||'').trim()||k,c:x.cover||'',a:'',s:['added'],r:+x.readers||0};CAT.push(b);});
@@ -2389,7 +2393,7 @@
   function bpIdOf(k){var hit=null;Object.keys(S.byId).forEach(function(id){if(!hit&&bkey(S.byId[id].title)===k)hit=+id;});return hit;}
   function bpMine(k){var n=0,last='';S.rows.forEach(function(r){var t=r.k==='_other'?r.o:(S.byId[r.b]||{}).title;if(bkey(t)===k){n++;if(r.d>last)last=r.d;}});return {n:n,last:last};}
   function bpBook(title){var k=bkey(title),c=CATK[k],id=bpIdOf(k),b=id?S.byId[id]:null;
-    return {k:k,t:(c&&c.t)||(b&&b.title)||String(title||'').trim(),c:(b&&b.cover)||(c&&c.c)||UC[k]||'',a:(c&&c.a)||'',sub:c?catSub(c):((b&&b.type)||''),d:(c&&c.d)||'',id:id,theme:b&&b.k};}
+    return {k:k,t:(c&&c.t)||(b&&b.title)||String(title||'').trim(),c:(b&&b.cover)||(c&&c.c)||UC[k]||'',a:(c&&c.a)||'',sub:c?catSub(c):((b&&b.type)||''),lv:wcLv(WC[k]),d:(c&&c.d)||'',id:id,theme:b&&b.k};}
   function openBook(title,from){
     if(!S||!title)return;
     loadCat().then(function(){bpRender(title,from);},function(){bpRender(title,from);});
@@ -2445,7 +2449,7 @@
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
       var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'||from==='home'||from==='next_preview'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
-        (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub?'<p class="sub">'+esc(B.sub)+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
+        (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub||B.lv?'<p class="sub">'+esc([B.sub,LVN[B.lv]].filter(Boolean).join(' · '))+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
         (B.d&&!o.noDesc?'<p class="bp-d">'+esc(B.d)+'</p>':'');
       // 표지가 없는 책만: 사진 넣기. 내가 넣은 사진은 바꾸기·지우기
       if(!o.noTop&&!B.id&&(!B.c||myCover(B.c)))h+=B.c?'<p class="bp-cov2">내가 넣은 표지 · <button type="button" data-bpcov>바꾸기</button> · <button type="button" data-bpcovdel>지우기</button></p>':
@@ -2726,7 +2730,7 @@
   window.NaiteBook={open:function(title,from){openBook(title,from);},
     reads:function(){var m={};if(S){var R=msRead();Object.keys(R).forEach(function(k){m[k]=R[k].n;});}return m;}, // 책 추천: 우리 집이 읽은 횟수(책 키 → 번)
     // 2026-12-01: 다음 달 미리 보기 '집에 있어요'(app.html paintHave) — 책장 읽기·켜기만 빌려 씀
-    key:bkey,shelf:function(){return S?bpShelf():Promise.resolve(null);},
+    level:wcLv,key:bkey,shelf:function(){return S?bpShelf():Promise.resolve(null);},
     buyUrl:function(title){return S?bpLinks().then(function(m){return m[bkey(title)]||'';}):Promise.resolve('');},
     setShelf:function(title,st,on,from,cb){var k=bkey(title);if(!S||!k||!BP.shelf)return false;shelfSet(k,title,st,on,from,cb);return true;},
     fill:function(el,title,from,o){if(!S||!el||!bkey(title))return false;try{bpCss(el.ownerDocument);}catch(e){}
