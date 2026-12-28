@@ -80,6 +80,7 @@
 | study_page_open / study_page_click | 📘 책 한 권 스터디 자료(2026-12-03~). 책에 붙인 QR → app.html?study=책키&from=qr → 앱 위 덮인 화면(record/book.html). meta.page='study_page', key, from(qr·app·web). 클릭 what: read(오늘 이 책 읽었어요 — 기록은 이번 달 자료 '읽었어요'와 같은 길) · other(이번 달 다른 책) · buy(놀이 준비물 쿠팡) · video_yt(유튜브에서 보기) · video_play(읽어주기 영상 재생, 화면을 연 동안 책마다 한 번, 2026-12-28부터) · tab_tip/words/expr/play/plot(탭, 12/3부터 — 그 전 jump_*는 바로가기 스크롤) | key, title, theme, from, what, page |
 | (pick_rank_filter) | **더 이상 안 남음**(2026-12-22 책 추천 개편: '최근 한 달 많이 읽은 책'·노부영 세트 줄을 뺌. row=recent·sets도 안 남음) | |
 | pick_rank_tab | 책 추천 '순위로 보기'의 [엄마들 추천 순]/[서점 인기 순] 바꾸기. meta: mode=best·shop, row | mode |
+| pick_level | 책 추천(pick.html, 앱 안) 유형 아래 글밥 버튼(전체·적음·보통·많음, 2026-12-28~) | level, tier, row, page, src |
 | pick_more / pick_age / pick_type | 나이테 Pick 발견형 화면(pick.html, 앱 안 2026-12-02~): 줄 '더 보기 ›' / 맨 위 나이 버튼(naite_age) / 유형 색 버튼. 같은 화면의 표지 클릭은 buy_click(쿠팡 링크)·shop_search_click(검색), 세트 칸은 shop_set_open — 모두 meta.row(best·recent·age·type·shop·sets·gear)로 어느 줄에서 눌렀는지 | row, age, tier, title, set, page, src |
 | my_shelf_open | 📚 내 책장 열기·칸 바꾸기(2026-11-30, 12/2부터 아래 탭 '내 책장'(tab_view tab=books)을 열 때도 남음. 그 전엔 읽기 인증 안 위 탭) | filter(read 읽은 책 / have 집에 있어요 / want 읽고 싶어요), tap(칸 버튼으로 바꿨으면 1), from(next = '집에 있는데 아직 안 읽은 책' 줄의 [모두 보기], 2026-12-28부터) |
 | shop_view_switch | 인기 책장 맨 위 '단행본·세트' 탭 바꾸기(2026-11-30) | v(top/sets), page, src |
@@ -90,7 +91,7 @@
 | shelf_find | 📚 내 책장 '읽은 책'에서 제목 찾기(20권부터 나옴, 2026-12-28). 앱을 연 동안 1번만, 적은 글자는 안 남김 | n(책장 권수) |
 | shelf_add_open | 내 책장 '+ 책 추가' 창 열기 | status(have/want) |
 | book_page_material | 책 화면 '이 책 자료' → 그 달 이번 달 책 자료로 | key, title |
-| news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18) |
+| news_open / welcome_open | 공지 / 처음 오셨나요 열기 | welcome_open 의 from=join 은 스터디 신청 뒤 뜬 팝업(2026-12-18). 2026-12-28부터 긴 안내 대신 짧은 '이렇게 시작하세요' 창이고, '자세한 안내 보기'를 누르면 welcome_open(from 없음)이 따로 남음 |
 | push_on / push_off / push_denied | 알림 켜기 / 끄기 / 거절 | |
 | record_sheet_open | 읽은 책 기록 창 열기 | day, past, from(shelf_empty = 빈 내 책장 '읽은 책 기록하기', shelf_have = 읽은 책은 없고 집에 있는 책만 있을 때 '다른 책 기록하기', 2026-12-23 프로토타입) |
 | other_read | 다른 책 기록 | titled |
@@ -98,7 +99,7 @@
 | cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
 | cal_mode | 읽기 인증 달력 보기 바꾸기(2026-11-19) | mode: month / 5w |
 | shelf_click | 📖 읽기 기록 탭 안 버튼(2026-12-26~) | what: first_rec(달력 아래 '오늘 읽은 책 기록하기', 이번 달 기록이 없을 때) · review(수료 칸 '후기 쓰기' → 읽은 책 목록으로) · all('N권 모두 보기') |
-| first_rec_open / first_rec_pick / first_rec_later | 🌱 신청 직후 첫 기록 창(2026-12-18, app.html). meta.how=join(신청 직후 자동)·line(표지 위 '아직 첫 기록이 없습니다' 한 줄) · meta.ready=책 준비 답 1/2/3(12월은 0) · pick 의 what=book(이번 달 책)·other(집에 있는 다른 책·예시 책)·title(제목 적기) |
+| first_rec_open / first_rec_pick / first_rec_later | 🌱 신청 직후 첫 기록 창(2026-12-18, app.html). meta.how=join(신청 직후 자동)·line(표지 위 '아직 첫 기록이 없습니다' 한 줄) · meta.ready=책 준비 답 1/2/3(12월은 0) · pick 의 what=book(이번 달 책)·other(집에 있는 다른 책·예시 책)·title(제목 적기). **first_rec_other**(2026-12-28~): 그 창에서 '집에 있는 다른 책'을 누름 → 같은 창에서 제목 적기·흔한 책 고르기(전엔 큰 기록 창 record_sheet_open이 열렸음) |
 | scribble_open / scribble_sample_open | ✏️ 끄적북(아이용 활동북, 2026-12-17). 창 열기(scribble_open)와 창 안 단계별 'PDF 받기'(meta {book, stage 1~3}). 창은 이번 달 책 첫 화면의 '끄적북 무료 샘플' 칸과 책 화면 '샘플 받기' 버튼에서 열며 meta.from 으로 구분(home=첫 화면 칸, book=책 화면). 숫자는 KPI 한눈에 '끄적북 샘플'. 2026-12-18: 구매 의향 투표(scribble_vote)와 구매 버튼(scribble_buy_click)은 없앰 — 더 이상 안 남음. 2026-12-19: 앱에서 끄적북 샘플 받기 자체를 없앰(첫 화면 칸·scribble.js 삭제) — scribble_open / scribble_sample_open 도 더 이상 안 남음. 지난 기록은 KPI '끄적북 샘플'에 그대로 |
 | study_page_enter | 이번 달 책 목록 카드의 '이 책 자료 보기'를 눌러 책 자료 화면을 엶(2026-12-12). 책 정보 화면의 '읽어주는 법·영상·영어표현'은 book_page_material 뒤 study_page_open(from=book_page) | key, from(month) |
 | (최근 기록 지우기) | 읽기 인증 맨 밑 '최근 기록' 목록을 2026-12-12에 없앰 → record_delete의 from=recent는 더 이상 안 남음(날짜 창 from=day만) | |
@@ -143,7 +144,7 @@
 | pwa_first_open | 이 기기에서 홈 화면 앱을 처음 열 때 한 번 | restored(기록이 이미 있으면 1) |
 | exit_pop_show / exit_pop_stay | 🚪 안드로이드 홈 화면 앱 첫 화면에서 뒤로가기 → 종료 안내 창(종료할 때마다, 2026-12-22~) / [계속 보기] | — |
 | home_open | 🏠 홈 화면 열림(2026-12-22~). 첫 탭 ID study는 그대로라 tab_view study는 이때부터 '홈' | from=init·tab·back·button |
-| month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase (more는 2026-12-22까지) |
+| month_open | 📘 홈에서 자료 화면(이번 달 책) 열기 | from=cover·quick·phrase·join(신청 뒤 창의 '이번 달 자료 보기', 2026-12-28~) (more는 2026-12-22까지) |
 | home_click | 🏠 홈 칸 누름. 홈 인기 책의 쿠팡 버튼(buy_click from=home_week)은 2026-12-23 프로토타입에서 뺌(표지 → 책 정보 → 구매하기), 책 정보는 book_page_open from=home, 공구는 groupbuy_apply_click from=home | what=cover·week_book·week_pick·guide·guide_all·faq(맨 아래 자주 묻는 질문). what=record는 2026-12-23부터 더 이상 안 남음(떠 있는 '오늘 기록' 버튼 today_fab로) |
 | home_q_tip / home_q_words / home_q_expr / home_q_play / home_q_rv | 🏠 홈 스터디 칸 버튼 줄(영상·단어·영어표현·놀이·후기). 12/23 프로토타입에서 다시 넣음(배포 전까지는 안 남음)(2026-12-23 버튼 줄 뺌) | |
 | home_mode | 🏠 홈 종류(프로토타입). new=처음 온 엄마, member=신청·기록·백업이 있는 폰. **2026-12-24부터 처음 온 엄마 초록 카드에도 회원과 같은 '○월 스터디 책 n / n권 · 스터디 자료 보기 ›'와 이번 달 표지**(그 전엔 여러 달 책 맛보기 표지 → 책 정보) | mode |
