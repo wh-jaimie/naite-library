@@ -126,12 +126,6 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .days .dh span{font-size:13px;font-weight:700;color:var(--soft)}
 .days .bar{height:8px;border-radius:999px;background:var(--leaf-soft);overflow:hidden}
 .days .bar i{display:block;height:100%;background:var(--leaf);border-radius:999px}
-.days .cal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.days .cal li{font-size:12px;color:var(--soft);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;max-width:30px;width:100%;justify-self:center}
-.days .cal li.wk{aspect-ratio:auto;font-size:11px;font-weight:700}
-.days .cal li.on{background:var(--leaf);color:var(--on-leaf);font-weight:700}
-.days .cal li.td{box-shadow:inset 0 0 0 2px var(--sun);color:var(--ink);font-weight:700}
-.days .cal li.on.td{color:var(--on-leaf)}
 .days p{margin:0;font-size:14px;color:var(--soft)}
 .days.ok .dh b{color:var(--sun)}
 .dayb{align-self:flex-start;font-size:13px;font-weight:700;color:var(--leaf);background:var(--leaf-soft);border-radius:999px;padding:4px 12px}
@@ -178,10 +172,8 @@ const GOAL = 15, DK = 'naite_shadow_days_' + LOCK.month;
 const kst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const getDays = () => { try { const a = JSON.parse(localStorage.getItem(DK) || '[]'); return Array.isArray(a) ? [...new Set(a.filter(d => typeof d === 'string' && d.slice(0, 7) === LOCK.month))] : []; } catch (e) { return []; } };
 const markDay = () => { const t = kst(); if (t.slice(0, 7) !== LOCK.month) return 0; const d = getDays(); if (d.includes(t)) return 0; d.push(t); try { localStorage.setItem(DK, JSON.stringify(d)); } catch (e) {} logEv('shadow_day', { month: LOCK.month, n: d.length }); return d.length; };
-const daysCard = () => { const d = getDays(), n = d.length, t = kst(), [y, m] = LOCK.month.split('-').map(Number), last = new Date(y, m, 0).getDate(), pad = new Date(y, m - 1, 1).getDay();
-  let cal = '일월화수목금토'.split('').map(w => `<li class="wk" aria-hidden="true">${w}</li>`).join('') + '<li aria-hidden="true"></li>'.repeat(pad);
-  for (let i = 1; i <= last; i++) { const k = LOCK.month + '-' + String(i).padStart(2, '0'), on = d.includes(k); cal += `<li class="${on ? 'on' : ''}${k === t ? ' td' : ''}"${on ? ' aria-label="' + i + '일 했어요"' : ''}>${i}</li>`; }
-  return `<section class="days${n >= GOAL ? ' ok' : ''}"><div class="dh"><b>쉐도잉 ${n}일${n >= GOAL ? ' · 수료 🎉' : ''}</b><span>수료 ${GOAL}일</span></div><div class="bar"><i style="width:${Math.min(100, n / GOAL * 100)}%"></i></div><ol class="cal">${cal}</ol><p>${n >= GOAL ? '수료 기준 15일을 채웠어요.' : `수료까지 ${GOAL - n}일 남았어요. 문장 하나를 듣고 따라 말하면 그날 체크돼요. 하루에 여러 번 해도 하루로 세요.`}</p></section>`; };
+const daysCard = () => { const n = getDays().length;
+  return `<section class="days${n >= GOAL ? ' ok' : ''}"><div class="dh"><b>쉐도잉 ${n}일${n >= GOAL ? ' · 수료 🎉' : ''}</b><span>수료 ${GOAL}일</span></div><div class="bar"><i style="width:${Math.min(100, n / GOAL * 100)}%"></i></div><p>${n >= GOAL ? '수료 기준 15일을 채웠어요.' : `수료까지 ${GOAL - n}일 남았어요. 문장 하나를 듣고 따라 말하면 그날 체크돼요. 하루에 여러 번 해도 하루로 세요.`}</p></section>`; };
 const dayBadge = () => { const d = getDays(), on = d.includes(kst()); return `<span class="dayb${on ? ' on' : ''}" id="dayb">${on ? '✓ 오늘 쉐도잉 체크' : '오늘 쉐도잉 전'} · ${d.length}/${GOAL}일</span>`; };
 const packs = {}, urls = {};
 const grab = async k => { const r = await fetch(LINKS[D.books[k].pack]); if (!r.ok) throw new Error('pack'); return new Uint8Array(await r.arrayBuffer()); };
