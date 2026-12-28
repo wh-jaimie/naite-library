@@ -739,7 +739,7 @@ details.raw summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--s
     if(!X.lc){body.innerHTML='<div class="card"><div class="warn">읽기 기록 DB(reading_logs)를 읽지 못했어요. migrate_reading_logs.sql 실행 여부를 확인해 주세요.</div></div>';return;}
     function m(logs,list){var rec=list.filter(function(e){return appOf(e)==='record';}),readers=countBy(logs,function(l){return l.reader;});
       return {readers:cnt(readers),reads:logs.length,avg:cnt(readers)?Math.round(logs.length/cnt(readers)*10)/10:0,open:cnt(sessions(rec.filter(function(e){return e.type==='page_view';}))),
-        ra:rec.filter(function(e){return e.type==='read_aloud_click';}).length,wb:rec.filter(function(e){return e.type==='workbook_click';}).length,buy:rec.filter(function(e){return e.type==='buy_click';}).length,rec:rec};}
+        ra:rec.filter(function(e){return e.type==='read_aloud_click'||(e.type==='study_page_click'&&e.meta&&e.meta.what==='video_play');}).length,wb:rec.filter(function(e){return e.type==='workbook_click';}).length,buy:rec.filter(function(e){return e.type==='buy_click';}).length,rec:rec};}
     var a=m(X.lc,X.cur),b=m(X.lp,X.prv);
     var rk=S.repKey||S.current||(S.pubs[0]&&S.pubs[0].key)||'';
     var h=appMenuCard(X)+'<div class="card rep"><div class="shd"><h3>📖 읽기 기록 리포트</h3>'+(S.pubs.length?'<select class="t sm r" id="rk">'+S.pubs.map(function(m){return '<option value="'+esc(m.key)+'"'+(m.key===rk?' selected':'')+'>'+esc((m.month_label||'').split('·')[0].trim()||m.ko)+' · '+esc(m.emoji||'')+' '+esc(m.ko)+'</option>';}).join('')+'</select>':'')+'</div>'+
