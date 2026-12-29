@@ -195,7 +195,7 @@
 - `join_done`·`join_again`·`join_edit`에 `br`(위 kind, 12/18~): 어느 브라우저에서 신청했는지
 - **join_done 빠짐(~2026-12-24):** 신청 창에서 '이미 쓰는 닉네임 → 이어보고 신청'으로 간 신청은 새로 고침 직전에 신청돼서 `join_done`이 안 남았음(12/19·12/24 확인, study_joins에는 저장됨). 12/24 PR부터 새로 고친 뒤 이어서 신청하고 `join_done`을 남김
 - `study_join_link` `{page}` (12/14~): 받기 페이지(worksheet·study_pdf)의 '무료 스터디 상시모집 신청' 누름
-- shop 페이지(2026-12-14): 맨 위 '무료 스터디 상시모집 신청' 버튼 = `ui_click` label `shop_join`. 누르면 앱 신청 창이 바로 열려 `join_open`이 남음
+- shop 페이지(2026-12-14): 맨 위 '무료 스터디 상시모집 신청' 버튼 = `ui_click` label `shop_join`. 누르면 앱 신청 창이 바로 열려 `join_open`이 남음. **2026-12-29부터** 링크가 `record/app.html?src=shop`(앱 홈)으로 바뀌어 신청 창이 저절로 열리지 않음(`join_open` 안 남음). 앱 `page_view`의 `src`는 전처럼 `shop`
 - 나이테 120(독서 로드맵) 탭(2026-11-16): `ui_click` label로 남아요 — `로드맵 탭: 120권 목록` / `로드맵 탭: 나이테 120 소개`, 소개 탭 안 `소개: 0~3세`·`소개: 4~6세`·`소개: 7~9세`·`소개: 책 없음`·`소개: 전집 한 질`·`소개: 이미 많아요`·`소개: 목록 보러 가기`, 목록 탭 `로드맵: 지금 스터디 달로`. 처음 연 기기는 소개 탭부터(`naite_c120_about_seen`), `?tab=about|list`로 지정. 고른 답은 `naite_age`(1~3, 앱 '이번 달 책' 나이와 공유)·`naite_use120`(앱 '처음 오셨나요?'와 공유).
 - `share_click` `{page, how}`: how = `link`(목록 탭 링크) · `link_about`(소개 탭 링크, `?tab=about`) · `image` · `image_save`. 이름표는 KPI `HOW`.
 
