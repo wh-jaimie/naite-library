@@ -3187,7 +3187,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     (function wait(){if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])')){setTimeout(wait,700);return;}if(!sulDone())openSul('popup');})();
   }
   function paintSul(){var b=document.getElementById('sdSul');if(!b||!SUL)return;
-    b.innerHTML='<button type="button" class="sd-sul"><span><b>🌿 '+esc(SUL.title)+'</b><small>'+(sulDone()?'<span class="lg">입금 계좌 · 카페 가입 </span>다시 보기':sulD(SUL.to)+'까지<span class="lg"> 신청받습니다</span>')+'</small></span>'+ic('right',16)+'</button>';
+    b.innerHTML='<button type="button" class="sd-sul"><span><b>🌿 '+esc(SUL.title)+'</b><small>'+(SUL.open?sulD(SUL.to)+'까지<span class="lg"> 신청받습니다</span>':'<span class="lg">입금 계좌 · 카페 가입 </span>다시 보기')+'</small></span>'+ic('right',16)+'</button>';
     b.firstChild.onclick=function(){openSul('line');};}
   function openSul(from){
     var ov=document.createElement('div');ov.className='rl-scrim join-sheet sul-sheet';
@@ -3207,7 +3207,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var sh=ov.firstChild;document.body.appendChild(ov);document.documentElement.classList.add('rl-lock');
     function close(){ov.remove();if(!document.querySelector('.rl-scrim:not([hidden])'))document.documentElement.classList.remove('rl-lock');}
     function draw(form){sh.innerHTML=form?formHTML():payHTML();sh.scrollTop=0;}
-    draw(!sulDone()&&SUL.open);
+    draw(SUL.open); // 2026-12-31 운영자: 띠·팝업은 신청하기를 이미 눌렀어도 늘 첫 화면(안내)부터. 신청 기간이 끝났으면 입금 안내
     ov.addEventListener('click',async function(e){
       if(e.target===ov||e.target.closest('[data-sulx]')){if(from==='popup')lsSet('naite_sul_'+SUL.id,svDay());close();return;} // 2026-12-26: 닫기만 눌러도 그날은 다시 안 뜸
       if(e.target.closest('[data-sultoday]')){lsSet('naite_sul_'+SUL.id,svDay());logEvent('sulsul_today',{id:SUL.id});close();return;}
