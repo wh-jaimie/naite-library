@@ -1413,7 +1413,7 @@ a.sd-cv:active img,.sd a.nb:active .cv img,.gcard:active .gcv img{transform:tran
 .sul-sheet .sul-acc{margin:12px 0;padding:14px;border-radius:12px;background:#F3E7DA;color:#7A4520;text-align:center}.sul-sheet .sul-acc b{display:block;font-size:20px}.sul-sheet .sul-acc span{display:block;font-size:14px;margin:4px 0 8px;overflow-wrap:anywhere}
 .sul-sheet .sul-acc button{border:1px solid #B87343;background:#fff;color:#7A4520;font:inherit;font-size:14px;font-weight:700;border-radius:999px;min-height:36px;padding:0 16px;cursor:pointer}
 .sul-sheet .sul-acc a.sul-kp{display:block;margin-top:10px;min-height:44px;line-height:44px;border-radius:999px;background:#FEE500;color:#191919;text-decoration:none;font-size:15px;font-weight:800}
-.sul-sheet a.pri.sul-cafe{display:block;box-sizing:border-box;text-align:center;text-decoration:none}.sul-sheet a.sul-about{display:block;box-sizing:border-box;margin-top:8px;min-height:44px;line-height:42px;text-align:center;text-decoration:none;border:1px solid #245648;border-radius:999px;color:#245648;font-size:14px;font-weight:700}.sul-sub{display:flex;justify-content:space-between;margin-top:8px}.sul-sub button{border:0;background:none;min-height:36px;font:inherit;font-size:12.5px;color:#8A917E;cursor:pointer}
+.sul-sheet .sul-paid{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#F3E7DA;color:#7A4520;font-size:13.5px;line-height:1.5}.sul-sheet a.pri.sul-cafe{display:block;box-sizing:border-box;text-align:center;text-decoration:none}.sul-sheet a.sul-about{display:block;box-sizing:border-box;margin-top:8px;min-height:44px;line-height:42px;text-align:center;text-decoration:none;border:1px solid #245648;border-radius:999px;color:#245648;font-size:14px;font-weight:700}.sul-sub{display:flex;justify-content:space-between;margin-top:8px}.sul-sub button{border:0;background:none;min-height:36px;font:inherit;font-size:12.5px;color:#8A917E;cursor:pointer}
 .next-sheet p.njoin{margin:16px 0 4px;text-align:center;background:#EEF3EE;border-color:#C9DACE;color:var(--tealD)}
 .czA,.czD{font-family:inherit;border:0;width:100%;text-align:left;cursor:pointer;box-sizing:border-box;display:block;position:relative;color:#4A2E14;margin:14px 0 4px}
 .czA{height:132px;border-radius:18px;background:#FBF1DF;border:1.5px solid #E6C79C;padding:16px 14px 0 136px;overflow:hidden}
@@ -3184,10 +3184,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     try{var r=await client.rpc('sulsul_state',{p_reader:rvReader(false)||''});if(r.error||!r.data)return;SUL=r.data;}catch(e){return;}
     paintSul();
     if(sulDone()||!SUL.open||STUDY.k||sulPop||/[?&]chal=/.test(location.search)||lsGet('naite_sul_'+SUL.id)===svDay())return;sulPop=true;
-    (function wait(){if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])')){setTimeout(wait,700);return;}if(!sulDone())openSul('popup');})();
+    (function wait(){if(document.querySelector('.rl-scrim:not([hidden]),.rl-cam,#pn:not([hidden])')){setTimeout(wait,700);return;}if(!sulDone()&&sulPopOK())openSul('popup');})();
   }
+  // 2026-12-31 운영자(무료라더니 왜 돈 받지? 헷갈림): 자동 팝업은 이 폰에 읽기 기록이 있는 분에게만. 처음 온 분·방금 무료 스터디 신청한 분은 위 띠로만 봄
+  function sulPopOK(){var R=window.NaiteReading;return !!(R&&R.hasRecords&&R.hasRecords());}
   function paintSul(){var b=document.getElementById('sdSul');if(!b||!SUL)return;
-    b.innerHTML='<button type="button" class="sd-sul"><span><b>🌿 '+esc(SUL.title)+'</b><small>'+(SUL.open?sulD(SUL.to)+'까지<span class="lg"> 신청받습니다</span>':'<span class="lg">입금 계좌 · 카페 가입 </span>다시 보기')+'</small></span>'+ic('right',16)+'</button>';
+    b.innerHTML='<button type="button" class="sd-sul"><span><b>🌿 '+esc(SUL.title)+'</b><small>'+(SUL.open?'유료 · '+sulD(SUL.to)+'까지<span class="lg"> 신청받습니다</span>':'<span class="lg">입금 계좌 · 카페 가입 </span>다시 보기')+'</small></span>'+ic('right',16)+'</button>';
     b.firstChild.onclick=function(){openSul('line');};}
   function openSul(from){
     var ov=document.createElement('div');ov.className='rl-scrim join-sheet sul-sheet';
@@ -3198,7 +3200,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       (SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+
       (/^https:\/\//.test(SUL.cafe||'')?'<a class="pri sul-cafe" href="'+esc(SUL.cafe)+'" target="_blank" rel="noopener" data-sulcafe>카페 가입 신청하기</a>':'<p class="nt">카페 주소는 곧 안내합니다.</p>')+
       '<button type="button" class="subtle" data-sulx>닫기</button>';}
-    function formHTML(){return '<div class="grab" aria-hidden="true"></div><h3>🌿 '+esc(SUL.title)+'</h3><p class="sub">신청은 '+sulD(SUL.to)+'까지 받습니다.</p>'+info()+
+    function formHTML(){return '<div class="grab" aria-hidden="true"></div><h3>🌿 '+esc(SUL.title)+'</h3><p class="sub">신청은 '+sulD(SUL.to)+'까지 받습니다.</p><p class="sul-paid">무료 읽기 스터디와 별도로 하는 <b>유료</b> 엄마 쉐도잉 스터디입니다. 무료 스터디는 이것과 상관없이 그대로 무료입니다.</p>'+info()+
       (SUL.refund?'<p class="nt">'+esc(SUL.refund)+'</p>':'')+
       '<button type="button" class="pri" data-sulgo>신청하기</button>'+
       '<a class="sul-about" href="https://m.blog.naver.com/naite_library/224526764415" target="_blank" rel="noopener" data-sulabout>술술 스터디란?</a>'+
