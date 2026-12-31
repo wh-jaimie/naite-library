@@ -15,7 +15,7 @@
 <script>/* 설치한 앱을 켜 둔 채 달이 바뀌면 새 달로 */(() => { const ym = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 7), m0 = ym(); document.addEventListener('visibilitychange', () => { if (!document.hidden && ym() !== m0 && (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) location.replace('/naite-library/shadow/go.html'); }); })();</script>
 <!-- /install -->
 <title>나이테 쉐도잉</title>
-<meta name="claude:search" content="엄마가 영어 그림책을 읽어 주기 전에 어려운 문장을 원어민 음성으로 듣고 따라 말하는 쉐도잉 앱이에요. 이번 달 책 5권 목록에서 책을 고르면 문장 카드가 나오고, 듣기와 따라 말하기 시간이 번갈아 진행돼요. 속도와 반복 횟수를 고를 수 있어요.">
+<meta name="claude:search" content="엄마가 영어 그림책을 읽어 주기 전에 어려운 문장을 음성으로 듣고 따라 말하는 쉐도잉 앱이에요. 이번 달 책 5권 목록에서 책을 고르면 문장 카드가 나오고, 듣기와 따라 말하기 시간이 번갈아 진행돼요. 속도와 반복 횟수를 고를 수 있어요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 다정하고 차분한 엄마 노트. 밤에 아이 재우고 혼자 연습하는 시간
@@ -209,7 +209,7 @@ function files(tabbed) {
   const cards = D.months[0].books.map(b => { const a = row('술술북', of('sulsul', b.key).map(f => bt(f, '받기', 1)).join('')) + row('끄적북', of('scribble', b.key).sort((p, q) => order.indexOf(p.stage) - order.indexOf(q.stage)).map(f => bt(f, esc(f.stage))).join(''));
     return a && `<div class="dc"><b>${esc(b.title)}</b>${a}</div>`; }).join('');
   const kit = of('kit', '').map(f => bt(f, '받기', 1)).join('');
-  return `<section class="dl" id="dl">${tabbed ? '' : '<h2>자료 받기</h2>'}${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 도안</b>${row('도안', kit)}<div class="paper"><p>이 종이로 출력해서 사용해요.</p><a class="pi" href="${PAPER}" target="_blank" rel="noopener" data-paper><img src="${PAPER_IMG}" alt="" loading="lazy"><span>탐사 스케치북 도화지<br>130g A4 250매</span></a><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>` : ''}<p class="err" role="alert"></p></section>`;
+  return `<section class="dl" id="dl">${tabbed ? '' : '<h2>자료 받기</h2>'}${CLOSE ? `<p class="until">${Number(CLOSE.slice(5, 7))}월 ${Number(CLOSE.slice(8))}일까지 받을 수 있어요.</p>` : ''}${cards}${kit ? `<div class="dc"><b>만들기 북</b>${row('만들기', kit)}<div class="paper"><p>이 종이로 출력해서 사용해요.</p><a class="pi" href="${PAPER}" target="_blank" rel="noopener" data-paper><img src="${PAPER_IMG}" alt="" loading="lazy"><span>탐사 스케치북 도화지<br>130g A4 250매</span></a><p class="disc">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div></div>` : ''}<p class="err" role="alert"></p></section>`;
 }
 app.addEventListener('click', async e => {
   if (e.target.closest('[data-paper]')) { logEv('buy_click', { from: 'shadow', title: '만들기 도안 출력 종이', month: LOCK.month }); return; }
@@ -230,7 +230,7 @@ function home() {
   ${D.months.map(m => `<section class="month"><h2>${esc(m.label)} · ${esc(m.theme)}</h2>
     ${L.map(b => `<a class="book ready" href="#${esc(b.key)}"><span class="t">${esc(b.title)}</span><span class="n">문장 ${D.books[b.key].lines.length}개 ›</span></a>`).join('')}
   </section>`).join('')}
-  <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
+  <p class="foot">소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
   app.innerHTML = `<div class="brand">${LOGO}NAITE SHADOWING · 나이테 쉐도잉</div>
   <h1>읽어 주기 전에, 엄마 먼저 따라 말해요</h1>
   ${two ? `<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="ln" aria-selected="${TAB === 'ln'}">쉐도잉</button><button type="button" role="tab" data-tab="dl" aria-selected="${TAB === 'dl'}">자료 받기</button></div>` : ''}
@@ -252,7 +252,7 @@ function book(key) {
   ${dayBadge()}
   ${B.video ? `<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-ln" aria-selected="true">문장 따라 하기</button><button type="button" role="tab" id="tab-vd" aria-selected="false">읽어주기 영상</button></div>` : ''}
   <div class="pane" id="pane-ln">
-  <section class="how"><p>책을 펴 놓고 ▶를 눌러요. 원어민이 읽고 멈추면, 원이 다 찰 때까지 그대로 따라 말해요.</p></section>
+  <section class="how"><p>책을 펴 놓고 ▶를 눌러요. 문장을 읽어 주고 멈추면, 원이 다 찰 때까지 그대로 따라 말해요.</p></section>
   <div class="set">
     <div><span class="lab">속도</span><span class="seg" id="speed"><button type="button" data-v="n">보통</button><button type="button" data-v="s">천천히</button></span></div>
     <div><span class="lab">반복</span><span class="seg" id="rep"><button type="button" data-v="1">1번</button><button type="button" data-v="3">3번</button><button type="button" data-v="0">계속</button></span></div>
@@ -265,7 +265,7 @@ function book(key) {
     ${l.word ? `<div class="tip"><b>${esc(l.word)}</b><button type="button" class="wd" data-w="${i}" aria-pressed="false" aria-label="${esc(l.word)} 단어 듣기">🔊 단어</button> ${esc(l.note)}</div>` : l.note ? `<div class="tip">${esc(l.note)}</div>` : ''}<div class="st"></div></li>`).join('')}</ol>
   </div>
   ${B.video ? `<div class="pane" id="pane-vd" hidden><div class="vid"><div class="fr" id="vfr">${ytThumb(B.video)}</div><div class="vt">${esc(B.title)}</div></div>${MARK ? '<p class="mk">영상을 틀고, 그 장면이 나올 때 장면을 누르세요. 다 하면 시간 복사를 누르세요.</p><button type="button" class="all" id="mkcopy">시간 복사</button>' : ''}<div class="vl" id="vlist"></div></div>` : ''}
-  <p class="foot">원어민 소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
+  <p class="foot">소리는 AI 음성이에요. 책 전체는 엄마 목소리로 읽어 주세요.</p>`;
   document.getElementById('back').onclick = () => { location.hash = ''; };
   seg('speed', 'speed', v => v); seg('rep', 'rep', Number);
   const list = document.getElementById('list'), allBtn = document.getElementById('all');
