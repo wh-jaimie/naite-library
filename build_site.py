@@ -25,7 +25,7 @@ for t in ch:
 # 국내 비고 수상정보 병합(우선)
 for k,v in AWARDS_EXTRA.items(): award_map[k]=v
 # 표지 수동 보정(자동 조회가 안 되거나 깨지는 책)
-COVER_OVERRIDE={"the color monster":"https://covers.openlibrary.org/b/isbn/9780316450010-L.jpg"}
+COVER_OVERRIDE={"the color monster":"https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781454917298.jpg"}
 for k,v in COVER_OVERRIDE.items(): cover_map[k]=v
 def award_of(t): return award_map.get(norm(t),"")
 def lib_of(t): return lib_map.get(norm(t),0)
