@@ -9,7 +9,7 @@ window.wireShadow=async function(client,esc,pick,msg){
   var mo=pick||(ms.indexOf(now.toISOString().slice(0,7))>=0?now.toISOString().slice(0,7):ms[0]),M=r.data.filter(function(m){return m.month===mo;})[0],
     f=await client.from('shadow_files').select('*').eq('month',mo).order('kind').order('book').order('stage'),F=f.data||[],pw=(await client.rpc('shadow_has_pw',{p_month:mo})).data,
     today=now.toISOString().slice(0,10),shut=M&&(M.closed||(M.close_on&&today>M.close_on));
-  var KN={content:'문장·음성',sulsul:'술술북',scribble:'끄적북',kit:'만들기 도안'},kb=function(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.round(n/1024)+'KB';},
+  var KN={content:'문장·음성',sulsul:'술술북',scribble:'끄적북',kit:'만들기 북'},kb=function(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.round(n/1024)+'KB';},
     C=F.filter(function(q){return q.kind==='content';}),P=F.filter(function(q){return q.kind!=='content';});
   function li(q){return '<div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="flex:1">'+KN[q.kind]+(q.book?' · '+esc(q.book):'')+(q.stage?' · '+esc(q.stage):'')+' <small class="hint">'+kb(q.size||0)+'</small></span><button class="btn" data-shdel="'+q.id+'" style="padding:2px 10px;font-size:.78rem">지우기</button></div>';}
   x.innerHTML='<select class="t" data-shm style="width:auto">'+ms.map(function(m){return '<option'+(m===mo?' selected':'')+'>'+m+'</option>';}).join('')+'</select> <b>'+(!pw?'비밀번호를 정해 주세요':shut?'🔒 닫힘':'🟢 열림')+'</b>'+
@@ -36,7 +36,7 @@ window.wireShadow=async function(client,esc,pick,msg){
     if(n==='content.json'||/^b\d+\.bin$/.test(n))return {kind:'content',book:n,stage:'',name:n};
     if(m=/^술술북_([A-Za-z0-9]+)_엄마용\.pdf$/.exec(n))return {kind:'sulsul',book:m[1].toLowerCase(),stage:'',name:'술술북_'+m[1]+'.pdf'};
     if(m=/^끄적북_([A-Za-z0-9]+)_(새싹|줄기|나무)\.pdf$/.exec(n))return {kind:'scribble',book:m[1].toLowerCase(),stage:m[2],name:n};
-    if(m=/^키트_컬러_(.+)\.pdf$/.exec(n))return {kind:'kit',book:'',stage:'',name:'만들기도안_'+m[1]+'.pdf'};
+    if(m=/^키트_컬러_(.+)\.pdf$/.exec(n))return {kind:'kit',book:'',stage:'',name:'만들기북_'+m[1]+'.pdf'};
     return null;}
   $('shu').onclick=async function(){
     var L=[].slice.call($('shf').files),bad=L.filter(function(z){return !what(z.name);}),ok=0;if(!L.length){say('파일을 골라 주세요.');return;}
