@@ -300,6 +300,7 @@ _next=max(_prev.values(),default=0)
 # 제목은 같지만 국내 인기·노부영으로 잡힌 책과 다른 판인 것(2026-12-22 Ten Fat Sausages: Michelle Robinson 판)
 OTHER_EDITION={'tenfatsausages'}
 COVER_OVERRIDE['tenfatsausages']='https://image.aladin.co.kr/product/16914/69/cover500/1783447516_2.jpg'
+COVER_OVERRIDE['the color monster']='https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781454917298.jpg'  # 2026-12-31 운영자: 팝업북 판
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
