@@ -120,7 +120,8 @@
 | tip_open | (옛) '이 책 읽어주기 팁' 펼치기 — 팁이 항상 보이게 바뀌어 지금은 안 남음 | title |
 | review_save (from:'memo') | 기록 창 '💬 이 메모를 후기로도 올리기'로 올린 후기(11/17부터) — 그 밖의 review_* 는 후기 기능 세션 기준 | book_id, title, body, edit, from |
 | review_save (from:'book_page') | 책 정보 창 '✍️ 우리 아이 후기 남기기'(아이 반응·한 줄 후기, 2026-12-01부터 모든 책) | book_id, title, n(반응 수), body, edit, kind(book/title), via(책 정보를 연 곳), after(1='오늘 읽었어요' 바로 아래 칸에서 고름, 2027-01-01) |
-| book_search_open / book_search / book_search_pick | 맨 위 바 🔍 책 찾기 열기 / 검색(입력 멈추고 1.2초, 2글자 이상, 같은 검색어 1번) / 결과 눌러 책 정보 열기(2026-12-01) | tab / q, hits / title, q |
+| book_search_open / book_search / book_search_pick | 맨 위 바 🔍 책 찾기 열기 / 검색(입력 멈추고 1.2초, 2글자 이상, 같은 검색어 1번) / 결과 눌러 책 정보 열기(2026-12-01) | tab / q, hits(120까지, 2026년엔 60까지), near(0권일 때 보여 준 비슷한 책 수, 2027-01-01) / title, q, near(1=비슷한 책에서 고름) |
+| book_search_chip / book_search_new | 책 찾기에서 글밥·주제 버튼을 누름 / 0권일 때 '목록에 없는 책입니다'를 눌러 적은 제목으로 책 정보를 엶(2027-01-01). 글밥·주제 버튼은 book_search로는 안 남음 | kind(lv=글밥·topic=주제), v / q, near |
 | rank_open | 맨 위 바 🏆 → 이번 달 랭킹 창 열림(2026-12-16) | tab |
 | rank_name_toggle | 랭킹 창 '내 닉네임 올리기' 저장됨 | on(켰으면 1) |
 | top_nick_click | 맨 위 바 닉네임(또는 '닉네임 정하기') 누름 → 기록 백업 창(2026-12-01) | has(닉네임 있었으면 1) |
