@@ -136,7 +136,7 @@
 | next_preview_open | 다음 달 미리보기 창 열기(from=top 맨 위 띠 · hero 주제 줄 · home_gb 처음 온 엄마 홈의 공구 칸 '미리 보기', 2026-12-26~). 관리자 '다음 달 미리보기'가 켜졌을 때만 | theme_key, from |
 | next_join_click | 다음 달 미리 신청 — **더 이상 안 남음**(2026-12-12 뺌: 월이 바뀌어 자료가 열리면 신청). 12월 신청까지의 옛 기록만 | theme_key |
 | study_file_click | 📄 신청하면 받는 워크지(kind=wb) 누름(2027-01 스터디부터). 수료 키트(kind=kit)는 2026-12-20에 없앰 | kind, theme_key, label |
-| sulsul_open / sulsul_apply | 🌿 술술 스터디 신청 창 열기 / [신청하기] 눌러 계좌를 봄(2026-12-21부터 입력 없음. 12/12~12/20엔 닉네임·이메일·입금자명 내고 신청 완료)(from=popup 팝업, **2026-12-31부터 무료 스터디 회원에게만, 신청한 다음 날부터** · line 홈 한 줄. 처음 온 엄마 홈에서는 무료 스터디 칸 아래, meta.mode=new·member. **2026-12-22부터 소개 페이지 docs/sulsul.html에서도 같은 이름으로 남김: meta.src='page', from=유입 출처(blog·insta 등, ?from= 꼬리표)**) | id, from, applied, mode |
+| sulsul_open / sulsul_apply | 🌿 술술 스터디 신청 창 열기 / [신청하기] 눌러 계좌를 봄(2026-12-21부터 입력 없음. 12/12~12/20엔 닉네임·이메일·입금자명 내고 신청 완료)(from=popup 팝업, **2026-12-31부터 무료 스터디 회원에게만, 신청한 다음 날부터**, 2027-01-01부터 달이 바뀌어 백업 안내(backup_nudge)가 뜬 날은 안 뜸 · line 홈 한 줄. 처음 온 엄마 홈에서는 무료 스터디 칸 아래, meta.mode=new·member. **2026-12-22부터 소개 페이지 docs/sulsul.html에서도 같은 이름으로 남김: meta.src='page', from=유입 출처(blog·insta 등, ?from= 꼬리표)**) | id, from, applied, mode |
 | sulsul_today / sulsul_account_copy | 🌿 술술 팝업 '오늘 하루 보지 않기'(2026-12-26부터 '닫기'도 그날은 다시 안 뜨지만 이 이벤트는 '오늘 하루 보지 않기'만) / 입금 계좌 복사 | id |
 | sulsul_about_click | 🌿 술술 신청 창의 '술술 스터디란?' 버튼(2026-12-22~). 블로그 소개 글로 이동 | id, from |
 | stay_offer | 🏠 첫 기록 직후 '내일도 바로 열기' 칸·아래 띠가 보일 때(2026-12-22~). 폰 상태에 따라 하나만 | at(first_done·later), env(inapp·ios_web·android_web·app), show(install·push·open_out) |
