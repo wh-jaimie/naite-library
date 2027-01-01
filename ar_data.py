@@ -20,7 +20,7 @@ _FORMAT = {
  "Spot Goes to School": "플랩",
  "Fire Engine": "놀이북",
  "There Were Ten in the Bed": "놀이북",
- "The Very Busy Spider": "놀이북",
+ "The Very Hungry Caterpillar": "놀이북",
  "That's Not My Dinosaur": "놀이북",
  "Mix It Up!": "놀이북",
  "Tap the Magic Tree": "놀이북",

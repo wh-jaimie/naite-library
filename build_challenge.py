@@ -104,11 +104,11 @@ CURRICULUM = [
  (5,"Ten Little Fingers and Ten Little Toes","Mem Fox","세계 아기들의 손발가락 이야기"),
 ]),
 ("🐛","Bugs","곤충",[
- (1,"The Very Busy Spider","Eric Carle","볼록한 거미줄을 만지며 보는 촉감북"),
- (2,"Superworm","Julia Donaldson","슈퍼 지렁이의 활약 — 라임 서사"),
- (3,"The Very Hungry Caterpillar","Eric Carle","요일·음식이 반복되는 구멍 뚫린 필독서"),
- (4,"The Grouchy Ladybug","Eric Carle","싸움 걸다 망신당하는 심술 무당벌레"),
- (5,"The Very Quiet Cricket","Eric Carle","소리를 못 내던 귀뚜라미 이야기"),
+ (1,"The Very Hungry Caterpillar","Eric Carle","요일·음식이 반복되는 구멍 뚫린 필독서"),
+ (2,"There Was an Old Lady Who Swallowed a Fly!","Lucille Colandro","파리부터 하나씩 삼키는 할머니, 쌓여 가는 라임"),
+ (3,"Aaaarrgghh, Spider!","Lydia Monks","가족이 되고 싶은 거미, 되풀이되는 \"으악, 거미!\""),
+ (4,"The Very Impatient Caterpillar","Ross Burach","번데기에서 2주를 못 기다리는 애벌레"),
+ (5,"Inch by Inch","Leo Lionni","새들의 길이를 재 주며 위기를 벗어나는 자벌레"),
 ]),
 ("🦖","Dinosaurs","공룡",[
  (1,"That's Not My Dinosaur","Fiona Watt","공룡 촉감을 만지는 촉감북"),
@@ -235,7 +235,7 @@ HONOR={'madeline':1940,'blueberries for sal':1949,'swimmy':1964,'strega nona':19
 'creepy carrots':2013,'extra yarn':2013,'journey':2014,'sam and dave dig a hole':2015,
 'last stop on market street':2016,'click clack moo':2001,'no david':1999,
 'when sophie gets angry really really angry':2000,'a big mooncake for little star':2019,
-'they all saw a cat':2017,'interrupting chicken':2011}
+'they all saw a cat':2017,'interrupting chicken':2011,'inch by inch':1961}
 MEDAL['hot dog']=2023
 NEWBERY={'last stop on market street':2016}
 GEISEL={'the watermelon seed':2014}  # 가이젤 메달
@@ -301,6 +301,13 @@ _next=max(_prev.values(),default=0)
 OTHER_EDITION={'tenfatsausages'}
 COVER_OVERRIDE['tenfatsausages']='https://image.aladin.co.kr/product/16914/69/cover500/1783447516_2.jpg'
 COVER_OVERRIDE['the color monster']='https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781454917298.jpg'  # 2026-12-31 운영자: 팝업북 판
+# 2027-01-01 곤충 교체. Old Lady는 Simms Taback 판(칼데콧 아너·노부영)과 다른 책
+OTHER_EDITION.add('there was an old lady who swallowed a fly')
+COVER_OVERRIDE.update({
+ 'there was an old lady who swallowed a fly':'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780545682923.jpg',
+ 'aaaarrgghh spider':'https://image.aladin.co.kr/product/1373/55/cover500/14052104ff_1.jpg',
+ 'the very impatient caterpillar':'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781338289411.jpg',
+ 'inch by inch':'https://image.aladin.co.kr/product/11217/70/cover500/1524766143_2.jpg'})
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
