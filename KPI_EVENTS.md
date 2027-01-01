@@ -119,14 +119,15 @@
 | chal_card_locked | 완주 전에 '완주하면 완주샷' 버튼 누름(2026-11-19 이름표 보충) | id, read, wb |
 | tip_open | (옛) '이 책 읽어주기 팁' 펼치기 — 팁이 항상 보이게 바뀌어 지금은 안 남음 | title |
 | review_save (from:'memo') | 기록 창 '💬 이 메모를 후기로도 올리기'로 올린 후기(11/17부터) — 그 밖의 review_* 는 후기 기능 세션 기준 | book_id, title, body, edit, from |
-| review_save (from:'book_page') | 책 정보 창 '✍️ 우리 아이 후기 남기기'(아이 반응·한 줄 후기, 2026-12-01부터 모든 책) | book_id, title, n(반응 수), body, edit, kind(book/title), via(책 정보를 연 곳) |
+| review_save (from:'book_page') | 책 정보 창 '✍️ 우리 아이 후기 남기기'(아이 반응·한 줄 후기, 2026-12-01부터 모든 책) | book_id, title, n(반응 수), body, edit, kind(book/title), via(책 정보를 연 곳), after(1='오늘 읽었어요' 바로 아래 칸에서 고름, 2027-01-01) |
 | book_search_open / book_search / book_search_pick | 맨 위 바 🔍 책 찾기 열기 / 검색(입력 멈추고 1.2초, 2글자 이상, 같은 검색어 1번) / 결과 눌러 책 정보 열기(2026-12-01) | tab / q, hits / title, q |
 | rank_open | 맨 위 바 🏆 → 이번 달 랭킹 창 열림(2026-12-16) | tab |
 | rank_name_toggle | 랭킹 창 '내 닉네임 올리기' 저장됨 | on(켰으면 1) |
 | top_nick_click | 맨 위 바 닉네임(또는 '닉네임 정하기') 누름 → 기록 백업 창(2026-12-01) | has(닉네임 있었으면 1) |
 | pick_form_open / pick_post_save / pick_post_delete / pick_vote | 나이테 Pick 엄마들 추천(11/17~): 쓰기 창 열기 / 올림 / 내 추천 지움 / 👍 추천(kind act = 엄마들 활동, road = 나이테 걸어온 길 항목, 키 roadit<제목>). 대박책 투표는 재밌어요(likes.js)와 같은 표 | kind(book·act), age_m |
 | past_month_go / past_month_list | 이번 달 책 맨 위 '‹ 지난 달 자료'로 지난 달 가기 / 지난 달이 여럿일 때 목록 펼치기(11/18~12/12). 12/12에 맨 위 버튼을 빼서 더 이상 안 남음(지난 달 자료는 스터디 과정에서) | to, from / n |
-| memo_pop_open | 기록 창에서 '📝 메모·후기 남기기' 눌러 따로 뜨는 창 열기(11/17부터) | book(스터디 책 1), has(이미 메모 있음 1) |
+| memo_pop_open | (옛) 기록 창에서 '📝 메모·후기 남기기' 눌러 따로 뜨는 창 열기(11/17부터). 창을 없애 **더 이상 안 남음**(지금은 record_memo_open) | book(스터디 책 1), has(이미 메모 있음 1) |
+| record_memo_open | 기록한 뒤 '📝 한 줄 메모 쓰기'를 눌러 메모 칸을 엶(2027-01-01, 전에는 늘 열려 있었음). 저장은 book_note | other(1=직접 적은 책), from(book_page=책 정보 창, 없으면 기록 창) |
 | book_note / note_book_open | 한 줄 메모 쓰기(이벤트엔 내용 안 남김, del=지우기) / 책 메모 모아보기 — KPI '📝 메모 남긴 사람'(지우기 제외)·날짜별 흐름 | other, del, len |
 | c120_study_open | 로드맵에서 스터디 자료 열기 | |
 | chal_wb_open / chal_wb_save / chal_name | 1주 미니 챌린지 | id |
