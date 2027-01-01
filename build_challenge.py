@@ -308,7 +308,7 @@ COVER_OVERRIDE.update({
  'aaaarrgghh spider':'https://image.aladin.co.kr/product/1373/55/cover500/14052104ff_1.jpg',
  'the very impatient caterpillar':'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781338289411.jpg',
  'inch by inch':'https://image.aladin.co.kr/product/11217/70/cover500/1524766143_2.jpg',
- 'jaspers beanstalk':'https://image.aladin.co.kr/product/30336/8/cover500/8954923011ff_1.jpg'})
+ 'jaspers beanstalk':'https://images-na.ssl-images-amazon.com/images/P/0340945117.01.L.jpg'})
 NOBU.add('jaspers beanstalk')  # 2027-01-01 알라딘 상품명 '노부영 세이펜 Jaspers Beanstalk'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
