@@ -19,7 +19,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20270101c',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20270101d',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1207,7 +1207,7 @@
     // 2026-11-20 운영자 요청: 기록하기 = 따로 한 페이지. 표지는 아주 작게 한 줄 목록, 검색,
     // 이 달 스터디 책 · 내가 적은 다른 책 · 나이테 120권 · 다른 엄마들이 적은 책(2명 이상)까지 한 번에 찾기
     var dt0=monthTheme(mkMonth(+day.slice(0,4),+day.slice(5,7)));
-    var key=dt0&&dt0.key||S.home.key,last=null,memo=null,memoT=0,q='';
+    var key=dt0&&dt0.key||S.home.key,last=null,memo=null,memoT=0,q='',memoOpen=0,adds=[]; // adds = 이 창에서 기록한 순서(취소하면 바로 앞 책으로)
     var sh=openSheet('<div class="rp"><div class="rp-hd"><button type="button" class="bk" data-sdone aria-label="닫기">‹</button><h3>'+esc(dayWord(day))+(dayWord(day)===dayFull(day)?'':' <small>'+esc(dayFull(day))+'</small>')+' 기록</h3></div>'+
       '<div class="rp-q"><input id="rpQ" type="search" placeholder="제목·작가·주제 · 없으면 그대로 기록" autocomplete="off" enterkeyhint="search"></div>'+
       '<div class="rp-bd" data-rsbody></div>'+
@@ -1222,6 +1222,9 @@
     function askCat(){if(catAsked)return;catAsked=true;loadCat().then(function(){render();},function(){});loadShared();}
     function n(bid){var k=0;S.rows.forEach(function(r){if(r.b===bid&&r.d===day&&r.k!=='_other')k++;});return k;}
     function no(t){var x=bkey(t),k=0;S.rows.forEach(function(r){if(r.d===day&&r.k==='_other'&&bkey(r.o)===x)k++;});return k;}
+    function cntKey(mk){return mk.indexOf('o:')===0?no(mk.slice(2)):n(+mk.slice(2));}
+    // 이번 달 5권은 표지 한 줄(2027-01-01 시안 1번): 기록의 대부분인 다른 책이 첫 화면에 보이게. 찾을 때는 아래 목록과 같은 줄
+    function tile(b,k){return '<button type="button" class="rp-tile'+(k?' read':'')+'" data-sb="'+b.id+'" aria-label="'+esc(b.title)+(k?' '+k+'번 기록됨, 한 번 더 기록':' 기록')+'">'+cvHtml(b.cover,b.title)+'<em>'+(k?k+'번':'+1')+'</em><b>'+esc(b.title)+'</b></button>';}
     function idByTitle(t){var x=bkey(t),hit=null;Object.keys(S.byId).forEach(function(k){if(!hit&&bkey(S.byId[k].title)===x)hit=+k;});return hit;}
     function cvHtml(src,t){return '<span class="cv">'+(src?'<img loading="lazy" src="'+esc(src)+'" alt="" onerror="this.remove()">':'')+'<i>'+esc(String(t||'?').replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span>';}
     function row(attr,title,sub,cover,k){
@@ -1233,7 +1236,8 @@
       var mi0=box.querySelector('#rsMemo');if(mi0){clearTimeout(memoT);noteSet(mi0.getAttribute('data-mk'),day,mi0.value);} // 쓰던 메모는 그 칸의 책(data-mk)에 저장. memo는 이미 다음 책일 수 있음(2026-12-24)
       var kt=themes.filter(function(t){return t.key===key;})[0],qq=bkey(q),seen={},exact=false,secs=[];
       function ok(t){var x=bkey(t);if(!x||seen[x])return false;if(qq&&x.indexOf(qq)<0&&!catHit(CATK[x],q))return false;seen[x]=1;if(qq&&x===qq)exact=true;return true;}
-      var a1=[];(books||[]).forEach(function(b){if(ok(b.title))a1.push(row('data-sb="'+b.id+'"',b.title,b.type||'',b.cover,n(b.id)));});
+      var a1=[];(books||[]).forEach(function(b){if(ok(b.title))a1.push(qq?row('data-sb="'+b.id+'"',b.title,b.type||'',b.cover,n(b.id)):tile(b,n(b.id)));});
+      if(!qq&&a1.length)a1=['<div class="rp-tiles" style="--n:'+(a1.length===6?6:5)+'">'+a1.join('')+'</div>'];
       secs.push([(kt?themeName(kt):'이번 달')+' 스터디 책',a1,books?'':'<p class="rv-empty">책을 불러오는 중…</p>']);
       var a2=[],mine={};S.rows.slice().sort(function(x,y){return y.t-x.t;}).forEach(function(r){if(r.k==='_other'&&r.o&&!mine[r.o]){mine[r.o]=1;if(ok(r.o))a2.push(row('data-sot="'+esc(r.o)+'"',r.o,(catOf(r.o)&&catSub(catOf(r.o)))||'내가 적은 책',catCover(r.o),no(r.o)));}});
       secs.push(['내가 적은 다른 책',a2]);
@@ -1243,20 +1247,22 @@
       var a4=[];(qq?(S.shared||[]):[]).forEach(function(x){if(ok(x.title))a4.push(row('data-sot="'+esc(x.title)+'"',x.title,'다른 엄마 '+x.readers+'명','',no(x.title)));});
       secs.push(['다른 엄마들이 읽은 책',a4]);
       var qraw=String(q||'').trim().slice(0,80);
-      box.innerHTML='<p class="rk-status" aria-live="polite">'+(last?'<b>'+esc(last.t)+'</b> 기록했습니다 · '+dayWord(day)+' 모두 '+sum+'권 <button type="button" data-sundo>취소</button>':(sum?dayWord(day)+' 모두 <b>'+sum+'권</b> 기록했습니다':'읽은 책을 누르면 기록됩니다. 여러 번 읽었으면 여러 번 누르세요.'))+'</p>'+
-        // 2026-11-17 운영자 요청: 메모·후기는 기록 창 아래가 아니라 따로 뜨는 창에서(아래에 붙으면 가려지고 키보드에 덮임)
-        // 2026-11-17 시안: 따로 창 없이 같은 창 안에(표지 작게·여백 줄여서 한 화면에). MEMO_POP=true면 버튼 → 따로 창
-        (memo&&MEMO_POP?'<button type="button" class="rs-mopen" data-smopen>📝 <b>'+esc(shortTitle(memo.title))+'</b> '+
-          (noteGet(memo.key,day)?'메모 남김 ✓ · 고치기':(memo.key.indexOf('b:')===0&&S.rvSlot?'메모·후기 남기기':'메모 남기기'))+' <span aria-hidden="true">›</span></button>':'')+
-        (memo&&!MEMO_POP?'<div class="rs-memo rs-inl"><label for="rsMemo">📝 <b>'+esc(shortTitle(memo.title))+'</b> 한 줄 메모 <span>(안 써도 됩니다)</span></label>'+
+      // 2027-01-01 시안 2·3번: 기록한 책 · 아이 반응 · 메모를 한 칸에. 찾는 동안은 한 줄로 줄여서 찾은 책이 먼저 보이게
+      var nk=memo?noteGet(memo.key,day):'',card=!last||!memo?'':'<div class="bp-rc'+(qq?' s':'')+'"><div class="bp-rc-l" role="status"><span>✓ <b>'+esc(shortTitle(memo.title))+'</b> '+cntKey(memo.key)+'번 기록했습니다</span><button type="button" data-sundo>취소</button></div>'+
+        (qq?'':(rvMonth(memo.key)&&S.rvSlot?'<div class="rs-rvq" data-rvq="'+esc(memo.key.slice(2))+'"></div>':(rvxOk(memo.key)?'<div class="rs-rvq rvx">'+rvxHTML(memo.key)+'</div>':''))+
+          (memoOpen?'<div class="rs-memo rs-inl"><label for="rsMemo">📝 <b>'+esc(shortTitle(memo.title))+'</b> 한 줄 메모 <span>(안 써도 됩니다)</span></label>'+
           '<div class="row"><input id="rsMemo" data-mk="'+esc(memo.key)+'" maxlength="'+NOTE_MAX+'" placeholder="'+esc(NOTE_PH)+'" value="'+esc(noteGet(memo.key,day))+'">'+(noteGet(memo.key,day)?'<button type="button" class="done" data-smemo>✓ 저장됨</button>':'<button type="button" data-smemo>저장</button>')+'</div>'+
           '<p class="ok" aria-live="polite">'+(noteGet(memo.key,day)?'✓ 메모를 남겼습니다':'')+'</p>'+
           (rvMonth(memo.key)?'<button type="button" class="rs-m2r" data-sm2r'+(noteGet(memo.key,day)?'':' hidden')+'>💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small></button>':
-            (rvxOk(memo.key)?((rvxMine(memo.key)||{}).body&&rvxMine(memo.key).body===noteGet(memo.key,day).trim()?'<button type="button" class="rs-m2r" disabled>✓ 후기로 올렸습니다</button>':'<button type="button" class="rs-m2r" data-sm2rx'+(noteGet(memo.key,day)?'':' hidden')+'>💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small></button>'):''))+'</div>'+
-          (rvMonth(memo.key)&&S.rvSlot?'<div class="rs-rvq rs-inl" data-rvq="'+esc(memo.key.slice(2))+'"></div>':(rvxOk(memo.key)?'<div class="rs-rvq rs-inl rvx">'+rvxHTML(memo.key)+'</div>':''))+'<div data-nxb></div>':'')+
-        (qraw&&!exact?'<button type="button" class="rp-new" data-sonew>📚 <b>'+esc(qraw)+'</b> 그대로 기록하기<small>목록에 없는 책이면 이렇게 적어 두세요</small></button>':'')+
-        secs.map(function(x){return x[1].length||((!qq||x[3])&&x[2]&&(!x[3]||qq))?'<h4 class="rp-h">'+esc(x[0])+(x[1].length&&x[0]!==secs[0][0]?' <span>'+x[1].length+'</span>':'')+'</h4>'+(x[1].join('')||x[2]||''):'';}).join('')+
+            (rvxOk(memo.key)?((rvxMine(memo.key)||{}).body&&rvxMine(memo.key).body===noteGet(memo.key,day).trim()?'<button type="button" class="rs-m2r" disabled>✓ 후기로 올렸습니다</button>':'<button type="button" class="rs-m2r" data-sm2rx'+(noteGet(memo.key,day)?'':' hidden')+'>💬 이 메모를 후기로도 올리기 <small>(이름 없이 공개)</small></button>'):''))+'</div>':'<button type="button" class="bp-rc-m" data-smo><span>📝 '+(nk?esc(nk):'한 줄 메모 쓰기')+'</span><i>'+(nk?'고치기':'›')+'</i></button>')+'<div data-nxb></div>')+'</div>';
+      var hits=qq?secs.reduce(function(a,x){return a+x[1].length;},0):0,
+        nw=qraw&&!exact?'<button type="button" class="rp-new" data-sonew>📚 <b>'+esc(qraw)+'</b> 그대로 기록하기<small>목록에 없는 책이면 이렇게 적어 두세요</small></button>':'',
+        nwTop=!hits&&!!CAT,hd1=nw&&hits>5?'<button type="button" class="rp-hn" data-sonew>목록에 없으면 그대로 기록 ›</button>':''; // 찾은 책이 많으면 맨 아래 버튼까지 멀어서 제목 줄에도
+      box.innerHTML=(card||'<p class="rk-status" aria-live="polite">'+(sum?dayWord(day)+' 모두 <b>'+sum+'권</b> 기록했습니다':'읽은 책을 누르면 기록됩니다. 여러 번 읽었으면 여러 번 누르세요.')+'</p>')+
+        (nwTop?nw:'')+
+        secs.map(function(x){var h1=x[1].length?hd1:'';if(h1)hd1='';return x[1].length||((!qq||x[3])&&x[2]&&(!x[3]||qq))?'<h4 class="rp-h">'+esc(x[0])+(x[1].length&&x[0]!==secs[0][0]?' <span>'+x[1].length+'</span>':'')+h1+'</h4>'+(x[1].join('')||x[2]||''):'';}).join('')+
         (qq&&!secs.some(function(x){return x[1].length;})?'<p class="rv-empty">찾는 책이 목록에 없습니다. 위 버튼으로 제목 그대로 기록하세요.</p>':'')+
+        (nwTop?'':nw)+
         ((S.photoList[day]||[]).length>=PMAX?'<p class="cd-max">사진은 하루 '+PMAX+'장까지입니다. 더 찍으면 가장 먼저 찍은 사진이 지워집니다.</p>':'');
       var rq=box.querySelector('[data-rvq]');if(rq)try{S.rvSlot(rq,+rq.getAttribute('data-rvq'),day);}catch(e){}
       nextFill();
@@ -1272,7 +1278,9 @@
     S.recSheet.next=nextFill;
     function added(row,label,id){if(!row)return;
       if(S.onFirst){var f1=S.onFirst;S.onFirst=null;closeSheet();f1(row);return;}last={c:row.c,t:label,o:row.o};
-      var mk=row.k==='_other'?'o:'+(row.o||''):'b:'+row.b;if(!memo||memo.key!==mk){var mi1=box.querySelector('#rsMemo');if(mi1){clearTimeout(memoT);noteSet(mi1.getAttribute('data-mk'),day,mi1.value);}memo={key:mk,title:noteBook(mk).title};}
+      if(q){var qi=root.querySelector('#rpQ');q='';clearTimeout(qT);if(qi){qi.value='';try{qi.blur();}catch(e){}}} // 기록하면 검색어를 지워 다음 책을 바로 찾게
+      var mk=row.k==='_other'?'o:'+(row.o||''):'b:'+row.b;if(!memo||memo.key!==mk){var mi1=box.querySelector('#rsMemo');if(mi1){clearTimeout(memoT);noteSet(mi1.getAttribute('data-mk'),day,mi1.value);}memo={key:mk,title:noteBook(mk).title};memoOpen=0;}
+      adds.push({last:last,memo:memo});
       render(id);try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
       try{box.scrollTop=0;}catch(e){}}
     root.onclick=function(e){
@@ -1283,14 +1291,14 @@
       if((t=e.target.closest('[data-sot]'))){var o=t.getAttribute('data-sot');added(addOtherRead(o,day,SHEET_TAP_MS),'📚 '+shortTitle(o),'o');return;}
       if((t=e.target.closest('[data-sonew]'))){var v=String(q||'').trim().slice(0,80);if(!v)return;q='';root.querySelector('#rpQ').value='';added(addOtherRead(v,day),'📚 '+shortTitle(v),'o');if(S.onEvent)S.onEvent('record_new_title',{});
         var nk=bkey(v);if(nk&&!catCover(v))toast('<b>'+esc(shortTitle(v))+'</b> 기록했습니다',[['📷 표지 사진',function(){pickCover(nk,v,'record_new',function(){render();});}]]);return;}
-      if((t=e.target.closest('[data-sundo]'))){if(last){dropRow(last.c);save();paint();flush();last=null;render();}return;}
+      if((t=e.target.closest('[data-sundo]'))){if(last){dropRow(last.c);save();paint();flush();adds.pop();var pv=adds[adds.length-1],mk0=memo&&memo.key;render();last=pv?pv.last:null;memo=pv?pv.memo:null;if(!memo||memo.key!==mk0)memoOpen=0;render();}return;}
+      if(e.target.closest('[data-smo]')){memoOpen=1;render();var mi6=box.querySelector('#rsMemo');if(mi6){mi6.focus();try{mi6.scrollIntoView({block:'center'});}catch(x){}}if(S.onEvent)S.onEvent('record_memo_open',{other:memo&&memo.key.indexOf('o:')===0?1:0});return;}
       if((t=e.target.closest('[data-sstamp]'))){closeSheet();openStampCamera(day);return;}
       if((t=e.target.closest('[data-salbum]'))){closeSheet();openStampAlbum(day);return;}
       if((t=e.target.closest('[data-smemo]'))){var mi2=box.querySelector('#rsMemo');clearTimeout(memoT);noteSet(memo.key,day,mi2.value);try{mi2.blur();}catch(x){}paint();var b3=box.querySelector('[data-smemo]');if(b3&&mi2.value.trim()){b3.classList.add('pop');try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}}return;}
       if((t=e.target.closest('[data-sm2r]'))){var mi4=box.querySelector('#rsMemo'),v4=String(mi4&&mi4.value||'').trim();if(!v4||!memo)return;clearTimeout(memoT);noteSet(memo.key,day,v4);
         t.disabled=true;t.textContent='올리는 중…';var bk=t;NaiteRv.postBody(+memo.key.slice(2),v4).then(function(ok){if(!document.body.contains(bk))return;
           if(ok){bk.textContent='✓ 후기로 올렸습니다';try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}}else{bk.disabled=false;bk.innerHTML='💬 이 메모를 후기로도 올리기 <small>(다시 눌러 주세요)</small>';}});return;}
-      if((t=e.target.closest('[data-smopen]'))){if(memo)openMemoPop(memo,day,function(){render();});return;}
       if((t=e.target.closest('[data-rvxx]'))){if(memo)rvxToggle(memo.key,t.getAttribute('data-rvxx'));return;}
       if((t=e.target.closest('[data-sm2rx]'))){var mi5=box.querySelector('#rsMemo'),v5=String(mi5&&mi5.value||'').trim();if(!v5||!memo)return;clearTimeout(memoT);noteSet(memo.key,day,v5);
         t.disabled=true;t.textContent='올리는 중…';var bk5=t;rvxPost(memo.key,null,v5).then(function(){if(!document.body.contains(bk5))return;bk5.textContent='✓ 후기로 올렸습니다';try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}},
@@ -1324,7 +1332,7 @@
     var m=rvxMine(mk),on={},cnt={};(m&&m.reactions||[]).forEach(function(k){on[k]=1;});
     R.list.forEach(function(x){if(!x.mine)(x.reactions||[]).forEach(function(k){cnt[k]=(cnt[k]||0)+1;});});
     var sum=RXL.filter(function(x){return cnt[x[0]];}).map(function(x){return x[1]+' '+cnt[x[0]];}).join(' · '),q=R.list.filter(function(x){return x.body&&!x.mine;})[0];
-    return '<div class="rvq"><p class="rvq-h">💬 이 책 후기를 남겨 주세요! <span>아이 반응은 어땠어요? (여러 개 골라도 돼요)</span></p><div class="rvq-x">'+
+    return '<div class="rvq"><p class="rvq-h">아이 반응을 골라 주세요. 이름 없이 올라갑니다.</p><div class="rvq-x">'+
       RXL.map(function(x){return '<button type="button" data-rvxx="'+x[0]+'" aria-pressed="'+(!!on[x[0]])+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>'+
       (m?'<p class="rvq-ok">✓ 반응을 남겼습니다. 고맙습니다!</p>':'')+
       (sum||q?'<p class="rvx-sum">엄마들 반응'+(sum?' · '+sum:'')+(q?'<br>“'+esc(q.body)+'”':'')+'</p>':'')+'</div>';}
@@ -1406,30 +1414,6 @@
   }
   var SRC_NM={'120':'120권',added:'엄마들이 등록한 책'};
   function catSub(b){var x=[];if(b.g)x.push(b.g);b.s.forEach(function(k){if((k!=='120'||!b.g)&&SRC_NM[k])x.push(SRC_NM[k]);});if(b.ser)x.push('시리즈');return x.join(' · ');}
-  // 메모·후기 창(2026-11-17): 기록 창 위에 화면 위쪽에 따로 띄움 — 키보드가 올라와도 입력칸이 안 가려지게
-  var MEMO_POP=false; // 2026-11-17: false = 메모·후기를 기록 창 안에(시안), true = 따로 뜨는 창
-  function openMemoPop(memo,day,done){
-    var old=document.querySelector('.rs-pop');if(old)old.remove();
-    var nb=noteBook(memo.key),isBook=memo.key.indexOf('b:')===0,t=0;
-    var ov=document.createElement('div');ov.className='rs-pop';
-    ov.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="메모·후기"><div class="hd">'+noteCv(nb)+'<div><h3>'+esc(shortTitle(nb.title))+'</h3><span class="sub">'+esc(dayFull(day))+'</span></div><button type="button" class="x" data-mpx aria-label="닫기">✕</button></div>'+
-      '<label for="mpIn">📝 한 줄 메모 <span>(안 써도 됩니다)</span></label>'+
-      '<div class="row"><input id="mpIn" maxlength="'+NOTE_MAX+'" placeholder="'+esc(NOTE_PH)+'" value="'+esc(noteGet(memo.key,day))+'"><button type="button" data-mps>저장</button></div>'+
-      '<p class="ok" aria-live="polite">'+(noteGet(memo.key,day)?'✓ 메모를 남겼습니다':'')+'</p>'+
-      (isBook&&S.rvSlot?'<div class="rs-rvq" data-rvq="'+esc(memo.key.slice(2))+'"></div>':'')+
-      '<button type="button" class="rk-btn fill done" data-mpx>완료</button></div>';
-    document.body.appendChild(ov);
-    var inp=ov.querySelector('#mpIn'),ok=ov.querySelector('.ok');
-    var rq=ov.querySelector('[data-rvq]');if(rq)try{S.rvSlot(rq,+rq.getAttribute('data-rvq'),day);}catch(e){}
-    function save(){clearTimeout(t);noteSet(memo.key,day,inp.value);}
-    function close(){save();ov.remove();paint();if(done)done();}
-    inp.addEventListener('input',function(){ok.textContent='';clearTimeout(t);var v=inp.value;t=setTimeout(function(){noteSet(memo.key,day,v);if(document.body.contains(ok)&&v.trim())ok.textContent='자동으로 저장됐습니다';},700);});
-    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();save();try{inp.blur();}catch(x){}if(inp.value.trim())ok.textContent='✓ 메모를 남겼습니다';}});
-    ov.querySelector('[data-mps]').onclick=function(){save();try{inp.blur();}catch(x){}if(inp.value.trim()){ok.textContent='✓ 메모를 남겼습니다';try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}}};
-    ov.querySelectorAll('[data-mpx]').forEach(function(b){b.onclick=close;});
-    ov.addEventListener('click',function(e){if(e.target===ov)close();});
-    if(S.onEvent)S.onEvent('memo_pop_open',{book:isBook?1:0,has:noteGet(memo.key,day)?1:0});
-  }
   // 기록창에서 쓰는 조용한 기록(토스트 없이). 같은 책 1.5초 안 연타는 1회
   function addRead(bid,day,gap){
     if(!S.member)return null;
@@ -2393,7 +2377,7 @@
   function bpIdOf(k){var hit=null;Object.keys(S.byId).forEach(function(id){if(!hit&&bkey(S.byId[id].title)===k)hit=+id;});return hit;}
   function bpMine(k){var n=0,last='';S.rows.forEach(function(r){var t=r.k==='_other'?r.o:(S.byId[r.b]||{}).title;if(bkey(t)===k){n++;if(r.d>last)last=r.d;}});return {n:n,last:last};}
   function bpBook(title){var k=bkey(title),c=CATK[k],id=bpIdOf(k),b=id?S.byId[id]:null;
-    return {k:k,t:(c&&c.t)||(b&&b.title)||String(title||'').trim(),c:(b&&b.cover)||(c&&c.c)||UC[k]||'',a:(c&&c.a)||'',sub:c?catSub(c):((b&&b.type)||''),lv:wcLv(WC[k]),d:(c&&c.d)||'',id:id,theme:b&&b.k};}
+    return {k:k,ty:(b&&b.type)||'',t:(c&&c.t)||(b&&b.title)||String(title||'').trim(),c:(b&&b.cover)||(c&&c.c)||UC[k]||'',a:(c&&c.a)||'',sub:c?catSub(c):((b&&b.type)||''),lv:wcLv(WC[k]),d:(c&&c.d)||'',id:id,theme:b&&b.k};}
   function openBook(title,from){
     if(!S||!title)return;
     loadCat().then(function(){bpRender(title,from);},function(){bpRender(title,from);});
@@ -2408,7 +2392,7 @@
   }
   /* 다른 문서(탭 안 페이지)에 그릴 때: .bp 글씨·버튼 규칙과 색 변수를 그 문서에 한 번 복사 */
   function bpCss(doc){if(doc===document||doc.getElementById('naite-bp-css'))return;var out=[],cs=getComputedStyle(document.documentElement),v=[];
-    ['--ink','--ink-soft','--muted','--line','--serif','--shadow','--clay','--clay-2','--surface'].forEach(function(n){var x=cs.getPropertyValue(n);if(x)v.push(n+':'+x.trim());});
+    ['--ink','--ink-soft','--muted','--line','--serif','--shadow','--clay','--clay-2','--surface','--pine','--pine-soft'].forEach(function(n){var x=cs.getPropertyValue(n);if(x)v.push(n+':'+x.trim());});
     out.push('.bp-in{'+v.join(';')+'}');
     [].forEach.call(document.styleSheets,function(ss){var rs;try{rs=ss.cssRules;}catch(e){return;}[].forEach.call(rs||[],function(r){if(r.selectorText&&/\.bp[-\s.,:[]|\.bp$|\.rk-btn|\.nxb/.test(r.selectorText))out.push(r.cssText);});});
     var st=doc.createElement('style');st.id='naite-bp-css';st.textContent=out.join('\n');doc.head.appendChild(st);}
@@ -2418,12 +2402,13 @@
     return '<section class="bp-sec bp-rel"><h4>'+(sr?'같은 시리즈 · '+esc(g.n):esc(g.n)+'의 다른 책')+'</h4><div class="bp-relg">'+shown.map(function(b){
       return '<button type="button" class="bp-relc" data-bprel="'+esc(b.t)+'" data-bprelk="'+(sr?'series':'author')+'"><span class="bp-relcv">'+(b.c?'<img src="'+esc(b.c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<i>'+esc(shortTitle(b.t))+'</i></span><span class="bp-relt">'+esc(b.t)+'</span></button>';}).join('')+'</div>'+
       (L.length>4&&!all?'<button type="button" class="bp-more" data-bprelall>'+L.length+'권 모두 보기</button>':'')+'</section>';}
+  function tyN(l){return /조작/.test(l)?1:/라임|운율/.test(l)?2:/반복|패턴/.test(l)?3:/유머|반전/.test(l)?4:5;} // 유형 색 번호(app.html .ty.t1~t5)
   function bpFill(box,title,from,o){
     o=o||{};var B=bpBook(title),k=B.k;if(!k)return;
     box.classList.add('bp-in');var tok=box._bpTok=(box._bpTok||0)+1;
     var D={rv:null,like:null,cnt:null,link:undefined,shelf:BP.shelf,my:undefined,busy:0,msg:'',wr:from==='shelf_rv'?1:0};
     var pub=B.theme&&(B.theme===S.home.key||(S.pubs||[]).some(function(t){return t.key===B.theme&&!NaiteClosed(t.month_label);}));
-    function likeBtn(){return D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'" aria-label="추천'+(D.like.mine?' 취소':'')+'">👍 추천 <b>'+D.like.n+'</b></button>':'';}
+    function likeBtn(){return D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'" aria-label="추천'+(D.like.mine?' 취소':'')+'">👍 추천'+(D.like.n?' <b>'+D.like.n+'</b>':'')+'</button>':'';}
     // 후기 남기기(2026-12-01 운영자: 모든 책에서. 추천과 별개 = 아이 반응 + 한 줄 후기, 이름 없이)
     function rvWrite(){if(!window.NaiteRv||D.my===undefined)return '';var m=D.my,on={};(m&&m.reactions||[]).forEach(function(x){on[x]=1;});
       // 2026-12-12 사용성 개편: 평소엔 한 줄, 누르면 펼침(책 화면이 너무 길어서)
@@ -2438,9 +2423,17 @@
       rpc(B.id?'save_review':'save_title_review',a).then(function(d){D.busy=0;if(!d||!d.ok)throw d||{};
         D.my=d.deleted?null:{reactions:re,body:a.p_body,age:a.p_age,mine:true};D.msg=d.deleted?'후기를 지웠습니다':(what==='body'?'✓ 한 줄 후기를 올렸습니다':'');
         try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}
-        if(S.onEvent)S.onEvent(d.deleted?'review_delete':'review_save',{book_id:B.id||null,title:B.t,n:re.length,body:a.p_body?1:0,edit:m?1:0,from:'book_page',kind:B.id?'book':'title',via:from||''});
+        if(S.onEvent)S.onEvent(d.deleted?'review_delete':'review_save',{book_id:B.id||null,title:B.t,n:re.length,body:a.p_body?1:0,edit:m?1:0,from:'book_page',kind:B.id?'book':'title',via:from||'',after:D.rd?1:0});
         rpc('list_reviews_by_keys',{p_keys:[k]}).then(function(d2){D.rv=(d2||[]).filter(function(r){return r&&(r.body||(r.reactions||[]).length);});draw();},function(){draw();});
       }).then(null,function(d){D.busy=0;toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'후기를 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');draw();});}
+    // '오늘 읽었어요' 바로 아래: 기록 창과 같은 칸에서 아이 반응·메모(2027-01-01 시안 4번. 전에는 알림만 떠서 후기로 이어지지 않았음)
+    function rdCard(){var R=D.rd;if(!R)return '';var t0=logicalToday(),c=0,on={},nt=noteGet(R.key,R.day);S.rows.forEach(function(r){if(r.d===t0&&bkey(r.k==='_other'?r.o:(S.byId[r.b]||{}).title)===k)c++;});
+      (D.my&&D.my.reactions||[]).forEach(function(x){on[x]=1;});
+      return '<div class="bp-rc"><div class="bp-rc-l" role="status"><span>✓ <b>'+esc(shortTitle(B.t))+'</b> 오늘 '+c+'번 기록했습니다</span><button type="button" data-bpundo>취소</button></div>'+
+        (window.NaiteRv&&D.my!==undefined?'<p class="bp-rc-h">아이 반응을 골라 주세요. 이름 없이 올라갑니다.</p><div class="bp-rc-x">'+RXL.map(function(x){return '<button type="button" data-bprx="'+x[0]+'" aria-pressed="'+!!on[x[0]]+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>':'')+
+        (D.nt?'<div class="bp-rc-in"><input type="text" data-bpnin maxlength="'+NOTE_MAX+'" placeholder="'+esc(NOTE_PH)+'" value="'+esc(nt)+'" aria-label="한 줄 메모"><button type="button" data-bpnsave>저장</button></div>':
+          '<button type="button" class="bp-rc-m" data-bpnote><span>📝 '+(nt?esc(nt):'한 줄 메모 쓰기')+'</span><i>'+(nt?'고치기':'›')+'</i></button>')+'</div>';}
+    function ntSave(){var i=box.querySelector('[data-bpnin]');if(i&&D.rd){noteSet(D.rd.key,D.rd.day,i.value);paint();}}
     function draw(){
       if(!box.isConnected||box._bpTok!==tok)return;
       var me=bpMine(k),sh2=BP.shelf,have=!!(sh2&&sh2.have[k]),want=!!(sh2&&sh2.want[k]);
@@ -2449,14 +2442,14 @@
       var AGE={1:'0~3세',2:'4~6세',3:'7~9세'};
       var buyFirst=from==='shop'||from==='pick'||from==='c120'||from==='want'||from==='home'||from==='next_preview'; // 사러 들어온 곳(인기 책장·Pick·스터디 과정·내 책장 읽고 싶어요). 읽기 인증·내 책장 읽은 책·집에 있어요는 기록 먼저 // 2026-11-30: 사러 들어온 곳은 반응을 보고 바로 구매, 우리 집 기록은 아래로
       var h=(o.noTop?'':'<div class="bp-top"><span class="bp-cv">'+cv+'<i>'+esc(B.t.replace(/^(the|a|an)\s+/i,'').charAt(0).toUpperCase())+'</i></span><div class="bp-ti"><h2>'+esc(B.t)+'</h2>'+
-        (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub||B.lv?'<p class="sub">'+esc([B.sub,LVN[B.lv]].filter(Boolean).join(' · '))+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
+        (B.a?'<p class="au">'+esc(B.a)+'</p>':'')+(B.sub||B.lv||B.ty?'<p class="bp-tg">'+(B.lv?'<span class="lv">'+LVN[B.lv]+'</span>':'')+(B.ty?'<span class="ty t'+tyN(B.ty)+'">'+esc(B.ty)+'</span>':'')+(B.sub&&B.sub!==B.ty?'<small>'+esc(B.sub)+'</small>':'')+'</p>':'')+(o.noLike?'':likeBtn())+'</div></div>')+
         (B.d&&!o.noDesc?'<p class="bp-d">'+esc(B.d)+'</p>':'');
       // 표지가 없는 책만: 사진 넣기. 내가 넣은 사진은 바꾸기·지우기
       if(!o.noTop&&!B.id&&(!B.c||myCover(B.c)))h+=B.c?'<p class="bp-cov2">내가 넣은 표지 · <button type="button" data-bpcov>바꾸기</button> · <button type="button" data-bpcovdel>지우기</button></p>':
         '<button type="button" class="bp-cov" data-bpcov>📷 표지 사진 넣기</button>';
       var mine='<p class="bp-mine">'+(me.n?'우리 집에서 <b>'+me.n+'번</b> 읽었습니다 · 마지막 '+esc(md(me.last)):'아직 우리 집 기록이 없습니다')+'</p>'+
         '<div class="bp-sh">'+(BP.shelfOk?'<button type="button" data-bpsh="have" aria-pressed="'+have+'">'+(have?'✓ ':'')+'집에 있어요</button><button type="button" data-bpsh="want" aria-pressed="'+want+'">'+(want?'✓ ':'')+'읽고 싶어요</button>':'')+
-        '<button type="button" class="bp-rd'+(buyFirst?'':' on')+'" data-bpread>오늘 읽었어요</button></div>';
+        '<button type="button" class="bp-rd'+(buyFirst?'':' on')+'" data-bpread>오늘 읽었어요</button></div>'+rdCard();
       var moms='<section class="bp-sec'+(buyFirst?' bp-first':'')+'"><div class="bp-hrow"><h4>나이테 엄마들</h4>'+
           (D.cnt&&D.cnt.readers?'<p class="bp-cnt"><b>'+D.cnt.readers+'집</b>에서 <b>'+D.cnt.reads+'번</b> 읽었습니다</p>':'')+'</div>'+
           (n?'<div class="bp-rx">'+[['laugh','😆','웃었어요'],['again','🔁','또 읽어 달래요'],['talk','🗣️','따라 말했어요'],['notyet','😴','아직 관심 없어요']].filter(function(x){return cnt[x[0]];}).map(function(x){return '<span>'+x[1]+' '+x[2]+' <b>'+cnt[x[0]]+'</b></span>';}).join('')+'</div>':'')+
@@ -2474,9 +2467,11 @@
       // 2026-12-01: 같은 시리즈(없으면 같은 작가) 다른 책 한 줄 — 표지 누르면 그 책 화면. 기록 화면은 엄마들 아래, 사러 온 곳은 맨 아래(반응 → 구매하기 흐름 그대로)
       var rel=o.noRel?'':bpRel(B,D.relAll); // 스터디 과정 펼침은 소개 한 줄(noDesc)·같은 시리즈 줄(noRel)을 뺌
       // 사러 온 곳: 엄마들 반응·후기 한 줄 → 구매하기 → 우리 집. 기록하러 온 곳: 우리 집 → 엄마들 → 자료 → 구매하기
-      h+=buyFirst?moms+buy+'<section class="bp-home">'+mine+'</section>'+mat+rel:mine+moms+mat+buy+rel;
+      h+=mat+(buyFirst?moms+buy+'<section class="bp-home">'+mine+'</section>'+rel:mine+moms+buy+rel); // 2027-01-01 시안 5번: 스터디 자료 줄은 책 소개 바로 아래
       var inp=box.querySelector('[data-bprvin]'),typed=inp?inp.value:null,foc=inp&&box.ownerDocument.activeElement===inp;
+      var in0=box.querySelector('[data-bpnin]'),ntv=in0?in0.value:null,ntf=in0&&box.ownerDocument.activeElement===in0;
       box.innerHTML=h;
+      var in1=box.querySelector('[data-bpnin]');if(in1){if(ntv!=null)in1.value=ntv;if(ntf)in1.focus();in1.onchange=ntSave;in1.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ntSave();D.nt=0;draw();}};}
       var wr0=from==='shelf_rv'&&!D.sc&&box.querySelector('.bp-wr');if(wr0){D.sc=1;wr0.scrollIntoView({block:'center'});}
       var nx=box.querySelector('[data-nxb]');if(nx)nextCard(nx,B.t,D.my&&D.my.reactions,function(){return box._bpTok===tok;});
       if(typed!=null){var i2=box.querySelector('[data-bprvin]');if(i2){i2.value=typed;if(foc){i2.focus();try{i2.setSelectionRange(typed.length,typed.length);}catch(x){}}}}
@@ -2496,8 +2491,12 @@
       if((t=e.target.closest('[data-bpwr]'))){D.wr=1;draw();if(S.onEvent)S.onEvent('review_expand',{title:B.t,from:'book_page',via:from||'',edit:D.my?1:0});return;}
       if((t=e.target.closest('[data-bpread]'))){var day=logicalToday(),row=B.id?addRead(B.id,day):addOtherRead(B.t,day);if(!row)return;
         try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}
-        draw();toast('<b>'+esc(shortTitle(B.t))+'</b> 오늘 기록했습니다 ✓',[['취소',function(){remove(row.c,true);draw();}]]);
+        ntSave();D.rd={c:row.c,day:day,key:row.k==='_other'?'o:'+(row.o||''):'b:'+row.b};D.nt=0;draw();
+        var rc=box.querySelector('.bp-rc');if(rc)try{rc.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(x){}
         if(S.onEvent)S.onEvent('book_page_read',{key:k,title:B.t,study:B.id?1:0,from:from||''});return;}
+      if(e.target.closest('[data-bpundo]')){if(D.rd){var uc=D.rd.c;D.rd=null;D.nt=0;remove(uc,true);draw();}return;}
+      if(e.target.closest('[data-bpnote]')){D.nt=1;draw();var ni=box.querySelector('[data-bpnin]');if(ni)ni.focus();if(S.onEvent)S.onEvent('record_memo_open',{other:B.id?0:1,from:'book_page'});return;}
+      if(e.target.closest('[data-bpnsave]')){ntSave();D.nt=0;draw();return;}
       if((t=e.target.closest('[data-bpsh]'))){var st=t.getAttribute('data-bpsh'),s=BP.shelf;if(!s)return;
         shelfSet(k,B.t,st,!s[st][k],from,draw);draw();return;}
       if((t=e.target.closest('[data-bplike]'))){if(!D.like||!window.NaiteRv)return;var v=NaiteRv.voice(true),on2=!D.like.mine;D.like.mine=on2;D.like.n=Math.max(0,D.like.n+(on2?1:-1));draw();
