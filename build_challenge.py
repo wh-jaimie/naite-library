@@ -117,12 +117,12 @@ CURRICULUM = [
  (4,"Dinosaur vs. Bedtime","Bob Shea","뭐든 이기는 공룡, 잠자리엔 질까?"),
  (5,"Tyrannosaurus Drip","Julia Donaldson","초식 공룡 무리에서 자란 티라노 이야기"),
 ]),
-("🌱","Nature","자연·정원",[
- (1,"Tap the Magic Tree","Christie Matheson","두드리고 흔들면 나무가 변하는 참여형"),
- (2,"Stick Man","Julia Donaldson","막대 아빠의 사계절 모험 — 라임 서사"),
- (3,"The Carrot Seed","Ruth Krauss","\"안 나올 거야\" 반복 속 믿음의 씨앗"),
- (4,"The Leaf Thief","Alice Hemming","누가 내 잎을 훔쳤지? 가을을 알아가는 이야기"),
- (5,"The Snail and the Whale","Julia Donaldson","작은 달팽이의 큰 바다 모험 — 라임 서사"),
+("🎃","Halloween","할로윈",[
+ (1,"Where Is Baby's Pumpkin?","Karen Katz","플랩으로 할로윈 물건을 찾는 플랩북"),
+ (2,"Room on the Broom","Julia Donaldson","마녀 빗자루에 동물이 타는 라임 이야기"),
+ (3,"The Little Old Lady Who Was Not Afraid of Anything","Linda Williams","쫓아오는 물건들의 누적 반복"),
+ (4,"Creepy Carrots!","Aaron Reynolds","당근이 쫓아온다?! 오싹+반전 유머"),
+ (5,"Skeleton Hiccups","Margery Cuyler","딸꾹질 멈추려는 해골의 우스운 소동"),
 ]),
 ("🌦️","Weather & Seasons","날씨·계절",[
  (1,"Maisy's Wonderful Weather Book","Lucy Cousins","플랩·바퀴로 날씨를 배우는 메이지 조작북"),
@@ -159,12 +159,12 @@ CURRICULUM = [
  (4,"The Monster at the End of This Book","Jon Stone","넘기지 말라는 그로버의 참여형 유머"),
  (5,"Where the Wild Things Are","Maurice Sendak","괴물 나라로 떠나는 상상 이야기"),
 ]),
-("🎃","Halloween","할로윈",[
- (1,"Where Is Baby's Pumpkin?","Karen Katz","플랩으로 할로윈 물건을 찾는 플랩북"),
- (2,"Room on the Broom","Julia Donaldson","마녀 빗자루에 동물이 타는 라임 이야기"),
- (3,"The Little Old Lady Who Was Not Afraid of Anything","Linda Williams","쫓아오는 물건들의 누적 반복"),
- (4,"Creepy Carrots!","Aaron Reynolds","당근이 쫓아온다?! 오싹+반전 유머"),
- (5,"Skeleton Hiccups","Margery Cuyler","딸꾹질 멈추려는 해골의 우스운 소동"),
+("🌱","Nature","자연·정원",[
+ (1,"Tap the Magic Tree","Christie Matheson","두드리고 흔들면 나무가 변하는 참여형"),
+ (2,"Stick Man","Julia Donaldson","막대 아빠의 사계절 모험 — 라임 서사"),
+ (3,"The Carrot Seed","Ruth Krauss","\"안 나올 거야\" 반복 속 믿음의 씨앗"),
+ (4,"The Leaf Thief","Alice Hemming","누가 내 잎을 훔쳤지? 가을을 알아가는 이야기"),
+ (5,"Jasper's Beanstalk","Nick Butterworth","콩을 심고 요일마다 돌보는 고양이 재스퍼"),
 ]),
 ("🎶","Songs & Rhymes","노래·마더구스",[
  (1,"The Wheels on the Bus","Annie Kubler","손유희로 함께 부르는 참여형 노래책"),
@@ -307,7 +307,9 @@ COVER_OVERRIDE.update({
  'there was an old lady who swallowed a fly':'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780545682923.jpg',
  'aaaarrgghh spider':'https://image.aladin.co.kr/product/1373/55/cover500/14052104ff_1.jpg',
  'the very impatient caterpillar':'https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9781338289411.jpg',
- 'inch by inch':'https://image.aladin.co.kr/product/11217/70/cover500/1524766143_2.jpg'})
+ 'inch by inch':'https://image.aladin.co.kr/product/11217/70/cover500/1524766143_2.jpg',
+ 'jaspers beanstalk':'https://images-na.ssl-images-amazon.com/images/P/0340945117.01.L.jpg'})
+NOBU.add('jaspers beanstalk')  # 2027-01-01 알라딘 상품명 '노부영 세이펜 Jaspers Beanstalk'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
