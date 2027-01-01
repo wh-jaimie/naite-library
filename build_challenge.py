@@ -126,7 +126,7 @@ CURRICULUM = [
 ]),
 ("🌦️","Weather & Seasons","날씨·계절",[
  (1,"Maisy's Wonderful Weather Book","Lucy Cousins","플랩·바퀴로 날씨를 배우는 메이지 조작북"),
- (2,"The Wind Blew","Pat Hutchins","바람이 사람들 물건을 하나씩 휙 날려 가는 라임"),
+ (2,"Bear Snores On","Karma Wilson","친구들이 모여 놀아도 곰은 쿨쿨, \"But the bear snores on\" 라임"),
  (3,"It Looked Like Spilt Milk","Charles G. Shaw","\"가끔 이렇게 보였어\" 반복하는 구름책"),
  (4,"Snowmen at Night","Caralyn Buehner","밤에 노는 눈사람들의 상상 유머"),
  (5,"The Snowy Day","Ezra Jack Keats","눈 오는 날의 잔잔한 하루"),
@@ -241,7 +241,7 @@ NEWBERY={'last stop on market street':2016}
 GEISEL={'the watermelon seed':2014}  # 가이젤 메달
 GEISEL_HONOR={'i want my hat back':2012,'not a box':2007}  # 가이젤 아너 (ALA 명단·웬디북 수상작 자료로 확인 2026-10-23)
 # 영국 케이트 그리너웨이 메달(그림책 일러스트 최고상)
-GREENAWAY={'mr gumpys outing':1970,'this is not my hat':2014,'i will not ever never eat a tomato':2000,'the wind blew':1974}  # 토마토: 2000년 메달(2026-11-19 확인)
+GREENAWAY={'mr gumpys outing':1970,'this is not my hat':2014,'i will not ever never eat a tomato':2000}  # 토마토: 2000년 메달(2026-11-19 확인)
 # 노래(CD·세이펜) 전집 시리즈: 노부영(제이와이북스)·픽토리 — 알라딘 상품명으로 같은 책(제목·작가·판본) 확인 2026-11-04
 # 제외: Rain!(노부영 Rain은 다른 작가), Opposites(노부영은 Outdoor Opposites), Mrs. Wishy-Washy(노부영 그림책이 아닌 리더스 라인)
 NOBU={'theres a wocket in my pocket','dear zoo','giraffes cant dance','brown bear brown bear what do you see','mr gumpys outing','today is monday','where is the green sheep','mouse paint','ten fat sausages','ten apples up on top','the doorbell rang','are you my mother','goodnight moon','here are my hands','the very busy spider','the very hungry caterpillar','the grouchy ladybug','the very quiet cricket','dinosaur roar','the carrot seed','the snail and the whale','the snowy day','go dog go','bark george','hooray for fish','swimmy','go away big green monster','the gruffalo','room on the broom','the wheels on the bus','walking through the jungle','polar bear polar bear what do you hear','were going on a bear hunt','do you want to be my friend','the napping house','not a box'}
@@ -310,7 +310,7 @@ COVER_OVERRIDE.update({
  'inch by inch':'https://image.aladin.co.kr/product/11217/70/cover500/1524766143_2.jpg',
  'jaspers beanstalk':'https://images-na.ssl-images-amazon.com/images/P/0340945117.01.L.jpg'})
 NOBU.add('jaspers beanstalk')  # 2027-01-01 알라딘 상품명 '노부영 세이펜 Jaspers Beanstalk'
-COVER_OVERRIDE['the wind blew']='https://image.aladin.co.kr/product/109/96/cover500/068971744d_1.jpg'
+COVER_OVERRIDE['bear snores on']='https://image.aladin.co.kr/product/22466/42/cover500/1471194736_1.jpg'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
