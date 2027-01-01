@@ -2175,27 +2175,62 @@
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
   // 🔍 모든 책 검색: 나이테 책 목록 + 엄마들이 등록한 책(loadCat). 결과를 누르면 책 정보 창
-  var SQ='';
+  /* 2027-01-01 시안: 처음엔 글밥·주제로 찾기 / 나이테 목록 책 먼저(그대로)·제목에 그 낱말이 있는 책·많이 읽은 책 순 / 글밥·읽음 표시 /
+   * 없으면 비슷한 제목과 '목록에 없는 책' / 책 정보에서 돌아오면 보던 자리. 읽은 집 수는 순서에만 쓰고 화면에 안 보여 줌 */
+  var SQ='',SY=0,RDN=null,LVS=['','🌱 적음','🌿 보통','🌳 많음'];
+  function loadReadN(){if(RDN)return RDN;RDN={};var ks=CAT.filter(function(b){return !(b.s&&b.s[0]==='added');}).map(function(b){return b.k;}),ps=[]; // 등록한 책은 added_books의 r
+    for(var i=0;i<ks.length;i+=200)ps.push(rpc('book_counts',{p_keys:ks.slice(i,i+200)}).then(function(d){(d||[]).forEach(function(x){RDN[x.book_key]=x.readers;});},function(){}));
+    RDN._p=Promise.all(ps);return RDN;}
+  function srLv(q){return !/글밥/.test(q)?-1:/적/.test(q)?1:/보통/.test(q)?2:/많/.test(q)?3:0;}
+  function srFind(q){var l=q.toLowerCase(),qk=bkey(q),re=new RegExp('(^|[^a-z])'+l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)'),N=loadReadN();
+    return CAT.filter(function(b){return catHit(b,q);}).map(function(b){var t=b.t.toLowerCase();
+      return {b:b,a:b.s&&b.s[0]==='added'?1:0,m:b.k===qk?0:re.test(t)?1:t.indexOf(l)>=0||String(b.g||'').toLowerCase().indexOf(l)>=0?2:3,n:N[b.k]||b.r||0};})
+      .sort(function(x,y){return x.a-y.a||x.m-y.m||y.n-x.n||x.b.t.length-y.b.t.length;}).map(function(x){return x.b;});}
+  function srLev(a,b,max){if(Math.abs(a.length-b.length)>max)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+    for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[b.length];}
+  // 한두 글자 틀린 영어 제목: 낱말마다 7글자부터 2글자, 4글자부터 1글자까지 봐 줌. 너무 짧은 검색어는 엉뚱한 책이 나와서 뺌
+  function srNear(q){var Q=q.toLowerCase().match(/[a-z0-9]+/g)||[],N=loadReadN(),o=[];if(!Q.some(function(w){return w.length>=5;}))return o;
+    CAT.forEach(function(b){var T=(b.t+' '+(b.a||'')).toLowerCase().match(/[a-z0-9]+/g)||[],s=0;
+      if(Q.every(function(w){var m=w.length>=7?2:w.length>=4?1:0,d=9;T.forEach(function(t){if(d)d=Math.min(d,srLev(w,t,m));});s+=d;return d<=m;}))o.push({b:b,s:s,n:N[b.k]||b.r||0});});
+    return o.sort(function(x,y){return x.s-y.s||y.n-x.n;}).slice(0,8).map(function(x){return x.b;});}
   function openSearch(q0){
+    var back=typeof q0==='string';if(!back)SY=0;
     loadCat().then(function(){},function(){});
     var sh=openSheet('<div class="bp asr"><div class="rp-hd"><button type="button" class="bk" data-asx aria-label="닫기">‹</button><h3>책 찾기</h3></div>'+
-      '<div class="ms-q"><input type="search" enterkeyhint="search" placeholder="제목·작가·주제로 찾기" autocomplete="off"></div><div class="bp-bd" data-asbody></div></div>');
+      '<div class="ms-q"><input type="search" enterkeyhint="search" placeholder="제목·작가·주제로 찾기" autocomplete="off"><button type="button" class="as-x" data-asclr aria-label="지우기" hidden>✕</button></div><div class="bp-bd" data-asbody></div></div>');
     if(sheetEl)sheetEl.classList.add('rs-page');
-    var inp=sh.querySelector('input'),box=sh.querySelector('[data-asbody]'),last=null,logged={},qT=0;
-    function cell(b){return '<button type="button" class="as-c" data-asopen="'+esc(b.t)+'"><span class="as-cv">'+(b.c?'<img src="'+esc(b.c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<i>'+esc(shortTitle(b.t))+'</i></span><span class="as-t">'+esc(b.t)+'</span>'+(b.a?'<span class="as-a">'+esc(b.a)+'</span>':'')+'</button>';}
-    function draw(){var q=inp.value.trim(),qk=bkey(q),ql=q.toLowerCase();
-      if(!CAT){box.innerHTML='<p class="ms-empty">책 목록을 불러오는 중입니다…</p>';loadCat().then(draw,function(){});return;}
-      if(!q){var R=msRead(),L=Object.keys(R).map(function(k){return R[k];}).sort(function(a,b){return a.last<b.last?1:-1;}).slice(0,8);
-        box.innerHTML='<p class="ms-lb">나이테 책 목록과 엄마들이 등록한 책 '+CAT.length+'권에서 찾습니다.</p>'+(L.length?'<p class="ms-lb">최근 읽은 책</p><div class="as-g">'+L.map(function(x){var c=CATK[x.k]||{};return cell({t:x.t,c:x.c||c.c,a:c.a});}).join('')+'</div>':'');return;}
-      var hit=CAT.filter(function(b){return catHit(b,q);})
-        .sort(function(a,b){var ad=a.s&&a.s[0]==='added'?1:0,bd=b.s&&b.s[0]==='added'?1:0,x=a.k.indexOf(qk)===0?0:1,y=b.k.indexOf(qk)===0?0:1;return ad-bd||x-y||a.t.length-b.t.length;}).slice(0,60);
-      box.innerHTML=hit.length?'<p class="ms-lb">'+hit.length+(hit.length>=60?'권 넘게':'권')+' 찾았습니다</p><div class="as-g">'+hit.map(cell).join('')+'</div>':'<p class="ms-empty">찾는 책이 없습니다. 영어 제목으로도 찾아 보세요.</p>';
-      clearTimeout(qT);if(q.length>=2&&!logged[q])qT=setTimeout(function(){logged[q]=1;if(S.onEvent)S.onEvent('book_search',{q:q.slice(0,30),hits:hit.length});},1200);}
-    inp.addEventListener('input',function(){if(inp.value===last)return;last=inp.value;draw();});
+    var inp=sh.querySelector('input'),box=sh.querySelector('[data-asbody]'),last=null,logged={},qT=0,R=msRead(),near=0;
+    function cell(b){var k=bkey(b.t),lv=wcLv(WC[k]);return '<button type="button" class="as-c" data-asopen="'+esc(b.t)+'"><span class="as-cv">'+(b.c?'<img src="'+esc(b.c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<i>'+esc(shortTitle(b.t))+'</i>'+(R[k]&&!b.me?'<em>읽음</em>':'')+'</span><span class="as-t">'+esc(b.t)+'</span>'+(b.a?'<span class="as-a">'+esc(b.a)+'</span>':'')+(lv?'<span class="as-lv">'+LVS[lv]+'</span>':'')+'</button>';}
+    function grid(L){return '<div class="as-g">'+L.map(cell).join('')+'</div>';}
+    function lvRow(on){return '<div class="as-fl">'+[1,2,3].map(function(i){return '<button type="button" data-aslv="'+i+'" aria-pressed="'+(on===i)+'">'+LVS[i]+'</button>';}).join('')+'</div>';}
+    function draw(){var q=inp.value.trim(),lv=srLv(q),hit;near=0;clearTimeout(qT);sh.querySelector('[data-asclr]').hidden=!inp.value;
+      if(!CAT){box.innerHTML='<p class="ms-empty">책 목록을 불러오는 중입니다…</p>';loadCat().then(draw,function(){box.innerHTML='<p class="ms-empty">책 목록을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p>';});return;}
+      if(!q){var L=Object.keys(R).map(function(k){return R[k];}).sort(function(a,b){return a.last<b.last?1:-1;}).slice(0,8),G=[];
+        CAT.forEach(function(b){if(b.g&&G.indexOf(b.g)<0)G.push(b.g);});
+        box.innerHTML='<h4 class="as-h">글밥으로 찾기</h4>'+lvRow(0)+(G.length?'<h4 class="as-h">주제로 찾기</h4><div class="as-ft">'+G.map(function(g){return '<button type="button" data-astp="'+esc(g.replace(/^\S+\s+/,''))+'">'+esc(g)+'</button>';}).join('')+'</div>':'')+
+          (L.length?'<h4 class="as-h">최근 읽은 책</h4>'+grid(L.map(function(x){var c=CATK[x.k]||{};return {t:x.t,c:x.c||c.c,a:c.a,me:1};})):'');return;}
+      if(lv>=0){var N=loadReadN();hit=lv?CAT.filter(function(b){return wcLv(WC[b.k])===lv;}).sort(function(a,b){return (N[b.k]||0)-(N[a.k]||0);}):[];
+        box.innerHTML='<div class="as-top">'+lvRow(lv)+'</div>'+(lv?'<p class="ms-lb">'+hit.length+'권 찾았습니다</p>'+grid(hit):'<p class="ms-empty">글밥을 고르세요.</p>');}
+      else{hit=srFind(q);var more=hit.length>120;if(more)hit=hit.slice(0,120);
+        if(hit.length)box.innerHTML='<p class="ms-lb">'+hit.length+(more?'권 넘게':'권')+' 찾았습니다</p>'+grid(hit);
+        else{var NR=srNear(q);near=NR.length;box.innerHTML=(near?'<p class="ms-lb">혹시 이 책인가요?</p>'+grid(NR):'<p class="ms-empty">찾는 책이 없습니다. 영어 제목으로도 찾아 보세요.</p>')+
+          (q.length>=2?'<button type="button" class="as-new" data-asnew>목록에 없는 책입니다 ›<small>적은 제목으로 기록하거나 내 책장에 넣습니다.</small></button>':'');}}
+      if(q.length>=2&&!logged[q])qT=setTimeout(function(){logged[q]=1;if(S.onEvent)S.onEvent('book_search',{q:q.slice(0,30),hits:hit.length,near:near});},1200);}
+    function go(t,ev,m){if(S.onEvent)S.onEvent(ev,m);SQ=inp.value;SY=box.scrollTop;closeSheet();setTimeout(function(){openBook(t,'search');},60);}
+    function chip(v,kind){if(S.onEvent)S.onEvent('book_search_chip',{kind:kind,v:v});logged[v]=1;inp.value=last=v;try{inp.blur();}catch(e){}draw();box.scrollTop=0;}
+    inp.addEventListener('input',function(){if(inp.value===last)return;last=inp.value;draw();box.scrollTop=0;});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();try{inp.blur();}catch(x){}}});
     sh.onclick=function(e){var t;if(e.target.closest('[data-asx]')){closeSheet();return;}
-      if((t=e.target.closest('[data-asopen]'))){var ti=t.getAttribute('data-asopen');if(S.onEvent)S.onEvent('book_search_pick',{title:ti,q:inp.value.trim().slice(0,30)});SQ=inp.value;closeSheet();setTimeout(function(){openBook(ti,'search');},60);}};
-    if(typeof q0==='string')inp.value=q0;
-    draw();if(typeof q0==='string')return;setTimeout(function(){try{inp.focus();}catch(e){}},250);
+      if(e.target.closest('[data-asclr]')){inp.value=last='';draw();box.scrollTop=0;return;} // 글밥·주제를 고른 뒤에도 처음 화면으로
+      if((t=e.target.closest('[data-aslv]'))){chip('글밥 '+LVS[+t.getAttribute('data-aslv')].slice(-2),'lv');return;}
+      if((t=e.target.closest('[data-astp]'))){chip(t.getAttribute('data-astp'),'topic');return;}
+      if(e.target.closest('[data-asnew]')){var v=inp.value.trim().slice(0,80);go(v,'book_search_new',{q:v.slice(0,30),near:near});return;}
+      if((t=e.target.closest('[data-asopen]'))){var ti=t.getAttribute('data-asopen');go(ti,'book_search_pick',{title:ti,q:inp.value.trim().slice(0,30),near:near?1:0});}};
+    if(back){inp.value=last=q0;logged[q0.trim()]=1;}
+    draw();
+    // 읽은 집 수가 늦게 오면 순서를 한 번 맞춤(목록을 내려 보는 중이면 그대로)
+    loadCat().then(function(){return loadReadN()._p;}).then(function(){if(document.body.contains(box)&&inp.value.trim()&&!box.scrollTop&&!back)draw();},function(){});
+    if(back){box.scrollTop=SY;return;}setTimeout(function(){try{inp.focus();}catch(e){}},250);
     if(S.onEvent)S.onEvent('book_search_open',{tab:S.tab||''});
   }
 
