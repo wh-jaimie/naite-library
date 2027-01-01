@@ -1322,6 +1322,21 @@
   }
   // 후기(2026-11-20 운영자 요청: 스터디 책이 아니어도). 이번 달 책 = 기존 후기(app.html), 지난 달 스터디 책 = 책 id 후기, 그 밖 = 제목 후기
   var RVX={},RXL=[['laugh','😆','웃었어요'],['again','🔁','또 읽어 달래요'],['talk','🗣️','따라 말했어요'],['notyet','😴','아직 관심 없어요']];
+  /* 아이 반응: 누르는 즉시 표시하고 저장은 뒤에서(2027-01-01 운영자. 전에는 저장·목록이 다 온 뒤에야 초록색이 되어 느린 인터넷에서 안 눌린 줄 앎).
+   * 저장하는 동안 또 누르면 마지막에 고른 대로 한 번 더 저장. 저장이 안 되면 저장돼 있던 대로 되돌리고 알림 */
+  var RXQ={};
+  function rxWant(key){return RXQ[key]?RXQ[key].want:null;}
+  function rxTap(key,k,cur,paintFn,save,fail){
+    var Q=RXQ[key]||(RXQ[key]={want:cur().slice(),busy:0});
+    Q.want=RXL.map(function(x){return x[0];}).filter(function(x){return (Q.want.indexOf(x)>=0)!==(x===k);});
+    paintFn(Q.want);try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}
+    if(Q.busy)return;
+    (function run(){var sent=Q.want;Q.busy=1;
+      save(sent).then(function(){if(Q.want.join()!==sent.join())return run();delete RXQ[key];},function(d){delete RXQ[key];paintFn(cur());fail(d||{});});})();
+  }
+  function rxPaint(bs,attr,re){[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',String(re.indexOf(b.getAttribute(attr))>=0));});}
+  function rxFail(d){toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'반응을 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');}
+  window.NaiteRx={tap:rxTap,want:rxWant,paint:rxPaint,fail:rxFail};
   function rvMonth(mk){return mk.indexOf('b:')===0&&!!(window.NaiteRv&&NaiteRv.canPost(+mk.slice(2)));}
   function rvxOk(mk){return !!(window.NaiteRv&&NaiteRv.voice)&&!rvMonth(mk)&&(mk.indexOf('b:')===0||mk.replace(/^o:/,'').trim().length>=2);}
   function rvxLoad(mk){if(RVX[mk])return;RVX[mk]={loading:1,list:[]};var v=NaiteRv.voice(false)||null;
@@ -1329,10 +1344,10 @@
       .then(function(d){RVX[mk]={ok:1,list:d||[]};if(S&&S.recSheet)S.recSheet.render();},function(){RVX[mk]={ok:0,list:[]};});}
   function rvxMine(mk){return ((RVX[mk]||{}).list||[]).filter(function(x){return x.mine;})[0];}
   function rvxHTML(mk){var R=RVX[mk];if(!R){rvxLoad(mk);return '';}if(!R.ok)return '';
-    var m=rvxMine(mk),on={},cnt={};(m&&m.reactions||[]).forEach(function(k){on[k]=1;});
+    var m=rvxMine(mk),on={},cnt={};(rxWant('x'+mk)||m&&m.reactions||[]).forEach(function(k){on[k]=1;});
     R.list.forEach(function(x){if(!x.mine)(x.reactions||[]).forEach(function(k){cnt[k]=(cnt[k]||0)+1;});});
     var sum=RXL.filter(function(x){return cnt[x[0]];}).map(function(x){return x[1]+' '+cnt[x[0]];}).join(' · '),q=R.list.filter(function(x){return x.body&&!x.mine;})[0];
-    return '<div class="rvq"><p class="rvq-h">아이 반응을 골라 주세요. 이름 없이 올라갑니다.</p><div class="rvq-x">'+
+    return '<div class="rvq" data-rvxk="'+esc(mk)+'"><p class="rvq-h">아이 반응을 골라 주세요. 이름 없이 올라갑니다.</p><div class="rvq-x">'+
       RXL.map(function(x){return '<button type="button" data-rvxx="'+x[0]+'" aria-pressed="'+(!!on[x[0]])+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>'+
       (m?'<p class="rvq-ok">✓ 반응을 남겼습니다. 고맙습니다!</p>':'')+
       (sum||q?'<p class="rvx-sum">엄마들 반응'+(sum?' · '+sum:'')+(q?'<br>“'+esc(q.body)+'”':'')+'</p>':'')+'</div>';}
@@ -1342,11 +1357,13 @@
     if(isB)a.p_book_id=+mk.slice(2);else a.p_title=mk.slice(2);
     return rpc(isB?'save_review':'save_title_review',a).then(function(d){if(!d||!d.ok)throw d||{};
       if(S.onEvent)S.onEvent(d.deleted?'review_delete':'review_save',{book_id:isB?+mk.slice(2):null,title:isB?((S.byId[+mk.slice(2)]||{}).title||''):mk.slice(2),n:re.length,body:body?1:0,edit:m?1:0,from:'record_page',kind:isB?'past':'title'});
-      delete RVX[mk];rvxLoad(mk);return d;});}
-  var rvxBusy=0;
-  function rvxToggle(mk,k){if(rvxBusy)return;var m=rvxMine(mk),on={};(m&&m.reactions||[]).forEach(function(x){on[x]=1;});on[k]=!on[k];
-    var re=RXL.map(function(x){return x[0];}).filter(function(x){return on[x];});rvxBusy=1;
-    rvxPost(mk,re,null).then(function(){rvxBusy=0;try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}},function(d){rvxBusy=0;toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'반응을 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');});}
+      if(RVX[mk]&&RVX[mk].ok){RVX[mk].list=RVX[mk].list.filter(function(x){return !x.mine;});if(!d.deleted)RVX[mk].list.unshift({mine:true,reactions:re,body:a.p_body,age:age});if(S&&S.recSheet)S.recSheet.render();}
+      else{delete RVX[mk];rvxLoad(mk);}
+      return d;});}
+  function rvxToggle(mk,k){
+    rxTap('x'+mk,k,function(){return (rvxMine(mk)||{}).reactions||[];},
+      function(re){[].forEach.call(document.querySelectorAll('[data-rvxk]'),function(q){if(q.getAttribute('data-rvxk')===mk)rxPaint(q.querySelectorAll('[data-rvxx]'),'data-rvxx',re);});},
+      function(re){return rvxPost(mk,re,null);},rxFail);}
   // 다른 엄마들이 '다른 책'에 적은 제목(서로 다른 2명 이상이 적은 것만, 서버가 골라 줌)
   function loadShared(){if(S.shared||S.sharedLoading)return;S.sharedLoading=1;
     rpc('shared_other_titles',{}).then(function(d){S.shared=(d||[]).filter(function(x){return x&&x.title;});S.sharedLoading=0;if(S.recSheet)S.recSheet.render();},function(){S.sharedLoading=0;S.shared=[];});}
@@ -2410,7 +2427,7 @@
     var pub=B.theme&&(B.theme===S.home.key||(S.pubs||[]).some(function(t){return t.key===B.theme&&!NaiteClosed(t.month_label);}));
     function likeBtn(){return D.like?'<button type="button" class="bp-like" data-bplike aria-pressed="'+!!D.like.mine+'" aria-label="추천'+(D.like.mine?' 취소':'')+'">👍 추천'+(D.like.n?' <b>'+D.like.n+'</b>':'')+'</button>':'';}
     // 후기 남기기(2026-12-01 운영자: 모든 책에서. 추천과 별개 = 아이 반응 + 한 줄 후기, 이름 없이)
-    function rvWrite(){if(!window.NaiteRv||D.my===undefined)return '';var m=D.my,on={};(m&&m.reactions||[]).forEach(function(x){on[x]=1;});
+    function rvWrite(){if(!window.NaiteRv||D.my===undefined)return '';var m=D.my,on={};(rxWant('k'+k)||m&&m.reactions||[]).forEach(function(x){on[x]=1;});
       // 2026-12-12 사용성 개편: 평소엔 한 줄, 누르면 펼침(책 화면이 너무 길어서)
       if(!D.wr)return '<button type="button" class="bp-wr1" data-bpwr><span>✍️ '+(m?'우리 아이 후기를 남겼습니다':'우리 아이 후기 남기기')+'</span><i>'+(m?'고치기':'＋')+'</i></button>';
       return '<div class="bp-wr"><p class="bp-wr-h">✍️ 우리 아이 후기 남기기</p><div class="bp-wr-x">'+RXL.map(function(x){return '<button type="button" data-bprx="'+x[0]+'" aria-pressed="'+!!on[x[0]]+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>'+
@@ -2418,17 +2435,17 @@
         (D.msg?'<p class="bp-wr-ok">'+D.msg+'</p>':(m?'<p class="bp-wr-ok">✓ 우리 아이 후기를 남겼습니다</p>':''))+'</div>';}
     function rvMineLoad(){var V2=window.NaiteRv&&NaiteRv.voice?NaiteRv.voice(false):null;if(!V2){D.my=null;draw();return;}
       (B.id?rpc('list_reviews',{p_book_ids:[B.id],p_reader:V2}):rpc('list_title_reviews',{p_titles:[B.t],p_reader:V2})).then(function(d){D.my=(d||[]).filter(function(x){return x&&x.mine;})[0]||null;draw();},function(){D.my=null;draw();});}
-    function rvSave(re,body,what){if(D.busy||!window.NaiteRv)return;var m=D.my,a={p_reader:NaiteRv.voice(true),p_age:(NaiteRv.age&&NaiteRv.age())||(m&&m.age)||null,p_reactions:re,p_body:String(body||'').trim().slice(0,100)};
+    function rvSave(re,body,what){if(D.busy||!window.NaiteRv)return Promise.reject({busy:1});var m=D.my,a={p_reader:NaiteRv.voice(true),p_age:(NaiteRv.age&&NaiteRv.age())||(m&&m.age)||null,p_reactions:re,p_body:String(body||'').trim().slice(0,100)};
       if(B.id)a.p_book_id=B.id;else a.p_title=B.t;D.busy=1;
-      rpc(B.id?'save_review':'save_title_review',a).then(function(d){D.busy=0;if(!d||!d.ok)throw d||{};
+      return rpc(B.id?'save_review':'save_title_review',a).then(function(d){D.busy=0;if(!d||!d.ok)throw d||{};
         D.my=d.deleted?null:{reactions:re,body:a.p_body,age:a.p_age,mine:true};D.msg=d.deleted?'후기를 지웠습니다':(what==='body'?'✓ 한 줄 후기를 올렸습니다':'');
         try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){}
         if(S.onEvent)S.onEvent(d.deleted?'review_delete':'review_save',{book_id:B.id||null,title:B.t,n:re.length,body:a.p_body?1:0,edit:m?1:0,from:'book_page',kind:B.id?'book':'title',via:from||'',after:D.rd?1:0});
         rpc('list_reviews_by_keys',{p_keys:[k]}).then(function(d2){D.rv=(d2||[]).filter(function(r){return r&&(r.body||(r.reactions||[]).length);});draw();},function(){draw();});
-      }).then(null,function(d){D.busy=0;toast(d&&d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'후기를 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');draw();});}
+      }).then(null,function(d){D.busy=0;throw d||{};});}
     // '오늘 읽었어요' 바로 아래: 기록 창과 같은 칸에서 아이 반응·메모(2027-01-01 시안 4번. 전에는 알림만 떠서 후기로 이어지지 않았음)
     function rdCard(){var R=D.rd;if(!R)return '';var t0=logicalToday(),c=0,on={},nt=noteGet(R.key,R.day);S.rows.forEach(function(r){if(r.d===t0&&bkey(r.k==='_other'?r.o:(S.byId[r.b]||{}).title)===k)c++;});
-      (D.my&&D.my.reactions||[]).forEach(function(x){on[x]=1;});
+      (rxWant('k'+k)||D.my&&D.my.reactions||[]).forEach(function(x){on[x]=1;});
       return '<div class="bp-rc"><div class="bp-rc-l" role="status"><span>✓ <b>'+esc(shortTitle(B.t))+'</b> 오늘 '+c+'번 기록했습니다</span><button type="button" data-bpundo>취소</button></div>'+
         (window.NaiteRv&&D.my!==undefined?'<p class="bp-rc-h">아이 반응을 골라 주세요. 이름 없이 올라갑니다.</p><div class="bp-rc-x">'+RXL.map(function(x){return '<button type="button" data-bprx="'+x[0]+'" aria-pressed="'+!!on[x[0]]+'">'+x[1]+' '+x[2]+'</button>';}).join('')+'</div>':'')+
         (D.nt?'<div class="bp-rc-in"><input type="text" data-bpnin maxlength="'+NOTE_MAX+'" placeholder="'+esc(NOTE_PH)+'" value="'+esc(nt)+'" aria-label="한 줄 메모"><button type="button" data-bpnsave>저장</button></div>':
@@ -2502,12 +2519,13 @@
       if((t=e.target.closest('[data-bplike]'))){if(!D.like||!window.NaiteRv)return;var v=NaiteRv.voice(true),on2=!D.like.mine;D.like.mine=on2;D.like.n=Math.max(0,D.like.n+(on2?1:-1));draw();
         rpc('set_like',{p_reader:v,p_key:k,p_title:B.t,p_page:'책 화면',p_on:on2}).then(null,function(){D.like.mine=!on2;D.like.n=Math.max(0,D.like.n+(on2?-1:1));draw();});
         if(S.onEvent)S.onEvent('book_like',{title:B.t,on:on2?1:0,page:'책 화면',src:'record'});return;}
-      if((t=e.target.closest('[data-bprx]'))){var m=D.my,on={};(m&&m.reactions||[]).forEach(function(x){on[x]=1;});var rk=t.getAttribute('data-bprx');on[rk]=!on[rk];
-        var re=RXL.map(function(x){return x[0];}).filter(function(x){return on[x];}),inp2=box.querySelector('[data-bprvin]');D.msg='';
-        rvSave(re,inp2?inp2.value:(m&&m.body)||'','rx');return;}
+      if((t=e.target.closest('[data-bprx]'))){if(!window.NaiteRv||(D.busy&&!rxWant('k'+k)))return;D.msg='';
+        rxTap('k'+k,t.getAttribute('data-bprx'),function(){return (D.my&&D.my.reactions)||[];},
+          function(re){if(box._bpTok===tok)rxPaint(box.querySelectorAll('[data-bprx]'),'data-bprx',re);},
+          function(re){var inp2=box._bpTok===tok&&box.querySelector('[data-bprvin]');return rvSave(re,inp2?inp2.value:(D.my&&D.my.body)||'','rx');},rxFail);return;}
       if((t=e.target.closest('[data-bppost]'))){var inp3=box.querySelector('[data-bprvin]'),v3=inp3?inp3.value.trim():'';var m3=D.my;
         if(!v3&&!(m3&&m3.body)){if(inp3)inp3.focus();return;}
-        rvSave((m3&&m3.reactions)||[],v3,'body');return;}
+        rvSave((m3&&m3.reactions)||[],v3,'body').then(null,function(d){if(!d.busy){toast(d.error==='limit'?'오늘은 후기를 더 남길 수 없습니다.':'후기를 올리지 못했습니다. 잠시 뒤 다시 해 주세요.');draw();}});return;}
       if((t=e.target.closest('[data-bpmore]'))){D.more=1;draw();return;}
       if((t=e.target.closest('[data-bprelall]'))){D.relAll=1;draw();return;}
       if((t=e.target.closest('[data-bprel]'))){var nt=t.getAttribute('data-bprel');if(S.onEvent)S.onEvent('book_related_open',{key:k,title:B.t,to:nt,kind:t.getAttribute('data-bprelk')||'',from:from||''});
