@@ -30,6 +30,8 @@ async def main():
     bad += 1 if r.returncode else 0
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 390, "height": 844})
+        # 점검 방문이 KPI에 쌓이지 않게(2027-01-02: 11/20부터 267번이 방문으로 세어짐)
+        await pg.add_init_script("try{localStorage.setItem('naite_notrack','1')}catch(e){}")
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         for path, must in PAGES:
             errs.clear()

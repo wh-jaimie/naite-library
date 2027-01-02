@@ -7,7 +7,7 @@
 - **저장:**
   - 스터디 앱: `docs/record/app.html`의 `logEvent(type, meta)`를 써요. `reading-log.js`에서는 `S.onEvent(type, meta)`가 이 함수로 이어져요.
   - 사이트 페이지: `docs/track.js`가 `page_view`와 `ui_click`을 자동으로 남겨요.
-- **관리자·제외 기기:** 관리자로 로그인한 기기와 `?notrack=1` 기기는 기록하지 않아요.
+- **관리자·제외 기기:** 관리자로 로그인한 기기와 `?notrack=1` 기기는 기록하지 않아요. 배포 뒤 점검(check_live.py)도 2027-01-02부터 기록하지 않아요. 그 전(11/20부터 267번)은 방문으로 섞여 있어요: 누른 것 없이 install·join·types·guide·domestic·challenge 6쪽을 5분 안에 모두 연 폰이에요.
 - **사람 수:** `session_id`(폰별 익명 ID, localStorage `joy_sid`)로 세요. 읽기 기록은 `reading_logs.reader`(다른 ID)로 세요.
 - **이벤트 이름:** 바꾸지 않아요. 화면 메뉴 이름이 바뀌어도 이벤트 `type`과 메뉴 **ID**(`meta.tab`)는 그대로 두고, KPI 이름표만 고쳐요. 그래야 기간을 이어서 볼 수 있어요.
 - **meta에 넣는 것:**
@@ -60,7 +60,7 @@
 | book_info_go / guide_click / blog_click / insta_click | 책 정보·가이드·블로그·인스타 | from 등 |
 | guide_click (상세) | 사이트 guide.html 글 클릭 = `{title}`(11/19 전엔 insert에 .then이 없어 한 번도 안 남음 → KPI ‘가이드 글 클릭’·많이 누른 글은 guide.html의 글 링크 **ui_click**(href = guide/NN-… 또는 블로그 주소)으로 셈) / 스터디 앱 버튼 = `{from}`: app_top(맨 위 📚 가이드)·month_shelf(이번 달 책 5권 활용법, guide:12)·welcome(처음 안내)·welcome_faq(처음 안내의 자주 묻는 질문, 2027-01-01~. 전에는 가이드 목록이 열리고 welcome으로 남음) → KPI 나이테 탭 ‘앱에서 가이드로 가는 버튼’ 표(2026-11-19 분리) | title 또는 from |
 | groupbuy_interest | 공동구매 관심(11월까지) | theme_key, page |
-| groupbuy_apply_click | 공구 구매하기(상품 페이지로 이동, 11/24부터 · 그 전엔 공동구매 신청 구글 폼, 12월 자료부터): 이번 달 자료(month) · 다음 달 미리보기(next_preview) · 스터디 신청 창(join) · 첫 화면 맨 위 띠(next_top, 11/23~, **2026-12-26부터 회원 홈만** — 처음 온 엄마는 공구 칸 home으로) · 공지 창의 공구 공지(news, 2027-01-01~) · 회원 홈 이번 달 초록 칸(home_month, 2026-12-26~, 맨 위 띠에 다음 달 공구가 없을 때만) · 인스타 shop 페이지(shop, 11/26~, meta.page=인스타 상품) · 이번 달 자료의 공구 책 '공구 구매하기' 버튼(book, 12/2~, app.html GB_BOOKS에 있는 책만, 마감일(until)까지) · 공구 책 표지는 12/2~12/8엔 여기(at=cover), 12/8부터는 쿠팡으로 가서 buy_click, 11/21~ | from, theme (book이면 book_id, title, at=btn·cover)_key |
+| groupbuy_apply_click | 공구 구매하기(상품 페이지로 이동, 11/24부터 · 그 전엔 공동구매 신청 구글 폼, 12월 자료부터): 메인 사이트 이번 달 5권 아래(main, 2027-01-02~) · 이번 달 자료(month) · 다음 달 미리보기(next_preview) · 스터디 신청 창(join) · 첫 화면 맨 위 띠(next_top, 11/23~, **2026-12-26부터 회원 홈만** — 처음 온 엄마는 공구 칸 home으로) · 공지 창의 공구 공지(news, 2027-01-01~) · 회원 홈 이번 달 초록 칸(home_month, 2026-12-26~, 맨 위 띠에 다음 달 공구가 없을 때만) · 인스타 shop 페이지(shop, 11/26~, meta.page=인스타 상품) · 이번 달 자료의 공구 책 '공구 구매하기' 버튼(book, 12/2~, app.html GB_BOOKS에 있는 책만, 마감일(until)까지) · 공구 책 표지는 12/2~12/8엔 여기(at=cover), 12/8부터는 쿠팡으로 가서 buy_click, 11/21~ | from, theme (book이면 book_id, title, at=btn·cover)_key |
 | age_pick | 아이 나이 고르기 | age, from(popup·change·welcome) |
 | age_popup_open / age_popup_skip / age_change_open | 처음 한 번 뜨는 나이 창 / '나중에' / 표지 아래 '나이 바꾸기' (11/17부터) | |
 | survey_pop_open / _go / _today / _close | 노부영 공구 수요조사 팝업 뜸 / 참여 누름 / 오늘 안 보기 / 닫기 (12/8~12/10). 제출 수는 구글폼 응답으로 | id |
@@ -201,6 +201,7 @@
 - `join_done`·`join_again`·`join_edit`에 `br`(위 kind, 12/18~): 어느 브라우저에서 신청했는지
 - **join_done 빠짐(~2026-12-24):** 신청 창에서 '이미 쓰는 닉네임 → 이어보고 신청'으로 간 신청은 새로 고침 직전에 신청돼서 `join_done`이 안 남았음(12/19·12/24 확인, study_joins에는 저장됨). 12/24 PR부터 새로 고친 뒤 이어서 신청하고 `join_done`을 남김
 - `study_join_link` `{page}` (12/14~): 받기 페이지(worksheet·study_pdf)의 '무료 스터디 상시모집 신청' 누름
+- 메인 사이트(2027-01-02 개편): `cta_click` cta = hero_join(첫 화면 '무료 스터디 신청하기')·dock_join(아래 고정 줄 '스터디 신청') → 앱 신청 창이 바로 열려 `join_open`, 앱 `page_view` src=main. 더 이상 안 남음: hero_shop·dock_comm(참여방법)·comm_app·more_blog·foot_blog, 메인의 groupbuy_interest·insta_click at=month
 - shop 페이지(2026-12-14): 맨 위 '무료 스터디 상시모집 신청' 버튼 = `ui_click` label `shop_join`. 누르면 앱 신청 창이 바로 열려 `join_open`이 남음
 - 나이테 120(독서 로드맵) 탭(2026-11-16): `ui_click` label로 남아요 — `로드맵 탭: 120권 목록` / `로드맵 탭: 나이테 120 소개`, 소개 탭 안 `소개: 0~3세`·`소개: 4~6세`·`소개: 7~9세`·`소개: 책 없음`·`소개: 전집 한 질`·`소개: 이미 많아요`·`소개: 목록 보러 가기`(2027-01-02부터 버튼 글은 '이번 달 음식 5권 보기', 이름표는 그대로)·`소개: 무료 스터디 신청`(2027-01-02, 사이트만. 누르면 앱 신청 창이 바로 열려 `join_open`이 남고 `page_view` src=c120_intro), 목록 탭 `로드맵: 지금 스터디 달로`. 처음 연 기기는 소개 탭부터(`naite_c120_intro_seen`), `?tab=about|list`로 지정. 고른 답은 `naite_age`(1~3, 앱 '이번 달 책' 나이와 공유)·`naite_use120`(앱 '처음 오셨나요?'와 공유).
 - `share_click` `{page, how}`: how = `link`(목록 탭 링크) · `link_about`(소개 탭 링크, `?tab=about`) · `image` · `image_save`. 이름표는 KPI `HOW`.
