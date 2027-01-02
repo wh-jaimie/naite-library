@@ -12,7 +12,8 @@ from data_global import GLOBAL_100
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, "docs")
 def norm(t):
-    t = (t or "").lower(); t = re.split(r"[:(]", t)[0]; t = t.replace("&", "and").replace("'", "")
+    # 시리즈 이름 뒤에 부제가 책 제목인 것(Pete the Cat: …, Pip and Posy: …)은 부제까지 봄(2027-01-02)
+    t = (t or "").lower(); t = re.split(r"\(" if re.match(r"(pete the cat|pip and posy):", t) else r"[:(]", t)[0]; t = t.replace("&", "and").replace("'", "")
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 # 표지: 기존 국내 책장 페이지에서 순위별로 가져옴(재조회 안 함)
@@ -277,7 +278,7 @@ var SETS=__SETS__;
 var URL_="https://vvfqrewseibjdwcuscaz.supabase.co",ANON="sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi";
 var CPI='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function norm(t){t=(t||'').toLowerCase().split(/[:(]/)[0].replace(/&/g,'and').replace(/'/g,'');return t.replace(/[^a-z0-9]+/g,' ').trim();}
+function norm(t){t=(t||'').toLowerCase();t=t.split(/^(pete the cat|pip and posy):/.test(t)?/\(/:/[:(]/)[0].replace(/&/g,'and').replace(/'/g,'');return t.replace(/[^a-z0-9]+/g,' ').trim();}
 var AGES=[['all','전체'],['0-2','0~2세'],['3-4','3~4세'],['5-7','5~7세'],['8-','8세+']];
 var KINDS=[['all','전체'],['single','단권'],['series','시리즈·세트'],['touch','만지고 노는 책'],['song','노래책'],['board','보드북'],['reader','리더스·얼리리더'],['nonfic','논픽션']];
 var PRICES=[['all','전체'],['p1','1만원 이하'],['p2','1~1.5만원'],['p3','1.5만원 이상']];
