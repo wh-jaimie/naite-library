@@ -2113,43 +2113,70 @@
     try{var vo=localStorage.getItem('naite_voice');if(vo&&vo.length>=16)a.p_voice=vo;}catch(e){}
     return Promise.resolve(S.client.rpc('month_rank',a)).then(function(r){
       if(st!==S||!r||r.error||!r.data||!r.data.me)return null;st.rank=r.data;paintTop();return r.data;},function(){return null;});}
+  // 2027-01-02 시안: 지난달 보기(month_rank_of, SQL 전이면 달 버튼이 안 보임) · 상마다 내 숫자(me.reads 등, 없으면 예전 권수 한 줄) · 첫 수료 전에는 빈 자리 한 줄 · 또 읽어줘 표지 → 책 정보
+  var RKP=false,RKY=0; // 지난달을 보는 중 / 책 정보에서 돌아올 자리
+  function rankPrev(){var P=S.rankP;return P&&P.month===(S.rank.month+10)%12+1?P:null;} // 켜 둔 채 달이 바뀌면 버림
+  function loadRankPrev(force){
+    if(!S||!S.client)return Promise.resolve(null);if(!force&&rankPrev())return Promise.resolve(S.rankP);var st=S;
+    return Promise.resolve(S.client.rpc('month_rank_of',{p_reader:S.reader,p_ago:1})).then(function(r){
+      if(st!==S||!r||r.error||!r.data||!r.data.me||!(r.data.readers||[]).length)return null;st.rankP=r.data;return r.data;},function(){return null;});}
   function rankHtml(){
-    var R=S.rank,me=R.me,h='<div class="nrk"><div class="nrk-hd"><h3>🏆 '+R.month+'월 랭킹</h3><button type="button" data-rkx aria-label="닫기">✕</button></div>';
+    var P=rankPrev(),old=!!(RKP&&P),R=old?P:S.rank,me=R.me,has=me.reads!=null,mine=backupName()||joinNick();
+    var h='<div class="nrk"><div class="nrk-hd"><h3>🏆 '+(P?'랭킹':S.rank.month+'월 랭킹')+'</h3>'+(P?'<div class="nrk-mt" role="group" aria-label="달 고르기"><button type="button" data-rkm="0" aria-pressed="'+!old+'">'+S.rank.month+'월</button><button type="button" data-rkm="1" aria-pressed="'+old+'">'+P.month+'월</button></div>':'')+'<button type="button" class="x" data-rkx aria-label="닫기">✕</button></div>';
     function nm(x){return esc(x||'나이테맘');}
-    h+='<div class="nrk-me">나는 이번 달 영어책 <b>'+monthBooks(1)+'권</b> 읽었습니다.';
-    if(R.study&&me.joined){var d=Math.max(0,8-(+me.days||0)),v=Math.max(0,3-(+me.reviews||0));
-      h+='<br>'+(d||v?'수료까지 '+[d?'기록 <b>'+d+'일</b>':'',v?'후기 <b>'+v+'건</b>':''].filter(Boolean).join(', ')+' 남았습니다.':'이번 달 수료했습니다 🎓');}
-    h+='</div>';
-    function bars(L,u,empty){var mx=L.length?(+L[0].n||+L[0].books||1):1;
-      return L.length?L.map(function(x,i){var v=+x.n||+x.books||0;return '<div class="nrk-dd"><em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em><b>'+nm(x.name)+'</b><u><s style="width:'+Math.round(v*100/mx)+'%"></s></u><span>'+v+u+'</span></div>';}).join(''):'<p class="nrk-em">'+empty+'</p>';}
+    if(!old){
+      if(!monthReads())h+='<div class="nrk-me z"><span>'+R.month+'월 기록이 없습니다.</span><button type="button" data-rkrec>오늘 읽은 책 기록하기</button></div>';
+      else{var l=[];
+        if(!has)l.push('나는 이번 달 영어책 <b>'+monthBooks(1)+'권</b> 읽었습니다.');
+        if(R.study&&me.joined){var d=Math.max(0,8-(+me.days||0)),v=Math.max(0,3-(+me.reviews||0));
+          l.push(d||v?'수료까지 '+[d?'기록 <b>'+d+'일</b>':'',v?'후기 <b>'+v+'건</b>':''].filter(Boolean).join(', ')+' 남았습니다.':'이번 달 수료했습니다 🎓');}
+        if(l.length)h+='<div class="nrk-me">'+l.join('<br>')+'</div>';}}
+    function row(cls,em,name,v,mx,u){return '<div class="nrk-dd'+cls+'">'+em+'<b>'+nm(name)+'</b><u><s style="width:'+Math.max(v?2:0,Math.round(v*100/mx))+'%"></s></u><span>'+v+u+'</span></div>';}
+    // my = 내 숫자: 3등 안에 있으면 그 줄에 색만, 없으면 맨 아래 '나' 한 줄(몇 등인지는 안 적음)
+    function bars(L,u,my){L=L||[];var mx=L.length?(+L[0].n||+L[0].books||1):1;
+      return (L.length?L.map(function(x,i){return row(x.me?' mine':'','<em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em>',x.name,+x.n||+x.books||0,mx,u);}).join(''):'<p class="nrk-em">첫 번째 자리가 비어 있습니다</p>')+
+        (my&&L.length&&!L.some(function(x){return x.me;})?row(' mine','<em class="na">나</em>',mine,+my,mx,u):'');}
     h+='<div class="nrk-gp f">영어책을 꾸준히 읽어 준 엄마</div>';
-    if(R.study){var G=R.grads||[];
-      h+='<h4>🎓 수료 선착순 10'+(G.length&&G.length<10?' <small>'+(10-G.length)+'자리 남았습니다</small>':!G.length?' <small>첫 번째 자리가 비어 있습니다</small>':G.length>10?' <small>옆으로 밀면 전체 '+G.length+'명 ›</small>':'')+'</h4><div class="nrk-sw">';
+    var G=R.grads||[];
+    if(R.study&&!G.length&&!old){ // 8일을 기록해야 수료라서 7일까지는 늘 비어 있음
+      h+='<h4>🎓 수료 선착순 10 <small>'+(+logicalToday().slice(8)<8?'첫 수료는 8일부터 나옵니다':'첫 번째 자리가 비어 있습니다')+'</small></h4><div class="nrk-mini" aria-hidden="true">';
+      for(var q=1;q<11;q++)h+='<i>'+q+'</i>';h+='</div>';}
+    else if(R.study&&G.length){
+      h+='<h4>🎓 '+(old?'수료한 엄마 '+G.length+'명':'수료 선착순 10')+(G.length>10?' <small>옆으로 밀면 전체'+(old?'가 보입니다':' '+G.length+'명')+' ›</small>':G.length<10&&!old?' <small>'+(10-G.length)+'자리 남았습니다</small>':'')+'</h4><div class="nrk-sw">';
       // 2026-12-19 운영자: 오른쪽으로 밀면 수료자 전원(10명씩 한 장)
-      for(var p=0;p<Math.max(1,Math.ceil(G.length/10));p++){h+='<div class="nrk-10">';
-        for(var i=p*10;i<p*10+10;i++)if(G[i])h+='<div class="on"><i>'+(i+1)+'</i><b>'+nm(G[i].name)+'</b><small>'+(+G[i].day)+'일</small></div>';else if(!p)h+='<div><i>'+(i+1)+'</i><small>비어 있음</small></div>';
+      for(var p=0;p<Math.ceil(G.length/10);p++){h+='<div class="nrk-10">';
+        for(var i=p*10;i<p*10+10;i++)if(G[i])h+='<div class="on'+(G[i].me?' me':'')+'"><i>'+(i+1)+'</i><b>'+nm(G[i].name)+'</b><small>'+(+G[i].day)+'일</small></div>';else if(!p&&!old)h+='<div><i>'+(i+1)+'</i><small>비어 있음</small></div>';
         h+='</div>';}
       h+='</div>';}
-    var TR=R.top_reads||null;
-    h+='<h4>📚 이달의 다독맘 <small>'+(TR?'모든 영어책을 읽어 준 횟수':'이번 달 읽은 영어책')+'</small></h4>'+(TR?bars(TR,'번','첫 번째 자리가 비어 있습니다'):bars((R.readers||[]).map(function(x){return {name:x.name,n:x.books};}),'권','첫 번째 자리가 비어 있습니다'));
-    if(TR)h+='<h4>🌈 골고루 읽은 상 <small>서로 다른 영어책을 읽은 권수</small></h4>'+bars((R.readers||[]).slice(0,3).map(function(x){return {name:x.name,n:x.books};}),'권','첫 번째 자리가 비어 있습니다');
+    var w=old?R.month+'월':'이번 달';
+    h+='<h4>📚 '+(old?w+'의':'이달의')+' 다독맘 <small>모든 영어책을 읽어 준 횟수</small></h4>'+bars(R.top_reads,'번',me.reads)+
+      '<h4>🌈 골고루 읽은 상 <small>서로 다른 영어책을 읽은 권수</small></h4>'+bars((R.readers||[]).slice(0,3),'권',me.books);
     if(R.top_study||R.top_active){
       h+='<div class="nrk-gp">나이테 스터디를 열심히 따라온 엄마</div>';
       if(R.study&&R.top_study){var D5=R.done5||[];
-        h+='<h4>📗 스터디 책 열독상 <small>이번 달 스터디 책을 읽어 준 횟수</small></h4>'+bars(R.top_study,'번','첫 번째 자리가 비어 있습니다')+
+        h+='<h4>📗 스터디 책 열독상 <small>'+w+' 스터디 책을 읽어 준 횟수</small></h4>'+bars(R.top_study,'번',me.study)+
           (D5.length?'<div class="nrk-all5"><b>📗 5권 완독한 엄마 '+D5.length+'명</b><br>'+D5.map(function(x){return nm(x.name);}).join(' · ')+'</div>':'');}
-      if(R.top_active)h+='<h4>🌟 적극 참여상 <small>후기·인증 사진·워크북 인증</small></h4>'+bars(R.top_active,'번','첫 번째 자리가 비어 있습니다');}
+      if(R.top_active)h+='<h4>🌟 적극 참여상 <small>후기·인증 사진·워크북 인증</small></h4>'+bars(R.top_active,'번',me.active);}
     var A=R.again||[];
-    if(A.length)h+='<div class="nrk-gp">아이들이 또 찾은 책</div><h4>🔁 또 읽어줘 상 <small>한 집에서 가장 여러 번 읽은 책</small></h4><div class="nrk-ag">'+A.map(function(x){var c=catCover(x.title);
-      return '<div><span>'+(c?'<img src="'+esc(c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><b>'+(+x.n)+'번</b>'+esc(x.title)+'</div>';}).join('')+'</div>';
-    return h+'<button type="button" class="nrk-nk" role="switch" aria-checked="'+(!!me.show)+'" data-rknick><span>내 닉네임 올리기<small>끄면 \'나이테맘\'으로 보입니다.</small></span><i></i></button></div>';}
-  function openRank(){
+    if(A.length)h+='<div class="nrk-gp">아이들이 또 찾은 책</div><h4>🔁 또 읽어줘 상 <small>누르면 책 정보가 열립니다</small></h4><div class="nrk-ag">'+A.map(function(x){var c=catCover(x.title);
+      return '<button type="button" data-rkb="'+esc(x.title)+'"><span>'+(c?'<img src="'+esc(c)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><b>한 집에서 '+(+x.n)+'번</b>'+esc(x.title)+'</button>';}).join('')+'</div>';
+    return h+(old?'':'<button type="button" class="nrk-nk" role="switch" aria-checked="'+(!!me.show)+'" data-rknick><span>내 닉네임 올리기<small>끄면 \'나이테맘\'으로 보입니다.</small></span><i></i></button>')+'</div>';}
+  // back: 책 정보에서 돌아올 때(보던 달·자리 그대로, rank_open은 안 남김)
+  function openRank(back){
     if(!S||!S.rank)return;
-    var sh=openSheet(rankHtml()),busy=false;
-    function draw(){if(sheetEl&&!sheetEl.hidden&&sh.querySelector('.nrk'))sh.innerHTML='<div class="grab" aria-hidden="true"></div>'+rankHtml();}
+    if(back!==true){RKP=false;RKY=0;}
+    var last=rankHtml(),sh=openSheet(last),busy=false;sh.scrollTop=RKY;
+    function ev(what,m){if(S.onEvent)S.onEvent('rank_click',Object.assign({what:what},m||{}));}
+    function draw(foc){if(!sheetEl||sheetEl.hidden||!sh.querySelector('.nrk'))return;var n=rankHtml();if(n===last)return; // 바뀐 것이 없으면 그대로(밀어 보던 수료 칸이 처음으로 안 돌아감)
+      last=n;var y=sh.scrollTop;sh.innerHTML='<div class="grab" aria-hidden="true"></div>'+n;sh.scrollTop=y;var f=typeof foc==='string'&&sh.querySelector(foc);if(f)f.focus({preventScroll:true});}
     sh.onclick=function(e){
       if(!e.target.closest('.nrk'))return;
       if(e.target.closest('[data-rkx]')){closeSheet();return;}
+      var m=e.target.closest('[data-rkm]');
+      if(m){var on1=m.dataset.rkm==='1';if(on1===RKP)return;RKP=on1;draw('[data-rkm="'+m.dataset.rkm+'"]');sh.scrollTop=0;ev(on1?'month_prev':'month_cur');return;}
+      if(e.target.closest('[data-rkrec]')){closeSheet();openRecordSheet(logicalToday(),null,'rank');return;}
+      var bk=e.target.closest('[data-rkb]');
+      if(bk){var bt=bk.dataset.rkb;ev('book',{title:bt});RKY=sh.scrollTop;closeSheet();setTimeout(function(){openBook(bt,'rank');},60);return;}
       var t=e.target.closest('[data-rknick]');if(!t||busy)return;
       var on=!S.rank.me.show;
       if(on&&!backupName()&&!S.rank.me.joined){toast('닉네임을 먼저 정하세요.');openBackup('make');return;}
@@ -2157,11 +2184,11 @@
       Promise.resolve(S.client.rpc('set_rank_show',{p_reader:S.reader,p_on:on})).then(function(r){
         if(!r||r.error||!r.data||!r.data.ok){busy=false;toast(r&&r.data&&r.data.error==='empty'?'책을 한 권 기록한 뒤에 켤 수 있습니다.':'저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');return;}
         if(S.onEvent)S.onEvent('rank_name_toggle',{on:on?1:0});
-        S.rank.me.show=on;draw();
-        loadRank().then(function(){busy=false;draw();});
+        S.rank.me.show=on;draw('[data-rknick]');
+        loadRank().then(function(){busy=false;draw('[data-rknick]');});loadRankPrev(true).then(draw);
       },function(){busy=false;toast('저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');});};
-    loadRank().then(draw);loadCat().then(draw,function(){});
-    if(S.onEvent)S.onEvent('rank_open',{tab:S.tab||''});
+    loadRank().then(draw);loadRankPrev().then(draw);loadCat().then(draw,function(){});
+    if(back!==true&&S.onEvent)S.onEvent('rank_open',{tab:S.tab||''});
   }
   function paintTop(){if(!S)return;var el=$('apptop');
     if(!el){el=document.createElement('header');el.id='apptop';el.className='apptop';document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('has-top');
@@ -2440,6 +2467,7 @@
     if(sheetEl)sheetEl.classList.add('rs-page');
     bpFill(sh.querySelector('[data-bpbody]'),title,from,{});
     if(from==='search')sheetBack=function(){openSearch(SQ);};
+    if(from==='rank')sheetBack=function(){openRank(true);};
     sh.querySelector('[data-bpx]').onclick=function(){if(sheetBack)sheetBack();else closeSheet();};
   }
   /* 다른 문서(탭 안 페이지)에 그릴 때: .bp 글씨·버튼 규칙과 색 변수를 그 문서에 한 번 복사 */

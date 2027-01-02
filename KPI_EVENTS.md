@@ -95,7 +95,7 @@
 | news_item_open / news_more / news_link | 지난 공지 제목을 눌러 펼침 / '지난 공지 N개 더 보기' / 공지 안 '자세한 글 보기'·'링크 열기' 버튼(2027-01-01~). 맨 위 공지는 늘 펼쳐져 있어 남지 않음. 공지 안 공구 버튼은 groupbuy_apply_click from=news | id·title / 없음 / id |
 | welcome_click | '처음 오셨나요' 안내 버튼(2027-01-01~): join(무료 스터디 신청하기 → 이어서 join_open)·install_how(방법 보기)·blog_how(운영 방법 글)·types(5가지 유형)·blog(이웃추가). 홈 화면 추가는 install_click from=welcome, 크롬·사파리로 열기는 stay_click at=welcome, 채팅방은 room_click 그대로 | what |
 | push_on / push_off / push_denied | 알림 켜기 / 끄기 / 거절 | |
-| record_sheet_open | 읽은 책 기록 창 열기 | day, past, from(shelf_empty = 빈 내 책장 '읽은 책 기록하기', shelf_have = 읽은 책은 없고 집에 있는 책만 있을 때 '다른 책 기록하기', 2026-12-23 프로토타입) |
+| record_sheet_open | 읽은 책 기록 창 열기 | day, past, from(shelf_empty = 빈 내 책장 '읽은 책 기록하기', shelf_have = 읽은 책은 없고 집에 있는 책만 있을 때 '다른 책 기록하기', 2026-12-23 프로토타입 · rank = 랭킹 창 '오늘 읽은 책 기록하기', 2027-01-02) |
 | other_read | 다른 책 기록 | titled |
 | today_fab / today_cam / today_book / today_share | ✏️ 오늘 기록 버튼과 그다음 행동 | |
 | cal_day_open / cal_from_card / month_nav / shelf_month | 달력 날짜 열기 / 카드에서 달력 / 달 넘기기 / 기록 달 바꾸기 | month_nav now=1: 지난 달에서 [이번 달로] 누름(2026-12-12) |
@@ -125,6 +125,7 @@
 | book_search_open / book_search / book_search_pick | 맨 위 바 🔍 책 찾기 열기 / 검색(입력 멈추고 1.2초, 2글자 이상, 같은 검색어 1번) / 결과 눌러 책 정보 열기(2026-12-01) | tab / q, hits(120까지, 2026년엔 60까지), near(0권일 때 보여 준 비슷한 책 수, 2027-01-01) / title, q, near(1=비슷한 책에서 고름) |
 | book_search_chip / book_search_new | 책 찾기에서 글밥·주제 버튼을 누름 / 0권일 때 '목록에 없는 책입니다'를 눌러 적은 제목으로 책 정보를 엶(2027-01-01). 글밥·주제 버튼은 book_search로는 안 남음 | kind(lv=글밥·topic=주제), v / q, near |
 | rank_open | 맨 위 바 🏆 → 이번 달 랭킹 창 열림(2026-12-16) | tab |
+| rank_click | 랭킹 창 안에서 누름(2027-01-02): 지난달·이번 달 바꿔 보기 / 또 읽어줘 책 표지 → 책 정보(book_page_open from=rank) | what(month_prev·month_cur·book), title(book일 때) |
 | rank_name_toggle | 랭킹 창 '내 닉네임 올리기' 저장됨 | on(켰으면 1) |
 | top_nick_click | 맨 위 바 닉네임(또는 '닉네임 정하기') 누름 → 기록 백업 창(2026-12-01) | has(닉네임 있었으면 1) |
 | pick_form_open / pick_post_save / pick_post_delete / pick_vote | 나이테 Pick 엄마들 추천(11/17~): 쓰기 창 열기 / 올림 / 내 추천 지움 / 👍 추천(kind act = 엄마들 활동, road = 나이테 걸어온 길 항목, 키 roadit<제목>). 대박책 투표는 재밌어요(likes.js)와 같은 표 | kind(book·act), age_m |
@@ -243,3 +244,4 @@
 > 2026-12-23(프로토타입) 운영자: 책지도에서 책(주제 카드·유형별 읽은 책)을 누르면 그 줄 밑에 책 정보 = c120_book_detail + book_page_open(120 목록에서 펼칠 때와 같음). 주제 보상(새싹·꽃가지·나무·나무집)은 지도·기록 뒤 창에서 뺌.
 > 2026-12-23(프로토타입) 운영자: 회원 홈 칸 순서를 다음 달 안내(월말) → 오늘은 이 책 → 스터디 책 → 달력 → 나이테 120 으로 바꿈. 이벤트 이름은 그대로(순서 바뀐 전후를 견줄 때 이 날짜 기준). 읽은 공지는 홈에서 숨기므로 news_open은 줄 수 있음.
 > 2027-01-01 운영자: 공지 창은 맨 위 공지만 펼침, '처음 오셨나요'는 신청 → 홈 화면 → 채팅방 → 기록 순서에 신청 버튼. 효과는 welcome_open(from 없음) 폰 중 join_open 비율(12/4~1/1: 854번 중 124번, 12/24~: 73번 중 12번)과 news_open 뒤 groupbuy_apply_click으로 배포 전후를 비교.
+> 2027-01-02 운영자: 랭킹 창에 지난달 보기·상마다 내 숫자(supabase/migrate_rank_prev.sql 실행 뒤 보임)·기록 버튼·책 정보 연결. 효과는 rank_open 폰 중 이틀 넘게 연 폰 비율(12/16~1/2: 67대 중 22대)과 rank_click·record_sheet_open from=rank로 봄.
