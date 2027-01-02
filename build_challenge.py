@@ -317,6 +317,7 @@ COVER_OVERRIDE.update({'some dogs do':'https://image.aladin.co.kr/product/16819/
 COVER_OVERRIDE['hattie and the fox']='https://image.aladin.co.kr/product/109/43/cover500/068971611d_1.jpg'
 COVER_OVERRIDE['pop up peekaboo ocean']='https://image.aladin.co.kr/product/28305/82/cover500/024153691x_1.jpg'
 COVER_OVERRIDE['not now bernard']='https://image.aladin.co.kr/product/36589/67/cover500/1839135352_1.jpg'
+COVER_OVERRIDE[norm("There's a Wocket in My Pocket!")]='https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780679882831.jpg'  # 2027-01-02 보드북 판
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
