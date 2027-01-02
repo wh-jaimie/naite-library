@@ -2195,11 +2195,11 @@
     {
      "tier": 3,
      "tier_label": "반복·패턴",
-     "title": "Do You Want to Be My Friend?",
-     "author": "Eric Carle",
-     "reason": "\"내 친구 될래?\"를 반복하는 우정책",
-     "cover": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780399215988.jpg",
-     "isbn": "",
+     "title": "Pete the Cat: Rocking in My School Shoes",
+     "author": "Eric Litwin",
+     "reason": "도서관도 급식실도 걱정 없는 피트, 후렴을 따라 부르는 학교 하루",
+     "cover": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780061910241.jpg",
+     "isbn": "9780061910241",
      "year": "",
      "pop_rank": 0,
      "lib_loans": 0,
@@ -2208,10 +2208,8 @@
      "gid": 103,
      "id": "c103",
      "format": null,
-     "ar": 0.9,
-     "series": [
-      "노부영"
-     ]
+     "ar": null,
+     "series": []
     },
     {
      "gid": 104,
@@ -2235,20 +2233,20 @@
     {
      "tier": 5,
      "tier_label": "스토리",
-     "title": "Chrysanthemum",
-     "author": "Kevin Henkes",
-     "reason": "이름 때문에 속상한 생쥐 — 자존감 이야기",
-     "cover": "https://covers.openlibrary.org/b/isbn/9780688147327-L.jpg",
-     "isbn": "",
+     "title": "Pip and Posy: The Super Scooter",
+     "author": "Axel Scheffler",
+     "reason": "친구 킥보드를 말없이 가져간 포지, 사과하고 다시 친해지는 이야기",
+     "cover": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780857634429.jpg",
+     "isbn": "9780857634429",
      "year": "",
-     "pop_rank": 1,
+     "pop_rank": 0,
      "lib_loans": 0,
      "award": "",
      "kr_popular": false,
      "gid": 105,
      "id": "c105",
      "format": null,
-     "ar": 3.3,
+     "ar": null,
      "series": []
     }
    ]
