@@ -503,16 +503,29 @@
       (ext?'<a class="pri" href="'+esc(ext)+'">'+(isiOS()?'사파리로':'크롬으로')+' 열기</a>':'')+
       '<ol class="steps"><li>화면 오른쪽 위나 아래의 <b>⋮ / ⋯</b> 버튼을 누르세요</li><li><b>다른 브라우저로 열기</b>를 고르세요</li><li>열린 화면에서 다시 홈 화면에 추가하세요</li></ol>';
   }
-  var HOWTO='<a class="pri" href="../install.html" style="background:#fff;color:#245648;border:1.5px solid #245648">📖 설치 방법 자세히 보기</a>';
-  function guideHtml(){return guideBase()+HOWTO;}
-  function guideBase(){
+  // 2027-01-03: 순서 그림은 설치 방법 페이지와 같은 파일(../install-steps.js). 아이폰은 버전마다 첫 버튼이 다름
+  function guideHtml(){
     var app=inAppName();if(app)return inAppHtml(app);
-    if(isiOS())return '<p class="sub">아이폰은 사파리에서 <b>홈 화면에 추가</b>하면 앱으로 설치됩니다.</p><ol class="steps"><li>화면 아래 <b>공유 버튼(⬆︎)</b>을 누르세요</li><li>목록을 내려 <b>홈 화면에 추가</b>를 고르세요</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>';
-    return '<ol class="steps"><li>브라우저 오른쪽 위 <b>⋮ 메뉴</b>를 누르세요</li><li><b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고르세요</li><li><b>설치</b>를 누르면 끝!</li></ol>';
+    if(isiOS()){var N=window.NaiteSteps;return (N?N.list(N.ios(N.iosVer())):'<p class="sub">공유 버튼을 누르고 <b>홈 화면에 추가</b>를 고르세요.</p>')+'<a class="joinlink" href="../install.html#other">버튼 모양이 다르면 방법 보기</a>';}
+    return '<p class="sub">브라우저 메뉴에서 추가하세요. 이미 설치했으면 홈 화면의 나이테 스터디 아이콘으로 여세요.</p><ol class="steps">'+(/SamsungBrowser/.test(navigator.userAgent)?
+      '<li>오른쪽 아래 <b>메뉴</b>를 누르세요</li><li><b>현재 페이지 추가</b>를 누르세요</li><li><b>홈 화면</b>을 고르세요</li>':
+      '<li>오른쪽 위 <b>⋮</b>를 누르세요</li><li><b>설치 및 바로가기 만들기</b>(또는 <b>앱 설치</b>)를 누르세요</li><li><b>설치</b>를 누르세요</li>')+'</ol><a class="joinlink" href="../install.html">설치 방법 보기</a>';
   }
   function install(){
     if(deferredPrompt&&!inAppName()){var p=deferredPrompt;deferredPrompt=null;p.prompt();if(p.userChoice)p.userChoice.then(function(c){if(c&&c.outcome==='accepted')toast('앱을 설치했습니다. 다음부터는 홈 화면의 나이테 스터디 앱으로 열어 주세요.');},function(){});return;}
-    var sh=openSheet('<h3>📲 앱 설치하기</h3>'+guideHtml()+'<button type="button" class="subtle" data-sclose>닫기</button>');
+    var sh=openSheet('<h3>앱 설치하기</h3>'+guideHtml()+'<button type="button" class="subtle" data-sclose>닫기</button>');
+    sh.querySelector('[data-sclose]').onclick=closeSheet;
+  }
+  // 설치 방법 페이지에서 온 접속(app.html?install=1): 설치 창을 바로. 아이폰은 순서 그림, 안드로이드는 설치 버튼(설치 창 신호가 늦게 오면 1.5초까지 기다림)
+  function installFromLink(){
+    if(!S||isStandalone()||inAppName()||document.getElementById('inappBar'))return;
+    try{localStorage.setItem(INSTALL_KEY,String(Date.now()));}catch(e){}
+    try{history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])install=1(&|$)/,'$1').replace(/[?&]$/,'')+location.hash);}catch(e){}
+    if(S.onEvent)S.onEvent('install_offer',{env:isiOS()?'ios':/Android/i.test(navigator.userAgent)?'android':'etc',from:'link'});
+    if(isiOS()){install();return;}
+    var sh=openSheet('<h3>앱 설치하기</h3><p class="sub">홈 화면에 나이테 스터디 아이콘이 생깁니다.</p><button type="button" class="pri" id="rlInstall">앱 설치하기</button><button type="button" class="subtle" data-sclose>나중에 하기</button>');
+    sh.querySelector('#rlInstall').onclick=function(){var n=0;this.disabled=true;if(S.onEvent)S.onEvent('install_click',{from:'link'});
+      (function go(){if(!deferredPrompt&&n++<10){setTimeout(go,150);return;}closeSheet();install();})();};
     sh.querySelector('[data-sclose]').onclick=closeSheet;
   }
   var BAR_KEY='naite_install_bar_hide';
@@ -743,7 +756,7 @@
   }
   // 달이 바뀌면 한 번: 지난달 기록이 있는데 백업이 없으면(또는 메모·사진이 있으면) 백업 권하기
   function monthNudge(){
-    if(!S||location.hash==='#preview')return;
+    if(!S||location.hash==='#preview'||window.NaiteInstallLink)return; // 설치하러 온 접속은 다음에
     var mon=logicalToday().slice(0,7),last='';try{last=localStorage.getItem('naite_bk_nudge')||'';}catch(e){}
     if(last===mon)return;
     var hadPrev=S.rows.some(function(r){return r.d<mon;}),c=fbCounts(),need=!backupName();
@@ -2932,7 +2945,7 @@
       // 2026-11-17: 11/16~17 사이 서버엔 메모 '표시'만 남았던 것을 폰에 있는 내용으로 한 번 다시 올림
       try{if(!localStorage.getItem('naite_notes_up1')){localStorage.setItem('naite_notes_up1','1');S.notes.q=Object.keys(S.notes.n);saveNotes();}}catch(e){}
       flush();pull();pullOther();checkBackup();flushNotes();pullNotes();loadCat().then(function(){if(S)paint();},function(){});
-      setTimeout(offerInstallOnce,1200);
+      if(window.NaiteInstallLink)setTimeout(installFromLink,300);else setTimeout(offerInstallOnce,1200);
     }
   };
 })();

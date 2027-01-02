@@ -184,7 +184,7 @@
 | pin_nudge_open / pin_nudge_done / pin_nudge_skip | 스터디만 신청하고 백업(숫자)이 없는 엄마에게 닉네임을 채운 숫자 정하기 창: 뜸 / 정함(백업 만듦) / 다음에 하기 | at = 1·3·8(몇 번째 기록) · cert(수료증) · top(맨 위 '숫자 정하기'), done은 restored(이어보기로 합침) |
 | pin_nick_taken | 신청 창·숫자 정하기 창에서 '이미 쓰는 닉네임' 안내가 뜸 | src = join·nudge |
 | backup_made | 기록 백업을 만듦 | src = join(스터디 신청 창에서 한 번에)·nudge(숫자 정하기 창), 없으면 백업 창 |
-| install_offer / install_click / install_bar_close | 설치 안내 뜸 / 설치 버튼 / 안내 닫기 | |
+| install_offer / install_click / install_bar_close | 설치 안내 뜸 / 설치 버튼 / 안내 닫기. 2027-01-03~ 설치 방법 페이지(install.html)의 '스터디 앱 열기'·'앱 설치하기'(install_click from=install)를 누르면 앱이 `?install=1`로 열려 설치 창이 바로 뜸(install_offer from=link) → 안드로이드는 그 창의 '앱 설치하기'가 install_click from=link → app_installed. 아이폰은 설치를 마쳤는지 안 남음. 카카오톡 등 앱 안에서 누른 '사파리로/크롬으로 열기'는 inapp_open_try how=install | env, from |
 
 ## 4. 사이트 이벤트
 - `page_view` `{page, src}`: src는 유입 출처예요(`?from=`, referrer, `record`는 앱 안).
