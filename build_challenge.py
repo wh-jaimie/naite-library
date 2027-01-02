@@ -133,9 +133,9 @@ CURRICULUM = [
 ]),
 ("🐶","Pets","반려동물",[
  (1,"Where's Spot?","Eric Hill","플랩으로 강아지 스팟을 찾는 고전 플랩북"),
- (2,"Hairy Maclary from Donaldson's Dairy","Lynley Dodd","동네 개들이 줄줄이 나오는 라임"),
+ (2,"Some Dogs Do","Jez Alborough","하늘을 난 강아지 시드, 통통 튀는 라임"),
  (3,"Go, Dog. Go!","P.D. Eastman","쉬운 단어가 반복되는 개들의 소동"),
- (4,"Bark, George","Jules Feiffer","엉뚱한 소리를 내는 강아지의 반전 유머"),
+ (4,"Oh No, George!","Chris Haughton","착하게 있겠다고 약속한 강아지 조지의 아슬아슬한 유머"),
  (5,"Hot Dog","Doug Salati","무더위를 피해 바닷가로 간 강아지 — 칼데콧 메달"),
 ]),
 ("🚜","Farm","농장",[
@@ -311,6 +311,9 @@ COVER_OVERRIDE.update({
  'jaspers beanstalk':'https://images-na.ssl-images-amazon.com/images/P/0340945117.01.L.jpg'})
 NOBU.add('jaspers beanstalk')  # 2027-01-01 알라딘 상품명 '노부영 세이펜 Jaspers Beanstalk'
 COVER_OVERRIDE['bear snores on']='https://image.aladin.co.kr/product/22466/42/cover500/1471194736_1.jpg'
+COVER_OVERRIDE.update({'some dogs do':'https://image.aladin.co.kr/product/16819/71/cover500/1406383023_1.jpg',
+ 'oh no george':'https://image.aladin.co.kr/product/2473/80/cover500/140634476d_1.jpg',
+ 'go dog go':'https://image.aladin.co.kr/product/29882/11/cover500/9919195332_1.jpg'})
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
