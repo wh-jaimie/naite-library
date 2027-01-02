@@ -146,7 +146,7 @@ CURRICULUM = [
  (5,"The Little Red Hen","Paul Galdone","\"누가 도와줄래?\" 부지런한 암탉 이야기"),
 ]),
 ("🌊","Ocean","바다",[
- (1,"One Lonely Fish","Andy Mansfield","다이컷 입으로 물고기를 하나씩 세는 카운팅 조작북"),
+ (1,"Pop-Up Peekaboo! Ocean","DK","플랩을 열면 바다 동물이 튀어나오는 까꿍 팝업북"),
  (2,"The Pout-Pout Fish","Deborah Diesen","시무룩 물고기의 반전 — 라임"),
  (3,"Hooray for Fish!","Lucy Cousins","온갖 물고기가 이어지는 반복"),
  (4,"This Is Not My Hat","Jon Klassen","모자를 훔친 물고기의 그림 반전"),
@@ -315,6 +315,7 @@ COVER_OVERRIDE.update({'some dogs do':'https://image.aladin.co.kr/product/16819/
  'oh no george':'https://image.aladin.co.kr/product/2473/80/cover500/140634476d_1.jpg',
  'go dog go':'https://image.aladin.co.kr/product/29882/11/cover500/9919195332_1.jpg'})
 COVER_OVERRIDE['hattie and the fox']='https://image.aladin.co.kr/product/109/43/cover500/068971611d_1.jpg'
+COVER_OVERRIDE['pop up peekaboo ocean']='https://image.aladin.co.kr/product/28305/82/cover500/024153691x_1.jpg'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
