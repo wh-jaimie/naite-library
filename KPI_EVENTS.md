@@ -112,7 +112,7 @@
 | review_expand | 책 화면에서 '우리 아이 후기 남기기' 한 줄을 눌러 펼침(2026-12-12). 쓴 뒤 저장은 review_save | title, from(book_page), via(책 화면을 연 곳), edit(1=이미 쓴 후기 고치기) |
 | record_delete | 읽기 기록 지우기(2026-12-12) — 날짜 창 책 줄의 [지우기](from=day, 그 책의 그날 마지막 1번) / 최근 기록 줄의 [지우기](from=recent) | from(day/recent), other(1=직접 적은 책) |
 | chal_fold | 읽기 인증 챌린지 카드 접기/펼치기(2026-11-19) | id, fold: 1 접음 / 0 펼침. 2026-12-12부터 접힌 게 기본이라 처음 누르면 fold=0(펼침) |
-| stamp_camera_open / stamp_photo_save / stamp_photo_share / stamp_photo_open / stamp_album / camera_fail / photo_reload | 인증샷 (**stamp_photo_open = 인증샷이 달력에 저장된 순간** → KPI 📸 인증의 '인증샷 찍은 폰') | day, tpl |
+| stamp_camera_open / stamp_photo_save / stamp_photo_share / stamp_photo_open / stamp_album / camera_fail / photo_reload | 인증샷 (**stamp_photo_open = 인증샷이 달력에 저장된 순간** → KPI 📸 인증의 '인증샷 찍은 폰'). 2027-01-02부터: 찍는 화면에 '앨범'·'☀️ 밝게' 버튼, 카메라가 안 열리면(camera_fail) 앨범으로 이어 주는 창. 앨범에서 고른 사진 = stamp_album + stamp_photo_open src=album | day, tpl, bri(자동으로 밝게 한 정도: 1=그대로, 1보다 크면 밝게 함, 0=밝게 끔), src |
 | share_card_open / _save / _share / _photo | 오늘 카드 이미지 — **더 이상 안 남음**('읽은 책 카드' 버튼 10/30 제거, 오늘 기록 공유도 11/10부터 day_card/day_photo로). KPI는 예전 기간용으로만 같이 셈 | day |
 | month_card_open / _save / _share | 달력 이미지 | month, ver: month(그 달 달력) / 5w(최근 5주, 2026-11-19) |
 | day_card_open / _save / _share | 하루 사진 모음 카드(사진 여러 장) | day |
