@@ -141,7 +141,7 @@ CURRICULUM = [
 ("🚜","Farm","농장",[
  (1,"Charlie Chick","Nick Denchfield","배를 누르면 팝업이 튀어나오는 병아리 조작북(Press my tummy!)"),
  (2,"Barnyard Dance","Sandra Boynton","농장 동물들의 흥나는 춤 라임"),
- (3,"Mrs. Wishy-Washy","Joy Cowley","동물을 씻기는 아주머니의 반복 소동"),
+ (3,"Hattie and the Fox","Mem Fox","덤불 속 여우가 조금씩 드러나고, 동물들의 대꾸가 되풀이"),
  (4,"Click, Clack, Moo: Cows That Type","Doreen Cronin","타자기로 요구하는 소들의 유머"),
  (5,"The Little Red Hen","Paul Galdone","\"누가 도와줄래?\" 부지런한 암탉 이야기"),
 ]),
@@ -314,6 +314,7 @@ COVER_OVERRIDE['bear snores on']='https://image.aladin.co.kr/product/22466/42/co
 COVER_OVERRIDE.update({'some dogs do':'https://image.aladin.co.kr/product/16819/71/cover500/1406383023_1.jpg',
  'oh no george':'https://image.aladin.co.kr/product/2473/80/cover500/140634476d_1.jpg',
  'go dog go':'https://image.aladin.co.kr/product/29882/11/cover500/9919195332_1.jpg'})
+COVER_OVERRIDE['hattie and the fox']='https://image.aladin.co.kr/product/109/43/cover500/068971611d_1.jpg'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
