@@ -320,10 +320,13 @@ function book(key) {
     const done = () => { audio.onended = audio.onerror = null; res(token === st.run); };
     audio.onended = done; audio.onerror = done; audio.play().catch(done);
   }); };
-  async function shadow(i, token) {
+  async function shadow(i, token, follow) {
     const li = document.getElementById('l' + i), stEl = li.querySelector('.st');
     clearOn(); li.classList.add('on'); setIcon(li, true);
-    li.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // 이어서 따라 하기(2027-01-02): 다음 문장으로 넘어가면 그 카드가 화면 위쪽(4분의 1)에 오도록 따라 내려감. 한 문장만 누를 땐 그대로
+    const sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (follow) window.scrollTo({ top: Math.max(0, scrollY + li.getBoundingClientRect().top - innerHeight * 0.25), behavior: sm });
+    else li.scrollIntoView({ block: 'nearest', behavior: sm });
     for (let k = 0; st.rep === 0 || k < st.rep; k++) {
       const ring = li.querySelector('.ring'); ring.style.strokeDashoffset = C;
       stEl.textContent = st.rep === 1 ? '들어요' : `들어요 · ${k + 1}${st.rep ? ' / ' + st.rep : ''}`;
@@ -348,7 +351,7 @@ function book(key) {
     wake();
     if (allBtn.classList.contains('stop')) return stopAll();
     stopAll(); const token = st.run; allBtn.textContent = '■ 멈추기'; allBtn.classList.add('stop');
-    for (let i = 0; i < B.lines.length; i++) if (!(await shadow(i, token))) return;
+    for (let i = 0; i < B.lines.length; i++) if (!(await shadow(i, token, true))) return;
     stopAll();
   });
 }
