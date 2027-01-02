@@ -885,8 +885,8 @@
   function drawRibbon(c,W,H,day){
     var L=stampLines(day),k=W/1440,serif='"Gowun Batang",Georgia,serif',sans='"Noto Sans KR",sans-serif',cx=W/2;
     c.save();
-    var g=c.createLinearGradient(0,H,0,0);g.addColorStop(0,'rgba(14,20,11,.5)');g.addColorStop(.22,'rgba(14,20,11,.2)');g.addColorStop(.42,'rgba(14,20,11,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
-    function sh(){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14*k;c.shadowOffsetX=0;c.shadowOffsetY=2*k;}
+    var g=c.createLinearGradient(0,H,0,0);g.addColorStop(0,'rgba(14,20,11,.24)');g.addColorStop(.18,'rgba(14,20,11,.13)');g.addColorStop(.3,'rgba(14,20,11,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    function sh(){c.shadowColor='rgba(0,0,0,.62)';c.shadowBlur=16*k;c.shadowOffsetX=0;c.shadowOffsetY=2*k;}
     function ls(v){try{c.letterSpacing=v;}catch(e){}}
     c.textAlign='left';c.textBaseline='middle';c.fillStyle='#fff';
     var y=H-H*0.05,f;
@@ -907,7 +907,7 @@
     y=y-1.5*k-28*k;
     // 락업: 링 마크 112 + 간격 20 + 나이테 96
     var R=112*k,gap=20*k;f=96*k;c.font='700 '+f+'px '+serif;ls((-f*.01)+'px');var nw=c.measureText('나이테').width,lw=R+gap+nw,lx=cx-lw/2,lcy=y-R/2;
-    c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18*k;c.shadowOffsetY=4*k;
+    c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=20*k;c.shadowOffsetY=4*k;
     var s2=R/40,rx=lx+R/2;c.strokeStyle='#fff';c.lineWidth=2.2*s2;
     [[17,1],[11,.72],[5.5,.5]].forEach(function(q){c.globalAlpha=q[1];c.beginPath();c.arc(rx,lcy,q[0]*s2,0,Math.PI*2);c.stroke();});
     c.globalAlpha=1;c.fillStyle='#E3A869';c.beginPath();c.arc(rx,lcy-R/2+3.6*s2,2.6*s2,0,Math.PI*2);c.fill();
@@ -920,7 +920,7 @@
     c.save();
     var g;
     if(tpl==='ribbon'){g=c.createLinearGradient(0,H,0,0);g.addColorStop(.02,'rgba(14,20,11,.78)');g.addColorStop(.30,'rgba(14,20,11,.28)');g.addColorStop(.56,'rgba(14,20,11,0)');c.fillStyle=g;c.fillRect(0,0,W,H);}
-    else if(tpl==='frame'){g=c.createLinearGradient(0,H,0,0);g.addColorStop(.01,'rgba(14,20,11,.42)');g.addColorStop(.28,'rgba(14,20,11,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    else if(tpl==='frame'){g=c.createLinearGradient(0,H,0,0);g.addColorStop(.01,'rgba(14,20,11,.24)');g.addColorStop(.28,'rgba(14,20,11,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
       c.strokeStyle='rgba(255,248,236,.9)';c.lineWidth=1.6*u;rrect(c,13*u,13*u,W-26*u,H-26*u,9*u);c.stroke();}
     else{g=c.createRadialGradient(W,H,0,W,H,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,.36)');g.addColorStop(.5,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);}
     var fs=film?17:tpl==='frame'?20:23,big=fs*u,lh=big*1.12,sub=(film?11:12.5)*u,igf=11*u,ring=26*u;
@@ -950,19 +950,36 @@
       c.globalAlpha=1;c.fillStyle='#E3A869';c.beginPath();c.arc(rx,ry-rr*15.5/20,rr*2.4/20,0,Math.PI*2);c.fill();}
     c.restore();
   }
+  // 밝게(2027-01-02): 앱 안 카메라는 영상을 그대로 저장해 기본 카메라보다 어두움. 평균 밝기를 재서 .62까지 올림(최대 2.4배 곡선).
+  // 폰이 노출을 맞춰 어두운 방도 평균 .45쯤으로 들어오므로(운영자 폰: 켜도 똑같음) 켜 두면 아주 밝은 화면(.75 이상)만 빼고 늘 1.2 이상.
+  // v → 1-(1-v)^g 곡선이라 밝은 곳이 하얗게 날아가지 않음. k = 미리보기 CSS brightness 배율
+  function briOf(src,w,h){
+    var c=document.createElement('canvas');c.width=48;c.height=64;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h,0,0,48,64);
+    var d=x.getImageData(0,0,48,64).data,L=[],s=0,i,l;for(i=0;i<d.length;i+=4){l=.299*d[i]+.587*d[i+1]+.114*d[i+2];L.push(l);s+=l;}
+    var m=Math.max(s/L.length/255,.02);if(m>=.75)return {g:1,k:1};
+    L.sort(function(a,b){return a-b;});var hi=L[Math.floor(L.length*.97)]; // 흰 종이·조명이 있으면 조금 덜
+    var g=Math.max(1.2,Math.min(hi>235?1.8:2.4,Math.log(.38)/Math.log(1-m)));return {g:g,k:(1-Math.pow(1-m,g))/m};
+  }
+  function briDraw(x,W,H,g){if(g<1.03)return;
+    var T=new Uint8ClampedArray(256),i;for(i=0;i<256;i++)T[i]=Math.round(255*(1-Math.pow(1-i/255,g)));
+    var im=x.getImageData(0,0,W,H),d=im.data,s=1+Math.min(.25,(g-1)*.25),r,e,b,y; // s: 밝히면 색이 옅어져 그만큼 진하게
+    for(i=0;i<d.length;i+=4){r=T[d[i]];e=T[d[i+1]];b=T[d[i+2]];y=.299*r+.587*e+.114*b;d[i]=y+(r-y)*s;d[i+1]=y+(e-y)*s;d[i+2]=y+(b-y)*s;}x.putImageData(im,0,0);
+  }
+  function getBri(){try{return localStorage.getItem('naite_stamp_bri')!=='0';}catch(e){return true;}}
+  // opt: stamp(글씨 디자인), day, album(f): '앨범' 버튼. f()를 부르면 카메라가 닫힘(사진을 고른 뒤에만)
   function openCamera(opt){
-    opt=opt||{};var facing='environment',tpl=getTpl();
+    opt=opt||{};var facing='environment',tpl=getTpl(),briOn=getBri();
     function getStream(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1440}},audio:false});}
     return getStream().then(function(stream){
       return new Promise(function(res){
         var ov=document.createElement('div');ov.className='rl-cam';
         ov.innerHTML='<div class="rl-cam-top"><button type="button" class="cam-x" data-camx aria-label="닫기">'+svg(16,IC.x,2.4)+'</button><span class="lbl">'+(opt.stamp?'인증샷 찍기':'사진 찍기')+'</span><span style="width:34px"></span></div>'+
           '<div class="rl-cam-stage"><div class="rl-frame"><video playsinline autoplay muted></video>'+(opt.stamp?ovlHtml(tpl):'')+'</div></div>'+
-          '<div class="rl-cam-bottom">'+(opt.stamp?'<div class="rl-styles" role="group" aria-label="글씨 디자인">'+TPLS.map(function(t){return '<button type="button" class="schip" data-tpl="'+t[0]+'" aria-pressed="'+(t[0]===tpl)+'">'+t[1]+'</button>';}).join('')+'</div>':'')+
-          '<div class="cam-row"><button type="button" class="cam-cancel" data-camx>취소</button><button type="button" class="shot" data-camshot aria-label="사진 찍기"></button>'+
+          '<div class="rl-cam-bottom">'+(opt.stamp?'<div class="rl-styles" role="group" aria-label="글씨 디자인">'+TPLS.map(function(t){return '<button type="button" class="schip" data-tpl="'+t[0]+'" aria-pressed="'+(t[0]===tpl)+'">'+t[1]+'</button>';}).join('')+'<i class="sdiv" aria-hidden="true"></i><button type="button" class="schip sun" data-cambri aria-pressed="'+briOn+'">☀️ 밝게</button></div>':'')+
+          '<div class="cam-row"><button type="button" class="cam-alb" data-camalb>'+svg(20,IC.photo,2)+'<span>앨범</span></button><button type="button" class="shot" data-camshot aria-label="사진 찍기"></button>'+
           '<button type="button" class="flip" data-camflip aria-label="앞뒤 카메라 바꾸기">'+svg(22,IC.flip,2)+'</button></div></div>';
         document.body.appendChild(ov);
-        var v=ov.querySelector('video'),frame=ov.querySelector('.rl-frame'),tick=null;
+        var v=ov.querySelector('video'),frame=ov.querySelector('.rl-frame'),tick=null,btick=null;
         function attach(st){stream=st;v.srcObject=st;try{v.play();}catch(e){}v.classList.toggle('mirror',facing==='user');}
         function fit(){if(!v.videoWidth)return;var ar=v.videoWidth/v.videoHeight;frame.style.aspectRatio=v.videoWidth+' / '+v.videoHeight;frame.style.width='min(100cqw, calc(100cqh * '+ar.toFixed(4)+'))';}
         v.addEventListener('loadedmetadata',fit);v.addEventListener('resize',fit);
@@ -971,17 +988,23 @@
         ov.querySelectorAll('[data-tpl]').forEach(function(b){b.onclick=function(){tpl=b.getAttribute('data-tpl');setTpl(tpl);
           ov.querySelectorAll('[data-tpl]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
           var o=ov.querySelector('.ovl');o.className='ovl t-'+tpl;paintStamp();};});
+        var re=false; // 앨범에 다녀온 사이 폰이 카메라를 껐으면 다시 켬
+        function briShow(){var tk=stream.getVideoTracks()[0];if(tk&&tk.readyState==='ended'&&!re&&!document.hidden){re=true;getStream().then(function(st){re=false;if(!ov.isConnected){st.getTracks().forEach(function(x){x.stop();});return;}attach(st);},function(){});return;}
+          if(!v.videoWidth)return;var k=briOn?briOf(v,v.videoWidth,v.videoHeight).k:1;v.style.filter=k>1.03?'brightness('+k.toFixed(2)+')':'';}
+        btick=setInterval(briShow,500);
+        ov.querySelector('[data-cambri]').onclick=function(){briOn=!briOn;this.setAttribute('aria-pressed',briOn);try{localStorage.setItem('naite_stamp_bri',briOn?'1':'0');}catch(e){}briShow();};
+        ov.querySelector('[data-camalb]').onclick=function(){opt.album(function(){end(null);});};
         attach(stream);
         function stop(){stream.getTracks().forEach(function(t){t.stop();});}
-        function end(r){clearInterval(tick);stop();ov.remove();res(r);}
+        function end(r){clearInterval(tick);clearInterval(btick);stop();ov.remove();res(r);}
         ov.querySelectorAll('[data-camx]').forEach(function(b){b.onclick=function(){end(null);};});
         ov.querySelector('[data-camflip]').onclick=function(){facing=facing==='user'?'environment':'user';stop();getStream().then(attach,function(){toast('카메라를 바꾸지 못했습니다.');});};
         ov.querySelector('[data-camshot]').onclick=function(){
           if(!v.videoWidth)return;
           var c=document.createElement('canvas'),W=c.width=v.videoWidth,H=c.height=v.videoHeight,x=c.getContext('2d');
           if(facing==='user'){x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(v,0,0);x.restore();}else x.drawImage(v,0,0);
-          if(!opt.stamp){end(c);return;}
-          var t0=tpl;stampFonts().then(function(){drawOvl(x,W,H,t0,opt.day);c.tpl=t0;end(c);});};
+          var b=briOn?briOf(c,W,H).g:1;briDraw(x,W,H,b);
+          var t0=tpl;stampFonts().then(function(){drawOvl(x,W,H,t0,opt.day);c.tpl=t0;c.bri=briOn?+b.toFixed(2):0;end(c);});};
       });
     });
   }
@@ -990,18 +1013,32 @@
     day=day||logicalToday();
     if(!canCamera()){toast('이 폰에서는 앱 안 카메라를 열 수 없습니다. 앨범 사진으로 넣어 주세요.');openStampAlbum(day);return;}
     if(S.onEvent)S.onEvent('stamp_camera_open',{day:day});
-    openCamera({stamp:true,day:day}).then(function(c){if(c)showStampResult(day,c);},
-      function(e){toast('카메라를 열지 못했습니다. 카메라 권한을 허용해 주세요.');if(S.onEvent)S.onEvent('camera_fail',{err:(e&&e.name)||'',from:'stamp'});});
+    openCamera({stamp:true,day:day,album:function(f){openStampAlbum(day,f);}}).then(function(c){if(c)showStampResult(day,c);},
+      function(e){camDeny(function(){openStampAlbum(day);});if(S.onEvent)S.onEvent('camera_fail',{err:(e&&e.name)||'',from:'stamp'});});
   }
-  // 앨범 사진에 그날 날짜 스탬프를 넣기(지난 날 기록용)
-  function openStampAlbum(day){
+  // 카메라가 안 열릴 때: 앨범으로 바로 이어 주고, 켜는 방법은 그 폰 것만(크롬·애플 공식 안내 경로)
+  function camDeny(album){
+    var ios=isiOS(),app=inAppName();
+    var sh=openSheet('<h3>카메라를 열지 못했습니다</h3><p class="sub">앨범에 있는 사진으로도 인증샷을 만들 수 있습니다.</p><button type="button" class="pri" data-cdalb>앨범에서 고르기</button>'+
+      '<div class="cam-how"><b>카메라 켜는 방법</b>'+(app?esc(app)+' 안에서는 카메라가 안 열릴 수 있습니다. '+(ios?'사파리':'크롬')+'에서 열어 주세요.':
+        ios?'아이폰 설정 → 앱 → Safari → 카메라 → 허용<br>바꾼 뒤 앱을 닫았다가 다시 여세요.':'크롬 오른쪽 위 ⋮ → 설정 → 사이트 설정 → 카메라 → 차단된 나이테 주소를 눌러 허용<br>바꾼 뒤 앱을 닫았다가 다시 여세요.')+'</div>'+
+      '<button type="button" class="subtle" data-sclose>닫기</button>');
+    sh.querySelector('[data-sclose]').onclick=closeSheet;
+    sh.querySelector('[data-cdalb]').onclick=function(){closeSheet();album();};
+  }
+  // 앨범 사진 고르기 → 날짜 스탬프를 넣은 캔버스. picked: 사진을 골랐을 때(안 고르면 안 불림)
+  function pickStamp(day,done,picked){
     var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-    inp.onchange=function(){clearPick();var f=inp.files&&inp.files[0];if(!f)return;
+    inp.onchange=function(){clearPick();var f=inp.files&&inp.files[0];if(!f)return;if(picked)picked();
       loadPhoto(f).then(function(im){
         var c=document.createElement('canvas'),W=c.width=im.width||im.naturalWidth,H=c.height=im.height||im.naturalHeight,x=c.getContext('2d'),tpl=getTpl();
-        x.drawImage(im,0,0,W,H);stampFonts().then(function(){drawOvl(x,W,H,tpl,day);c.tpl=tpl;showStampResult(day,c);});if(S.onEvent)S.onEvent('stamp_album',{day:day});
+        x.drawImage(im,0,0,W,H);stampFonts().then(function(){drawOvl(x,W,H,tpl,day);c.tpl=tpl;done(c);});
       },function(){toast('사진을 열지 못했습니다. 다른 사진으로 해 주세요.');});};
     markPick();inp.click();
+  }
+  // 앨범 사진에 그날 날짜 스탬프를 넣기
+  function openStampAlbum(day,picked){
+    pickStamp(day,function(c){showStampResult(day,c);if(S.onEvent)S.onEvent('stamp_album',{day:day});},picked);
   }
   function showStampResult(day,c){
     var savedK=null;
@@ -1018,7 +1055,7 @@
     ov.querySelector('[data-agocal]').onclick=function(){close();goCal(day);};
     var ar=ov.querySelector('[data-arec]');if(ar)ar.onclick=function(){close();openRecordSheet(day);};
     ov.querySelector('[data-aretake]').onclick=function(){if(savedK)delPhoto(day,savedK);close();openStampCamera(day);};
-    if(S.onEvent)S.onEvent('stamp_photo_open',meta);
+    if(S.onEvent)S.onEvent('stamp_photo_open',c.bri===undefined?{day:day,tpl:c.tpl||'',src:'album'}:{day:day,tpl:c.tpl||'',bri:c.bri});
     c.toBlob(function(blob){
       if(!blob){ov.querySelector('.rl-photo').innerHTML='<p class="rv-empty">이미지를 만들지 못했습니다.</p>';return;}
       var url=URL.createObjectURL(blob),name='naite-'+day+'.jpg',file=null;
@@ -1598,6 +1635,7 @@
     hand:'<path d="M9 11.5V6a2 2 0 1 1 4 0v5"/><path d="M13 7a2 2 0 0 1 4 0v4M17 9a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 14"/>',
     map:'<path d="M4 19V7l6-3 6 3 4-2v12l-4 2-6-3-6 3z"/><path d="M10 4v12M16 7v12"/>',
     x:'<path d="M6 6l12 12M18 6L6 18"/>',
+    photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3L16 12l4.5 4"/>',
     flip:'<path d="M3 7h3l1.5-2h9L18 7h3v12H3z"/><path d="M9 13a3 3 0 0 0 5 2M15 11a3 3 0 0 0-5-2"/><path d="M8.5 15.5L9 13l2.5.5M15.5 10.5L15 13l-2.5-.5"/>',
     check:'<path d="M5 12l5 5L20 6"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
@@ -1772,13 +1810,9 @@
     var day=logicalToday();
     sh.querySelector('[data-wbcam]').onclick=function(){closeSheet();
       if(!canCamera()){toast('이 폰에서는 앱 안 카메라를 열 수 없습니다. 앨범에서 골라 주세요.');return;}
-      openCamera({stamp:true,day:day}).then(function(c){if(c)saveWb(ch,day,c);},function(){toast('카메라를 열지 못했습니다. 카메라 권한을 허용해 주세요.');});};
-    sh.querySelector('[data-wbalb]').onclick=function(){closeSheet();
-      var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-      inp.onchange=function(){clearPick();var f=inp.files&&inp.files[0];if(!f)return;
-        loadPhoto(f).then(function(im){var c=document.createElement('canvas'),W=c.width=im.width||im.naturalWidth,H=c.height=im.height||im.naturalHeight,x=c.getContext('2d'),tpl=getTpl();
-          x.drawImage(im,0,0,W,H);stampFonts().then(function(){drawOvl(x,W,H,tpl,day);saveWb(ch,day,c);});},function(){toast('사진을 열지 못했습니다. 다른 사진으로 해 주세요.');});};
-      markPick();inp.click();};
+      openCamera({stamp:true,day:day,album:wbAlb}).then(function(c){if(c)saveWb(ch,day,c);},function(){camDeny(wbAlb);});};
+    function wbAlb(f){pickStamp(day,function(c){saveWb(ch,day,c);},f);}
+    sh.querySelector('[data-wbalb]').onclick=function(){closeSheet();wbAlb();};
     if(S.onEvent)S.onEvent('chal_wb_open',{id:ch.id});
   }
   function saveWb(ch,day,im){
@@ -1861,7 +1895,7 @@
     var serif='"Gowun Batang",Georgia,serif',sans='"Noto Sans KR",sans-serif',PINE='#245648',HONEY='#D1965C',CORAL='#B87343',INK='#2E2A22';
     var bks=X.books,rec={month:X.days},mon=X.mon,name=(o.name||'').trim(),curKey=X.key;
     var td=dateOf(logicalToday()),dstr=td.getFullYear()+'년 '+(td.getMonth()+1)+'월 '+td.getDate()+'일';
-    var txt='수료증나이테영어그림책스터디님월에서엄마목소리로을번읽어주었어요이번달권중만났어요주제개를함께했어요'+name+X.ko+dstr+'0123456789';
+    var txt='수료증나이테영어그림책스터디님월에서엄마목소리로을일동안읽어주었어요이번달권중만났어요주제개를함께했어요'+name+X.ko+dstr+'0123456789';
     return Promise.all([document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 90px "Gowun Batang"',txt),document.fonts.load('800 30px "Noto Sans KR"',txt+'@naite_library STUDY CERTIFICATE')]).catch(function(){}):null,certThemes(),certGrads()]
       .concat(bks.map(function(b){return loadImg(b.cover);}))).then(function(res){
       var TH=res[1],GR=res[2]||[],ims=res.slice(3);
@@ -1882,7 +1916,7 @@
       var nm=name?name+' 님':'우리 집 엄마 님',fs=60;c.font='700 '+fs+'px '+serif;while(fs>40&&c.measureText(nm).width>760){fs-=4;c.font='700 '+fs+'px '+serif;}
       c.fillStyle=INK;c.fillText(nm,cx,412);var nw=c.measureText(nm).width;c.strokeStyle=HONEY;c.lineWidth=4;c.beginPath();c.moveTo(cx-nw/2-20,438);c.lineTo(cx+nw/2+20,438);c.stroke();
       c.fillStyle='#4A4538';c.font='700 34px '+serif;
-      NaiteIcon.text(c,mon+'월 ',X.emoji,' '+X.ko+' 스터디에서',cx,505,34);c.fillText('엄마 목소리로 영어 그림책을 '+rec.month+'번 읽어 주었어요.',cx,557);
+      NaiteIcon.text(c,mon+'월 ',X.emoji,' '+X.ko+' 스터디에서',cx,505,34);c.fillText('엄마 목소리로 영어 그림책을 '+rec.month+'일 동안 읽어 주었어요.',cx,557);
       // 나이테 120 링 그림: 바깥 12 + 안쪽 12, 수료한 주제는 컬러 + 수료한 달
       if(TH&&TH.length){
         var done={},M=372,ry=752,cell=M*.12,nd=0,badges=[];
@@ -2090,7 +2124,8 @@
   function cntKeys(o){return Object.keys(o).length;}
   function paint(anim){paintCards();paintTabs(anim);paintShelf();paintTop();try{document.dispatchEvent(new Event('naite-rows'));}catch(e){}} // naite-rows: 이번 달 책 표지 줄의 ✓ 갱신(app.html)
   /* ── 맨 위 바(2026-12-01 운영자) ── 모든 메뉴 맨 위: 닉네임 + 이번 달 몇 권 + 🔍 모든 책 검색 + 📢 공지
-   * 닉네임 = 기록 백업 닉네임. 없으면 '닉네임 정하기' → 기록 백업 만들기(닉네임과 백업이 한 번에). 권수 = 이번 달 읽은 책(같은 책은 한 권) */
+   * 닉네임 = 기록 백업 닉네임. 없으면 '닉네임 정하기' → 기록 백업 만들기(닉네임과 백업이 한 번에). 권수 = 이번 달 읽은 책(같은 책은 한 권).
+   * 일수 = 이번 달 기록한 날(수료 조건과 같은 셈, 인증샷만 찍은 날 포함). 2027-01-02 운영자: 횟수 '번'은 수료 조건과 헷갈려 '일'로 */
   function monthReads(){var mo=logicalToday().slice(0,7),n=0;(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)===mo)n++;});return n;}
   function monthBooks(en){var mo=logicalToday().slice(0,7),seen={};(S.rows||[]).forEach(function(r){if(String(r.d||'').slice(0,7)!==mo)return;
       var b=r.k==='_other'?null:S.byId[r.b],t=r.k==='_other'?String(r.o||'').trim():(b&&b.title);var k=bkey(t);if(k&&(!en||/[a-z]/.test(k)))seen[k]=1;});
@@ -2195,9 +2230,9 @@
       el.addEventListener('click',function(e){var t=e.target.closest('[data-atnick]');if(t){if(S.onEvent)S.onEvent('top_nick_click',{has:backupName()?1:0,pin:(!backupName()&&joinNick())?1:0});if(!backupName()&&joinNick()){pinNudge('top');return;}openBackup(backupName()?'done':'make');return;}
         if(e.target.closest('[data-atrank]')){openRank();return;}
         if(e.target.closest('[data-atsearch]'))openSearch();});}
-    var nm=backupName(),jn=nm?'':joinNick(),mo=+logicalToday().slice(5,7),n=monthBooks(),tot=monthReads(),dot=el.querySelector('#atNews.has')?' has':'';
+    var nm=backupName(),jn=nm?'':joinNick(),mo=+logicalToday().slice(5,7),n=monthBooks(),md=recDays().month,dot=el.querySelector('#atNews.has')?' has':'';
     var h='<div class="at-me"><div class="at-l1">'+(nm?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(nm)+'</span><small>님</small></button>':jn?'<button type="button" class="at-nm" data-atnick><span class="nn">'+esc(jn)+'</span><small>님</small></button>':'<button type="button" class="at-nick" data-atnick>✏️ 닉네임 정하기</button>')+'</div>'+
-      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+(tot?' · <b>'+tot+'번</b>':'')+liveHtml()+(jn?' · <button type="button" class="at-ps" data-atnick>숫자 정하기</button>':'')+'</p></div>'+
+      '<p class="at-cnt">이번 달 <b>'+n+'권</b>'+(md?' · <b>'+md+'일</b>':'')+liveHtml()+(jn?' · <button type="button" class="at-ps" data-atnick>숫자 정하기</button>':'')+'</p></div>'+
       rankBtn()+'<button type="button" class="at-ib" data-atsearch aria-label="책 찾기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>'+
       '<button type="button" class="at-ib'+dot+'" id="atNews" data-pn="news" aria-label="공지"><span class="at-em" aria-hidden="true">📢</span><i></i></button>';
     if(el._h!==h){el.innerHTML=h;el._h=h;}}
