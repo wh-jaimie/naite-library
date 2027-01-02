@@ -176,9 +176,9 @@ CURRICULUM = [
 ("🏫","School & Friends","학교·친구",[
  (1,"Spot Goes to School","Eric Hill","플랩으로 학교 하루를 여는 스팟 플랩북"),
  (2,"Llama Llama Misses Mama","Anna Dewdney","첫 등원의 불안을 달래는 라임"),
- (3,"Do You Want to Be My Friend?","Eric Carle","\"내 친구 될래?\"를 반복하는 우정책"),
+ (3,"Pete the Cat: Rocking in My School Shoes","Eric Litwin","도서관도 급식실도 걱정 없는 피트, 후렴을 따라 부르는 학교 하루"),
  (4,"We Don't Eat Our Classmates","Ryan T. Higgins","친구를 먹으면 안 돼! 공룡의 유머"),
- (5,"Chrysanthemum","Kevin Henkes","이름 때문에 속상한 생쥐 — 자존감 이야기"),
+ (5,"Pip and Posy: The Super Scooter","Axel Scheffler","친구 킥보드를 말없이 가져간 포지, 사과하고 다시 친해지는 이야기"),
 ]),
 ("🛁","Daily Routine","생활습관",[
  (1,"Brush Your Teeth, Please","Leslie McGuire","팝업으로 양치를 배우는 생활습관 조작북"),
@@ -318,6 +318,8 @@ COVER_OVERRIDE['hattie and the fox']='https://image.aladin.co.kr/product/109/43/
 COVER_OVERRIDE['pop up peekaboo ocean']='https://image.aladin.co.kr/product/28305/82/cover500/024153691x_1.jpg'
 COVER_OVERRIDE['not now bernard']='https://image.aladin.co.kr/product/36589/67/cover500/1839135352_1.jpg'
 COVER_OVERRIDE[norm("There's a Wocket in My Pocket!")]='https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780679882831.jpg'  # 2027-01-02 보드북 판
+COVER_OVERRIDE[norm("Pete the Cat: Rocking in My School Shoes")]='https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780061910241.jpg'
+COVER_OVERRIDE[norm("Pip and Posy: The Super Scooter")]='https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9780857634429.jpg'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
