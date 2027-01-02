@@ -66,52 +66,36 @@ header.top{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-inde
 .pvtabs button[aria-selected=true]{background:var(--surface);color:var(--teal-deep);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .nowbtn{display:block;margin-top:12px;text-align:center;background:var(--teal-deep);color:#fff!important;text-decoration:none;font-weight:800;font-size:.9rem;border-radius:12px;padding:11px}
 #pvAbout{--t1:#C0532E;--t2:#2F6E58;--t3:#7B4FA0;--t4:#C98A1E;--t5:#3E7D3A;word-break:keep-all}
-#pvAbout .lead{margin:14px 0 4px;font-size:.98rem;line-height:1.55;color:var(--ink-soft)}#pvAbout .lead b{color:var(--ink)}
-#pvAbout .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;margin-top:10px}
-#pvAbout .qh{display:flex;align-items:center;gap:8px;margin:0 0 8px}
-#pvAbout .qh .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-deep);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center}
-#pvAbout .qh h2{font-size:1.02rem;margin:0;font-weight:800;font-family:inherit}
-#pvAbout .ans{font-family:'Gowun Batang',serif;font-size:1.1rem;font-weight:700;line-height:1.45;margin:0 0 10px}
-#pvAbout .steps{list-style:none;margin:0;padding:0}
-#pvAbout .steps li{position:relative;padding:0 0 14px 16px;border-left:2px dashed #c9d3c3;margin-left:6px}
-#pvAbout .steps li:last-child{border-left-color:transparent;padding-bottom:0}
-#pvAbout .steps li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--teal-deep)}
-#pvAbout .sn{display:block;font-size:.66rem;font-weight:800;color:var(--coral);letter-spacing:.08em}
-#pvAbout .steps b{font-size:.95rem}
-#pvAbout .src{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-#pvAbout .src span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:.78rem;font-weight:700}
-#pvAbout .src small{color:var(--ink-soft);font-weight:500}
-#pvAbout .hit{margin:6px 0 0;font-size:.85rem;color:var(--ink-soft)}#pvAbout .hit b{color:var(--teal-deep);font-size:inherit}
-#pvAbout .emo{margin-top:6px;font-size:1.05rem;letter-spacing:2px;line-height:1.5}
-#pvAbout .foot{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.74rem;color:var(--ink-soft)}
-#pvAbout .anote{margin:0 0 12px;font-size:.84rem;line-height:1.5;color:var(--ink-soft);background:#f6f1e8;border-radius:10px;padding:8px 10px}
-#pvAbout .scale{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;color:var(--ink-soft);margin-bottom:6px}
-#pvAbout .scale i{flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--t1),var(--t5))}
-#pvAbout .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#pvAbout .tg,#pvAbout .rhyme{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
-#pvAbout .tg p,#pvAbout .rhyme p{margin:6px 0 0;font-size:.8rem;line-height:1.4;color:var(--ink-soft);text-align:center}
-#pvAbout .tg p b{color:var(--ink)}
-#pvAbout .fl{display:grid;gap:6px;grid-template-columns:1fr 1fr}
-#pvAbout .fb{text-align:center}
-#pvAbout .fb .cv{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#eee;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-#pvAbout .fb .cv img{width:100%;height:100%;object-fit:cover;display:block}
-#pvAbout .fb .ty{display:inline-block;margin-top:5px;font-size:.66rem;font-weight:800;color:#fff;border-radius:6px;padding:1px 5px}
-#pvAbout .rhyme{display:flex;gap:10px;align-items:center;margin-top:8px}
-#pvAbout .rhyme .fl{grid-template-columns:1fr;width:64px;flex:none}
-#pvAbout .rhyme p{text-align:left;margin:0}#pvAbout .rhyme p b{display:block;color:var(--ink);font-size:.86rem}
-#pvAbout .ex{font-size:.74rem;color:var(--ink-soft);margin:8px 0 0}
-#pvAbout .lnk{display:inline-block;margin-top:8px;font-size:.82rem;font-weight:800;color:var(--teal-deep)}
-#pvAbout .sel{margin:0 0 8px}#pvAbout .sel p{margin:0 0 5px;font-size:.8rem;font-weight:800;color:var(--ink-soft)}
-#pvAbout .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#pvAbout .seg button{font:inherit;font-size:.8rem;font-weight:800;padding:8px 2px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer}
+/* 2027-01-02 소개 개편: '우리 집은 어떻게' 맨 위, 설명 짧게, 글씨는 앱과 같은 7단계 */
+#pvAbout .lead{margin:12px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}#pvAbout .lead b{color:var(--ink)}
+#pvAbout .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+#pvAbout h2{font-size:17px;margin:0 0 12px;font-weight:800;font-family:inherit}#pvAbout #use120 h2{margin:0}
+#pvAbout .sel{margin:8px 0 0}#pvAbout .sel p{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+#pvAbout .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pvAbout .seg button{font:inherit;font-size:14px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;min-height:40px;padding:4px 0;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer}
+@media (max-width:379px){#pvAbout .seg button{font-size:12.5px}}
 #pvAbout .seg button[aria-pressed=true]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
-#pvAbout .res{margin-top:10px;border-radius:12px;background:#EEF3EA;padding:12px}
-#pvAbout .res .r{display:flex;gap:8px;font-size:.88rem;line-height:1.55}
-#pvAbout .res .r+.r{margin-top:8px;padding-top:8px;border-top:1px dashed #cfd8c8}
+#pvAbout .res{margin-top:12px;border-radius:12px;background:#EEF3EA;padding:12px}
+#pvAbout .res .r{display:flex;gap:8px;font-size:14px;line-height:1.55}
+#pvAbout .res .r[hidden]{display:none}
+#pvAbout .res .r:not([hidden])+.r{margin-top:8px;padding-top:8px;border-top:1px dashed #cfd8c8}
 #pvAbout .res .r i{font-style:normal;flex:none}#pvAbout .res .r b{display:block;color:var(--ink)}
-#pvAbout .res .me{display:block;margin-top:6px;font-size:.8rem;color:var(--ink-soft)}
-#pvAbout .golist{display:block;margin-top:12px;text-align:center;background:var(--teal-deep);color:#fff;font-weight:800;font-size:.9rem;border-radius:12px;padding:11px;border:0;width:100%;font-family:inherit;cursor:pointer}
-#pvAbout .road{text-align:center;margin:14px 0 0}
+#pvAbout .res .me{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-soft)}
+#pvAbout .golist,#pvAbout .jb{display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;width:100%;min-height:44px;padding:4px 12px;border:1px solid var(--teal-deep);border-radius:999px;font-family:inherit;font-size:15.5px;font-weight:800;text-decoration:none;cursor:pointer}
+#pvAbout .golist{margin-top:12px;background:var(--teal-deep);color:#fff}#pvAbout .jb{margin-top:8px;background:#fff;color:var(--teal-deep)}
+#pvAbout .hw,#pvAbout .ty3{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+#pvAbout .hw li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#pvAbout .hw b{display:block;font-size:15.5px;color:var(--ink)}#pvAbout .hw em{font-style:normal;font-weight:800;color:var(--teal-deep)}
+#pvAbout .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+#pvAbout .nums span{background:var(--surface-2);border-radius:10px;padding:8px 0;text-align:center;font-size:12.5px;line-height:1.35;letter-spacing:-.03em}#pvAbout .nums strong{display:block;font-size:17px;color:var(--ink)}
+#pvAbout .p1{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--ink-soft)}#pvAbout .p1 b{color:var(--ink)}
+#pvAbout .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px;text-align:center}
+#pvAbout .five .cv{aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center}
+#pvAbout .five img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#pvAbout .five .ty{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:2px 6px}
+#pvAbout .ty3 li{display:flex;gap:8px;padding:4px 0}#pvAbout .ty3 b{flex:none;width:92px;color:var(--ink)}
+#pvAbout .lnk{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;font-size:14px;font-weight:800;color:var(--teal-deep)}
+#pvAbout .road{text-align:center;margin:12px 0 0}
 /* 이렇게 골랐어요(2026-11-14): 믿고 따라올 근거 */
 .picked{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .picked h3{font-size:1rem;margin:0 0 8px}
@@ -307,40 +291,29 @@ footer p{color:var(--ink-soft);font-size:.82rem;margin:.3em 0}
   </section>
   <div id="pvAbout">
     <p class="lead">알아보는 수고는 나이테가 할게요.<br><b>매달 5권, 그냥 따라오세요.</b></p>
-    <section class="card">
-      <div class="qh"><span class="n">1</span><h2>어떻게 모았나요?</h2></div>
-      <p class="ans">감이 아니라 데이터로 모았어요.</p>
-      <ol class="steps">
-        <li><span class="sn">STEP 1</span><b>4가지 데이터를 합쳤어요</b>
-          <div class="src"><span>🌍 세계 인기 순위</span><span>🇰🇷 국내 서점 인기 순위</span><span>🏅 수상작 <small>칼데콧·가이젤·그리너웨이</small></span><span>📚 도서관 대출 순위</span></div>
-          <p class="hit">→ 그랬더니 <b>유명한 원서가 전부 모였어요</b></p></li>
-        <li><span class="sn">STEP 2</span><b>24가지 주제로 나눴어요</b>
-          <div class="emo">🐻🚗🎄🍎🌈🔢👨‍👩‍👧🌙😊👣🐛🦖🎃🌦️🐶🚜🌊👻🌱🎶🏫🛁🔀🎨</div>
-          <p class="hit">다양한 주제를 골고루 만나도록, 한 달에 한 주제</p></li>
-        <li><span class="sn">STEP 3</span><b>주제마다 5가지 유형을 한 권씩</b>
-          <p class="hit">24주제 × 5유형 = <b>120권</b></p></li>
-      </ol>
-      <p class="foot">120권 중 수상작 20 · 국내 인기 39 · 세계 인기 33 · 도서관 대출 9권</p>
-    </section>
-    <section class="card">
-      <div class="qh"><span class="n">2</span><h2>왜 5가지 유형으로 나눴나요?</h2></div>
-      <p class="ans">5년 동안 읽어 주며 찾은 분류예요.<br>AR 지수보다 우리 아이에게 맞는 책을 찾기가 더 쉬웠어요.</p>
-      <p class="anote">AR 지수는 아이가 <b>혼자 읽을 때</b>의 지수라, 엄마가 읽어 주는 그림책에는 잘 맞지 않아요.</p>
-      <div class="scale"><span>어린 아이도 쉽게</span><i></i><span>큰 아이가 더 재미있게</span></div>
-      <div class="tgrid">
-        <div class="tg"><div class="fl"><div class="fb"><div class="cv"><img data-tier="1" alt=""></div><span class="ty" style="background:var(--t1)">조작북</span></div><div class="fb"><div class="cv"><img data-tier="3" alt=""></div><span class="ty" style="background:var(--t2)">반복</span></div></div><p>어린 연령에서도<br><b>이해하기 쉬워요</b></p></div>
-        <div class="tg"><div class="fl"><div class="fb"><div class="cv"><img data-tier="4" alt=""></div><span class="ty" style="background:var(--t4)">유머</span></div><div class="fb"><div class="cv"><img data-tier="5" alt=""></div><span class="ty" style="background:var(--t5)">스토리</span></div></div><p>좀 더 큰 아이가<br><b>재미를 더 많이 느껴요</b></p></div>
-      </div>
-      <div class="rhyme"><div class="fl"><div class="fb"><div class="cv"><img data-tier="2" alt=""></div><span class="ty" style="background:var(--t3)">라임</span></div></div><p><b>라임은 노래처럼 들려요</b>엄마는 읽기 조금 어려울 수 있어도, 아이에게는 색다른 재미를 줘요.</p></div>
-      <p class="ex" id="abEx"></p>
-      <a class="lnk" href="types.html">🧩 유형별로 더 자세히 →</a>
-    </section>
     <section class="card" id="use120">
-      <div class="qh"><span class="n">3</span><h2>우리 집은 어떻게 하면 돼요?</h2></div>
+      <h2>우리 집은 어떻게 하면 돼요?</h2>
       <div class="sel"><p>아이 나이</p><div class="seg" data-g="age"><button type="button" data-v="0" data-ev="소개: 0~3세">0~3세</button><button type="button" data-v="1" data-ev="소개: 4~6세">4~6세</button><button type="button" data-v="2" data-ev="소개: 7~9세">7~9세</button></div></div>
       <div class="sel"><p>집에 영어책이</p><div class="seg" data-g="own"><button type="button" data-v="0" data-ev="소개: 책 없음">🌱 아직 없어요</button><button type="button" data-v="1" data-ev="소개: 전집 한 질">📦 전집 한 질</button><button type="button" data-v="2" data-ev="소개: 이미 많아요">📚 이미 많아요</button></div></div>
       <div class="res" id="abRes" hidden><div class="r" id="rAge" hidden></div><div class="r" id="rOwn" hidden></div></div>
-      <button type="button" class="golist" id="goList" data-ev="소개: 목록 보러 가기">📚 120권 목록 보기</button>
+      <button type="button" class="golist" id="goList" data-ev="소개: 목록 보러 가기">120권 목록 보기</button>
+      <a class="jb" href="record/app.html?tab=month&amp;join=1&amp;from=c120_intro" data-ev="소개: 무료 스터디 신청">무료 스터디 신청하기</a>
+    </section>
+    <section class="card">
+      <h2>120권은 어떻게 골랐나요?</h2>
+      <ul class="hw">
+        <li><b>순위와 수상 기록부터 모았습니다</b><em id="nAny">59권</em>은 아래 네 곳 중 한 곳 이상에 있는 책입니다.
+          <div class="nums"><span><strong id="nKr">39</strong>국내 인기</span><span><strong id="nPop">33</strong>세계 인기</span><span><strong id="nAw">20</strong>수상작</span><span><strong id="nLib">9</strong>도서관 대출</span></div></li>
+        <li><b>24가지 주제로 나눴습니다</b>동물·탈것·음식·공룡처럼 한 달에 한 주제씩 만납니다.</li>
+        <li><b>주제마다 5가지 유형을 한 권씩 채웠습니다</b>순위에 없는 책도 주제와 유형에 맞으면 넣었습니다. 24주제 × 5권, <em>120권</em>입니다.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>왜 5가지 유형인가요?</h2>
+      <p class="p1">아이에게 읽어 주며 찾은 분류입니다. AR 지수는 아이가 <b>혼자 읽을 때</b>의 지수라, 엄마가 읽어 주는 그림책에는 잘 맞지 않습니다.</p>
+      <div class="five"><div><div class="cv"><img data-tier="1" alt=""></div><span class="ty" style="background:var(--t1)">조작북</span></div><div><div class="cv"><img data-tier="3" alt=""></div><span class="ty" style="background:var(--t2)">반복</span></div><div><div class="cv"><img data-tier="2" alt=""></div><span class="ty" style="background:var(--t3)">라임</span></div><div><div class="cv"><img data-tier="4" alt=""></div><span class="ty" style="background:var(--t4)">유머</span></div><div><div class="cv"><img data-tier="5" alt=""></div><span class="ty" style="background:var(--t5)">스토리</span></div></div>
+      <ul class="ty3"><li><b>조작북 · 반복</b><span>어린 아이도 이해하기 쉽습니다.</span></li><li><b>라임</b><span>노래처럼 들려 색다른 재미를 줍니다.</span></li><li><b>유머 · 스토리</b><span>큰 아이가 더 재미있어합니다.</span></li></ul>
+      <a class="lnk" href="types.html">🧩 유형별로 더 자세히 →</a>
     </section>
     <p class="road"><a class="lnk" href="road.html?back=c120">🌳 고른 사람 이야기 · 나이테(드니맘)의 시기별 추천템 →</a></p>
   </div>
@@ -364,7 +337,7 @@ footer p{color:var(--ink-soft);font-size:.82rem;margin:.3em 0}
 </main>
 <script>/* 스터디 앱 안(독서 로드맵, ?embed=): 위 여백 줄이고, 맨 아래 스터디방 참여하기는 숨김(2026-11-07) */
 if(/[?&]embed=/.test(location.search))document.querySelectorAll('a[href="types.html"],a[href^="road.html"]').forEach(function(x){var h=x.getAttribute('href');x.href=h+(h.indexOf('?')<0?'?':'&')+'embed=record';}); // 유형 글에서 돌아올 때도 앱 모드 유지
-if(/[?&]embed=/.test(location.search))document.write('<style>.hero{padding-block:8px 0}.joinmini{display:none}.wrap{padding-inline:16px}.hero .eyebrow{font-size:.85rem}.hero h1{font-size:20px;margin:2px 0 4px}html{font-size:15px}.pvtabs{margin-top:8px;padding:3px}.pvtabs button{font-size:13.5px;padding:7px 4px}.nowbtn{font-size:13.5px;padding:8px}html .th{margin-bottom:10px}html .th .emo{font-size:18px}html .theme .th h3{font-size:16px}html .csrch input{padding:7px 0}html .month>.mh{font-size:14px}html .r1 .big{font-size:14px}html #pvAbout .ans{font-size:15px}html #pvAbout .qh h2{font-size:14.5px}html .golist{padding-top:8px;padding-bottom:8px}.top .sharebtn{margin-left:auto}.panel .appnote{display:none}html body{background:#EFF1EA}html .month>.mh{border:0;padding-bottom:0}html .bar>i{background:#245648}html .panel{border-radius:18px;padding:10px 12px}html .theme{padding:12px;margin-bottom:12px}html .theme .th h3{font-size:17px;font-weight:700;color:#245648}html .panel .share{background:#B87343;box-shadow:none;min-height:36px;padding:0 14px;font-size:12.5px}</style>');
+if(/[?&]embed=/.test(location.search))document.write('<style>.hero{padding-block:8px 0}.joinmini,#pvAbout .jb{display:none}.wrap{padding-inline:16px}.hero .eyebrow{font-size:.85rem}.hero h1{font-size:20px;margin:2px 0 4px}html{font-size:15px}.pvtabs{margin-top:8px;padding:3px}.pvtabs button{font-size:13.5px;padding:7px 4px}.nowbtn{font-size:13.5px;padding:8px}html .th{margin-bottom:10px}html .th .emo{font-size:18px}html .theme .th h3{font-size:16px}html .csrch input{padding:7px 0}html .month>.mh{font-size:14px}html .r1 .big{font-size:14px}html #pvAbout .ans{font-size:15px}html #pvAbout .qh h2{font-size:14.5px}html .golist{padding-top:8px;padding-bottom:8px}.top .sharebtn{margin-left:auto}.panel .appnote{display:none}html body{background:#EFF1EA}html .month>.mh{border:0;padding-bottom:0}html .bar>i{background:#245648}html .panel{border-radius:18px;padding:10px 12px}html .theme{padding:12px;margin-bottom:12px}html .theme .th h3{font-size:17px;font-weight:700;color:#245648}html .panel .share{background:#B87343;box-shadow:none;min-height:36px;padding:0 14px;font-size:12.5px}</style>');
 </script>
 
 <script>(function(){
@@ -395,14 +368,16 @@ var first=q||(introSeen()||/[?&]embed=/.test(location.search)?'list':'about');sh
 if(first==='about'){try{localStorage.setItem(INTRO_KEY,'1');}catch(e){}}
 // 스터디 앱이 메뉴를 누를 때 부르는 함수: 소개를 이미 봤으면 목록부터
 window.pvShow=function(v,top){if(v==='about'&&!q)v='list';show(v,top);try{seen=logSeen();updateProgress();c120Draw();}catch(e){}};
-// 소개 2번의 표지 = 지금 스터디 중인 달 5권(못 불러오면 1개월차)
-var CUR=null;
+// 소개 '왜 5가지 유형'의 표지 = 지금 스터디 중인 달 5권(못 불러오면 1개월차)
+var CUR=null,EMB=/[?&]embed=/.test(location.search);
 function fillEx(k){if(typeof themes==='undefined')return;var t=themes.filter(function(x){return x.key===k;})[0]||themes[0];
   document.querySelectorAll('#pvAbout img[data-tier]').forEach(function(im){var b=t.books.filter(function(x){return x.tier==+im.dataset.tier;})[0];if(b&&b.cover){im.src=b.cover;im.alt=b.title;}});
-  document.getElementById('abEx').textContent='예) '+(k?'지금 스터디 중인 ':'')+t.emoji+' '+t.ko+' 5권';}
+  // 숫자는 책 목록에서 셈(책을 바꿔도 맞게)
+  var n={any:0,kr:0,pop:0,aw:0,lib:0};themes.forEach(function(h){h.books.forEach(function(b){var a=[b.kr_popular,b.pop_rank,b.award,b.lib_loans];if(a[0])n.kr++;if(a[1])n.pop++;if(a[2])n.aw++;if(a[3])n.lib++;if(a.some(Boolean))n.any++;});});
+  [['nAny',n.any+'권'],['nKr',n.kr],['nPop',n.pop],['nAw',n.aw],['nLib',n.lib]].forEach(function(x){document.getElementById(x[0]).textContent=x[1];});}
 function goCur(){var el=CUR&&document.querySelector('.theme[data-key="'+CUR+'"]');if(!el)return;el=el.closest('.month')||el;var y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}
 document.getElementById('goList').addEventListener('click',function(){show('list',true);if(CUR)setTimeout(goCur,60);});
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fillEx(null);});else fillEx(null);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fillEx(CUR);});else fillEx(CUR);
 var A='sb_publishable_3fPCK8UtW4E8iyxfiCit6w_YJlqBxRi';
 fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/settings?select=current_theme&id=eq.1',{headers:{apikey:A,Authorization:'Bearer '+A},cache:'no-store'})
  .then(function(x){return x.ok?x.json():[];}).then(function(rows){var k=rows&&rows[0]&&rows[0].current_theme;if(!k)return;
@@ -411,7 +386,7 @@ fetch('https://vvfqrewseibjdwcuscaz.supabase.co/rest/v1/settings?select=current_
   var lab=(mh?mh.firstChild.textContent+' ':'')+(t?t.emoji+' '+t.ko:'');
   var a=document.getElementById('uNow');a.textContent='👉 지금 스터디는 '+lab+' · 여기서 시작 ↓';a.hidden=false;a.setAttribute('data-ev','로드맵: 지금 스터디 달로');
   a.onclick=function(e){e.preventDefault();goCur();};
-  document.getElementById('goList').textContent='📚 목록 보기 · '+lab+'부터';if(window.c120Draw)c120Draw();
+  if(t)document.getElementById('goList').textContent=(EMB?'책지도에서 ':'')+'이번 달 '+t.emoji+' '+t.ko+' 5권 보기';if(window.c120Draw)c120Draw();
  }).catch(function(){});
 })();</script>
 <div class="ov" id="ov"><div class="ovb">
@@ -851,8 +826,7 @@ var GR={};
 function grads(){try{var N=parent!==window&&parent.NaiteReading;if(N&&N.grads)N.grads().then(function(L){var g={};(L||[]).forEach(function(x){if(x&&x.key)g[x.key]=1;});if(Object.keys(g).join()!==Object.keys(GR).join()){GR=g;draw();}},function(){});}catch(e){}}
 function newPics(){if(!window.NaiteIcon)return;
   document.querySelectorAll('#course-body .theme[data-key]').forEach(function(x){var m=x.querySelector('.th .emo'),k=x.dataset.key;if(m&&!m.firstElementChild&&NaiteIcon.has(k))m.innerHTML=pic({key:k},'');});
-  var A=document.querySelector('#pvAbout .emo');if(A&&!A.firstElementChild)A.innerHTML=themes.slice(0,24).map(function(t){return pic(t,'');}).join('');
-  ['abEx','goList'].forEach(function(i){var x=document.getElementById(i);if(!x)return;themes.some(function(t){if(x.textContent.indexOf(t.emoji+' '+t.ko)<0||!NaiteIcon.has(t.key))return false;x.innerHTML=x.innerHTML.replace(t.emoji+' '+t.ko,pic(t,'ce')+' '+t.ko);return true;});});}
+  ['goList'].forEach(function(i){var x=document.getElementById(i);if(!x)return;themes.some(function(t){if(x.textContent.indexOf(t.emoji+' '+t.ko)<0||!NaiteIcon.has(t.key))return false;x.innerHTML=x.innerHTML.replace(t.emoji+' '+t.ko,pic(t,'ce')+' '+t.ko);return true;});});}
 function draw(){
   if(EMB)newPics();
   readMark();if(!EMB)return;fold();
