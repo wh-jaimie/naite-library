@@ -191,6 +191,7 @@
 - `ui_click` `{page, label, href, src}`: 버튼 이름은 `data-ev` → 글자(40자) → aria-label 순서로 정해요.
 - `cta_click` `{cta}`: 메인 주요 버튼이에요. 이름표는 KPI `MAINCTA`에 있어요.
 - `groupbuy_interest`, `join_click` `{from}`
+- 참여 안내 `join.html`(2027-01-02 개편, page='스터디 참여'): `ui_click` label = `참여 안내: 무료 스터디 신청`(앱 신청 창이 바로 열려 `join_open`)·`참여 안내: 무료 스터디 자료`·`참여 안내: 홈 화면에 추가하는 방법`·`참여 안내: 카톡 스터디방`. 앞의 두 개는 앱 `page_view` src=join. 채팅방은 `join_click`도 그대로 남음. 더 이상 안 남음: `install_click` from=join(앱 열기 버튼을 뺌)
 - `join_inapp_open` `{app}` (12/14~): 카카오톡 안에서 연 신청 창의 '외부 브라우저로 열기' 누름 · 12/18부터 인스타·당근 등 모든 앱 안 브라우저, `kind` 추가(아래 inapp.js)
 - **앱 안 브라우저(`docs/inapp.js`, 2026-12-18~)**: 스터디 앱·랜딩·shop에서 씀. meta에 늘 `page`·`kind`·`os`(ios·android·etc)·`src`(있으면)
   - kind: `instagram`·`threads`·`daangn`·`kakao`·`naver`·`band`·`facebook`·`line` / `wv`(안드로이드 이름 모르는 앱) / `ios_app`(아이폰 이름 모르는 앱) / `browser`
