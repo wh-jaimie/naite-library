@@ -19,7 +19,7 @@
   var TAB_IDS=['study','shelf','books','c120','pick'] /* 2026-12-02 운영자: 인기 책장 탭 → 나이테 Pick 안으로, 빈 자리에 내 책장(books, 읽기 인증 안에서 꺼냄). 옛 'shop'은 pick으로 */,TAB_KEY='naite_last_tab'; // 2026-11-07: 기록하기+읽기 통계 → '읽기 기록'(shelf) 하나로. 옛 'stats'는 shelf로
   // c120·shop = 나이테 공개 페이지를 앱 안(iframe)에서 열어 아래 탭을 유지
   // 앱 안 페이지는 서비스워커(record/) 밖이라 폰 캐시가 옛 화면을 줄 수 있음 → 바꿀 때마다 EV 올리기(2026-11-07)
-  var EV='20270102t',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
+  var EV='20270102v',EMBED={c120:'../challenge.html?embed=record&v='+EV,shop:'../domestic.html?embed=record&v='+EV,pick:'../pick.html?embed=record&v='+EV};
   var S=null;              // 현재 마운트 상태
 
   function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -2132,10 +2132,10 @@
           l.push(d||v?'수료까지 '+[d?'기록 <b>'+d+'일</b>':'',v?'후기 <b>'+v+'건</b>':''].filter(Boolean).join(', ')+' 남았습니다.':'이번 달 수료했습니다 🎓');}
         if(l.length)h+='<div class="nrk-me">'+l.join('<br>')+'</div>';}}
     function row(cls,em,name,v,mx,u){return '<div class="nrk-dd'+cls+'">'+em+'<b>'+nm(name)+'</b><u><s style="width:'+Math.max(v?2:0,Math.round(v*100/mx))+'%"></s></u><span>'+v+u+'</span></div>';}
-    // my = 내 숫자: 3등 안에 있으면 그 줄에 색만, 없으면 맨 아래 '나' 한 줄(몇 등인지는 안 적음)
-    function bars(L,u,my){L=L||[];var mx=L.length?(+L[0].n||+L[0].books||1):1;
+    // my = 내 숫자: 3등 안에 있으면 그 줄에 색만, 없으면 맨 아래 '나' 한 줄(0이어도 보임, 몇 등인지는 안 적음)
+    function bars(L,u,my){L=L||[];var mx=Math.max(L.length?(+L[0].n||+L[0].books||1):1,+my||0);
       return (L.length?L.map(function(x,i){return row(x.me?' mine':'','<em>'+(['🥇','🥈','🥉'][i]||i+1)+'</em>',x.name,+x.n||+x.books||0,mx,u);}).join(''):'<p class="nrk-em">첫 번째 자리가 비어 있습니다</p>')+
-        (my&&L.length&&!L.some(function(x){return x.me;})?row(' mine','<em class="na">나</em>',mine,+my,mx,u):'');}
+        (has&&!L.some(function(x){return x.me;})?row(' mine','<em class="na">나</em>',mine,+my||0,mx,u):'');}
     h+='<div class="nrk-gp f">영어책을 꾸준히 읽어 준 엄마</div>';
     var G=R.grads||[];
     if(R.study&&!G.length&&!old){ // 8일을 기록해야 수료라서 7일까지는 늘 비어 있음
