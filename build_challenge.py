@@ -155,7 +155,7 @@ CURRICULUM = [
 ("👻","Monsters","괴물",[
  (1,"Go Away, Big Green Monster!","Ed Emberley","페이지를 넘기며 괴물을 없애는 다이컷 참여북"),
  (2,"The Gruffalo","Julia Donaldson","없는 괴물을 지어내다 진짜 만나는 라임 서사"),
- (3,"If You're a Monster and You Know It","Rebecca Emberley","\"행복하면~\"의 괴물 버전 반복 노래"),
+ (3,"Not Now, Bernard","David McKee","무슨 말을 해도 \"Not now, Bernard\"만 돌아오는 반복 그림책"),
  (4,"The Monster at the End of This Book","Jon Stone","넘기지 말라는 그로버의 참여형 유머"),
  (5,"Where the Wild Things Are","Maurice Sendak","괴물 나라로 떠나는 상상 이야기"),
 ]),
@@ -316,6 +316,7 @@ COVER_OVERRIDE.update({'some dogs do':'https://image.aladin.co.kr/product/16819/
  'go dog go':'https://image.aladin.co.kr/product/29882/11/cover500/9919195332_1.jpg'})
 COVER_OVERRIDE['hattie and the fox']='https://image.aladin.co.kr/product/109/43/cover500/068971611d_1.jpg'
 COVER_OVERRIDE['pop up peekaboo ocean']='https://image.aladin.co.kr/product/28305/82/cover500/024153691x_1.jpg'
+COVER_OVERRIDE['not now bernard']='https://image.aladin.co.kr/product/36589/67/cover500/1839135352_1.jpg'
 themes,misses,gid=[],[],0
 for emoji,en,ko,books in CURRICULUM:
     tb=[]
