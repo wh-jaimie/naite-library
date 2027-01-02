@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .top svg{width:28px;height:28px;flex:none}
 .top b{font-family:'Gowun Batang',serif;font-size:1.15rem;color:var(--pine)}
 .top .tagl{color:var(--soft);font-size:.8rem;margin-left:2px}
-.top .open{margin-left:auto;font-size:.88rem;font-weight:700;color:var(--pine);border-bottom:1.5px solid var(--pine);padding-bottom:1px;white-space:nowrap}
+.top .open{margin-left:auto;font-size:.88rem;font-weight:700;color:var(--pine);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:36px;white-space:nowrap}
 .top{padding-right:78px}@media (max-width:480px){.top .tagl{display:none}}
 
 /* 첫 화면: 편지처럼 */
@@ -44,8 +44,8 @@ a{color:inherit;text-decoration:none}
 .shelf .row{display:flex;gap:8px;align-items:flex-end}
 .shelf img{width:calc((100% - 32px)/5);aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#E8E0CF;border:1px solid var(--line)}
 .shelf .cap{display:block;margin-top:6px;font-size:.84rem;color:var(--soft)}
-.go1{display:inline-block;margin-top:18px;background:var(--pine);color:#fff;font-weight:700;padding:12px 18px;border-radius:10px}
-.go2{display:inline-block;margin:18px 0 0 10px;font-weight:700;color:var(--pine);border-bottom:1.5px solid currentColor}
+.go1,.go2{display:flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:420px;min-height:48px;margin-top:16px;padding:4px 12px;border:1.5px solid var(--pine);border-radius:10px;background:var(--pine);color:#fff;font-weight:700}
+.go2{margin-top:8px;background:#fff;color:var(--pine)}
 .quiet{margin:14px 0 0;font-size:.86rem;color:var(--soft)}
 .quiet b{color:var(--pine)}
 
@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}
 .sec h2{font-size:1.35rem;margin-top:4px}
 .sec p{margin:10px 0 0}
 .sub{color:var(--soft)}
-.more-link{display:inline-block;margin-top:12px;font-weight:700;color:var(--pine);border-bottom:1.5px solid currentColor}
+.more-link{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;font:inherit;font-weight:700;color:var(--pine);text-decoration:underline;text-underline-offset:4px;border:0;background:none;padding:0;cursor:pointer}.more-link[hidden]{display:none}
 
 /* 만든 사람 이야기 */
 .story p{margin:10px 0 0}
@@ -65,22 +65,21 @@ a{color:inherit;text-decoration:none}
 /* 이번 달 5권 */
 .mtheme{display:inline-block;margin-left:6px;font-size:.9rem;font-family:'Noto Sans KR',sans-serif;color:var(--pine)}
 .five{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--line)}
-.bk{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
-.bk .cv{grid-row:span 4;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#E8E0CF;border:1px solid var(--line)}
-.bk .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.bk{display:grid;grid-template-columns:48px 1fr;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.bk .cv{grid-row:span 3;height:60px;display:flex;align-items:center;justify-content:center}
+.bk .cv img{max-width:48px;max-height:60px;border-radius:3px;display:block}
+.bk .tl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .bk .ty{font-size:.75rem;font-weight:700;color:var(--coral)}
 .bk h3{font-size:.98rem;font-family:'Noto Sans KR',sans-serif;font-weight:700;line-height:1.35}
-.bk p{margin:0;font-size:.86rem;color:var(--soft);line-height:1.55}
-.bk .buy{font-size:.8rem;font-weight:700;color:var(--pine)}
+.bk p{margin:0;font-size:.84rem;color:var(--soft);line-height:1.45}
+.bk .buy{flex:none;margin-left:auto;font-size:.8rem;font-weight:700;color:var(--pine)}
 .mlinks{display:grid;gap:10px;margin-top:16px}
 .note,.gb,.igline{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.92rem}
 .note .ic,.igline .igi{font-size:1.3rem;flex:none}
 .note b{display:block}.note small{color:var(--soft)}
 .note .go,.igline .go{margin-left:auto;font-weight:700;color:var(--pine);white-space:nowrap}
-.gb{flex-wrap:wrap}
-.gb .t{flex:1 1 220px}.gb b{display:block}.gb small{color:var(--soft)}
-.gb button{border:1.5px solid var(--coral);background:#fff;color:var(--coral);font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
-.gb button.on{border-color:var(--pine);color:var(--pine);cursor:default}
+.gb b{display:block}.gb small{color:var(--soft)}.gb[hidden]{display:none}
+.gb a{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700}
 .igline .go{color:#B0306A}
 .nextm{margin-top:12px;display:flex;align-items:center;gap:10px;overflow-x:auto;font-size:.88rem}
 .nextm b{white-space:nowrap;color:var(--pine)}
@@ -113,8 +112,6 @@ a{color:inherit;text-decoration:none}
 
 /* 원칙 */
 .creed{margin:12px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--honey);font-family:'Gowun Batang',serif;color:var(--pine)}
-.pm{margin:12px 0 0;padding-left:18px;color:var(--soft)}
-.pm li{margin:3px 0}
 
 /* 후기 */
 .rvs{display:grid;gap:10px;margin-top:14px}
@@ -131,8 +128,6 @@ a{color:inherit;text-decoration:none}
 .faq p{margin:6px 0 0;color:var(--soft);font-size:.92rem}
 
 /* 더 알아보기 · 꼬리 */
-.more{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.9rem}
-.more a,.more button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--pine);cursor:pointer;border-bottom:1px solid currentColor}
 .foot{margin-top:36px;padding:22px 0;border-top:1px solid var(--line);color:var(--soft);font-size:.8rem;text-align:center}
 .foot a{color:var(--pine);font-weight:700}
 
@@ -140,6 +135,7 @@ a{color:inherit;text-decoration:none}
 .dock{position:fixed;left:0;right:0;bottom:0;background:rgba(247,243,234,.97);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:9}
 .dock a{flex:1;text-align:center;font-weight:700;padding:10px;border-radius:10px;font-size:.92rem}
 .dock .d1{background:var(--pine);color:#fff;flex:1.6}
+.dock.off{visibility:hidden;transform:translateY(100%)}.dock{transition:transform .2s,visibility .2s}@media (prefers-reduced-motion:reduce){.dock{transition:none}}
 .dock .d2{color:var(--pine);border:1px solid var(--line);background:var(--card)}
 @media (min-width:761px){.dock{display:none}body{padding-bottom:0}}
 </style>
@@ -157,8 +153,37 @@ a{color:inherit;text-decoration:none}
     <h1>엄마표영어 하다가<br><u>스터디에 앱까지</u> 만들어 버렸어요</h1>
     <p class="lead">보통 유료인 엄마표영어 스터디, 저는 무료로 같이 하고 싶었어요. 24개월 동안 120권, 매달 5권씩 같이 읽어요.</p>
     <div class="shelf" id="stage" hidden><div class="row" id="fan"></div><span class="cap" id="fanTag"></span></div>
-    <a class="go1" data-app="month" data-cta="hero_month" href="record/">무료 스터디 자료 보기 →</a><a class="go2" data-app="shop" data-cta="hero_shop" href="domestic.html">책 고르기 고민될 때</a>
+    <a class="go1" data-app="month" data-cta="hero_month" href="record/">무료 스터디 자료 보기 →</a>
+    <a class="go2" data-cta="hero_join" href="record/app.html?tab=month&amp;join=1&amp;from=main">무료 스터디 신청하기</a>
     <p class="quiet"><span id="pMem" hidden></span>무료 · 1권만 있어도 시작해요</p>
+  </section>
+
+  <!-- 3. 이번 달 5권 -->
+  <section class="sec" id="month" hidden>
+    <span class="eyebrow" id="mLabel"></span>
+    <h2>이번 달은 이 5권 읽어요<span class="mtheme" id="mTheme"></span></h2>
+    <p class="sub">다 못 구해도 1권만 있으면 시작할 수 있어요.</p>
+    <div class="five" id="five"></div>
+    <div class="mlinks">
+      <a class="note" id="noteLink" data-app="month" data-cta="month_study" href="record/"><span class="ic">📝</span><span><b id="noteT">이번 달 스터디 자료</b><small id="noteS">읽어주는 팁 · 음원영상 · 워크지 · 회화표현</small></span><span class="go">보기 →</span></a>
+      <div class="gb" id="gb" hidden><span><b id="gbT"></b><small id="gbS"></small></span><a id="gbGo" target="_blank" rel="noopener">구매하기</a></div>
+    </div>
+    <div class="nextm" id="nextm" hidden></div>
+    <p class="disc">※ 책을 누르면 열리는 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <!-- 자주 묻는 질문: 2027-01-02 위로(4.5화면 아래인데도 많이 누름) -->
+  <section class="sec">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>정말 무료예요?</summary><p>네, 다 무료예요. 5권 고르는 것도, 스터디 자료도, 기록 앱도요. 책은 도서관에서 빌려도 되고 갖고 싶은 것만 사셔도 돼요.</p></details>
+      <details><summary>왜 무료로 해요?</summary><p>보통 엄마표영어 스터디는 유료더라고요. 저는 최대한 많은 엄마들이 같이 했으면 해서 무료로 하고 있어요.</p></details>
+      <details><summary>영어를 못해도 읽어줄 수 있어요?</summary><p>그럼요. 저도 영알못 엄마예요 ㅎㅎ 읽어주는 법이랑 Read Aloud 영상이 있어서 먼저 들어 보고 읽어 주면 돼요.</p></details>
+      <details><summary>몇 살 아이에게 맞아요?</summary><p>파닉스 떼기 전 아이들이요. 0세부터 초등 저학년까지, 엄마가 읽어주는 그림책이에요.</p></details>
+      <details><summary>책을 다 사야 하나요?</summary><p>아니요. 도서관에서 빌려도 되고, 5권 다 못 구해도 괜찮아요. 1권만 있어도 시작할 수 있어요.</p></details>
+      <details><summary>꼭 채팅방에 들어가야 해요?</summary><p>아니요. 이번 달 책, 스터디 자료, 기록 앱은 누구나 쓸 수 있어요. 다른 엄마들이랑 같이 인증하고 물어보고 싶을 때 스터디방 들어오시면 돼요.</p></details>
+      <details><summary>중간에 시작해도 돼요?</summary><p>매달 새 주제로 시작해서 언제 들어와도 괜찮아요. 이번 달 책 1권부터 읽어 보세요.</p></details>
+    </div>
   </section>
 
   <!-- 2. 만든 사람 이야기(짧게, 긴 건 블로그) -->
@@ -171,28 +196,14 @@ a{color:inherit;text-decoration:none}
     <a class="more-link" data-cta="story_blog" href="https://blog.naver.com/naite_library" target="_blank" rel="noopener">📝 블로그에 더 길게 썼어요 →</a>
   </section>
 
-  <!-- 3. 이번 달 5권 -->
-  <section class="sec" id="month" hidden>
-    <span class="eyebrow" id="mLabel"></span>
-    <h2>이번 달은 이 5권 읽어요<span class="mtheme" id="mTheme"></span></h2>
-    <p class="sub">다 못 구해도 1권만 있으면 시작할 수 있어요.</p>
-    <div class="five" id="five"></div>
-    <div class="mlinks">
-      <a class="note" id="noteLink" data-app="month" data-cta="month_study" href="record/"><span class="ic">📝</span><span><b id="noteT">이번 달 스터디 자료</b><small id="noteS">읽어주는 팁 · 음원영상 · 워크지 · 회화표현</small></span><span class="go">보기 →</span></a>
-      <div class="gb"><span class="t"><b>🙋 이 5권, 같이 사면 좋겠어요</b><small>서점이랑 공동구매 얘기하고 있어요. 관심 눌러 주시면 진짜 힘이 돼요.</small></span><button type="button" id="gbBtn">관심 있어요</button></div>
-      <a class="igline" data-insta="month" href="https://www.instagram.com/naite_library/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.15em"><defs><linearGradient id="IGG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#IGG)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg><span>팔로우하고 같이 소통해요~ 스터디 공지와 자료를 나눠요</span><span class="go">인스타 →</span></a>
-    </div>
-    <div class="nextm" id="nextm" hidden></div>
-    <p class="disc">※ 책을 누르면 열리는 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </section>
-
   <!-- 4. 24개월 120권 -->
   <section class="sec" id="road">
-    <span class="eyebrow">24개월 동안 120권<span id="mNth"></span></span>
+    <span class="eyebrow">24개월 동안 120권</span>
     <h2>책 따로 안 고르셔도 돼요</h2>
-    <p>저 영알못 엄마예요 ㅎㅎ 근데 5년 동안 영어책만 팠더니 남들보다는 좀 더 알게 됐어요. 그래서 고심해서 골랐어요. 따로 알아보지 않고 120권만 따라와도 충분하게, 주제도 유형도 다양하게 넣었어요.</p>
+    <p>저 영알못 엄마예요 ㅎㅎ 근데 7년째 영어책만 팠더니 남들보다는 좀 더 알게 됐어요. 그래서 고심해서 골랐어요. 따로 알아보지 않고 120권만 따라와도 충분하게, 주제도 유형도 다양하게 넣었어요.</p>
     <p class="fun">그리고 제일 중요한 거, <u>재밌는 책만</u> 골랐어요.</p>
     <div class="types"><span>🧸 조작북</span><span>🔁 반복·패턴</span><span>🎵 라임·운율</span><span>😆 유머·반전</span><span>📖 스토리</span></div>
+    <p class="creed">수준 맞춰 줄 세우기보다, 다양한 이야기를 만날 수 있는 책을 골라요.</p>
     <a class="more-link" data-app="c120" data-cta="road_c120" href="challenge.html">120권 다 보기 →</a>
     <a class="more-link" style="margin-left:14px" href="types.html" data-cta="road_types">왜 이 5가지예요?</a>
     <div id="ringmap" hidden></div>
@@ -218,21 +229,14 @@ a{color:inherit;text-decoration:none}
       <ul>
         <li>표지 한 번 누르면 기록 끝</li>
         <li>우리 애 영어책장이 쌓여요</li>
-        <li>다른 집 아이들 반응(후기·재밌어요)도 보여요</li>
+        <li>다른 집 아이들 반응(후기·추천)도 보여요</li>
         <li>앱스토어 없이 홈 화면에 설치</li>
       </ul>
-      <div><img src="app-calendar.jpg" width="520" height="986" loading="lazy" alt="나이테 스터디 앱 기록하기 화면: 날짜마다 읽은 책 표지가 쌓이는 달력"><small>실제 앱 화면(예시)</small></div>
+      <div><img src="app-record.jpg" width="520" height="987" loading="lazy" alt="나이테 스터디 앱 읽기 기록 화면: 날짜마다 읽은 책 표지가 쌓이는 달력"><small>실제 앱 화면(예시)</small></div>
     </div>
     <a class="more-link" data-app="log" data-cta="app_log" href="record/">스터디 앱 열기 →</a>
     <a class="more-link" style="margin-left:14px" href="install.html">설치 방법</a>
-  </section>
-
-  <!-- 7. 원칙 -->
-  <section class="sec">
-    <span class="eyebrow">제가 책 고를 때</span>
-    <h2>쉬운 책보다 좋은 책이요</h2>
-    <p class="creed">수준 맞춰 줄 세우기보다, 다양한 이야기를 만날 수 있는 책을 골라요.</p>
-    <ul class="pm"><li>레벨 없이, 한글 그림책 읽어주듯이</li><li>발음보다 엄마 목소리로 같이 웃는 시간</li><li>혼자 말고 스터디방 엄마들이랑 같이</li></ul>
+    <button type="button" class="more-link" style="margin-left:14px" data-install hidden>홈 화면에 추가</button>
   </section>
 
   <!-- 후기 — 공개 동의를 받은 실제 회원의 말만. 비어 있으면 숨김 -->
@@ -240,19 +244,6 @@ a{color:inherit;text-decoration:none}
     <span class="eyebrow">함께 읽는 엄마들</span>
     <h2>이렇게 읽고 있어요</h2>
     <div class="rvs" id="reviews"></div>
-  </section>
-
-  <section class="sec">
-    <h2>자주 묻는 질문</h2>
-    <div class="faq">
-      <details><summary>정말 무료예요?</summary><p>네, 다 무료예요. 5권 고르는 것도, 스터디 자료도, 기록 앱도요. 책은 도서관에서 빌려도 되고 갖고 싶은 것만 사셔도 돼요.</p></details>
-      <details><summary>왜 무료로 해요?</summary><p>보통 엄마표영어 스터디는 유료더라고요. 저는 최대한 많은 엄마들이 같이 했으면 해서 무료로 하고 있어요.</p></details>
-      <details><summary>영어를 못해도 읽어줄 수 있어요?</summary><p>그럼요. 저도 영알못 엄마예요 ㅎㅎ 읽어주는 법이랑 Read Aloud 영상이 있어서 먼저 들어 보고 읽어 주면 돼요.</p></details>
-      <details><summary>몇 살 아이에게 맞아요?</summary><p>파닉스 떼기 전 아이들이요. 0세부터 초등 저학년까지, 엄마가 읽어주는 그림책이에요.</p></details>
-      <details><summary>책을 다 사야 하나요?</summary><p>아니요. 도서관에서 빌려도 되고, 5권 다 못 구해도 괜찮아요. 1권만 있어도 시작할 수 있어요.</p></details>
-      <details><summary>꼭 채팅방에 들어가야 해요?</summary><p>아니요. 이번 달 책, 스터디 자료, 기록 앱은 누구나 쓸 수 있어요. 다른 엄마들이랑 같이 인증하고 물어보고 싶을 때 스터디방 들어오시면 돼요.</p></details>
-      <details><summary>중간에 시작해도 돼요?</summary><p>매달 새 주제로 시작해서 언제 들어와도 괜찮아요. 이번 달 책 1권부터 읽어 보세요.</p></details>
-    </div>
   </section>
 
   <!-- 8. 같이 하는 곳(선택) -->
@@ -265,17 +256,13 @@ a{color:inherit;text-decoration:none}
       <a class="li" data-insta="comm" href="https://www.instagram.com/naite_library/" target="_blank" rel="noopener"><span class="ci"><svg class="igi" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.15em"><defs><linearGradient id="IGG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#IGG)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg></span><span class="tx"><b>인스타그램 @naite_library</b><small>스터디 공지와 자료를 나눠요. 팔로우하고 같이 소통해요~</small></span><span class="ar">→</span></a>
       <a class="li" data-daangn href="https://daangn.com/kr/share/community/ref/invite-group/bePHNWA29W5" target="_blank" rel="noopener"><span class="ci">🥕</span><span class="tx"><b>당근모임</b><small>근처에 사는 엄마들을 만나요</small></span><span class="ar">→</span></a>
       <a class="li" data-cta="comm_blog" href="https://blog.naver.com/naite_library" target="_blank" rel="noopener"><span class="ci">📝</span><span class="tx"><b>네이버 블로그</b><small>책 고른 이유랑 엄마표영어 이야기를 길게 써요</small></span><span class="ar">→</span></a>
-      <a class="li" data-app="month" data-cta="comm_app" href="record/"><span class="ci">📲</span><span class="tx"><b>스터디 자료는 스터디 앱에서</b><small>이번 달 5권 · 읽어주기 팁 · 영상 · 워크지 · 읽기 기록</small></span><span class="ar">→</span></a>
     </div>
   </section>
 
-  <section class="sec" style="padding-top:26px">
-    <span class="eyebrow">더 알아보기</span>
-    <div class="more"><a href="types.html">🧩 5가지 유형</a><a href="guide.html">📚 엄마표영어 가이드</a><a data-cta="more_blog" href="https://blog.naver.com/naite_library" target="_blank" rel="noopener">📝 블로그</a><a href="install.html">📲 앱 설치 방법</a><button type="button" data-install hidden>📲 홈 화면에 추가</button></div>
-  </section>
 </main>
-<div class="foot"><div class="wrap">나이테 · 한 권씩, 아이의 영어에 나이테를 만들어요.<br><span style="display:inline-block;margin-top:8px"><a data-insta="foot" href="https://www.instagram.com/naite_library/" target="_blank" rel="noopener">Instagram @naite_library</a> · <a data-cta="foot_blog" href="https://blog.naver.com/naite_library" target="_blank" rel="noopener">📝 블로그</a> · <a href="study/admin.html">🛠️ 관리자</a></span></div></div>
-<div class="dock"><a class="d1" data-app="month" data-cta="dock_month" href="record/">📚 무료 스터디 자료 보기</a><a class="d2" data-cta="dock_comm" href="#comm">🤝 참여방법</a></div>
+<div class="foot"><div class="wrap">나이테 · 한 권씩, 아이의 영어에 나이테를 만들어요.<br><span style="display:inline-block;margin-top:8px"><a data-insta="foot" href="https://www.instagram.com/naite_library/" target="_blank" rel="noopener">Instagram @naite_library</a> · <a href="guide.html">엄마표영어 가이드</a> · <a href="install.html">앱 설치 방법</a> · <a href="study/admin.html">🛠️ 관리자</a></span></div></div>
+<div class="dock off" id="dock"><a class="d1" data-app="month" data-cta="dock_month" href="record/">무료 스터디 자료 보기</a><a class="d2" data-cta="dock_join" href="record/app.html?tab=month&amp;join=1&amp;from=main">스터디 신청</a></div>
+<script src="gb-books.js?v=20261224t"></script>
 <script src="track.js" data-page="랜딩"></script>
 <script src="inapp.js?v=20261218b" data-page="랜딩"></script>
 <script src="study-room.js" defer></script>
@@ -319,7 +306,7 @@ a{color:inherit;text-decoration:none}
     var d=S.month;if(!d||!d.books||!d.books.length)return;
     var B=d.books,theme=((d.emoji||'')+' '+(d.ko||'')).trim();
     $('month').hidden=false;
-    $('mLabel').textContent=(d.month_label||'')+' · 이번 달의 5권';
+    $('mLabel').textContent=(d.month_label||'').replace(/\s*·\s*\d+개월차/,'')+' · 이번 달의 5권';
     $('mTheme').textContent=theme;
     // 첫 화면 표지 부채
     $('fan').innerHTML=B.slice(0,5).map(function(b){return b.cover?'<img src="'+esc(b.cover)+'" alt="'+esc(b.title)+'">':'';}).join('');
@@ -328,7 +315,7 @@ a{color:inherit;text-decoration:none}
     $('stage').hidden=false;
     // 5권 카드: 표지·유형·고른 이유 → 쿠팡
     $('five').innerHTML=B.map(function(b){var L=LINKS[b.title]||b.buy_url,r=reasonOf(b.title);
-      return '<a class="panel bk cvl" href="'+esc(buyHref(b))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+esc(b.title)+'" data-k="'+(L?'cp':'find')+'"><span class="cv">'+(b.cover?'<img loading="lazy" src="'+esc(b.cover)+'" alt="">':'')+'</span>'+(b.tier_label?'<span class="ty">'+esc(b.tier_label)+'</span>':'')+'<h3>'+esc(b.title)+'</h3>'+(r?'<p>'+esc(r)+'</p>':'<p></p>')+'<span class="buy">책 보러 가기 →</span></a>';}).join('');
+      return '<a class="panel bk cvl" href="'+esc(buyHref(b))+'" target="_blank" rel="noopener'+(L?' sponsored nofollow':'')+'" data-t="'+esc(b.title)+'" data-k="'+(L?'cp':'find')+'"><span class="cv">'+(b.cover?'<img loading="lazy" src="'+esc(b.cover)+'" alt="">':'')+'</span><span class="tl">'+(b.tier_label?'<span class="ty">'+esc(b.tier_label)+'</span>':'')+'<span class="buy">가격·판본 보기 ›</span></span><h3>'+esc(b.title)+'</h3>'+(r?'<p>'+esc(r)+'</p>':'<p></p>')+'</a>';}).join('');
     // 다음 달 미리보기: 매달 15일부터
     var nx=d.next;
     if(nx&&nx.books&&nx.books.length&&new Date().getDate()>=15){
@@ -362,19 +349,25 @@ a{color:inherit;text-decoration:none}
     }).catch(function(){});
   }
 
-  // 공동구매 관심(events에 기록, 기기당 한 번)
-  var GBK='naite_gb_';
-  function gbDone(){var b=$('gbBtn');b.classList.add('on');b.textContent='✓ 관심 표시했어요 · 진행되면 알려드릴게요';}
-  $('gbBtn').addEventListener('click',function(){
-    var k=S.month&&S.month.key;if(!k||this.classList.contains('on'))return;
-    ev('groupbuy_interest',{theme_key:k});try{localStorage.setItem(GBK+k,'1');}catch(e){}gbDone();
-  });
+  // 이번 달 공구: gb-books.js에 열려 있는 공구가 있는 달만 보임(2027-01-02, 그 전: 공동구매 관심 버튼)
+  function renderGb(){
+    var d=S.month,G=window.NaiteGB;if(!d||!G||!G.live(d.key)){$('gb').hidden=true;return;}
+    var g=G.BOOKS[d.key],mon=(d.month_label||'').match(/(\d+)월/),n=g.titles.length;
+    $('gbT').textContent=(mon?mon[1]+'월 ':'')+(d.ko||'')+' '+n+'권 공구';$('gbS').textContent=n+'권을 한 번에 살 수 있어요';
+    $('gbGo').href=g.url;$('gb').hidden=false;
+  }
+  $('gbGo').addEventListener('click',function(){ev('groupbuy_apply_click',{from:'main',theme_key:S.month&&S.month.key});});
+
+  // 아래 고정 줄: 첫 화면의 버튼 두 개가 위로 지나간 뒤에만
+  var go2=document.querySelector('.go2'),dock=$('dock');
+  if('IntersectionObserver' in window)new IntersectionObserver(function(a){var x=a[a.length-1];dock.classList.toggle('off',x.isIntersecting||x.boundingClientRect.top>0);}).observe(go2);
+  else dock.classList.remove('off');
 
   fetch(SU+"/rest/v1/rpc/list_buy_urls",{method:"POST",headers:H,body:"{}"}).then(function(r){return r.ok?r.json():[];})
     .then(function(rows){(rows||[]).forEach(function(x){if(x.buy_url)LINKS[x.title]=x.buy_url;});renderMonth();}).catch(function(){});
   document.addEventListener('click',function(e){var a=e.target.closest('a.cvl');if(!a)return;ev(a.dataset.k==='cp'?'buy_click':'shop_search_click',{title:a.dataset.t,page:'메인',src:window.NAITE_SRC||'direct'});});
 
-  function gotMonth(d){S.month=d;S.reads=d.reads||0;renderStats();renderMonth();noteLink(d.key);try{if(localStorage.getItem(GBK+d.key)==='1')gbDone();}catch(e){}}
+  function gotMonth(d){S.month=d;S.reads=d.reads||0;renderStats();renderMonth();renderGb();noteLink(d.key);}
   async function fallback(){
     try{
       var st=await fetch(SU+"/rest/v1/settings?select=current_theme&id=eq.1",{headers:H}).then(function(r){return r.json();});
@@ -397,6 +390,5 @@ a{color:inherit;text-decoration:none}
 <script src="/naite-library/pwa-install.js"></script>
 <script>if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/naite-library/sw.js',{scope:'/naite-library/',updateViaCache:'none'});}catch(e){}}</script>
 <script src="share.js" defer></script>
-<script>(function(){try{var d=new Date(),n=(d.getFullYear()-2026)*12+d.getMonth()-9+1;if(n>=1&&n<=24){var el=document.getElementById('mNth');if(el)el.textContent=' · 지금 '+n+'개월차';}}catch(e){}})();</script>
 </body>
 </html>
