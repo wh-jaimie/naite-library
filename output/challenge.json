@@ -1721,22 +1721,20 @@
      "gid": 76,
      "tier": 1,
      "tier_label": "조작북",
-     "title": "One Lonely Fish",
-     "author": "Andy Mansfield",
-     "reason": "다이컷 입으로 물고기를 하나씩 세는 카운팅 조작북",
-     "cover": "https://covers.openlibrary.org/b/id/12794540-L.jpg",
-     "isbn": "9781408893173",
-     "year": 2017,
+     "title": "Pop-Up Peekaboo! Ocean",
+     "author": "DK",
+     "reason": "플랩을 열면 바다 동물이 튀어나오는 까꿍 팝업북",
+     "cover": "https://image.aladin.co.kr/product/28305/82/cover500/024153691x_1.jpg",
+     "isbn": "9780241536919",
+     "year": "",
      "id": "c76",
      "pop_rank": 0,
      "lib_loans": 0,
      "award": "",
      "kr_popular": false,
-     "format": "놀이북",
+     "format": "팝업",
      "ar": null,
-     "series": [
-      "픽토리"
-     ]
+     "series": []
     },
     {
      "gid": 77,

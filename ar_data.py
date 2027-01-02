@@ -24,7 +24,7 @@ _FORMAT = {
  "That's Not My Dinosaur": "놀이북",
  "Mix It Up!": "놀이북",
  "Tap the Magic Tree": "놀이북",
- "One Lonely Fish": "놀이북",
+ "Pop-Up Peekaboo! Ocean": "팝업",
  "Go Away, Big Green Monster!": "놀이북",
  "The Wheels on the Bus": "놀이북",
  "Press Here": "놀이북",
